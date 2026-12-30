@@ -1,0 +1,50 @@
+{
+  "name": "reimagination-studio",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Reimagination Studio: turns evidence of how a team works into a Copilot Cowork demo, with its case, its skills and a deck to show.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/scadam/reimagination-studio.git"
+  },
+  "homepage": "https://github.com/scadam/reimagination-studio#readme",
+  "workspaces": [
+    "apps/studio"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "npm run dev --workspace apps/studio",
+    "build": "npm run build --workspace apps/studio",
+    "start": "npm run start --workspace apps/studio",
+    "typecheck": "npm run typecheck --workspace apps/studio",
+    "test": "npm run test --workspace apps/studio",
+    "verify": "npm run typecheck && npm run check:mcp && npm run docs:routes -- --check && npm test && npm run build",
+    "check:mcp": "npm run check:mcp --workspace apps/studio",
+    "docs:routes": "npm run docs:routes --workspace apps/studio --",
+    "library:refresh": "npm run library:refresh --workspace apps/studio --",
+    "plugin:build": "npm run plugin:build --workspace apps/studio --",
+    "guide:shots": "npm run guide:shots --workspace apps/studio --",
+    "sample:export": "npm run sample:export --workspace apps/studio --",
+    "sample:refresh": "npm run sample:refresh --workspace apps/studio --",
+    "deploy": "pwsh scripts/deploy.ps1"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/ext-apps": "2.0.3",
+    "@types/node": "^20.19.0",
+    "jsdom": "^31.3.0",
+    "tsx": "4.23.1",
+    "typescript": "^5.9.3",
+    "vitest": "4.1.12"
+  },
+  "overrides": {
+    "vite": "8.1.7",
+    "tinyrainbow": "3.1.0",
+    "tinyexec": "1.2.4",
+    "postcss": "8.5.35",
+    "lucide-react": "1.27.0",
+    "image-size": "2.4.0"
+  }
+}

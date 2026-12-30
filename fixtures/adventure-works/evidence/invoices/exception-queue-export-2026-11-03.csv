@@ -1,0 +1,7 @@
+invoice_number,supplier,supplier_number,po_number,invoice_date,due_date,gross_total_gbp,status,exception,line_detail,requester,days_in_queue,last_chased
+INV-INS-4471,Insight Enterprise Technology,SUP-4105,PO-2026-1085,2026-10-19,2026-11-18,3840.00,pending_receipt,quantity_not_received,Line 1: 40 billed against PO line 1 but only 32 received,Karin Blair,11,2026-11-01
+INV-TD-88213,TechDirect UK Ltd,SUP-4101,PO-2026-1082,2026-10-18,2026-11-17,24240.00,disputed,price_variance,Line 1: billed 1212.00 vs PO 1180.00 (+2.7%; 640.00 over) exceeds the 2% / 100 tolerance,Colin Ballinger,12,2026-11-01
+INV-2026-0417,Apple Business Reseller UK,SUP-4102,PO-2026-1051,2026-05-05,2026-06-04,33390.00,pending_approval,,Waiting for approval,Noah Bennett,128,
+INV-DL-30917,Dell Technologies UK,SUP-4103,PO-2026-1077,2026-10-27,2026-11-26,6930.00,pending_receipt,quantity_not_received,Line 2: 30 billed against PO line 2 but 0 received,Colin Ballinger,5,
+INV-OW-5521,OfficeWorks,SUP-4104,,2026-10-29,2026-11-28,412.80,on_hold,no_po,No purchase order quoted,,4,2026-10-30
+INV-TD-88240,TechDirect UK Ltd,SUP-4101,PO-2026-1090,2026-10-30,2026-11-29,3465.00,pending_receipt,quantity_not_received,Line 1: 21 billed against PO line 1 but only 15 received,Karin Blair,3,

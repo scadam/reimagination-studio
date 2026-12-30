@@ -1,0 +1,9 @@
+order_id,customer_ref,sku,product,size,colour,order_value_gbp,collection_store,promise_at,status,at_risk_reason,safety_hold,items
+AW-10421,C-88213,CM300-M-SL,Commuter 300,M,Slate,899,Bristol Harbour,2026-09-12T16:00,paid,no free stock at store,false,1
+AW-10433,C-90122,CM500E-L-GR,Commuter 500e,L,Graphite,2499,Bath Greenway,2026-09-12T12:00,paid,inbound delivery late,false,1
+AW-10437,C-77310,RD100-S-BL,Road 100,S,Blue,749,Cardiff Bay,2026-09-13T10:00,paid,assembly backlog,false,1
+AW-10440,C-65122,MTB200-M-GN,Trail 200,M,Green,1199,Exeter Quay,2026-09-12T15:00,paid,no free stock at store,true,1
+AW-10446,C-81900,CM300-L-SL,Commuter 300,L,Slate,899,Swindon Junction,2026-09-13T11:00,paid,no free stock at store,false,1
+AW-10452,C-73311,KD20-XS-YL,Kids 20,XS,Yellow,329,Gloucester Docks,2026-09-12T17:00,paid,damaged on arrival,false,1
+AW-10458,C-60044,CM300-M-RD,Commuter 300,M,Red,899,Bristol Harbour,2026-09-14T10:00,paid,no free stock at store,false,2
+AW-10461,C-91201,RD100-M-BL,Road 100,M,Blue,749,Bath Greenway,2026-09-12T13:00,paid,no free stock at store,false,1

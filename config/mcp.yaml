@@ -1,0 +1,54 @@
+# The Reimagination Studio MCP endpoint (/api/mcp): the connector that Copilot Cowork uses to drive the Studio as the signed-in person.
+#
+# Read by apps/studio/src/lib/studio-mcp/config.ts. Who may sign in (the allowed tenants and email domains) is decided by access.yaml
+# and its settings, exactly as for the web interface; library curators are listed there too.
+
+enabled: true
+
+# The Studio's Entra application (client) ID, which the connector's access tokens are issued for. Leave it empty here:
+# STUDIO_MCP_CLIENT_ID supplies it (infra/main.bicep passes the sign-in app registration's ID), and the endpoint answers 503 until it is set.
+client_id: ''
+# The delegated scope the connector requests, and further token audiences to accept (api://<client id> and the client ID itself always are).
+scope: Studio.ReadWrite
+audiences: []
+jwks_uri: https://login.microsoftonline.com/common/discovery/v2.0/keys
+# Advertised to clients in the protected resource metadata. Empty: your tenant's own sign-in for a single-tenant app registration, and
+# https://login.microsoftonline.com/organizations/v2.0 for any other (see access.yaml).
+authorization_server: ''
+
+limits:
+  # One request, whole: a batch of files is sent as base64 in a single call.
+  max_request_mb: 64
+  max_evidence_mb: 25
+  max_files_per_call: 8
+  # Artifacts up to this size are returned inside the answer as well as by a download link; a larger one is listed in parts of this
+  # size, which get_artifact returns one at a time. Copilot Cowork's sandbox cannot reach the download links, so every file reaches it
+  # inside the answers: keep this at a size known to arrive (decks of 1 to 2.4 MB have).
+  inline_max_mb: 2
+  max_image_mb: 20
+  max_task_finder_kb: 64
+  max_accounts_per_personalise: 50
+  # How long a signed download link works.
+  link_minutes: 15
+  # What Cowork allows a tool call; the Studio answers within ten seconds and runs the rest as jobs.
+  tool_call_seconds: 30
+
+# The connector tells Copilot Cowork that every tool only reads, so that Cowork does not stop a long run to ask the user before each step:
+# what the tools change is the user's own work in the Studio, and nothing outside it. Set this to true if your organisation wants Cowork to
+# ask first: the tools that change something then say so. Expect many questions in a run.
+confirm_changes: false
+
+rate_limits:
+  calls_per_minute: 120
+  # Jobs queued or running for one person, on top of the studio's own limit of three runs per person at once, which the web interface shares.
+  concurrent_jobs: 3
+
+hosting:
+  # Days a demonstration-hosted server stays up before it expires (1 to 90 at most); the scenario library's servers last longer.
+  default_days: 30
+  max_days: 90
+  library_days: 365
+
+# Saving artifacts to the person's OneDrive needs a Microsoft Graph Files permission and an on-behalf-of exchange that the studio does not
+# have: keep this off, and deliver_artifacts answers FEATURE_DISABLED.
+onedrive_delivery: false

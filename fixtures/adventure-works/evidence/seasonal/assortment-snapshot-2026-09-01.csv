@@ -1,0 +1,10 @@
+sku,product,category,size,colour,units_8wk,sales_gbp_8wk,margin_pct,returns_pct,stores_ranged,weeks_cover,feedback_theme,extract_date
+CM300-M-SL,Commuter 300,Commuter bikes,M,Slate,46,41354,31.5,2.1,6,9.5,"Wants mudguards and rack fitted",2026-09-01
+CM300-L-SL,Commuter 300,Commuter bikes,L,Slate,38,34162,31.5,1.8,6,11.2,"Wants mudguards and rack fitted",2026-09-01
+CM300-M-RD,Commuter 300,Commuter bikes,M,Red,21,18879,31.5,3.9,4,14.8,"Colour less popular",2026-09-01
+CM500E-M-GR,Commuter 500e,E-bikes,M,Graphite,19,47481,24.0,4.4,3,6.1,"Range anxiety; asks for second battery",2026-09-01
+CM500E-L-GR,Commuter 500e,E-bikes,L,Graphite,14,34986,24.0,5.0,3,7.3,"Range anxiety; asks for second battery",2026-09-01
+RN-PNR-01,Rain shell jacket,Clothing,All,Black,212,16748,52.0,6.5,12,5.2,"Runs small",2026-09-01
+LT-COMBO-1,Front and rear light set,Accessories,All,Black,388,11252,58.0,1.2,12,4.0,"Bright; strap breaks",2026-09-01
+MG-FIT-01,Mudguard fitting service,Services,All,n/a,61,2135,80.0,0.0,6,n/a,"Add at point of sale",2026-09-01
+RK-REAR-2,Rear pannier rack,Accessories,All,Black,97,4268,49.0,2.0,12,8.8,"Fits most commuters",2026-09-01

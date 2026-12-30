@@ -1,0 +1,48 @@
+{
+  "name": "@studio/app",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --config vitest.config.ts",
+    "sample:export": "tsx scripts/export-sample.mts",
+    "sample:refresh": "tsx scripts/refresh-sample.mts",
+    "check:mcp": "tsx scripts/check-mcp.mts",
+    "plugin:build": "tsx scripts/build-plugin.mts",
+    "library:refresh": "tsx scripts/library-refresh.mts",
+    "library:movie": "tsx scripts/library-movie.mts",
+    "library:vocabulary": "tsx scripts/library-vocabulary.mts",
+    "docs:routes": "tsx scripts/route-inventory.mts",
+    "guide:shots": "tsx scripts/guide-shots.mts"
+  },
+  "dependencies": {
+    "@azure/identity": "4.14.1",
+    "@azure/storage-blob": "12.33.0",
+    "@github/copilot-sdk": "1.0.8",
+    "@xyflow/react": "12.11.2",
+    "clsx": "2.1.1",
+    "jszip": "3.10.1",
+    "lucide-react": "1.27.0",
+    "next": "15.5.31",
+    "pdfjs-dist": "~6.5.438",
+    "playwright-core": "1.64.1",
+    "pptxgenjs": "4.0.1",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "sharp": "0.35.6",
+    "unpdf": "^1.8.0",
+    "yaml": "2.9.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}

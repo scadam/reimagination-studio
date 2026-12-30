@@ -1,0 +1,27 @@
+{
+  "version": "v14-2026-12-07",
+  "customer": "Adventure Works",
+  "processes": [
+    {
+      "name": "Range forum decision briefs",
+      "workshop": "seasonal.json"
+    },
+    {
+      "name": "Click-and-collect order promise recovery",
+      "workshop": "recovery.json"
+    },
+    {
+      "name": "Warranty claim triage"
+    },
+    {
+      "name": "Workshop service capacity planning"
+    },
+    {
+      "name": "Supplier invoice exceptions",
+      "workshop": "invoices.json"
+    },
+    {
+      "name": "Local store promotion ROI"
+    }
+  ]
+}

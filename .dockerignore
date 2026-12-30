@@ -1,0 +1,17 @@
+# What the image does not need, and what must never be in it.
+.git
+.github
+node_modules
+**/node_modules
+**/.next
+**/*.tsbuildinfo
+**/.data
+docs
+local
+**/coverage
+**/__pycache__
+infra
+scripts
+*.log
+.env
+.env.*

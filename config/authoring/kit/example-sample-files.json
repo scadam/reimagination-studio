@@ -1,0 +1,61 @@
+{
+  "schema": "cowork-samples/1",
+  "company": "Contoso Financial Services",
+  "about": "Made-up close files for the October 2026 month end of Contoso Financial Services, a fictional bank. They stand for the ledger export, the plan, the finance policy and a budget owner's reply. One account is missing from the mapping on purpose, so the checks have something to find.",
+  "answers": [
+    {"question": "Period", "answer": "October 2026"},
+    {"question": "Comparator", "answer": "Budget FY2026 (approved)"},
+    {"question": "Currency and units", "answer": "US dollars, thousands"},
+    {"question": "P&L reviewer and approver", "answer": "Diego Siciliani, Finance Director"}
+  ],
+  "documents": [
+    {
+      "file": "Contoso_PnL_Close_Extract_October_2026.xlsx", "kind": "xlsx",
+      "title": "P&L close extract, October 2026",
+      "purpose": "Ledger balances by account and cost centre, as exported from the ERP at 07:00 on 3 November.",
+      "sheets": [
+        {"name": "Extract", "columns": ["Account", "Account name", "Cost centre", "Period", "Actual (USD k)"],
+         "rows": [
+           ["4100", "Interest income", "RB100", "2026-10-31", -61240],
+           ["5100", "Interest expense", "TR200", "2026-10-31", 19920],
+           ["4300", "Fee and commission income", "WM300", "2026-10-31", -13850],
+           ["6810", "Specific provisions", "RK400", "2026-10-31", 3830],
+           ["6890", "Cloud services", "IT500", "2026-10-31", 120],
+           ["7200", "Legal fees", "LG600", "2026-10-31", 1650]
+         ]},
+        {"name": "Mapping", "columns": ["Account", "P&L line"],
+         "rows": [["4100", "Net interest income"], ["5100", "Net interest income"], ["4300", "Fee income"], ["6810", "Credit losses"], ["7200", "Legal fees"]]}
+      ]
+    },
+    {
+      "file": "Contoso_Journal_Listing_October_2026.csv", "kind": "csv",
+      "title": "Journal listing, October 2026",
+      "purpose": "Large and manual journals, including one posted after the extract.",
+      "sheets": [
+        {"name": "Journals", "columns": ["Journal", "Posted", "Account", "Amount (USD k)", "Description"],
+         "rows": [
+           ["JE-2026-10-0871", "2026-10-30", "7200", 400, "Legal accrual est."],
+           ["JE-2026-10-0918", "2026-11-03", "6810", 300, "Provision top-up, posted 09:40"]
+         ]}
+      ]
+    },
+    {
+      "file": "Contoso_Finance_Policy_Materiality_and_Commentary.docx", "kind": "docx",
+      "title": "Finance policy: materiality and commentary",
+      "purpose": "The materiality rule and how explanations are written and approved.",
+      "blocks": [
+        {"kind": "heading", "text": "Materiality", "level": 1},
+        {"kind": "paragraph", "text": "A P&L line is material when its variance against the approved budget is above 250 and above 5% of budget, in the month or year to date."},
+        {"kind": "heading", "text": "Explanations", "level": 1},
+        {"kind": "bullets", "items": ["Every material variance has an explanation with its source.", "An explanation the budget owner has not confirmed is marked Unsupported.", "The Finance Director approves the pack before the CFO review."]}
+      ]
+    },
+    {
+      "file": "Contoso_Budget_Owner_Note_Legal_October_2026.eml", "kind": "eml",
+      "title": "Budget owner reply: legal fees",
+      "purpose": "The General Counsel's reply to the request for explanations, exported from Outlook.",
+      "mail": {"from": "General Counsel", "to": "FP&A team", "subject": "RE: October variances - legal", "date": "2026-11-02T16:05:00"},
+      "blocks": [{"kind": "paragraph", "text": "Hi team, legal is a bit higher this month because of ongoing matters. We will look at it again next month."}]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "reimagination-studio-mcp-reference",
+  "version": "2.20.0",
+  "private": true,
+  "type": "module",
+  "description": "The Reimagination Studio MCP tool contract, its generator and the conformance run. Node 24 or later; no runtime dependencies.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "contract": "python3 contract/make_tools.py",
+    "dev:keys": "node scripts/dev-keys.ts",
+    "conformance": "node conformance/run.ts",
+    "token": "node scripts/get-token.ts"
+  }
+}

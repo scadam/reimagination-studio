@@ -1,0 +1,15 @@
+store,region,sku,on_hand,committed,inbound_eta,van_cutoff
+Bristol Harbour,South West,CM300-M-SL,0,0,,11:00
+Bath Greenway,South West,CM300-M-SL,2,1,,11:00
+Swindon Junction,South West,CM300-M-SL,1,1,,11:00
+Bath Greenway,South West,CM500E-L-GR,0,0,2026-09-15,11:00
+Cardiff Bay,Wales,CM500E-L-GR,1,0,,10:30
+Bristol Harbour,South West,CM500E-L-GR,1,0,,11:00
+Cardiff Bay,Wales,RD100-S-BL,2,0,,10:30
+Swindon Junction,South West,CM300-L-SL,0,0,2026-09-16,11:00
+Gloucester Docks,South West,CM300-L-SL,1,0,,11:00
+Gloucester Docks,South West,KD20-XS-YL,0,0,,11:00
+Exeter Quay,South West,KD20-XS-YL,1,0,,11:00
+Bristol Harbour,South West,CM300-M-RD,1,0,,11:00
+Bath Greenway,South West,RD100-M-BL,0,0,,11:00
+Cardiff Bay,Wales,RD100-M-BL,1,1,,10:30

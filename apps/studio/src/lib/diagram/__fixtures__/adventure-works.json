@@ -1,0 +1,1216 @@
+{
+  "recovery-toBe": {
+    "edges": [
+      {
+        "id": "e1",
+        "from": "n1",
+        "to": "n4",
+        "label": "morning trigger"
+      },
+      {
+        "id": "e2",
+        "from": "n2",
+        "to": "n3"
+      },
+      {
+        "id": "e3",
+        "from": "n3",
+        "to": "n7",
+        "label": "rules, caps, templates"
+      },
+      {
+        "id": "e4",
+        "from": "n4",
+        "to": "n5",
+        "label": "each order by promise time"
+      },
+      {
+        "id": "e5",
+        "from": "n5",
+        "to": "n6",
+        "label": "in scope"
+      },
+      {
+        "id": "e6",
+        "from": "n5",
+        "to": "n16",
+        "label": "excluded: safety hold, multi-bike, trade"
+      },
+      {
+        "id": "e7",
+        "from": "n6",
+        "to": "n7"
+      },
+      {
+        "id": "e8",
+        "from": "n7",
+        "to": "n8"
+      },
+      {
+        "id": "e9",
+        "from": "n8",
+        "to": "n9",
+        "label": "yes: exact, free, ≤ £35, makes promise"
+      },
+      {
+        "id": "e10",
+        "from": "n8",
+        "to": "n16",
+        "label": "no: flag for decision"
+      },
+      {
+        "id": "e11",
+        "from": "n9",
+        "to": "n10",
+        "label": "confirmed"
+      },
+      {
+        "id": "e12",
+        "from": "n10",
+        "to": "n11"
+      },
+      {
+        "id": "e13",
+        "from": "n11",
+        "to": "n6",
+        "label": "taken: search again once"
+      },
+      {
+        "id": "e14",
+        "from": "n11",
+        "to": "n12",
+        "label": "reserved"
+      },
+      {
+        "id": "e15",
+        "from": "n12",
+        "to": "n13",
+        "label": "transfer ref"
+      },
+      {
+        "id": "e16",
+        "from": "n13",
+        "to": "n14",
+        "label": "T1 promise kept"
+      },
+      {
+        "id": "e17",
+        "from": "n13",
+        "to": "n16",
+        "label": "log outcome"
+      },
+      {
+        "id": "e18",
+        "from": "n14",
+        "to": "n15"
+      },
+      {
+        "id": "e19",
+        "from": "n16",
+        "to": "n17",
+        "label": "non-routine orders"
+      },
+      {
+        "id": "e20",
+        "from": "n17",
+        "to": "n18"
+      },
+      {
+        "id": "e21",
+        "from": "n18",
+        "to": "n14",
+        "label": "choice needed: T2 (T3 if slot slips)"
+      },
+      {
+        "id": "e22",
+        "from": "n18",
+        "to": "n19",
+        "label": "cost > £35: approval pack"
+      },
+      {
+        "id": "e23",
+        "from": "n19",
+        "to": "n20"
+      },
+      {
+        "id": "e24",
+        "from": "n20",
+        "to": "n10",
+        "label": "approved: reserve and transfer"
+      },
+      {
+        "id": "e25",
+        "from": "n20",
+        "to": "n17",
+        "label": "declined: offer customer choice"
+      },
+      {
+        "id": "e26",
+        "from": "n15",
+        "to": "n21",
+        "label": "customer replies (none in 24h: hold, remind once)"
+      },
+      {
+        "id": "e27",
+        "from": "n21",
+        "to": "n22",
+        "label": "after choice noted in Orbit"
+      },
+      {
+        "id": "e28",
+        "from": "n22",
+        "to": "n10",
+        "label": "reserve if a unit is needed"
+      },
+      {
+        "id": "e29",
+        "from": "n16",
+        "to": "n23",
+        "label": "status by order"
+      },
+      {
+        "id": "e30",
+        "from": "n23",
+        "to": "n24"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "n1",
+        "lane": "l2",
+        "kind": "skill",
+        "label": "Pick up morning at-risk list",
+        "skill": "recover-routine-orders"
+      },
+      {
+        "id": "n2",
+        "lane": "l7",
+        "kind": "file",
+        "label": "Recovery rules v2 + CX templates"
+      },
+      {
+        "id": "n3",
+        "lane": "l5",
+        "kind": "workiq",
+        "label": "Read rules and templates",
+        "tool": "ReadFileContent"
+      },
+      {
+        "id": "n4",
+        "lane": "l6",
+        "kind": "mcp",
+        "label": "Read OMS exception report",
+        "tool": "search_at_risk_orders"
+      },
+      {
+        "id": "n5",
+        "lane": "l6",
+        "kind": "mcp",
+        "label": "Check order in Orbit",
+        "tool": "get_order"
+      },
+      {
+        "id": "n6",
+        "lane": "l6",
+        "kind": "mcp",
+        "label": "Find free exact-match units",
+        "tool": "search_free_stock"
+      },
+      {
+        "id": "n7",
+        "lane": "l2",
+        "kind": "skill",
+        "label": "Apply routine rules and cost",
+        "skill": "recover-routine-orders"
+      },
+      {
+        "id": "n8",
+        "lane": "l2",
+        "kind": "decision",
+        "label": "Routine recovery?"
+      },
+      {
+        "id": "n9",
+        "lane": "l1",
+        "kind": "user",
+        "label": "Adviser confirms routine batch"
+      },
+      {
+        "id": "n10",
+        "lane": "l6",
+        "kind": "mcp",
+        "label": "Reserve unit",
+        "tool": "reserve_unit"
+      },
+      {
+        "id": "n11",
+        "lane": "l2",
+        "kind": "decision",
+        "label": "Reservation succeeded?"
+      },
+      {
+        "id": "n12",
+        "lane": "l6",
+        "kind": "mcp",
+        "label": "Book van transfer",
+        "tool": "book_van_transfer"
+      },
+      {
+        "id": "n13",
+        "lane": "l6",
+        "kind": "mcp",
+        "label": "Write Orbit note",
+        "tool": "add_order_note"
+      },
+      {
+        "id": "n14",
+        "lane": "l5",
+        "kind": "workiq",
+        "label": "Draft customer message",
+        "tool": "CreateDraftMessage"
+      },
+      {
+        "id": "n15",
+        "lane": "l1",
+        "kind": "user",
+        "label": "Adviser reviews and sends"
+      },
+      {
+        "id": "n16",
+        "lane": "l7",
+        "kind": "file",
+        "label": "Recovery worklist (Excel)"
+      },
+      {
+        "id": "n17",
+        "lane": "l3",
+        "kind": "skill",
+        "label": "Build and cost options",
+        "skill": "prepare-recovery-decision"
+      },
+      {
+        "id": "n18",
+        "lane": "l3",
+        "kind": "decision",
+        "label": "Customer choice or spend approval?"
+      },
+      {
+        "id": "n19",
+        "lane": "l5",
+        "kind": "workiq",
+        "label": "Send approval request",
+        "tool": "PostMessage"
+      },
+      {
+        "id": "n20",
+        "lane": "l1",
+        "kind": "user",
+        "label": "Nina or Samir decides"
+      },
+      {
+        "id": "n21",
+        "lane": "l1",
+        "kind": "user",
+        "label": "Adviser records customer choice"
+      },
+      {
+        "id": "n22",
+        "lane": "l6",
+        "kind": "mcp",
+        "label": "Change order after recorded choice",
+        "tool": "update_order_collection"
+      },
+      {
+        "id": "n23",
+        "lane": "l4",
+        "kind": "skill",
+        "label": "Summarise morning position",
+        "skill": "brief-recovery-position"
+      },
+      {
+        "id": "n24",
+        "lane": "l5",
+        "kind": "workiq",
+        "label": "Email summary to Samir",
+        "tool": "SendEmailWithAttachments"
+      }
+    ],
+    "lanes": [
+      {
+        "id": "l1",
+        "label": "User",
+        "kind": "user"
+      },
+      {
+        "id": "l2",
+        "label": "Recover routine at-risk orders",
+        "kind": "skill"
+      },
+      {
+        "id": "l3",
+        "label": "Prepare a recovery decision",
+        "kind": "skill"
+      },
+      {
+        "id": "l4",
+        "label": "Brief the morning recovery position",
+        "kind": "skill"
+      },
+      {
+        "id": "l5",
+        "label": "Work IQ",
+        "kind": "workiq"
+      },
+      {
+        "id": "l6",
+        "label": "Systems",
+        "kind": "system"
+      },
+      {
+        "id": "l7",
+        "label": "Files",
+        "kind": "file"
+      }
+    ]
+  },
+  "seasonal-asIs": {
+    "edges": [
+      {
+        "id": "e1",
+        "from": "n1",
+        "to": "n3",
+        "label": "commission"
+      },
+      {
+        "id": "e2",
+        "from": "n2",
+        "to": "n3",
+        "label": "last brief"
+      },
+      {
+        "id": "e3",
+        "from": "n3",
+        "to": "n6"
+      },
+      {
+        "id": "e4",
+        "from": "n4",
+        "to": "n6",
+        "label": "sales, margin, returns"
+      },
+      {
+        "id": "e5",
+        "from": "n5",
+        "to": "n6",
+        "label": "feedback themes"
+      },
+      {
+        "id": "e6",
+        "from": "n6",
+        "to": "n7"
+      },
+      {
+        "id": "e7",
+        "from": "n7",
+        "to": "n8",
+        "label": "email"
+      },
+      {
+        "id": "e8",
+        "from": "n8",
+        "to": "n9",
+        "label": "capacity reply"
+      },
+      {
+        "id": "e9",
+        "from": "n9",
+        "to": "n10"
+      },
+      {
+        "id": "e10",
+        "from": "n10",
+        "to": "n11"
+      },
+      {
+        "id": "e11",
+        "from": "n11",
+        "to": "n12",
+        "label": "no (about 1 in 3)"
+      },
+      {
+        "id": "e12",
+        "from": "n12",
+        "to": "n10",
+        "label": "resubmit"
+      },
+      {
+        "id": "e13",
+        "from": "n11",
+        "to": "n13",
+        "label": "yes"
+      },
+      {
+        "id": "e14",
+        "from": "n13",
+        "to": "n14"
+      },
+      {
+        "id": "e15",
+        "from": "n14",
+        "to": "n9",
+        "label": "no: returned"
+      },
+      {
+        "id": "e16",
+        "from": "n14",
+        "to": "n15",
+        "label": "returned too late"
+      },
+      {
+        "id": "e17",
+        "from": "n14",
+        "to": "n16",
+        "label": "yes: tabled"
+      },
+      {
+        "id": "e18",
+        "from": "n15",
+        "to": "n16",
+        "label": "next forum (+2 weeks)"
+      },
+      {
+        "id": "e19",
+        "from": "n16",
+        "to": "n9",
+        "label": "more work requested"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "n1",
+        "lane": "l1",
+        "kind": "step",
+        "label": "Send two-line commission"
+      },
+      {
+        "id": "n2",
+        "lane": "l6",
+        "kind": "file",
+        "label": "Range Forum library"
+      },
+      {
+        "id": "n3",
+        "lane": "l2",
+        "kind": "step",
+        "label": "Copy last brief and edit"
+      },
+      {
+        "id": "n4",
+        "lane": "l6",
+        "kind": "file",
+        "label": "Assortment Snapshot"
+      },
+      {
+        "id": "n5",
+        "lane": "l6",
+        "kind": "file",
+        "label": "Voice of Customer summary"
+      },
+      {
+        "id": "n6",
+        "lane": "l2",
+        "kind": "step",
+        "label": "Pull sales, margin, returns, feedback"
+      },
+      {
+        "id": "n7",
+        "lane": "l2",
+        "kind": "step",
+        "label": "Email for store feasibility"
+      },
+      {
+        "id": "n8",
+        "lane": "l3",
+        "kind": "step",
+        "label": "Reply with store capacity"
+      },
+      {
+        "id": "n9",
+        "lane": "l2",
+        "kind": "step",
+        "label": "Write brief and options"
+      },
+      {
+        "id": "n10",
+        "lane": "l4",
+        "kind": "step",
+        "label": "Check figures, margin, envelope"
+      },
+      {
+        "id": "n11",
+        "lane": "l4",
+        "kind": "decision",
+        "label": "Reconciles and costed alike?"
+      },
+      {
+        "id": "n12",
+        "lane": "l2",
+        "kind": "step",
+        "label": "Rework figures"
+      },
+      {
+        "id": "n13",
+        "lane": "l5",
+        "kind": "step",
+        "label": "Check against Paper Standard"
+      },
+      {
+        "id": "n14",
+        "lane": "l5",
+        "kind": "decision",
+        "label": "Mandatory sections met?"
+      },
+      {
+        "id": "n15",
+        "lane": "l1",
+        "kind": "step",
+        "label": "Slip to next forum"
+      },
+      {
+        "id": "n16",
+        "lane": "l1",
+        "kind": "step",
+        "label": "Decide, defer or ask for more"
+      }
+    ],
+    "lanes": [
+      {
+        "id": "l1",
+        "label": "Range Forum chair (Imogen Shaw)",
+        "kind": "role"
+      },
+      {
+        "id": "l2",
+        "label": "Range planner (e.g. Asha Patel)",
+        "kind": "role"
+      },
+      {
+        "id": "l3",
+        "label": "Retail Operations (Tom Ellison)",
+        "kind": "role"
+      },
+      {
+        "id": "l4",
+        "label": "Finance business partner (Ben Okafor)",
+        "kind": "role"
+      },
+      {
+        "id": "l5",
+        "label": "Range Forum secretary (Priya Nair)",
+        "kind": "role"
+      },
+      {
+        "id": "l6",
+        "label": "SharePoint libraries & merchandising export",
+        "kind": "system"
+      }
+    ]
+  },
+  "seasonal-toBe": {
+    "edges": [
+      {
+        "id": "e1",
+        "from": "n1",
+        "to": "n2",
+        "label": "commission"
+      },
+      {
+        "id": "e2",
+        "from": "n2",
+        "to": "n3",
+        "label": "find sources"
+      },
+      {
+        "id": "e3",
+        "from": "n3",
+        "to": "n5",
+        "label": "latest files and emails"
+      },
+      {
+        "id": "e4",
+        "from": "n4",
+        "to": "n5",
+        "label": "read"
+      },
+      {
+        "id": "e5",
+        "from": "n5",
+        "to": "n6",
+        "label": "content"
+      },
+      {
+        "id": "e6",
+        "from": "n6",
+        "to": "n7"
+      },
+      {
+        "id": "e7",
+        "from": "n7",
+        "to": "n8",
+        "label": "not found (one question)"
+      },
+      {
+        "id": "e8",
+        "from": "n8",
+        "to": "n10",
+        "label": "answer"
+      },
+      {
+        "id": "e9",
+        "from": "n7",
+        "to": "n9",
+        "label": "store feasibility missing"
+      },
+      {
+        "id": "e10",
+        "from": "n9",
+        "to": "n10",
+        "label": "marked 'to confirm'"
+      },
+      {
+        "id": "e11",
+        "from": "n7",
+        "to": "n10",
+        "label": "nothing missing"
+      },
+      {
+        "id": "e12",
+        "from": "n10",
+        "to": "n12",
+        "label": "sourced figures and options"
+      },
+      {
+        "id": "e13",
+        "from": "n11",
+        "to": "n12",
+        "label": "template"
+      },
+      {
+        "id": "e14",
+        "from": "n12",
+        "to": "n13",
+        "label": "save draft"
+      },
+      {
+        "id": "e15",
+        "from": "n13",
+        "to": "n14",
+        "label": "v1 .docx + register"
+      },
+      {
+        "id": "e16",
+        "from": "n14",
+        "to": "n15",
+        "label": "planner reviews"
+      },
+      {
+        "id": "e17",
+        "from": "n15",
+        "to": "n17",
+        "label": "check my brief"
+      },
+      {
+        "id": "e18",
+        "from": "n16",
+        "to": "n17",
+        "label": "rules"
+      },
+      {
+        "id": "e19",
+        "from": "n17",
+        "to": "n18"
+      },
+      {
+        "id": "e20",
+        "from": "n4",
+        "to": "n18",
+        "label": "latest snapshot"
+      },
+      {
+        "id": "e21",
+        "from": "n18",
+        "to": "n19"
+      },
+      {
+        "id": "e22",
+        "from": "n19",
+        "to": "n13",
+        "label": "save report"
+      },
+      {
+        "id": "e23",
+        "from": "n13",
+        "to": "n21",
+        "label": "review report"
+      },
+      {
+        "id": "e24",
+        "from": "n19",
+        "to": "n20"
+      },
+      {
+        "id": "e25",
+        "from": "n20",
+        "to": "n15",
+        "label": "yes: fix and re-run"
+      },
+      {
+        "id": "e26",
+        "from": "n20",
+        "to": "n22",
+        "label": "no: ready for finance"
+      },
+      {
+        "id": "e27",
+        "from": "n22",
+        "to": "n15",
+        "label": "figures challenged"
+      },
+      {
+        "id": "e28",
+        "from": "n22",
+        "to": "n23",
+        "label": "reviewed (name, date)"
+      },
+      {
+        "id": "e29",
+        "from": "n23",
+        "to": "n15",
+        "label": "returned"
+      },
+      {
+        "id": "e30",
+        "from": "n23",
+        "to": "n24",
+        "label": "tabled"
+      },
+      {
+        "id": "e31",
+        "from": "n24",
+        "to": "n1",
+        "label": "more work requested"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "n1",
+        "lane": "l1",
+        "kind": "user",
+        "label": "Ask for draft from commission"
+      },
+      {
+        "id": "n2",
+        "lane": "l2",
+        "kind": "skill",
+        "label": "Read commission and set scope",
+        "skill": "draft-decision-brief"
+      },
+      {
+        "id": "n3",
+        "lane": "l4",
+        "kind": "workiq",
+        "label": "Find commission and sources",
+        "tool": "SearchM365"
+      },
+      {
+        "id": "n4",
+        "lane": "l5",
+        "kind": "file",
+        "label": "Snapshot, VoC summary, past briefs"
+      },
+      {
+        "id": "n5",
+        "lane": "l4",
+        "kind": "workiq",
+        "label": "Read files and emails",
+        "tool": "ReadFileContent"
+      },
+      {
+        "id": "n6",
+        "lane": "l2",
+        "kind": "skill",
+        "label": "Extract evidence with sources",
+        "skill": "draft-decision-brief"
+      },
+      {
+        "id": "n7",
+        "lane": "l2",
+        "kind": "decision",
+        "label": "Anything missing?",
+        "skill": "draft-decision-brief"
+      },
+      {
+        "id": "n8",
+        "lane": "l1",
+        "kind": "user",
+        "label": "Answer one question"
+      },
+      {
+        "id": "n9",
+        "lane": "l4",
+        "kind": "workiq",
+        "label": "Draft feasibility request (unsent)",
+        "tool": "CreateDraftMessage"
+      },
+      {
+        "id": "n10",
+        "lane": "l2",
+        "kind": "skill",
+        "label": "Reconcile and cost options alike",
+        "skill": "draft-decision-brief"
+      },
+      {
+        "id": "n11",
+        "lane": "l5",
+        "kind": "file",
+        "label": "Decision Brief template"
+      },
+      {
+        "id": "n12",
+        "lane": "l2",
+        "kind": "skill",
+        "label": "Draft brief in template",
+        "skill": "draft-decision-brief"
+      },
+      {
+        "id": "n13",
+        "lane": "l4",
+        "kind": "workiq",
+        "label": "Save draft and review files",
+        "tool": "UploadFileContent"
+      },
+      {
+        "id": "n14",
+        "lane": "l5",
+        "kind": "file",
+        "label": "Draft brief v1 + figure register"
+      },
+      {
+        "id": "n15",
+        "lane": "l1",
+        "kind": "user",
+        "label": "Edit and own recommendation"
+      },
+      {
+        "id": "n16",
+        "lane": "l5",
+        "kind": "file",
+        "label": "Paper Standard and review checklist"
+      },
+      {
+        "id": "n17",
+        "lane": "l3",
+        "kind": "skill",
+        "label": "Check Paper Standard S1–S6",
+        "skill": "review-decision-brief"
+      },
+      {
+        "id": "n18",
+        "lane": "l3",
+        "kind": "skill",
+        "label": "Reconcile figures F1–F6",
+        "skill": "review-decision-brief"
+      },
+      {
+        "id": "n19",
+        "lane": "l3",
+        "kind": "skill",
+        "label": "Write coaching wording",
+        "skill": "review-decision-brief"
+      },
+      {
+        "id": "n20",
+        "lane": "l2",
+        "kind": "decision",
+        "label": "Blocking issues?",
+        "skill": "review-decision-brief"
+      },
+      {
+        "id": "n21",
+        "lane": "l5",
+        "kind": "file",
+        "label": "Review report"
+      },
+      {
+        "id": "n22",
+        "lane": "l1",
+        "kind": "user",
+        "label": "Finance review and sign-off"
+      },
+      {
+        "id": "n23",
+        "lane": "l1",
+        "kind": "user",
+        "label": "Secretary check and table"
+      },
+      {
+        "id": "n24",
+        "lane": "l1",
+        "kind": "user",
+        "label": "Forum decides"
+      }
+    ],
+    "lanes": [
+      {
+        "id": "l1",
+        "label": "User",
+        "kind": "user"
+      },
+      {
+        "id": "l2",
+        "label": "Draft decision brief",
+        "kind": "skill"
+      },
+      {
+        "id": "l3",
+        "label": "Review decision brief",
+        "kind": "skill"
+      },
+      {
+        "id": "l4",
+        "label": "Work IQ",
+        "kind": "workiq"
+      },
+      {
+        "id": "l5",
+        "label": "Files",
+        "kind": "file"
+      }
+    ]
+  },
+  "recovery-asIs": {
+    "edges": [
+      {
+        "id": "e1",
+        "from": "n1",
+        "to": "n2"
+      },
+      {
+        "id": "e2",
+        "from": "n2",
+        "to": "n3",
+        "label": "open order in Orbit"
+      },
+      {
+        "id": "e3",
+        "from": "n3",
+        "to": "n4",
+        "label": "no"
+      },
+      {
+        "id": "e4",
+        "from": "n3",
+        "to": "n5",
+        "label": "yes"
+      },
+      {
+        "id": "e5",
+        "from": "n5",
+        "to": "n6"
+      },
+      {
+        "id": "e6",
+        "from": "n6",
+        "to": "n7",
+        "label": "yes"
+      },
+      {
+        "id": "e7",
+        "from": "n6",
+        "to": "n11",
+        "label": "no: offer choice"
+      },
+      {
+        "id": "e8",
+        "from": "n7",
+        "to": "n9",
+        "label": "no: routine"
+      },
+      {
+        "id": "e9",
+        "from": "n7",
+        "to": "n8",
+        "label": "yes"
+      },
+      {
+        "id": "e10",
+        "from": "n8",
+        "to": "n9",
+        "label": "approved"
+      },
+      {
+        "id": "e11",
+        "from": "n8",
+        "to": "n11",
+        "label": "declined"
+      },
+      {
+        "id": "e12",
+        "from": "n9",
+        "to": "n5",
+        "label": "unit already committed: search again"
+      },
+      {
+        "id": "e13",
+        "from": "n9",
+        "to": "n10",
+        "label": "confirmed"
+      },
+      {
+        "id": "e14",
+        "from": "n10",
+        "to": "n12"
+      },
+      {
+        "id": "e15",
+        "from": "n11",
+        "to": "n12",
+        "label": "choice recorded"
+      },
+      {
+        "id": "e16",
+        "from": "n11",
+        "to": "n14",
+        "label": "no reply: original order held"
+      },
+      {
+        "id": "e17",
+        "from": "n12",
+        "to": "n13"
+      },
+      {
+        "id": "e18",
+        "from": "n13",
+        "to": "n14"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "n1",
+        "lane": "l1",
+        "kind": "system",
+        "label": "Produce OMS exception report"
+      },
+      {
+        "id": "n2",
+        "lane": "l2",
+        "kind": "step",
+        "label": "Work list by promise time"
+      },
+      {
+        "id": "n3",
+        "lane": "l2",
+        "kind": "decision",
+        "label": "Paid, active, single bike, no safety hold?"
+      },
+      {
+        "id": "n4",
+        "lane": "l2",
+        "kind": "step",
+        "label": "Set aside excluded order"
+      },
+      {
+        "id": "n5",
+        "lane": "l3",
+        "kind": "system",
+        "label": "Search same SKU, size, colour"
+      },
+      {
+        "id": "n6",
+        "lane": "l2",
+        "kind": "decision",
+        "label": "Free exact match makes slot?"
+      },
+      {
+        "id": "n7",
+        "lane": "l2",
+        "kind": "decision",
+        "label": "Cost over £35?"
+      },
+      {
+        "id": "n8",
+        "lane": "l5",
+        "kind": "decision",
+        "label": "Approve exceptional spend"
+      },
+      {
+        "id": "n9",
+        "lane": "l4",
+        "kind": "step",
+        "label": "Phone store to confirm unit"
+      },
+      {
+        "id": "n10",
+        "lane": "l3",
+        "kind": "step",
+        "label": "Request van transfer"
+      },
+      {
+        "id": "n11",
+        "lane": "l6",
+        "kind": "decision",
+        "label": "Choose later slot, other store or alternative"
+      },
+      {
+        "id": "n12",
+        "lane": "l1",
+        "kind": "step",
+        "label": "Update Orbit order and note"
+      },
+      {
+        "id": "n13",
+        "lane": "l2",
+        "kind": "step",
+        "label": "Email or text customer from CX template"
+      },
+      {
+        "id": "n14",
+        "lane": "l6",
+        "kind": "step",
+        "label": "Collect on time, late or cancel"
+      }
+    ],
+    "lanes": [
+      {
+        "id": "l1",
+        "label": "Orbit (OMS)",
+        "kind": "system"
+      },
+      {
+        "id": "l2",
+        "label": "Customer Hub adviser",
+        "kind": "role"
+      },
+      {
+        "id": "l3",
+        "label": "Stockline (incl. van network booking)",
+        "kind": "system"
+      },
+      {
+        "id": "l4",
+        "label": "Holding store",
+        "kind": "role"
+      },
+      {
+        "id": "l5",
+        "label": "Duty Trading Manager / Customer Operations Lead",
+        "kind": "role"
+      },
+      {
+        "id": "l6",
+        "label": "Customer",
+        "kind": "role"
+      }
+    ]
+  }
+}

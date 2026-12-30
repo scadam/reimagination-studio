@@ -1,0 +1,456 @@
+{
+ "process": "Cancer multidisciplinary team (MDT) preparation, meetings and outcomes",
+ "aliases": [
+  "Cancer MDT meetings",
+  "Cancer MDT preparation and outcomes",
+  "MDTM",
+  "Cancer multidisciplinary meetings (MDMs)"
+ ],
+ "industry": "Healthcare",
+ "region": "England (NHS)",
+ "summary": "Cancer MDTs bring diagnostic, treatment and nursing expertise together to recommend care informed by clinical evidence and the patient's circumstances and wishes. Work runs from referral and evidence gathering through clinical triage, discussion or an approved standard-of-care route, validated recording, communication and action tracking; an MDT recommendation is not patient consent to treatment.",
+ "stages": [
+  {
+   "name": "Receive the referral and register the case",
+   "what": "Receive the agreed referral proforma, identify the patient and referring clinician, clarify the question and check submission deadlines. Include supporting diagnostic information and identify whether specialist MDT advice or treatment is requested.",
+   "who": "Referring clinician; MDT co-ordinator",
+   "outputs": [
+    "Registered MDT referral",
+    "Clinical question and supporting evidence",
+    "Missing-information requests"
+   ],
+   "source": 7
+  },
+  {
+   "name": "Assemble the clinical evidence and patient context",
+   "what": "Collate relevant imaging, pathology and clinical records for specialist review. Include available information on fitness, other conditions, patient preferences and support needs; distinguish missing evidence from confirmed findings.",
+   "who": "MDT co-ordinator; referring team; radiologist; pathologist; clinical nurse specialist",
+   "outputs": [
+    "Prepared case summary",
+    "Accessible imaging and pathology",
+    "Documented information gaps and patient context"
+   ],
+   "source": 8
+  },
+  {
+   "name": "Conduct the pre-MDT review and clinical triage",
+   "what": "Check readiness and, where streamlining is implemented, assess eligibility against an approved Standard of Care. Route complex, uncertain or otherwise unsuitable cases for discussion; retain every patient within MDT oversight.",
+   "who": "MDT lead or chair; reviewing clinicians; MDT co-ordinator",
+   "outputs": [
+    "Clinically agreed discussion or Standard of Care route",
+    "Recorded triage rationale",
+    "Actions to obtain outstanding evidence"
+   ],
+   "source": 2
+  },
+  {
+   "name": "Prepare the agenda and confirm attendance",
+   "what": "Allocate time for discussion, arrange required specialist input and check locally agreed core membership and quoracy. Ensure that participants can access images, reports and the electronic outcome record.",
+   "who": "MDT co-ordinator; chair; core and extended members",
+   "outputs": [
+    "Timed agenda and patient list",
+    "Attendance register",
+    "Quoracy and technical-readiness checks"
+   ],
+   "source": 7
+  },
+  {
+   "name": "Review evidence and agree recommendations",
+   "what": "Present the clinical question, review diagnostic evidence and consider patient circumstances and treatment options. Agree a recommendation or specify further investigation and review when a defensible recommendation cannot yet be made.",
+   "who": "Chair; referring clinician; surgeons; oncologists; radiologist; pathologist; clinical nurse specialist",
+   "outputs": [
+    "Treatment or further-investigation recommendation",
+    "Uncertainties and reasons for further review"
+   ],
+   "source": 8
+  },
+  {
+   "name": "Record and clinically validate each outcome",
+   "what": "Complete the electronic outcome during the meeting. The chair summarises the discussion and a nominated clinician checks the displayed record for accuracy; keep Standard of Care cases distinguishable from full discussions.",
+   "who": "MDT co-ordinator or recorder; chair; nominated checking clinician",
+   "outputs": [
+    "Clinically checked MDT outcome",
+    "Recorded next actions",
+    "Accurate discussion or Standard of Care status"
+   ],
+   "source": 7
+  },
+  {
+   "name": "Communicate the recommendation and involve the patient",
+   "what": "Share the checked outcome with the referring team and arrange a patient discussion of options, preferences and next steps. The regional operational example recommends sharing with the referrer within 24 hours, not a universal national deadline.",
+   "who": "MDT co-ordinator; responsible clinician; clinical nurse specialist",
+   "outputs": [
+    "Outcome communicated to the referrer",
+    "Patient-facing explanation and subsequent agreed plan"
+   ],
+   "source": 7
+  },
+  {
+   "name": "Arrange care and track outstanding actions",
+   "what": "Progress investigations, specialist referrals or treatment and track unresolved actions. Record actual decision-to-treat and treatment dates under waiting-times rules rather than assuming that the MDT meeting automatically starts or stops a clock.",
+   "who": "Responsible clinical team; pathway tracker; MDT co-ordinator; cancer data team",
+   "outputs": [
+    "Booked investigations or treatment",
+    "Tracked outstanding actions",
+    "Correct pathway dates and delay records"
+   ],
+   "source": 5
+  },
+  {
+   "name": "Complete reporting and review quality",
+   "what": "Record the applicable COSD MDT branch and repeat meeting records where required. Audit recommendations against delivered care, missing information, delays and meeting effectiveness; investigate departures and feed learning back into pathways.",
+   "who": "Cancer data team; MDT lead; co-ordinator; clinical governance team",
+   "outputs": [
+    "Validated COSD MDT data",
+    "Recommendation-to-treatment audit",
+    "Improvement actions"
+   ],
+   "source": 3
+  }
+ ],
+ "roles": [
+  {
+   "role": "MDT lead and meeting chair",
+   "does": "The lead oversees service quality and governance; the chair manages discussion, contributions and clear summaries. These may be different people, with identified deputies. [7]"
+  },
+  {
+   "role": "MDT co-ordinator",
+   "does": "Organises referrals, evidence, agenda and attendance; records and distributes checked outcomes and supports pathway tracking. Administrative preparation does not replace clinical triage or validation. [7]"
+  },
+  {
+   "role": "Referring or responsible clinician",
+   "does": "Provides the clinical question and relevant evidence, presents cases where required and takes responsibility for progressing recommendations and discussing care with the patient. [7]"
+  },
+  {
+   "role": "Surgeon and medical or clinical oncologist",
+   "does": "Contribute tumour-specific assessment of surgical, systemic treatment and radiotherapy options, including suitability and sequencing. Relevant disciplines depend on the pathway. [8]"
+  },
+  {
+   "role": "Radiologist",
+   "does": "Reviews and presents relevant imaging, helps establish disease extent and identifies diagnostic uncertainty or further imaging needs. [7,8]"
+  },
+  {
+   "role": "Pathologist",
+   "does": "Reviews tissue findings and relevant diagnostic evidence, explaining uncertainties and additional pathology requirements. [7,8]"
+  },
+  {
+   "role": "Clinical nurse specialist (CNS)",
+   "does": "Contributes specialist nursing knowledge and the patient's needs, circumstances and preferences; supports explanation and follow-through after the meeting. [8]"
+  },
+  {
+   "role": "Extended MDT specialists",
+   "does": "Provide case-specific expertise, such as palliative care, rehabilitation or other specialist assessment, attending when their contribution is required. [7]"
+  },
+  {
+   "role": "Cancer data and pathway tracking staff",
+   "does": "Validate COSD and waiting-times records, monitor pathway dates and outstanding actions, and prepare performance and audit information. [3,5]"
+  },
+  {
+   "role": "Patient and, where appropriate, family or carer",
+   "does": "Provide goals, preferences and circumstances that should inform recommendations, then participate in decisions with the treating team; an MDT recommendation does not remove that choice. [8]"
+  }
+ ],
+ "terms": [
+  {
+   "term": "MDT",
+   "means": "Multidisciplinary team: the professionals jointly contributing to a patient's cancer care; not merely the meeting. [8]"
+  },
+  {
+   "term": "MDTM / MDM",
+   "means": "Multidisciplinary team meeting / multidisciplinary meeting: the scheduled forum for reviewing cases and making recommendations. [2,7]"
+  },
+  {
+   "term": "SMDM",
+   "means": "Specialised multidisciplinary meeting, used for specialist advice or treatment planning beyond the referring team's scope. [7]"
+  },
+  {
+   "term": "Standard of Care (SoC)",
+   "means": "An agreed, referenced intervention or care pathway for a defined clinical scenario; it may include surveillance or watchful waiting rather than active treatment. [2]"
+  },
+  {
+   "term": "Streamlining",
+   "means": "Clinically stratifying cases so those meeting an approved SoC may be listed without full discussion, preserving discussion time for cases needing multidisciplinary input. [2]"
+  },
+  {
+   "term": "Pre-MDT review / triage",
+   "means": "Clinical review before the main meeting to check evidence and determine the appropriate discussion or approved SoC route. [2]"
+  },
+  {
+   "term": "Quoracy",
+   "means": "The required representation for the meeting to operate validly under its agreed membership policy; it is distinct from an individual's annual attendance percentage. [7]"
+  },
+  {
+   "term": "CNS",
+   "means": "Clinical nurse specialist; in a brain tumour context CNS can instead mean central nervous system, so interpret it in context. [3,8]"
+  },
+  {
+   "term": "PACS",
+   "means": "Picture archiving and communication system, providing access to diagnostic images for review and display. [7]"
+  },
+  {
+   "term": "COSD",
+   "means": "Cancer Outcomes and Services Data Set: the national cancer dataset containing structured MDT meeting information alongside other pathway data. [3]"
+  },
+  {
+   "term": "MDT outcome",
+   "means": "The recorded recommendation and next steps following review; it is not automatically a decision to treat, patient consent or evidence that treatment occurred. [5,7]"
+  },
+  {
+   "term": "CWT / FDS / DTT / ECAD",
+   "means": "Cancer Waiting Times; Faster Diagnosis Standard; decision to treat; earliest clinically appropriate date. These underpin distinct national pathway measures and recording rules. [5]"
+  },
+  {
+   "term": "Core and extended membership",
+   "means": "Core disciplines provide routine essential input; extended members contribute to relevant cases. Membership and attendance arrangements must be explicitly agreed. [7]"
+  },
+  {
+   "term": "DCB0129 / DCB0160",
+   "means": "Clinical risk management standards for manufacture of health IT systems and for their deployment and use respectively. [4]"
+  }
+ ],
+ "rules": [
+  {
+   "rule": "Sharing identifiable information for direct care must follow confidentiality requirements. Implied consent is conditional on the guidance's safeguards and patient expectations; it is not blanket permission for unrelated reuse or unrestricted AI access.",
+   "source": 1
+  },
+  {
+   "rule": "Under published national streamlining guidance, implementation is optional, but adopters must follow its safeguards: every patient remains listed and recorded and under MDT oversight, even when not fully discussed.",
+   "source": 2
+  },
+  {
+   "rule": "SoCs need referenced evidence, explicit inclusion and exclusion criteria, appropriate Cancer Alliance approval and local clinical sign-off. Agree clinical triage responsibilities and an audit approach before implementation.",
+   "source": 2
+  },
+  {
+   "rule": "COSD CORE–MDT uses mutually exclusive branches: CR8100 for not discussed or unknown, or the detailed CR8110 branch, including predefined SoC review. Record repeat MDT occurrences as applicable; do not submit both branches for one occurrence.",
+   "source": 3
+  },
+  {
+   "rule": "DCB0129 and DCB0160 compliance is mandatory for applicable health IT manufacture and deployment/use. An AI-enabled modification requires appropriate clinical risk management, not merely an accuracy demonstration.",
+   "source": 4
+  },
+  {
+   "rule": "National CWT standards are 80% within 28 days, 96% within 31 days and 85% within 62 days under the applicable definitions. They measure pathways, not an MDT-specific turnaround guarantee.",
+   "source": 6
+  },
+  {
+   "rule": "Quoracy, membership and attendance must follow the relevant pathway's agreed operational policy. The regional example requires representation from each core specialist group; its attendance percentages and 24-hour sharing recommendation are not universal national rules.",
+   "source": 7
+  },
+  {
+   "rule": "The November 2026 modernisation review proposes further national protocols, referral standards and a future toolkit. Treat these as development actions, not already implemented mandatory datasets or permission to abandon existing oversight safeguards.",
+   "source": 8
+  }
+ ],
+ "data": [
+  {
+   "name": "MDT referral proforma and supporting referral message",
+   "kind": "form",
+   "system": "Local electronic referral route, clinical record or approved secure clinical messaging",
+   "fields": [],
+   "format": "One referral per case or review request; locally agreed proforma, clinical question and supporting diagnostics, not a universal national form.",
+   "source": 7
+  },
+  {
+   "name": "MDT agenda and patient case list",
+   "kind": "document",
+   "system": "Local cancer information system or MDT administration workspace",
+   "fields": [],
+   "format": "Timed meeting list covering discussion cases and, where used, SoC cases; the source gives no universal field layout.",
+   "source": 7
+  },
+  {
+   "name": "Radiology report and associated diagnostic images",
+   "kind": "report",
+   "system": "Radiology reporting system and PACS",
+   "fields": [],
+   "format": "Clinical imaging report with linked images; relevant studies must be available for specialist review and display.",
+   "source": 7
+  },
+  {
+   "name": "Histopathology report and supporting specimen material",
+   "kind": "report",
+   "system": "Pathology laboratory reporting system or electronic patient record",
+   "fields": [],
+   "format": "Report and relevant specimen or slide material; structure varies by specimen and tumour type, with no universal fields specified here.",
+   "source": 7
+  },
+  {
+   "name": "MDT outcome proforma / electronic outcome record",
+   "kind": "record",
+   "system": "Local cancer information system or electronic patient record",
+   "fields": [],
+   "format": "Patient-level clinical outcome completed live, displayed for checking and shared with the referrer; source supplies no exact template fields.",
+   "source": 7
+  },
+  {
+   "name": "MDT attendance register",
+   "kind": "record",
+   "system": "Local MDT administration or meeting attendance record",
+   "fields": [],
+   "format": "Meeting attendance record including arrivals, departures and observers; source describes requirements, not exact column names.",
+   "source": 7
+  },
+  {
+   "name": "COSD CORE–MDT Choice 1: not discussed or status unknown",
+   "kind": "dataset",
+   "system": "Local cancer information system feeding the COSD submission",
+   "fields": [
+    "Multidisciplinary Team Meeting Discussion"
+   ],
+   "format": "Alternative branch per MDT occurrence: CR8100; codes 1 = Not discussed at all, 2 = Discussion Status Not Known.",
+   "source": 3
+  },
+  {
+   "name": "COSD CORE–MDT Choice 2: discussion or predefined Standard of Care review",
+   "kind": "dataset",
+   "system": "Local cancer information system feeding the COSD submission",
+   "fields": [
+    "Multidisciplinary Team Meeting Discussion Type",
+    "Multidisciplinary Team Meeting Date",
+    "Organisation Site Identifier of Multidisciplinary Team Meeting",
+    "Multidisciplinary Team Meeting Type",
+    "Multidisciplinary Meeting Type Comment"
+   ],
+   "format": "Ordered detail branch: CR8110, CR3080, CR3090, CR3190, CR3160. First four mandatory; comment recommended, maximum 60 characters.",
+   "source": 3
+  }
+ ],
+ "practices": [
+  {
+   "practice": "Use a standard referral route, an explicit clinical question, required supporting evidence and a clear submission deadline.",
+   "why": "Incomplete or ambiguous referrals waste specialist preparation time and can cause repeat discussion or delayed recommendations.",
+   "source": 7
+  },
+  {
+   "practice": "Review readiness before the meeting and apply only clinically approved, referenced SoCs; keep exceptions available for full discussion.",
+   "why": "This protects time for complex cases without removing responsibility for patients on routine pathways.",
+   "source": 2
+  },
+  {
+   "practice": "Bring patient preferences and circumstances into preparation and recommendations, rather than adding them only after a treatment option has been selected.",
+   "why": "Recommendations should be patient-centred and usable in subsequent shared decisions, not based solely on tumour characteristics.",
+   "source": 8
+  },
+  {
+   "practice": "Record outcomes live, display them to participants and require the chair's summary and a nominated clinician's accuracy check.",
+   "why": "This reduces ambiguous recollection and transcription errors; an AI-generated draft should enter this checking workflow rather than become an unchecked final record.",
+   "source": 7
+  },
+  {
+   "practice": "Use a timed agenda and invite extended specialists for the cases needing them, with protected preparation and attendance time.",
+   "why": "Appropriate scheduling concentrates relevant expertise while reducing unnecessary attendance and rushed discussion.",
+   "source": 7
+  },
+  {
+   "practice": "Design digital support around access to source evidence, interoperability and the MDT's actual workflow.",
+   "why": "The modernisation review identifies fragmented information and repeated discussion as barriers; technology should reduce duplication rather than add another disconnected record.",
+   "source": 8
+  },
+  {
+   "practice": "Audit delivered treatment against recommendations and document reasons for departures, with further discussion when indicated.",
+   "why": "Differences may reflect patient choice or clinical change, but unexplained departures can reveal communication failures or unsafe pathways.",
+   "source": 7
+  },
+  {
+   "practice": "Assess clinical risks before introducing or modifying AI-supported health IT, including its deployment within the local workflow.",
+   "why": "DCB0129 and DCB0160 address different manufacturer and deployment responsibilities; both matter where applicable.",
+   "source": 4
+  }
+ ],
+ "measures": [
+  {
+   "kpi": "28-day Faster Diagnosis Standard attainment: whole-pathway context, not MDT-only performance",
+   "typical": "England August 2026: 78.6% provisionally; September 2025–August 2026 average 77.3%; operational standard 80%.",
+   "source": 6
+  },
+  {
+   "kpi": "31-day combined treatment standard attainment from DTT/ECAD: whole-pathway context",
+   "typical": "England August 2026: 92.1% provisionally; September 2025–August 2026 average 92.0%; operational standard 96%.",
+   "source": 6
+  },
+  {
+   "kpi": "62-day combined referral/upgrade-to-first-treatment standard attainment: whole-pathway context",
+   "typical": "England August 2026: 71.9% provisionally; September 2025–August 2026 average 70.2%; operational standard 85%.",
+   "source": 6
+  },
+  {
+   "kpi": "Time from meeting to outcome shared with referring team",
+   "typical": "Regional 2022 guidance recommends within 24 hours; this is a practice target, not a published national observed average.",
+   "source": 7
+  },
+  {
+   "kpi": "Referral completeness and avoidable repeat discussion caused by unavailable information",
+   "typical": "Identified as improvement priorities in the November 2026 review; no national numerical benchmark supplied in the material read.",
+   "source": 8
+  },
+  {
+   "kpi": "Agreement between MDT recommendations and delivered treatment, with reasons for departures",
+   "typical": "Regional 2022 guidance recommends annual audit; no national implementation percentage supplied in the material read.",
+   "source": 7
+  },
+  {
+   "kpi": "Meeting quoracy and core-discipline representation",
+   "typical": "Regional 2022 guidance requires each core specialist group to be represented; no national observed compliance rate supplied.",
+   "source": 7
+  }
+ ],
+ "sources": [
+  {
+   "title": "Using and disclosing patient information for direct care",
+   "url": "https://www.gmc-uk.org/professional-standards/the-professional-standards/confidentiality/using-and-disclosing-patient-information-for-direct-care",
+   "publisher": "General Medical Council",
+   "authority": "regulator",
+   "year": "Search extract"
+  },
+  {
+   "title": "Streamlining Multi-Disciplinary Team Meetings: Guidance for Cancer Alliances",
+   "url": "https://www.england.nhs.uk/wp-content/uploads/2020/01/multi-disciplinary-team-streamlining-guidance.pdf",
+   "publisher": "NHS England and NHS Improvement",
+   "authority": "government",
+   "year": "2019; posted 2020"
+  },
+  {
+   "title": "COSD user guide v10.2.12: Core – Multidisciplinary Team Meetings (MDT)",
+   "url": "https://digital.nhs.uk/ndrs/data/data-sets/cosd/cosd-user-guide-v10/core---multidisciplinary-team-meetings",
+   "publisher": "NHS England, National Disease Registration Service",
+   "authority": "government",
+   "year": "2026"
+  },
+  {
+   "title": "Clinical risk management standards",
+   "url": "https://digital.nhs.uk/services/clinical-safety/clinical-risk-management-standards",
+   "publisher": "NHS England Digital",
+   "authority": "government",
+   "year": "2024"
+  },
+  {
+   "title": "National cancer waiting times monitoring dataset guidance, version 12.1",
+   "url": "https://www.england.nhs.uk/long-read/national-cancer-waiting-times-monitoring-dataset-guidance/",
+   "publisher": "NHS England",
+   "authority": "government",
+   "year": "2025"
+  },
+  {
+   "title": "Cancer Waiting Times, August 2026 – Provider Based – Provisional",
+   "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/10/Cancer-Waiting-Times-Statistical-Release-August-2026-Provider-based-Provisional.pdf",
+   "publisher": "NHS England",
+   "authority": "government",
+   "year": "2026"
+  },
+  {
+   "title": "Cancer Multidisciplinary Meeting Best Practice Standardisation Guidance, version 1.0; regional example, review due May 2025",
+   "url": "https://www.wmcanceralliance.nhs.uk/images/MDM_Best_Practice_Standardisation_Guidance_Final_v_1.0_May_2022.pdf",
+   "publisher": "West Midlands Cancer Alliance",
+   "authority": "government",
+   "year": "2022"
+  },
+  {
+   "title": "Review of Opportunities for Cancer MDT Modernisation",
+   "url": "https://www.rcr.ac.uk/media/wfqo4nad/mdt-modernisation-report.pdf",
+   "publisher": "Royal College of Radiologists",
+   "authority": "professional",
+   "year": "November 2026"
+  }
+ ]
+}

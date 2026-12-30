@@ -1,0 +1,488 @@
+{
+ "process": "Monthly Microsoft 365 and Copilot licence and usage review",
+ "aliases": [
+  "M365 FinOps",
+  "Microsoft 365 licence and usage review",
+  "Microsoft 365 licence optimisation"
+ ],
+ "industry": "Energy",
+ "region": "United Kingdom",
+ "summary": "A monthly review reconciles purchased capacity, current licence assignments, usage and business need to identify seats to retain, reclaim, reassign or downgrade. Managers and security owners validate exceptions before administrators make approved changes; procurement converts released capacity into contractual reductions where permitted. Released licences, avoided purchases and realised invoice savings are reported separately.",
+ "stages": [
+  {
+   "name": "Set the review scope and controls",
+   "what": "Agree products, reporting periods, local inactivity thresholds, approval rights and protected use cases. Include shift workers, field teams, emergency cover and extended absence; these are business exceptions, not evidence of waste.",
+   "who": "FinOps or software asset manager, service owner, operational managers and privacy lead",
+   "outputs": [
+    "Review calendar and scope",
+    "Locally approved decision thresholds",
+    "Protected-use and exception criteria"
+   ],
+   "source": 1
+  },
+  {
+   "name": "Capture usage snapshots",
+   "what": "Export Microsoft 365 active-user details and obtain the separate paid Copilot usage report. Record extraction time, reporting period and refresh date; check whether identities are concealed and whether data is sufficiently current.",
+   "who": "Reporting analyst or authorised reporting application",
+   "outputs": [
+    "Dated usage snapshots",
+    "Data-quality and coverage exceptions"
+   ],
+   "source": 4
+  },
+  {
+   "name": "Reconcile purchased and assigned licences",
+   "what": "Compare acquired SKUs and assignment records with subscription quantities, renewal dates, invoices and negotiated prices. Distinguish product-level totals from individual subscriptions and resolve mismatches before estimating savings.",
+   "who": "Software asset manager, licence administrator, procurement and finance",
+   "outputs": [
+    "Reconciled licence baseline",
+    "Unassigned capacity by product",
+    "Contract and renewal baseline"
+   ],
+   "source": 7
+  },
+  {
+   "name": "Identify unused and under-used candidates",
+   "what": "Flag assigned seats with insufficient recorded activity under the agreed policy, considering assignment age and available history. Treat low usage as a review signal: suite activity alone cannot establish that premium security or compliance rights are unnecessary.",
+   "who": "FinOps analyst and Microsoft 365 service owner",
+   "outputs": [
+    "Evidence-backed candidate list",
+    "Missing-evidence queue",
+    "Indicative recoverable capacity"
+   ],
+   "source": 4
+  },
+  {
+   "name": "Validate employment and operational exceptions",
+   "what": "Check leavers, movers, leave, onboarding and future business need with authorised owners. Obtain operational confirmation before changing licences supporting essential-service continuity; do not infer productivity from usage counts.",
+   "who": "Line managers, HR, operational service owners and privacy lead",
+   "outputs": [
+    "Validated business need",
+    "Time-limited exceptions",
+    "Candidates cleared for technical review"
+   ],
+   "source": 2
+  },
+  {
+   "name": "Check technical, retention and entitlement dependencies",
+   "what": "Check direct versus group assignments, replacement-plan rights, required services, retention and legal holds. Assess Copilot separately from its underlying Microsoft 365 entitlement and resolve uncertain dependencies before approval.",
+   "who": "Licence administrator, identity team, security and compliance owners",
+   "outputs": [
+    "Safe change proposal",
+    "Retention and dependency checks",
+    "Recovery approach"
+   ],
+   "source": 6
+  },
+  {
+   "name": "Approve retain, enable, reclaim, reassign or downgrade",
+   "what": "Present usage evidence, business responses, technical checks and commercial timing to the accountable owners. Low-use users may need enablement rather than removal; record the decision and any exception expiry.",
+   "who": "Service owner and budget holder, supported by FinOps and managers",
+   "outputs": [
+    "Approved action register",
+    "Enablement referrals",
+    "Recorded exceptions and review dates"
+   ],
+   "source": 4
+  },
+  {
+   "name": "Execute approved licence changes",
+   "what": "An authorised administrator applies the product-specific change through the correct direct or group assignment route. Recheck effective entitlements afterwards and investigate errors; avoid a bulk action that removes unrelated licences.",
+   "who": "Licence administrator or controlled execution application",
+   "outputs": [
+    "Completed assignment changes",
+    "Before-and-after entitlement evidence",
+    "Failure and recovery records"
+   ],
+   "source": 6
+  },
+  {
+   "name": "Reduce commitments or reuse released capacity",
+   "what": "Reassign released seats where demand exists, avoid new purchases, or arrange subscription reductions at the permitted contractual date. Do not book a reclaimed seat as a cash saving while the purchased commitment remains unchanged.",
+   "who": "Procurement, billing administrator, finance and software asset manager",
+   "outputs": [
+    "Reallocation plan",
+    "Scheduled subscription reductions",
+    "Confirmed commercial changes"
+   ],
+   "source": 7
+  },
+  {
+   "name": "Verify outcomes and close the month",
+   "what": "Check continued access, unintended impacts, effective assignments and subsequent bills. Separate realised savings from future opportunities, carry forward exceptions and feed errors or reversals into the next review.",
+   "who": "FinOps lead, service desk, service owner and finance",
+   "outputs": [
+    "Monthly licence and savings report",
+    "Verified invoice reconciliation",
+    "Next review backlog"
+   ],
+   "source": 7
+  }
+ ],
+ "roles": [
+  {
+   "role": "FinOps or software asset management lead",
+   "does": "Owns the monthly cycle, licence baseline, candidate assessment and benefits reporting; distinguishes released capacity from reduced expenditure."
+  },
+  {
+   "role": "Microsoft 365 service owner",
+   "does": "Defines appropriate service tiers, validates business and technical needs, and accepts service risk."
+  },
+  {
+   "role": "Reporting analyst or reporting application owner",
+   "does": "Extracts authorised usage data, checks freshness and identity matching, and preserves reproducible evidence."
+  },
+  {
+   "role": "Licence administrator and identity team",
+   "does": "Manage direct and group-based assignments, implement approved changes and verify effective entitlements."
+  },
+  {
+   "role": "Line manager and operational service owner",
+   "does": "Confirm actual and future need, shift and field-working patterns, emergency cover and continuity exceptions."
+  },
+  {
+   "role": "HR or workforce administration",
+   "does": "Provide authorised confirmation of joining, moving, leaving and absence status without unnecessarily disclosing sensitive details."
+  },
+  {
+   "role": "Security, compliance and privacy leads",
+   "does": "Check security and retention entitlements, holds, essential-service dependencies and proportionate use of worker-level data."
+  },
+  {
+   "role": "Procurement, billing administrator and finance",
+   "does": "Establish actual prices and contractual reduction windows, change purchased quantities and validate realised savings."
+  },
+  {
+   "role": "Service desk and adoption lead",
+   "does": "Support users affected by changes, manage restoration requests and help low-use users obtain value through enablement."
+  }
+ ],
+ "terms": [
+  {
+   "term": "FinOps",
+   "means": "A collaborative discipline for managing technology value and expenditure; here it covers Microsoft 365 subscription capacity, usage and business need."
+  },
+  {
+   "term": "SAM",
+   "means": "Software asset management: managing software entitlements, assignments, compliance and expenditure throughout their lifecycle."
+  },
+  {
+   "term": "SKU",
+   "means": "Stock-keeping unit identifying a licensable product; Microsoft Graph exposes identifiers such as skuId and skuPartNumber."
+  },
+  {
+   "term": "Service plan",
+   "means": "An individual service entitlement within a product licence; switching off a service does not necessarily reduce the product subscription charge."
+  },
+  {
+   "term": "Purchased, assigned and active",
+   "means": "Different states: capacity acquired, a licence allocated, and qualifying usage observed. None should be substituted for another."
+  },
+  {
+   "term": "Unassigned capacity",
+   "means": "Purchased seats not currently allocated; they may still be fully chargeable until the commitment is reduced."
+  },
+  {
+   "term": "Reclaim",
+   "means": "Unassign a licence so its capacity can be reused or, subject to the contract, removed from a subscription."
+  },
+  {
+   "term": "Right-size or downgrade",
+   "means": "Move to a lower-cost entitlement that still meets business, security, compliance and technical requirements."
+  },
+  {
+   "term": "UPN",
+   "means": "User principal name, used in user-level reporting; concealed identities and changes to account names complicate reconciliation."
+  },
+  {
+   "term": "Reporting period and refresh date",
+   "means": "The activity window covered and the date the underlying report was refreshed; extraction time is a separate timestamp."
+  },
+  {
+   "term": "Group-based licensing",
+   "means": "Licence assignment through a group rather than directly to an individual; changes require checking the effective assignment route."
+  },
+  {
+   "term": "Paid Copilot versus Copilot Chat",
+   "means": "Paid Copilot usage and Copilot Chat usage for users without a paid licence are reported separately; the latter cannot establish paid-seat utilisation."
+  },
+  {
+   "term": "MCA, MOSA and CSP",
+   "means": "Microsoft Customer Agreement, Microsoft Online Subscription Agreement and Cloud Solution Provider; purchasing route affects billing administration and reduction arrangements."
+  },
+  {
+   "term": "Realised savings versus cost avoidance",
+   "means": "Realised savings reduce actual expenditure; cost avoidance prevents a future purchase. Reclaimed but still-paid seats are neither automatically."
+  },
+  {
+   "term": "OES and NIS",
+   "means": "Operator of essential services and Network and Information Systems Regulations; relevant security and continuity duties apply where the operator and systems are in scope."
+  }
+ ],
+ "rules": [
+  {
+   "rule": "Worker-level usage data is personal data: establish a lawful purpose and basis, explain monitoring, minimise access and retention, and assess whether a DPIA is required. The regulator flags this guidance as under review following the Data (Use and Access) Act.",
+   "source": 1
+  },
+  {
+   "rule": "For in-scope OES, NIS regulation 10 requires proportionate security measures and prevention or minimisation of incidents affecting essential-service continuity. This does not impose a universal Microsoft 365 licence-review requirement on every energy business.",
+   "source": 2
+  },
+  {
+   "rule": "The active-user Graph report supports D7, D30, D90 and D180; date-specific requests cover only the preceding 30 days. It returns CSV through a short-lived pre-authenticated download URL, which must be protected.",
+   "source": 3
+  },
+  {
+   "rule": "Active-user reporting usually trails activity by 24–48 hours, and user-specific information is hidden by default. Missing or concealed data must not be interpreted as confirmed inactivity.",
+   "source": 4
+  },
+  {
+   "rule": "The Copilot Chat report read here explicitly covers users without a paid Copilot licence and links to a separate licensed-user report. Do not use its active-user totals as the paid Copilot utilisation denominator or numerator.",
+   "source": 5
+  },
+  {
+   "rule": "Removing an Exchange Online licence can affect mailbox access and discovery: the documentation describes a 30-day data holding period, subject to retention considerations. Confirm preservation requirements before removal rather than treating 30 days as a universal recovery guarantee.",
+   "source": 6
+  },
+  {
+   "rule": "Unassigning seats does not itself reduce purchased quantities; product totals can aggregate several subscriptions. For the documented direct MCA route, quantity reductions generally have a seven-day purchase or renewal window; other agreements and channels need their own checks.",
+   "source": 7
+  },
+  {
+   "rule": "Use least-privilege access: active-user report extraction requires Reports.Read.All; listing subscribed SKUs supports LicenseAssignment.Read.All. Separate reporting access from authority to change assignments or billing.",
+   "source": 8
+  }
+ ],
+ "data": [
+  {
+   "name": "Microsoft 365 active-user detail report",
+   "kind": "export",
+   "system": "Microsoft Graph v1.0, reports/getOffice365ActiveUserDetail",
+   "fields": [
+    "Report Refresh Date",
+    "User Principal Name",
+    "Display Name",
+    "Is Deleted",
+    "Deleted Date",
+    "Has Exchange License",
+    "Has OneDrive License",
+    "Has SharePoint License",
+    "Has Skype For Business License",
+    "Has Yammer License",
+    "Has Teams License",
+    "Exchange Last Activity Date",
+    "OneDrive Last Activity Date",
+    "SharePoint Last Activity Date",
+    "Skype For Business Last Activity Date",
+    "Yammer Last Activity Date",
+    "Teams Last Activity Date",
+    "Exchange License Assign Date",
+    "OneDrive License Assign Date",
+    "SharePoint License Assign Date",
+    "Skype For Business License Assign Date",
+    "Yammer License Assign Date",
+    "Teams License Assign Date",
+    "Assigned Products"
+   ],
+   "format": "CSV, one row per reported user; preserve the documented legacy column names and their order.",
+   "source": 3
+  },
+  {
+   "name": "Microsoft 365 Copilot usage report for paid licences",
+   "kind": "report",
+   "system": "Microsoft 365 admin centre, separate licensed-user Copilot usage report",
+   "fields": [],
+   "format": "Per-user paid usage report; the source distinguishes it from unlicensed Chat but does not provide its schema, so fields are deliberately blank.",
+   "source": 5
+  },
+  {
+   "name": "Acquired subscription SKU inventory",
+   "kind": "dataset",
+   "system": "Microsoft Graph v1.0, subscribedSkus",
+   "fields": [
+    "accountName",
+    "accountId",
+    "appliesTo",
+    "capabilityStatus",
+    "consumedUnits",
+    "id",
+    "prepaidUnits",
+    "servicePlans",
+    "skuId",
+    "skuPartNumber",
+    "subscriptionIds"
+   ],
+   "format": "JSON collection; fields follow the example object order, with nested prepaidUnits and servicePlans rather than invented CSV columns.",
+   "source": 8
+  },
+  {
+   "name": "Current direct and group licence assignments",
+   "kind": "record",
+   "system": "Microsoft 365 admin centre, Licences and Active users pages",
+   "fields": [],
+   "format": "Current assignment records, including group membership where relevant; no export schema is specified in the source.",
+   "source": 6
+  },
+  {
+   "name": "Subscription terms, renewal schedule and invoices",
+   "kind": "document",
+   "system": "Microsoft 365 billing records, purchasing-channel records and procurement repository",
+   "fields": [],
+   "format": "Agreement and invoice documents by subscription; use actual contracted prices and reduction dates, not assumed list prices.",
+   "source": 7
+  },
+  {
+   "name": "Joiner, mover, leaver and absence confirmation",
+   "kind": "record",
+   "system": "HR information system and authorised workforce or operational records",
+   "fields": [],
+   "format": "Restricted confirmation of status and relevant dates; no universal public field layout was identified."
+  },
+  {
+   "name": "Review decisions and operational exceptions",
+   "kind": "record",
+   "system": "Service management or software asset management workflow",
+   "fields": [],
+   "format": "Locally governed evidence, approval and exception record; no standard public form or field order was identified."
+  },
+  {
+   "name": "Licence change evidence and savings reconciliation",
+   "kind": "record",
+   "system": "Administrative change records, service management workflow and finance reconciliation",
+   "fields": [],
+   "format": "Before-and-after evidence linked to approvals and invoices; locally defined, with no verified standard field layout."
+  }
+ ],
+ "practices": [
+  {
+   "practice": "Freeze dated monthly extracts and reconcile refresh dates, reporting windows, identity visibility and current assignments before scoring candidates.",
+   "why": "This makes results reproducible and prevents reporting delay, concealed identities or recently assigned seats from becoming false reclaim recommendations.",
+   "source": 4
+  },
+  {
+   "practice": "Treat an inactivity threshold as a locally approved screening rule, not a mandatory removal rule or a Microsoft-prescribed standard.",
+   "why": "Usage reports identify potential under-utilisation and training needs; they do not prove that a licence is unnecessary.",
+   "source": 4
+  },
+  {
+   "practice": "Separate paid Copilot adoption analysis from Copilot Chat activity for users without a paid licence.",
+   "why": "The documented Chat population is different; mixing the reports would produce misleading paid-seat decisions.",
+   "source": 5
+  },
+  {
+   "practice": "Offer enablement or a time-limited review before reclaiming a low-use but valid business entitlement.",
+   "why": "The report guidance explicitly identifies training and information as possible responses to under-utilisation.",
+   "source": 4
+  },
+  {
+   "practice": "Require security, compliance and operational owners to clear downgrades that may affect essential-service dependencies.",
+   "why": "A small licence saving must not undermine proportionate security measures or continuity of an in-scope essential service.",
+   "source": 2
+  },
+  {
+   "practice": "Check effective assignment routes and apply the smallest product-specific change, then verify access and retain recovery evidence.",
+   "why": "Group assignments and bulk unassignment can affect more entitlements than the candidate seat under review.",
+   "source": 6
+  },
+  {
+   "practice": "Use AI to reconcile evidence and draft recommendations, with accountable human approval before changes and escalation of ambiguous cases.",
+   "why": "This is a proposed control for the redesign, supporting proportionate worker-data use rather than turning activity telemetry into automatic judgements about workers.",
+   "source": 1
+  },
+  {
+   "practice": "Value opportunities at actual contractual rates and track reclaim, reuse, avoided purchase, scheduled reduction and invoice reduction separately.",
+   "why": "Purchased commitments and billing windows determine when released capacity becomes a financial benefit.",
+   "source": 7
+  }
+ ],
+ "measures": [
+  {
+   "kpi": "Unassigned paid capacity by SKU and subscription, reconciled against purchased and assigned quantities.",
+   "typical": "No authoritative UK energy benchmark identified in the sources reviewed in 2026.",
+   "source": 8
+  },
+  {
+   "kpi": "Assigned-seat utilisation: users with recorded relevant activity divided by assigned users, using an aligned reporting window.",
+   "typical": "No authoritative UK energy benchmark identified in the sources reviewed in 2026.",
+   "source": 4
+  },
+  {
+   "kpi": "Paid Copilot utilisation, using the licensed-user report and a consistently defined licensed population and window.",
+   "typical": "No verified paid-Copilot UK energy benchmark identified in the sources reviewed in 2026.",
+   "source": 5
+  },
+  {
+   "kpi": "Realised net expenditure reduction in pounds sterling, verified against invoices; report cost avoidance and future reductions separately.",
+   "typical": "No authoritative UK energy savings percentage identified in the sources reviewed in 2026.",
+   "source": 7
+  },
+  {
+   "kpi": "Unintended access impacts and licence restorations following approved changes.",
+   "typical": "No published sector-typical value identified in the sources reviewed in 2026; set a local control target.",
+   "source": 6
+  },
+  {
+   "kpi": "Usage evidence freshness at the monthly decision point.",
+   "typical": "Active-user data is usually 24–48 hours behind activity, according to documentation reviewed in 2026; this is a product characteristic, not a sector benchmark.",
+   "source": 4
+  }
+ ],
+ "sources": [
+  {
+   "title": "Employment practices and data protection: monitoring workers",
+   "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/employment/monitoring-workers/",
+   "publisher": "Information Commissioner's Office",
+   "authority": "regulator",
+   "year": "Accessed 2026"
+  },
+  {
+   "title": "Network and Information Systems Regulations 2018, regulation 10: security duties of operators of essential services",
+   "url": "https://www.legislation.gov.uk/uksi/2018/506/regulation/10",
+   "publisher": "UK legislation",
+   "authority": "government",
+   "year": "2018"
+  },
+  {
+   "title": "reportRoot: getOffice365ActiveUserDetail",
+   "url": "https://learn.microsoft.com/en-us/graph/api/reportroot-getoffice365activeuserdetail?view=graph-rest-1.0",
+   "publisher": "Microsoft Learn",
+   "authority": "vendor",
+   "year": "Accessed 2026"
+  },
+  {
+   "title": "Microsoft 365 apps Active users report",
+   "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/active-users?view=o365-worldwide",
+   "publisher": "Microsoft Learn",
+   "authority": "vendor",
+   "year": "Accessed 2026"
+  },
+  {
+   "title": "Microsoft Copilot Chat usage report",
+   "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/microsoft-copilot-usage?view=o365-worldwide",
+   "publisher": "Microsoft Learn",
+   "authority": "vendor",
+   "year": "Accessed 2026"
+  },
+  {
+   "title": "Assign or unassign licences for users in the Microsoft 365 admin centre",
+   "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/remove-licenses-from-users?view=o365-worldwide",
+   "publisher": "Microsoft Learn",
+   "authority": "vendor",
+   "year": "Accessed 2026"
+  },
+  {
+   "title": "Buy or remove licences for a Microsoft business subscription",
+   "url": "https://learn.microsoft.com/en-us/microsoft-365/commerce/licenses/buy-licenses?view=o365-worldwide",
+   "publisher": "Microsoft Learn",
+   "authority": "vendor",
+   "year": "Accessed 2026"
+  },
+  {
+   "title": "List subscribedSkus",
+   "url": "https://learn.microsoft.com/en-us/graph/api/subscribedsku-list?view=graph-rest-1.0",
+   "publisher": "Microsoft Learn",
+   "authority": "vendor",
+   "year": "Accessed 2026"
+  }
+ ]
+}

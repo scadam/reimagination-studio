@@ -1,0 +1,164 @@
+{
+  "schema": "cowork-pack/1",
+  "meta": {
+    "company": "Contoso Manufacturing",
+    "work": "Reply to a supplier about an unpaid invoice",
+    "pack_title": "Reply to Fabrikam Packaging about invoice INV-20417",
+    "scenario_title": "Help me reply to a supplier who asks why their invoice is not paid",
+    "period": "18 November 2026",
+    "as_of": "2026-11-18",
+    "currency": "EUR",
+    "unit": "",
+    "basis": "Invoice INV-20417 against order 4500018832 and its goods receipt",
+    "decider": "You",
+    "skill": "reply-to-supplier-payment-query",
+    "industry": "Manufacturing",
+    "persona": "Accounts payable specialist",
+    "function": "Finance (accounts payable)",
+    "preparer": "Accounts payable specialist",
+    "source_choice": "the sample files",
+    "status": "Draft for review",
+    "steps": ["Finds the invoice", "Matches it to the order and receipt", "Drafts the reply"],
+    "step_results": [
+      "INV-20417 found: blocked since 16 October",
+      "2 of 3 lines match, 1 is 50 rolls short",
+      "Reply drafted, with one decision for you"
+    ],
+    "step_details": [
+      "Reads the supplier's email and finds the invoice in the list of blocked invoices [S1] [S5].",
+      "Matches each invoice line to the order and the goods receipt [S2] [S3] [S4].",
+      "Drafts the reply with the reason and what happens next, and the answer for you."
+    ],
+    "people_steps": [
+      "You chose the sample files",
+      "You decide what happens to the invoice, and you check and send the reply"
+    ],
+    "kpi": {
+      "label": "Supplier payment queries answered within one working day",
+      "movement": "From 3 working days to 1",
+      "movement_label": "Target agreed for the pilot",
+      "benefit": "Suppliers get the reason and the next step, not a holding reply",
+      "benefit_label": "What it means",
+      "intro": "The measure the accounts payable team agreed to track in the pilot. The target is theirs, not a promise.",
+      "fine": "Time saved is reported as time, never as money. Baseline from the October query log.",
+      "basis": [
+        "Baseline: 3 working days on average from a supplier's query to a reply, from the October query log.",
+        "Target: a reply with the cause and the next step within one working day."
+      ]
+    },
+    "accent": "#0F6CBD",
+    "status_tones": {"Not matched": "bad"},
+    "file_stem": "Contoso Manufacturing - Reply to Fabrikam about INV-20417"
+  },
+  "headline": "Invoice INV-20417 is not paid because it is blocked: our goods receipt shows 100 of the 150 rolls of void fill paper it bills [S2] [S4] [S5].",
+  "summary": [
+    "Boxes and pallet wrap match the order and the goods receipt [S2] [S3] [S4].",
+    "The block kept the invoice out of the payment run on 13 November [S5].",
+    "Fabrikam says the delivery was complete, so the packaging buyer needs to confirm what arrived [S1]."
+  ],
+  "kpis": [
+    {"label": "Invoice status", "value": "Blocked", "note": "Receipt short on line 30", "tone": "bad"},
+    {"label": "In question", "value": 1440, "type": "money", "note": "50 rolls, with VAT", "tone": "warn"},
+    {"label": "Next payment run", "value": "20 Nov", "note": "If cleared by 19 Nov, 12:00", "tone": "neutral"}
+  ],
+  "sources": [
+    {"id": "S1", "title": "Email from Fabrikam Packaging, 18 November 2026", "file": "Fabrikam_Packaging_email_INV-20417_overdue.eml", "stands_for": "Outlook", "kind": "Email"},
+    {"id": "S2", "title": "Invoice INV-20417", "file": "Fabrikam_Packaging_Invoice_INV-20417.docx", "stands_for": "Invoice in the accounts payable inbox", "kind": "Document"},
+    {"id": "S3", "title": "Purchase order 4500018832", "file": "Contoso_PO_4500018832.xlsx", "stands_for": "ERP purchase order export", "kind": "Workbook"},
+    {"id": "S4", "title": "Goods receipt for order 4500018832", "file": "Contoso_Goods_Receipts_PO_4500018832.csv", "stands_for": "ERP goods receipt export", "kind": "Data"},
+    {"id": "S5", "title": "Blocked invoices and payment runs", "file": "Contoso_Blocked_Invoices_and_Payment_Runs.xlsx", "stands_for": "ERP block list and payment runs", "kind": "Workbook"}
+  ],
+  "checks": [
+    {"name": "The invoice quotes an approved order", "result": "Pass", "detail": "INV-20417 quotes order 4500018832, which the packaging buyer raised on 22 September.", "sources": ["S2", "S3"]},
+    {"name": "Prices match the order", "result": "Pass", "detail": "All three unit prices on the invoice match the order.", "sources": ["S2", "S3"]},
+    {"name": "Invoiced quantities match the goods received", "result": "Fail", "detail": "Line 30 bills 150 rolls of void fill paper. The goods receipt records 100.", "sources": ["S2", "S4"]},
+    {"name": "The invoice is not paid already", "result": "Pass", "detail": "No payment run has paid INV-20417. The run on 13 November left it out because it is blocked.", "sources": ["S5"]},
+    {"name": "The supplier and our records agree on the delivery", "result": "Warning", "detail": "Fabrikam says the delivery was complete. The goods receipt shows 50 rolls fewer.", "sources": ["S1", "S4"]}
+  ],
+  "register": {
+    "sheet": "Invoice lines",
+    "title": "The invoice line by line",
+    "intro": "Each invoice line against the order and the goods receipt. Amounts in euros, before VAT.",
+    "columns": [
+      {"key": "line", "label": "Line", "type": "text", "width": 6},
+      {"key": "item", "label": "Item", "type": "text", "width": 30},
+      {"key": "ordered", "label": "Ordered", "type": "int"},
+      {"key": "received", "label": "Received", "type": "int"},
+      {"key": "invoiced", "label": "Invoiced", "type": "int"},
+      {"key": "amount", "label": "Invoiced amount", "type": "money", "decimals": 2},
+      {"key": "status", "label": "Status", "type": "status"},
+      {"key": "sources", "label": "Sources", "type": "cite"}
+    ],
+    "summary_columns": ["item", "ordered", "received", "invoiced", "amount", "status"],
+    "rows": [
+      {"line": "10", "item": "Shipping boxes, 60 x 40 x 40 cm", "ordered": 1200, "received": 1200, "invoiced": 1200, "amount": 8160, "status": "Matched", "sources": "S2, S3, S4"},
+      {"line": "20", "item": "Pallet wrap film, 500 mm", "ordered": 300, "received": 300, "invoiced": 300, "amount": 6480, "status": "Matched", "sources": "S2, S3, S4"},
+      {"line": "30", "item": "Void fill paper, roll", "ordered": 150, "received": 100, "invoiced": 150, "amount": 3600, "status": "Not matched", "sources": "S2, S3, S4"}
+    ]
+  },
+  "findings": [
+    {"title": "Void fill paper: 50 rolls invoiced but not received", "severity": "High", "status": "Blocked", "what": "The invoice bills 150 rolls on line 30, and the goods receipt records 100 [S2] [S4].", "why": "The block holds the whole invoice, so it missed the payment run on 13 November [S5].", "action": "Ask the packaging buyer whether the other 50 rolls arrived.", "owner": "You", "confirm_with": "Packaging buyer"},
+    {"title": "Fabrikam says the delivery was complete", "severity": "Medium", "status": "Needs decision", "what": "Fabrikam's email says order 4500018832 was delivered in full on 8 October [S1].", "action": "If the rolls arrived, the buyer corrects the goods receipt and you release the invoice. If not, ask Fabrikam for a credit note for 50 rolls.", "owner": "You", "confirm_with": "Packaging buyer"}
+  ],
+  "sheets": [
+    {"name": "Run record", "title": "Run record", "intro": "What this run did and the measures it feeds.",
+     "columns": [{"key": "field", "label": "Field", "type": "text", "width": 34}, {"key": "value", "label": "Value", "type": "text", "width": 60}],
+     "rows": [
+       {"field": "Run date", "value": "2026-11-18"},
+       {"field": "Query", "value": "Fabrikam Packaging, invoice INV-20417"},
+       {"field": "Sources read", "value": "5"},
+       {"field": "Cause found", "value": "Goods receipt short on line 30 by 50 rolls"},
+       {"field": "Reply drafted", "value": "Yes, not sent"},
+       {"field": "Minutes from query to reply (to fill in)", "value": "not stated: you record it"}
+     ]}
+  ],
+  "page": {
+    "title": "Cowork found why INV-20417 is not paid and drafted your reply",
+    "manager_note": "Cowork answered a supplier's question about an unpaid invoice in one run. It matched invoice INV-20417 to the order and the goods receipt, found the 50 rolls the receipt does not show and drafted the reply for me to check and send. Nothing was sent. I would like to use it for every supplier payment query.",
+    "next_steps": ["Ask the packaging buyer whether the other 50 rolls of void fill paper arrived.", "Check the reply and send it to Fabrikam."],
+    "how": [
+      {"step": "Finds the invoice", "read": ["S1", "S5"],
+       "found": "Fabrikam asks why invoice INV-20417 for €21,888.00 is not paid. It was due on 13 November [S1]. The list of blocked invoices shows it blocked since 16 October for a quantity difference on line 30 [S5].",
+       "did": "Started from the supplier's own words and the block list, so the reply answers the question they asked with the real reason."},
+      {"step": "Matches it to the order and receipt", "read": ["S2", "S3", "S4"],
+       "found": "All three prices match the order [S2] [S3]. Boxes and pallet wrap match the goods receipt. Line 30 bills 150 rolls of void fill paper, but the goods receipt records 100 [S4].",
+       "did": "Matched every invoice line to the order and the receipt with a script, because a block names a line but not what is wrong with it. The script did every sum.",
+       "left": "Whether the other 50 rolls arrived. Only the packaging buyer and the goods-in team can say."},
+      {"step": "Drafts the reply", "read": ["S1", "S5"],
+       "found": "The next payment run is on 20 November, with a cut-off at 12:00 on 19 November [S5].",
+       "did": "Drafted a reply that gives Fabrikam the reason, asks for the signed delivery note and says what happens next. It promises no payment date, because that depends on what the buyer finds.",
+       "left": "Choose the next step: release the invoice when the buyer corrects the receipt, chase the buyer, or ask Fabrikam for a credit note for 50 rolls. Then check the reply and send it."}
+    ],
+    "check": [
+      "Ask the packaging buyer whether the other 50 rolls arrived before you send the reply.",
+      "Check that the reply names the right invoice, order and amounts.",
+      "Add Fabrikam's address in Outlook. The draft names the team, not the address."
+    ]
+  },
+  "outputs": {
+    "make": ["message", "answer"],
+    "message": {
+      "channel": "email",
+      "to": "Fabrikam Packaging accounts receivable",
+      "cc": ["Packaging buyer"],
+      "subject": "RE: Overdue invoice INV-20417",
+      "body": [
+        "Hello,",
+        "Thank you for your email about invoice INV-20417 of 14 October 2026 for EUR 21,888.00.",
+        "The invoice is on hold. Our goods receipt for order 4500018832 shows 100 rolls of void fill paper on line 30, and the invoice bills 150 rolls. The other two lines match the order and our receipt.",
+        "You say the delivery was complete. Please send us the signed delivery note for the void fill paper. We are checking with our goods-in team at the same time.",
+        "If the 50 rolls arrived, we will correct our receipt and release the invoice for payment. If they did not arrive, please send a credit note for 50 rolls, EUR 1,440.00 including VAT, and we will then release the invoice.",
+        "Kind regards,\nAccounts payable, Contoso Manufacturing"
+      ],
+      "file": "Reply to Fabrikam Packaging about INV-20417"
+    },
+    "answer": {
+      "title": "Why invoice INV-20417 is not paid",
+      "text": [
+        "INV-20417 is blocked because our goods receipt shows 100 of the 150 rolls of void fill paper it bills [S2] [S4]. The block holds the whole invoice, so it missed the payment run on 13 November [S5].",
+        "Fabrikam says the delivery was complete [S1]. Only the packaging buyer can confirm what arrived.",
+        "You decide the next step: release the invoice if the buyer corrects the receipt, chase the buyer if there is no answer by 12:00 on 19 November, or ask Fabrikam for a credit note for 50 rolls (€1,440.00 with VAT)."
+      ]
+    }
+  }
+}

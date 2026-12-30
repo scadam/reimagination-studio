@@ -1,0 +1,87 @@
+{
+  "schema": "cowork-samples/1",
+  "company": "Contoso Manufacturing",
+  "about": "Made-up files for Contoso Manufacturing, a fictional manufacturer, and its supplier Fabrikam Packaging: the supplier's email asking why an invoice is not paid, the invoice, the purchase order, the goods receipt and the list of blocked invoices and payment runs. They stand for an Outlook email, a PDF invoice and three exports from the ERP system. The goods receipt records 100 of the 150 rolls of void fill paper the invoice bills, on purpose, so the match has something to find.",
+  "answers": [
+    {"question": "Which invoice", "answer": "INV-20417 from Fabrikam Packaging"},
+    {"question": "Who decides what happens to the invoice", "answer": "You, the accounts payable specialist"},
+    {"question": "Who confirms a delivery", "answer": "The packaging buyer, with the goods-in team"}
+  ],
+  "documents": [
+    {
+      "file": "Fabrikam_Packaging_email_INV-20417_overdue.eml", "kind": "eml",
+      "title": "Email from Fabrikam Packaging: invoice INV-20417 overdue",
+      "purpose": "The supplier's question, as it arrived in the accounts payable mailbox in Outlook.",
+      "mail": {"from": "Fabrikam Packaging accounts receivable", "to": "Contoso accounts payable", "subject": "Overdue invoice INV-20417", "date": "2026-11-18T09:12:00"},
+      "blocks": [
+        {"kind": "paragraph", "text": "Hello Contoso accounts payable team,"},
+        {"kind": "paragraph", "text": "Our invoice INV-20417 of 14 October 2026 for EUR 21,888.00 was due on 13 November 2026, and we have not received the payment. The goods for your order 4500018832 were delivered in full on 8 October."},
+        {"kind": "paragraph", "text": "Please tell us when we will be paid."},
+        {"kind": "paragraph", "text": "Kind regards, Accounts receivable, Fabrikam Packaging"}
+      ]
+    },
+    {
+      "file": "Fabrikam_Packaging_Invoice_INV-20417.docx", "kind": "docx",
+      "title": "Fabrikam Packaging invoice INV-20417",
+      "purpose": "The supplier's invoice, as it reached the accounts payable inbox.",
+      "blocks": [
+        {"kind": "paragraph", "text": "Invoice INV-20417. Invoice date: 14 October 2026. Your order: 4500018832. Payment terms: 30 days net. Due date: 13 November 2026."},
+        {"kind": "paragraph", "text": "Bill to: Contoso Manufacturing, accounts payable."},
+        {"kind": "table", "columns": ["Line", "Item", "Quantity", "Unit price (EUR)", "Amount (EUR)"],
+         "rows": [
+           ["10", "Shipping boxes, 60 x 40 x 40 cm", "1,200", "6.80", "8,160.00"],
+           ["20", "Pallet wrap film, 500 mm", "300", "21.60", "6,480.00"],
+           ["30", "Void fill paper, roll", "150", "24.00", "3,600.00"]
+         ]},
+        {"kind": "paragraph", "text": "Net 18,240.00. VAT at 20%: 3,648.00. Total due: EUR 21,888.00."},
+        {"kind": "paragraph", "text": "Please pay to the bank account on our supplier record."}
+      ]
+    },
+    {
+      "file": "Contoso_PO_4500018832.xlsx", "kind": "xlsx",
+      "title": "Purchase order 4500018832",
+      "purpose": "The order the packaging buyer raised, as exported from the ERP system.",
+      "sheets": [
+        {"name": "PO lines", "columns": ["PO", "Line", "Material", "Description", "Ordered qty", "Unit", "Net price (EUR)", "Net value (EUR)", "Buyer", "Order date"],
+         "rows": [
+           ["4500018832", 10, "PK-1040", "Shipping boxes, 60 x 40 x 40 cm", 1200, "EA", 6.8, 8160, "Packaging buyer", "2026-09-22"],
+           ["4500018832", 20, "PK-2205", "Pallet wrap film, 500 mm", 300, "ROL", 21.6, 6480, "Packaging buyer", "2026-09-22"],
+           ["4500018832", 30, "PK-3310", "Void fill paper, roll", 150, "ROL", 24, 3600, "Packaging buyer", "2026-09-22"]
+         ]}
+      ]
+    },
+    {
+      "file": "Contoso_Goods_Receipts_PO_4500018832.csv", "kind": "csv",
+      "title": "Goods receipt for order 4500018832",
+      "purpose": "What the goods-in team booked as received, as exported from the ERP system.",
+      "sheets": [
+        {"name": "Goods receipts", "columns": ["GR document", "Posting date", "PO", "PO line", "Material", "Quantity received", "Unit", "Received by"],
+         "rows": [
+           ["5000041120", "2026-10-09", "4500018832", 10, "PK-1040", 1200, "EA", "Goods-in clerk"],
+           ["5000041120", "2026-10-09", "4500018832", 20, "PK-2205", 300, "ROL", "Goods-in clerk"],
+           ["5000041120", "2026-10-09", "4500018832", 30, "PK-3310", 100, "ROL", "Goods-in clerk"]
+         ]}
+      ]
+    },
+    {
+      "file": "Contoso_Blocked_Invoices_and_Payment_Runs.xlsx", "kind": "xlsx",
+      "title": "Blocked invoices and payment runs",
+      "purpose": "The invoices blocked for payment and the weekly payment runs, as exported from the ERP system.",
+      "sheets": [
+        {"name": "Blocked invoices", "columns": ["Invoice", "Supplier", "Invoice date", "Amount (EUR)", "Due date", "PO", "Block reason", "Blocked since"],
+         "rows": [
+           ["INV-20417", "Fabrikam Packaging", "2026-10-14", 21888, "2026-11-13", "4500018832", "Quantity: invoiced above received, line 30", "2026-10-16"],
+           ["NW-88213", "Northwind Logistics", "2026-10-20", 4120.5, "2026-11-19", "4500018901", "Price: above order, line 10", "2026-10-22"],
+           ["AW-5530", "Adventure Works Tools", "2026-11-02", 980, "2026-12-02", "4500019044", "No goods receipt", "2026-11-04"]
+         ]},
+        {"name": "Payment runs", "columns": ["Run date", "Status", "Invoices paid", "Cut-off", "Note"],
+         "rows": [
+           ["2026-11-06", "Paid", 142, "2026-11-05 12:00", ""],
+           ["2026-11-13", "Paid", 156, "2026-11-12 12:00", "Blocked invoices are left out"],
+           ["2026-11-20", "Planned", null, "2026-11-19 12:00", ""],
+           ["2026-11-27", "Planned", null, "2026-11-26 12:00", ""]
+         ]}
+      ]
+    }
+  ]
+}

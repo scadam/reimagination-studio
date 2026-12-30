@@ -1,0 +1,46 @@
+# Who may sign in to this Studio, and who runs it.
+#
+# You don't need to edit this file to run your own Studio: scripts/setup.ps1 gives the app your tenant and your administrators as
+# settings of the Container App. A setting replaces the list it stands for, and changes without a new build:
+#
+#   STUDIO_ALLOWED_TENANTS         tenant IDs, comma separated
+#   STUDIO_ALLOWED_EMAIL_DOMAINS   email domains, comma separated. Leave it out to admit everyone those tenants sign in
+#   STUDIO_ADMINS                  the people who run the Studio, by email or sign-in name, comma separated (added to platform_admins)
+#   STUDIO_LIBRARY_PROMOTERS       those of them who may publish to a scenario library (added to library_promoters)
+#   STUDIO_CURATORS                people who may publish a scenario pack from Cowork (added to library_curators)
+#
+# To keep the policy under version control instead, fill in the lists here, in your own copy of the repository.
+#
+# Read by apps/studio/src/lib/identity/access.ts (admission, on every request) and apps/studio/src/lib/analytics.ts (administrators).
+# Admission uses the Entra ID claims that the Container App's sign-in injects, and fails closed: with no tenant listed, no one gets in.
+
+tenancy:
+  # single-tenant: the app registration is in the tenant whose people use the Studio.
+  # multi-tenant: it is in another tenant (home_tenant_id), whose own accounts are then refused.
+  shape: single-tenant
+  home_tenant_id: ''
+
+# { tenant_id, name }. STUDIO_ALLOWED_TENANTS replaces this list.
+allowed_tenants: []
+
+# With domains listed, the email claim must be in one of them (and, with require_verified_email, verified by the tenant: xms_edov).
+# Without any, whoever the allowed tenants sign in is admitted.
+allowed_email_domains: []
+require_verified_email: true
+
+# Guests of your tenant are not admitted unless you say so (this needs the optional claim acct, which scripts/setup.ps1 adds).
+allow_guests: false
+
+# Time-limited exceptions by tenant and object id: { tenant_id, object_id, who, expires_at: YYYY-MM-DD }.
+break_glass: []
+
+# Administrators: they see Impact and usage (/admin) and can open every workspace. { who, upn, email }: matched on the verified email or
+# the sign-in name, without regard to case. Give both where they differ.
+platform_admins: []
+
+# The administrators who may promote a skill into a Copilot Cowork scenario library of yours and publish it. { who, upn, email }
+library_promoters: []
+
+# The people who may publish a reviewed, de-identified scenario pack to this Studio's own library through the Cowork connector
+# (publish_scenario). { who, upn, email }
+library_curators: []

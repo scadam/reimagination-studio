@@ -1,0 +1,204 @@
+{
+  "about": "The gallery's industries, business functions and each skill's function, from its page (index.html). Written by apps/studio/scripts/library-refresh.mts.",
+  "industries": [
+    {
+      "id": "financial-services",
+      "name": "Financial services",
+      "emoji": "🏦",
+      "see": "Regulated, document-heavy work moves first, and people stay accountable for every decision."
+    },
+    {
+      "id": "manufacturing",
+      "name": "Manufacturing",
+      "emoji": "🏭",
+      "see": "The largest teams are planners, program managers and engineers. Quotes, supplier quality and shortages carry the value."
+    },
+    {
+      "id": "energy",
+      "name": "Energy and utilities",
+      "emoji": "⚡",
+      "see": "Engineering and project controls carry the value: drawing checks, early warnings and lease obligations."
+    },
+    {
+      "id": "construction-and-real-estate",
+      "name": "Engineering, construction and real estate",
+      "emoji": "🏗️",
+      "see": "Tendering and commercial control lead, where one issue caught early matters most."
+    },
+    {
+      "id": "healthcare",
+      "name": "Healthcare and life sciences",
+      "emoji": "🩺",
+      "see": "Finance, claims and proposals lead, inside strict rules for protected data."
+    },
+    {
+      "id": "retail-and-consumer",
+      "name": "Retail, consumer and hospitality",
+      "emoji": "🛍️",
+      "see": "Business reviews and customer care lead, from monthly reviews to complex cases."
+    },
+    {
+      "id": "insurance",
+      "name": "Insurance",
+      "emoji": "☂️",
+      "see": "Regulatory change, renewals and client reviews lead, with executive briefs close behind."
+    },
+    {
+      "id": "technology",
+      "name": "Technology and IT services",
+      "emoji": "💻",
+      "see": "Revenue and billing assurance carry the largest value, followed by account alignment."
+    },
+    {
+      "id": "telecom-and-media",
+      "name": "Telecom, media and advertising",
+      "emoji": "📡",
+      "see": "Contract and billing leakage is the largest value line. Tenders follow."
+    },
+    {
+      "id": "professional-services",
+      "name": "Professional services",
+      "emoji": "💼",
+      "see": "Busy-season capacity is the constraint. Complete review packs release it."
+    },
+    {
+      "id": "trading-and-conglomerates",
+      "name": "Trading houses and conglomerates",
+      "emoji": "🚢",
+      "see": "Claims deadlines and the CEO’s commitments span many businesses."
+    },
+    {
+      "id": "public-sector",
+      "name": "Public sector",
+      "emoji": "🏛️",
+      "see": "Briefings and bill analyses run to fixed calendars, with every statement sourced."
+    },
+    {
+      "id": "transport-and-logistics",
+      "name": "Transportation and logistics",
+      "emoji": "🚚",
+      "see": "Exception handling runs on mail at very large scale."
+    }
+  ],
+  "functions": [
+    {
+      "id": "finance",
+      "name": "Finance",
+      "emoji": "🧮"
+    },
+    {
+      "id": "sales-and-marketing",
+      "name": "Sales and marketing",
+      "emoji": "🤝"
+    },
+    {
+      "id": "risk-and-compliance",
+      "name": "Risk and compliance",
+      "emoji": "🛡️"
+    },
+    {
+      "id": "operations-and-service",
+      "name": "Operations and customer service",
+      "emoji": "📥"
+    },
+    {
+      "id": "engineering-and-projects",
+      "name": "Engineering and projects",
+      "emoji": "📐"
+    },
+    {
+      "id": "procurement-and-supply-chain",
+      "name": "Procurement and supply chain",
+      "emoji": "📦"
+    },
+    {
+      "id": "executive-office",
+      "name": "Executive office and governance",
+      "emoji": "📊"
+    },
+    {
+      "id": "people-legal-and-it",
+      "name": "People, legal and IT",
+      "emoji": "👥"
+    }
+  ],
+  "skills": {
+    "board-and-committee-papers": "executive-office",
+    "client-call-preparation-and-follow-up": "sales-and-marketing",
+    "at-risk-user-re-engagement": "sales-and-marketing",
+    "kyc-refresh-and-due-diligence-file": "risk-and-compliance",
+    "supplier-onboarding-and-assurance-checks": "procurement-and-supply-chain",
+    "prepare-credit-memo": "risk-and-compliance",
+    "treasury-tenders-and-due-diligence-questionnaires": "sales-and-marketing",
+    "payment-investigations-queue": "operations-and-service",
+    "prepare-monthly-pnl-variance": "finance",
+    "draft-borrower-section-credit-rationale": "risk-and-compliance",
+    "asset-based-lending-screening-memo-and-credit-pack": "risk-and-compliance",
+    "draft-client-term-sheet-from-agreed-terms": "sales-and-marketing",
+    "draft-first-look-investment-committee-paper": "finance",
+    "check-interactions-and-draft-complaint-records": "operations-and-service",
+    "rfq-response-pack": "sales-and-marketing",
+    "check-engineering-change": "engineering-and-projects",
+    "supplier-corrective-action-8d": "engineering-and-projects",
+    "quarterly-business-review-pack": "sales-and-marketing",
+    "review-supplier-price-change": "procurement-and-supply-chain",
+    "approval-conditions-compliance-report": "risk-and-compliance",
+    "monthly-group-finance-and-planning-review-pack": "finance",
+    "prepare-shortage-exception-brief": "procurement-and-supply-chain",
+    "prepare-program-status-report": "engineering-and-projects",
+    "weekly-maintenance-spares-exception-brief": "operations-and-service",
+    "check-spares-readiness-before-schedule-lock": "operations-and-service",
+    "prepare-cash-forecast-scenarios": "finance",
+    "back-check-pid-drawings": "engineering-and-projects",
+    "commercial-bid-evaluation": "procurement-and-supply-chain",
+    "lease-obligation-review": "people-legal-and-it",
+    "schedule-and-milestone-early-warning": "engineering-and-projects",
+    "competitor-and-market-intelligence-brief": "sales-and-marketing",
+    "build-escalated-complaint-case-file": "operations-and-service",
+    "draft-reply-to-escalated-customer-complaint": "operations-and-service",
+    "check-complaint-reply-against-evidence": "operations-and-service",
+    "prepare-profit-early-warning": "engineering-and-projects",
+    "bills-of-quantities-pricing-readiness": "sales-and-marketing",
+    "daily-exception-to-decision-brief": "executive-office",
+    "prepare-month-end-chargebacks": "finance",
+    "tender-clarifications-and-bid-leveling": "sales-and-marketing",
+    "prepare-site-incident-escalation": "risk-and-compliance",
+    "incident-reports-into-register-entries": "risk-and-compliance",
+    "prepare-month-close-variance-packet": "finance",
+    "build-opportunity-radar": "sales-and-marketing",
+    "follow-up-claim-exceptions": "operations-and-service",
+    "prepare-tech-transfer-proposal": "sales-and-marketing",
+    "hr-system-change-impact-and-design-pack": "people-legal-and-it",
+    "triage-high-cost-claimants": "operations-and-service",
+    "prepare-campaign-insight-pack": "sales-and-marketing",
+    "complex-case-and-escalation-handling": "operations-and-service",
+    "monthly-business-review-briefing": "finance",
+    "review-supplier-cost-increase": "procurement-and-supply-chain",
+    "weekly-property-performance-review": "operations-and-service",
+    "prepare-launch-council-pre-read": "sales-and-marketing",
+    "regulatory-change-impact-assessment": "risk-and-compliance",
+    "prepare-people-insight-pack": "people-legal-and-it",
+    "prepare-client-review": "sales-and-marketing",
+    "policy-renewal-pack": "risk-and-compliance",
+    "prepare-weekly-executive-brief": "executive-office",
+    "offering-and-pipeline-alignment": "sales-and-marketing",
+    "design-to-specification-check": "operations-and-service",
+    "contract-to-billing-assurance": "finance",
+    "quarterly-balance-sheet-and-pnl-flux-review": "finance",
+    "log-customer-emails-and-meetings-to-the-right-opportunity": "sales-and-marketing",
+    "corporate-contract-analysis": "people-legal-and-it",
+    "contract-to-billing-reconciliation": "finance",
+    "enterprise-tender-response": "sales-and-marketing",
+    "map-launch-conflicts-after-a-release-date-moves": "sales-and-marketing",
+    "tax-review-pack": "finance",
+    "sectoral-report-response-pack": "operations-and-service",
+    "prepare-audit-committee-pack": "finance",
+    "decision-commitment-register": "executive-office",
+    "trade-claim-pack": "operations-and-service",
+    "screen-inbound-investment-opportunities": "finance",
+    "prepare-decision-briefing-pack": "executive-office",
+    "prepare-bill-fiscal-impact-brief": "executive-office",
+    "prepare-tax-appeal-statement-of-case": "people-legal-and-it",
+    "handle-shipment-exceptions": "operations-and-service"
+  }
+}

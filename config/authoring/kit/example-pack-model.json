@@ -1,0 +1,186 @@
+{
+  "schema": "cowork-pack/1",
+  "meta": {
+    "company": "Contoso Financial Services",
+    "work": "Monthly P&L variance pack",
+    "pack_title": "Monthly P&L variance pack",
+    "scenario_title": "Help me write my monthly P&L variance commentary",
+    "period": "October 2026",
+    "as_of": "2026-11-04",
+    "currency": "USD",
+    "unit": "k",
+    "basis": "Actual against the approved FY2026 budget",
+    "decider": "Finance Director",
+    "skill": "prepare-monthly-pnl-variance",
+    "industry": "Financial services",
+    "persona": "FP&A analyst",
+    "function": "Finance (FP&A)",
+    "preparer": "FP&A analyst",
+    "reviewer": "Diego Siciliani, Finance Director",
+    "source_choice": "the sample files",
+    "status": "Draft for review",
+    "steps": ["Ties out the inputs", "Ranks the variances", "Finds the drivers", "Drafts commentary"],
+    "step_results": [
+      "Ties out after two identified items",
+      "6 of 11 lines material, 1 more year to date",
+      "9 drivers found, 2 unsupported",
+      "Commentary drafted with 7 questions to expect"
+    ],
+    "step_details": [
+      "The close extract ties to the reported P&L once a 300 provision top-up posted after the extract [S5] and account 6890, missing from the mapping [S3], are counted.",
+      "Lines are ranked against the materiality rule in the finance policy [S10]: above 250 and above 5% of budget, this month or year to date.",
+      "Each variance is explained from journals, driver reports and budget owner notes, and every driver cites its source.",
+      "The commentary follows last month's structure [S11], carries over open items and lists the questions the CFO is likely to ask."
+    ],
+    "people_steps": [
+      "You chose the sample files and confirmed the comparator",
+      "The Finance Director reviews and approves the pack before the CFO review"
+    ],
+    "kpi": {
+      "label": "Material items surfaced before the CFO review",
+      "movement": "From 4 to 10 a month",
+      "movement_label": "Target agreed for the pilot",
+      "benefit": "6 more items a month reach the review with a source",
+      "benefit_label": "What it means",
+      "intro": "The measure the finance team agreed to track in the pilot. The target is theirs, not a promise.",
+      "fine": "Time saved is reported as time, never as money. Baseline from the September close.",
+      "basis": [
+        "Baseline: 4 material items surfaced in the September pack, counted by the FP&A lead.",
+        "Target: every material line explained or marked unsupported before the review."
+      ]
+    },
+    "accent": "#0F6CBD",
+    "status_tones": {"Found in checks": "neutral"},
+    "file_stem": "Contoso Financial Services - Monthly PnL variance - October 2026"
+  },
+  "headline": "October profit before tax is 26,780, which is 4,220 below budget (13.6%), driven by net interest income and credit losses [S1] [S2].",
+  "summary": [
+    "Six of eleven P&L lines are material this month and trading income is material year to date [S1] [S10].",
+    "Fee income is 1,850 above budget, helped by a one-off 640 partnership fee [S8].",
+    "Legal fees are 850 above budget with no supported explanation, so the General Counsel needs to confirm them [S12]."
+  ],
+  "kpis": [
+    {"label": "Profit before tax", "value": 26780, "type": "money", "note": "4,220 below budget", "tone": "bad"},
+    {"label": "Material lines", "value": "6 of 11", "note": "1 more year to date", "tone": "warn"},
+    {"label": "Drivers supported", "value": "7 of 9", "note": "2 need confirmation", "tone": "warn"},
+    {"label": "Tie-out", "value": "Pass", "note": "After 2 identified items", "tone": "good"}
+  ],
+  "sources": [
+    {"id": "S1", "title": "P&L close extract, October 2026", "file": "Contoso_PnL_Close_Extract_October_2026.xlsx", "stands_for": "ERP ledger export", "kind": "Workbook"},
+    {"id": "S2", "title": "Plan and forecast export, FY2026", "file": "Contoso_Plan_and_Forecast_Export_FY2026.xlsx", "stands_for": "Planning system", "kind": "Workbook"},
+    {"id": "S3", "title": "P&L mapping and cost centres", "file": "Contoso_PnL_Mapping_and_Cost_Centres.xlsx", "kind": "Workbook"},
+    {"id": "S4", "title": "Reported P&L, October 2026", "file": "Contoso_Reported_PnL_October_2026.xlsx", "stands_for": "Reporting system", "kind": "Workbook"},
+    {"id": "S5", "title": "Journal listing, October 2026", "file": "Contoso_Journal_Listing_October_2026.xlsx", "kind": "Workbook"},
+    {"id": "S6", "title": "Treasury NII drivers, October 2026", "file": "Contoso_Treasury_NII_Drivers_October_2026.xlsx", "kind": "Workbook"},
+    {"id": "S7", "title": "Credit provisions, October 2026", "file": "Contoso_Credit_Provisions_October_2026.xlsx", "kind": "Workbook"},
+    {"id": "S8", "title": "Business driver reports, October 2026", "file": "Contoso_Business_Driver_Reports_October_2026.xlsx", "kind": "Workbook"},
+    {"id": "S9", "title": "Draft Q4 forecast", "file": "Contoso_Plan_and_Forecast_Export_FY2026.xlsx", "used": false, "note": "Set aside: the Q4 forecast is a draft and not approved."},
+    {"id": "S10", "title": "Finance policy", "file": "Contoso_Finance_Policy_Materiality_and_Commentary.docx", "kind": "Document"},
+    {"id": "S11", "title": "Variance commentary, September 2026", "file": "Contoso_PnL_Variance_Commentary_September_2026.docx", "kind": "Document"},
+    {"id": "S12", "title": "Budget owner notes, October 2026", "file": "Contoso_Budget_Owner_Notes_October_2026.docx", "stands_for": "Outlook replies", "kind": "Email export"}
+  ],
+  "checks": [
+    {"name": "Close extract ties to the reported P&L", "result": "Pass", "detail": "Ties after the 300 top-up posted after the extract and account 6890 (120) missing from the mapping.", "sources": ["S1", "S4", "S5"]},
+    {"name": "Comparator is approved", "result": "Pass", "detail": "Budget FY2026 is approved. The draft Q4 forecast was set aside.", "sources": ["S2"]},
+    {"name": "Every account is mapped", "result": "Warning", "detail": "Account 6890 is missing from the mapping. It was counted under Technology for the tie-out.", "sources": ["S3"]},
+    {"name": "Every material line has an explanation", "result": "Fail", "detail": "Legal fees and trading income have no supported explanation.", "sources": ["S12"]},
+    {"name": "Last month's open items closed or carried forward", "result": "Pass", "detail": "Technology closed. Legal fees carried forward.", "sources": ["S11"]}
+  ],
+  "register": {
+    "sheet": "Items for review",
+    "title": "Items for the P&L review",
+    "intro": "Material lines first, then items found in the checks. Amounts in US dollars, thousands.",
+    "columns": [
+      {"key": "line", "label": "P&L line", "type": "text", "width": 26},
+      {"key": "actual", "label": "Actual", "type": "money"},
+      {"key": "budget", "label": "Budget", "type": "money"},
+      {"key": "variance", "label": "Variance", "type": "money", "formula": "{actual}-{budget}", "better": "higher", "signed": true},
+      {"key": "status", "label": "Status", "type": "status"},
+      {"key": "owner", "label": "Confirm with", "type": "text", "width": 22},
+      {"key": "sources", "label": "Sources", "type": "cite"}
+    ],
+    "summary_columns": ["line", "variance", "status", "owner"],
+    "rows": [
+      {"line": "Net interest income", "actual": 41320, "budget": 43400, "status": "Partly supported", "owner": "Head of Retail Banking", "sources": "S6, S12"},
+      {"line": "Fee income", "actual": 13850, "budget": 12000, "status": "Supported", "owner": "Head of Wealth", "sources": "S8"},
+      {"line": "Credit losses", "actual": -4130, "budget": -2600, "status": "Supported", "owner": "Chief Risk Officer", "sources": "S5, S7"},
+      {"line": "Technology", "actual": -6820, "budget": -5600, "status": "Supported", "owner": "CIO", "sources": "S8"},
+      {"line": "Legal fees", "actual": -1650, "budget": -800, "status": "Unsupported", "owner": "General Counsel", "sources": "S12"},
+      {"line": "Marketing", "actual": -1460, "budget": -2200, "status": "Supported", "owner": "CMO", "sources": "S8"},
+      {"line": "Trading income (year to date)", "actual": 18400, "budget": 20000, "status": "Unsupported", "owner": "Head of Markets", "sources": "S1"},
+      {"line": "Premises (offsetting items)", "actual": -3045, "budget": -3000, "status": "Supported", "owner": "Head of Real Estate", "sources": "S8"}
+    ]
+  },
+  "findings": [
+    {"title": "Legal fees have no supported explanation", "severity": "High", "status": "Unsupported", "what": "Legal fees are 850 above budget and the accrual is marked only 'est.' [S5].", "why": "The owner's reply is vague [S12].", "action": "Ask the General Counsel to confirm the matters behind the accrual.", "owner": "FP&A analyst", "confirm_with": "General Counsel"},
+    {"title": "Lending volume does not agree between sources", "severity": "Medium", "status": "Partly supported", "what": "Retail Banking says lending was on budget, but the treasury report shows it 300 million below [S6] [S12].", "action": "Show both and ask the Head of Retail Banking which is right.", "owner": "FP&A analyst", "confirm_with": "Head of Retail Banking"},
+    {"title": "Trading income is material year to date only", "severity": "Medium", "status": "Unsupported", "what": "Trading income is 1,600 below budget year to date and the Head of Markets is out of the office [S1].", "action": "Carry it as an open item for the next close.", "owner": "FP&A analyst", "confirm_with": "Head of Markets"}
+  ],
+  "questions": [
+    {"q": "Why is net interest income below budget when lending was on plan?", "answer": "Margin explains about 1,708 of the 2,080. The treasury report shows lending 300 million below budget, which Retail Banking disputes.", "sources": ["S6", "S12"]},
+    {"q": "Is the partnership fee recurring?", "answer": "No. The 640 partnership fee is one-off and had no budget.", "sources": ["S8"]}
+  ],
+  "open_items": [
+    {"item": "Confirm the legal fees accrual", "owner": "General Counsel", "due": "2026-11-10", "status": "Open"},
+    {"item": "Add account 6890 to the P&L mapping", "owner": "Financial control", "due": "2026-11-07", "status": "Open"}
+  ],
+  "charts": [
+    {"id": "main", "type": "waterfall", "title": "From budget to actual profit before tax, October 2026", "unit": "US$ thousands", "format": "money",
+     "categories": ["Budget", "Net interest income", "Fee income", "Credit losses", "Technology", "Legal fees", "Other", "Actual"],
+     "series": [{"name": "Profit before tax", "values": [31000, -2080, 1850, -1530, -1220, -850, -390, 26780]}],
+     "note": "Each step is a line's variance against budget [S1] [S2]."},
+    {"id": "lines", "type": "bar", "title": "Variance against budget by line", "unit": "US$ thousands", "format": "money",
+     "categories": ["Net interest income", "Fee income", "Credit losses", "Technology", "Legal fees", "Marketing"],
+     "series": [{"name": "Variance", "values": [-2080, 1850, -1530, -1220, -850, 740]}]}
+  ],
+  "sheets": [
+    {"name": "Run record", "title": "Run record", "intro": "What this run did and the measures it feeds.",
+     "columns": [{"key": "field", "label": "Field", "type": "text", "width": 34}, {"key": "value", "label": "Value", "type": "text", "width": 60}],
+     "rows": [
+       {"field": "Run date", "value": "2026-11-04"},
+       {"field": "Sources read", "value": "11 used, 1 set aside"},
+       {"field": "Material items surfaced", "value": "8"},
+       {"field": "Explanations to confirm", "value": "3"},
+       {"field": "Reviewer minutes (to fill in)", "value": "not stated: reviewer to record"}
+     ]}
+  ],
+  "doc": {
+    "title": "Monthly P&L variance commentary",
+    "subtitle": "Contoso Financial Services · October 2026",
+    "sections": [
+      {"heading": "What moved and why", "chart": "lines", "paragraphs": [
+        "Net interest income is 2,080 below budget. Margin explains about 1,708 and lending volume about 372 [S6].",
+        "Credit losses are 1,530 above budget because of a 1,100 provision for Wide World Importers and a 300 top-up posted after the extract [S5] [S7]."
+      ]},
+      {"heading": "Explanations to confirm", "callout": {"tone": "warn", "text": "Legal fees and trading income have no supported explanation. They stay open until the owners confirm them."}}
+    ]
+  },
+  "page": {
+    "manager_note": "Cowork prepared the October P&L variance pack from the close files in one run. It ties out, ranks every line against the policy and lists three explanations to confirm, each with its source. Nothing was sent. I would like to use it for every month-end close.",
+    "next_steps": ["Ask the General Counsel to confirm the legal fees accrual.", "Ask financial control to add account 6890 to the mapping."],
+    "chart": "main",
+    "how": [
+      {"step": "Ties out the inputs", "read": ["S1", "S3", "S4", "S5"],
+       "found": "The close extract ties to the reported P&L once two items are counted: a 300 provision top-up posted after the extract [S5] and account 6890, which is missing from the mapping [S3].",
+       "did": "Tied out the numbers before ranking anything, because a variance on numbers that do not tie would mislead the review. The script did every sum and forced nothing to agree.",
+       "left": "Ask financial control to add account 6890 to the mapping."},
+      {"step": "Ranks the variances", "read": ["S1", "S2", "S10"],
+       "found": "Six of eleven lines are material this month, and trading income is material year to date [S1] [S10]. The draft Q4 forecast is not approved, so it was set aside [S2].",
+       "did": "Ranked every line against the approved budget with the materiality rule in the finance policy, so the commentary covers what the policy says it must."},
+      {"step": "Finds the drivers", "read": ["S5", "S6", "S7", "S8", "S12"],
+       "found": "Seven of the nine drivers have a source. Margin explains about 1,708 of the 2,080 fall in net interest income [S6]. The legal fees reply gives no reason [S12].",
+       "did": "Took each explanation from a journal, a driver report or an owner's note, and marked it Unsupported when the note gave no reason, rather than guessing one.",
+       "left": "Ask the General Counsel to confirm the legal fees accrual, and the Head of Retail Banking which lending figure is right."},
+      {"step": "Drafts commentary", "read": ["S11"],
+       "found": "Last month's commentary closed technology and carried legal fees forward [S11].",
+       "did": "Wrote the commentary in last month's structure, so the Finance Director can compare the two months, and listed the questions the CFO is likely to ask.",
+       "left": "Read the commentary and approve the pack before the CFO review."}
+    ],
+    "check": [
+      "Ask the General Counsel to confirm the legal fees accrual before the pack goes to the CFO.",
+      "Check which lending figure is right: the one from Retail Banking or the one in the treasury report.",
+      "Check that the 300 provision top-up posted after the extract is in the final numbers."
+    ]
+  },
+  "outputs": {"make": ["workbook", "document"], "document_suffix": "commentary"}
+}

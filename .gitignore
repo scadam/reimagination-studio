@@ -1,0 +1,29 @@
+# dependencies and build output
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+dist/
+coverage/
+__pycache__/
+
+# local data (the filesystem store used in local mode)
+.data/
+
+# local environment and editor files — secrets never enter git
+.env
+.env.*
+!.env.example
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# Your own deployment: its settings (deployment.json), your organisation's files laid over the build (overlay/) and notes. Never committed.
+local/
+
+# The Cowork plugin the Studio offers for download is built for each deployment, with that deployment's address in it (npm run plugin:build)
+config/cowork-plugin/*.zip
+
+# A worked example you add to the brief skill for yourself: it can hold a real customer's material, so it stays on your machine
+plugins/reimagination-studio/skills/reimagination-studio-solution-brief/examples/

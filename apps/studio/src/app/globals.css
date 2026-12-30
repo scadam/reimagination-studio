@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+/* Reserve the sky wash for discovery and section introductions. */
+@theme {
+  --font-sans: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "Cascadia Code", Consolas, ui-monospace, monospace;
+  --color-brand: #2464B4;
+  --color-brand-dark: #123D70;
+  --color-brand-soft: #DDEFFB;
+  --color-sky: #C2E6FD;
+  --color-wash: #F1F8FC;
+  --color-eyebrow: #1356A0;
+  --color-ink: #0F1725;
+  --color-body: #293E56;
+  --color-muted: #41556F;
+  --color-line: #D4E3ED;
+  --color-edge: #71859A;
+  --color-canvas: #F8FBFD;
+}
+
+html, body { height: 100%; }
+/* Japanese and Chinese share Han characters but not glyph shapes: pick the font for the page language first. */
+html:lang(ja) { --font-sans: "Segoe UI Variable", "Segoe UI", "Yu Gothic UI", Meiryo, "Hiragino Sans", "Noto Sans CJK JP", system-ui, sans-serif; }
+html:lang(ko) { --font-sans: "Segoe UI Variable", "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans CJK KR", system-ui, sans-serif; word-break: keep-all; overflow-wrap: break-word; }
+html:lang(zh) { --font-sans: "Segoe UI Variable", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif; }
+/* Segoe UI Variable has no Arabic or Hebrew letters: Arabic and Hebrew start with fonts that have them. */
+html:lang(ar) { --font-sans: "Segoe UI", Tahoma, "Noto Sans Arabic", "Geeza Pro", system-ui, sans-serif; }
+html:lang(he) { --font-sans: "Segoe UI", "Noto Sans Hebrew", Arial, system-ui, sans-serif; }
+/* Arabic letters join up: spacing them apart breaks the words (codes in a monospaced font, and English names, keep their spacing). */
+:is(.eyebrow, [class*='tracking-']):lang(ar):not(.font-mono) { letter-spacing: normal; }
+
+/* Right to left (Hebrew, Arabic): icons that point along the line point the other way; the map and code islands stay left to right. */
+[dir='rtl'] :is(.lucide-chevron-right, .lucide-chevron-left, .lucide-chevrons-right, .lucide-chevrons-left, .lucide-arrow-right, .lucide-arrow-left, .lucide-undo-2, .lucide-redo-2, .lucide-send) { transform: scaleX(-1); }
+[dir='rtl'] [dir='ltr'] :is(.lucide-chevron-right, .lucide-chevron-left, .lucide-chevrons-right, .lucide-chevrons-left, .lucide-arrow-right, .lucide-arrow-left, .lucide-undo-2, .lucide-redo-2, .lucide-send) { transform: none; }
+/* Code, JSON and the contents of files read left to right in every language. */
+[dir='rtl'] pre, [dir='rtl'] :is(textarea, input).font-mono { direction: ltr; text-align: left; }
+[dir='rtl'] :is(code, kbd, samp) { unicode-bidi: isolate; direction: ltr; }
+/* What a person types reads in its own direction, line by line: English in a Hebrew page keeps its full stop at the end. */
+[dir='rtl'] :is(input, textarea):not(.font-mono) { unicode-bidi: plaintext; }
+/* A name in a list that reads in its own direction stays aligned with the list (Chromium knows only the prefixed value). */
+.align-list { text-align: -webkit-match-parent; text-align: match-parent; }
+body {
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  background: var(--color-canvas);
+  accent-color: var(--color-brand);
+}
+:focus-visible { outline: 2px solid var(--color-eyebrow); outline-offset: 2px; }
+/* Everything clickable shows it (Tailwind 4 leaves buttons with the default cursor). */
+button:not(:disabled), [role='button'], summary, select { cursor: pointer; }
+::selection { background: var(--color-brand-soft); color: var(--color-ink); }
+
+.discovery { background: linear-gradient(var(--color-sky), #E7F4FA 18rem, white 43rem); }
+.intro { background: linear-gradient(#D9F0FD, var(--color-canvas) 15rem); }
+.discovery-title:is(:lang(en), :lang(fr), :lang(de), :lang(es), :lang(it), :lang(nl)) { font-family: Georgia, Cambria, serif; }
+.eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-eyebrow); }
+.surface { background: white; border: 1px solid var(--color-line); box-shadow: 0 1px 3px rgb(15 23 37 / 10%); }
+.scroll-thin { scrollbar-width: thin; scrollbar-color: var(--color-edge) transparent; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse, .animate-spin { animation: none; }
+}
+
+.react-flow__attribution { display: none; }
+.react-flow__edge-textbg { fill: white; }
+.react-flow__handle { width: 8px; height: 8px; background: var(--color-brand); border: 1px solid white; opacity: 0; transition: opacity .15s; }
+.react-flow__node:hover .react-flow__handle, .react-flow__node.selected .react-flow__handle { opacity: 1; }
+.react-flow__controls { box-shadow: 0 2px 8px rgb(15 23 37 / 12%); border-radius: 10px; overflow: hidden; }
+
+.prose-skill h1 { font-size: 1.3rem; font-weight: 650; margin: .5rem 0; letter-spacing: -0.01em; }
+.prose-skill h2 { font-size: 1.05rem; font-weight: 650; margin: 1.1rem 0 .4rem; }
+.prose-skill h3 { font-size: .95rem; font-weight: 600; margin: .8rem 0 .3rem; }
+.prose-skill p, .prose-skill li { font-size: .875rem; line-height: 1.6; }
+.prose-skill ul { list-style: disc; padding-inline-start: 1.25rem; }
+.prose-skill ol { list-style: decimal; padding-inline-start: 1.25rem; }
+.prose-skill table { font-size: .8rem; border-collapse: collapse; margin: .5rem 0; }
+.prose-skill td, .prose-skill th { border: 1px solid var(--color-line); padding: .3rem .55rem; vertical-align: top; }
+.prose-skill th { background: var(--color-wash); }
+.prose-skill code { font-family: var(--font-mono); font-size: .8em; background: var(--color-brand-soft); color: var(--color-brand-dark); padding: 0 .3rem; border-radius: 4px; }
+.prose-skill pre { background: var(--color-canvas); padding: .6rem .75rem; border-radius: 8px; overflow: auto; font-size: .78rem; }

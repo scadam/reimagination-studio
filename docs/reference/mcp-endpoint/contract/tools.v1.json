@@ -1,0 +1,766 @@
+{
+  "tools": [
+    {
+      "name": "get_studio_status",
+      "description": "Check the signed-in user's Reimagination Studio access before any other call: who they are, whether their GitHub Copilot connection (which runs the Studio's models) is connected or expired, with the link to connect it, the upload limits and which features are switched on. Call this first in every session.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Check Reimagination Studio status",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "find_customer_processes",
+      "description": "Find existing customer processes, and their workshops, by customer name and optionally process name, so that a run can reuse a process rather than create a duplicate.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "customer_name": {
+            "type": "string",
+            "description": "Customer name as it appears in the Studio, for example 'Contoso Bank'. Partial matches are returned."
+          },
+          "process_name": {
+            "type": "string",
+            "description": "Optional process name to narrow the search."
+          }
+        },
+        "required": [
+          "customer_name"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Find customer processes",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "create_customer_process",
+      "description": "Create a customer process in Reimagination Studio: the customer, the business unit and the business process to reimagine. Returns the process ID and its web link.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "customer_name": {
+            "type": "string",
+            "description": "Customer organisation name."
+          },
+          "process_name": {
+            "type": "string",
+            "description": "Short name of the business process, for example 'Treasury tenders and client questionnaires'."
+          },
+          "business_unit": {
+            "type": "string",
+            "description": "Business unit or function that owns the process."
+          },
+          "industry": {
+            "type": "string",
+            "description": "Industry, for example 'Banking'."
+          },
+          "region": {
+            "type": "string",
+            "description": "Region or country, for example 'UK'."
+          },
+          "summary": {
+            "type": "string",
+            "maxLength": 2000,
+            "description": "Two to five sentences: the work, who does it and why it matters."
+          },
+          "client_request_id": {
+            "type": "string",
+            "description": "Optional UUID chosen by the caller. Repeating a call with the same value returns the original result instead of creating a duplicate.",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "customer_name",
+          "process_name"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Create customer process",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "create_workshop",
+      "description": "Create a workshop under a customer process. The workshop holds the evidence, the analysis, the suggested skills and MCP servers, and the exports.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "process_id": {
+            "type": "string",
+            "description": "ID returned by create_customer_process or find_customer_processes."
+          },
+          "title": {
+            "type": "string",
+            "description": "Workshop title, for example 'Treasury tenders - Cowork working session'."
+          },
+          "objective": {
+            "type": "string",
+            "description": "What the workshop should decide or produce."
+          },
+          "buyer": {
+            "type": "string",
+            "description": "Economic buyer role, for example 'Head of Global Payments Solutions, EMEA'."
+          },
+          "persona": {
+            "type": "string",
+            "description": "Primary persona who does the work today."
+          },
+          "date": {
+            "type": "string",
+            "description": "Planned date, YYYY-MM-DD.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "client_request_id": {
+            "type": "string",
+            "description": "Optional UUID chosen by the caller. Repeating a call with the same value returns the original result instead of creating a duplicate.",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "process_id",
+          "title"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Create workshop",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "add_evidence",
+      "description": "Upload up to eight files from the Cowork workspace to a workshop as evidence: the solution brief, the synthetic demonstration files, MCP specifications, transcripts or notes. Accepts Word, Excel, PowerPoint, PDF, Markdown, text, CSV, JSON and email (.eml) files up to the size limit from get_studio_status. Files must be unencrypted and classified General, Non-Business or Public; labelled or encrypted files are rejected.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "workshop_id": {
+            "type": "string",
+            "description": "Workshop to add the evidence to."
+          },
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 8,
+            "description": "The files to upload, one object per file.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "file": {
+                  "type": "string",
+                  "contentEncoding": "base64",
+                  "description": "The workspace file to upload as evidence (docx, xlsx, pptx, pdf, md, txt, csv, json or eml)."
+                },
+                "file_name": {
+                  "type": "string",
+                  "description": "File name to show in the Studio, with its extension."
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "solution_brief",
+                    "demo_data",
+                    "mcp_specification",
+                    "transcript",
+                    "notes",
+                    "document",
+                    "other"
+                  ],
+                  "description": "What the file is."
+                },
+                "classification": {
+                  "type": "string",
+                  "enum": [
+                    "general",
+                    "non_business",
+                    "public"
+                  ],
+                  "description": "Sensitivity of the file. Synthetic demonstration data is 'non_business'."
+                },
+                "description": {
+                  "type": "string",
+                  "description": "One sentence on what the file contains."
+                }
+              },
+              "required": [
+                "file",
+                "file_name",
+                "kind",
+                "classification"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "client_request_id": {
+            "type": "string",
+            "description": "Optional UUID chosen by the caller. Repeating a call with the same value returns the original result instead of creating a duplicate.",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "workshop_id",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Upload evidence to workshop",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "analyse_workshop",
+      "description": "Start the Studio's analysis of a workshop's evidence: the as-is and to-be process maps, the evidence gaps, and the suggested skills and MCP servers. Runs for several minutes; returns a job ID to poll with get_job.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "workshop_id": {
+            "type": "string",
+            "description": "Workshop to analyse."
+          },
+          "focus": {
+            "type": "string",
+            "description": "Optional instruction, for example 'Target Copilot Cowork; the persona is the bid manager'."
+          },
+          "client_request_id": {
+            "type": "string",
+            "description": "Optional UUID chosen by the caller. Repeating a call with the same value returns the original result instead of creating a duplicate.",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "workshop_id"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running",
+              "succeeded",
+              "failed",
+              "cancelled"
+            ]
+          },
+          "poll_after_seconds": {
+            "type": "integer"
+          },
+          "estimated_minutes": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "job_id",
+          "status"
+        ]
+      },
+      "annotations": {
+        "title": "Analyse workshop",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_job",
+      "description": "Check a long-running job started by analyse_workshop, forge_skills, build_mcp_servers, create_presentation or export_cowork_plugin. Returns its status, progress, current step, result references or an error with the remedy, and when to poll again.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "description": "Job ID returned by the starting tool."
+          }
+        },
+        "required": [
+          "job_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Check job progress",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_workshop",
+      "description": "Read a workshop: its evidence, the analysis summary and gaps, the suggested skills and MCP servers with their status, and the exported artifacts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "workshop_id": {
+            "type": "string",
+            "description": "Workshop to read."
+          },
+          "include": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "evidence",
+                "analysis",
+                "suggestions",
+                "artifacts"
+              ]
+            },
+            "description": "Sections to return; all when omitted."
+          }
+        },
+        "required": [
+          "workshop_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Read workshop",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "forge_skills",
+      "description": "Forge skills from the workshop's suggestions: each becomes a SKILL.md with references, evaluation cases and a security scan. Omit suggestion_ids to forge every suggested skill. Returns a job ID to poll with get_job.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "workshop_id": {
+            "type": "string",
+            "description": "Workshop whose suggestions to forge."
+          },
+          "suggestion_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Skill suggestion IDs from get_workshop; omit for all."
+          },
+          "target": {
+            "type": "string",
+            "enum": [
+              "cowork",
+              "copilot-studio",
+              "github-copilot"
+            ],
+            "description": "Platform the skills are shaped for. Default cowork."
+          },
+          "client_request_id": {
+            "type": "string",
+            "description": "Optional UUID chosen by the caller. Repeating a call with the same value returns the original result instead of creating a duplicate.",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "workshop_id"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running",
+              "succeeded",
+              "failed",
+              "cancelled"
+            ]
+          },
+          "poll_after_seconds": {
+            "type": "integer"
+          },
+          "estimated_minutes": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "job_id",
+          "status"
+        ]
+      },
+      "annotations": {
+        "title": "Forge skills",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "build_mcp_servers",
+      "description": "Build the MCP servers the workshop suggests, with synthetic data. 'demo' hosting deploys each server on the Studio's demonstration host and returns its endpoint; 'package' only produces the server package. Omit suggestion_ids to build all. Returns a job ID to poll with get_job.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "workshop_id": {
+            "type": "string",
+            "description": "Workshop whose MCP server suggestions to build."
+          },
+          "suggestion_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "MCP server suggestion IDs from get_workshop; omit for all."
+          },
+          "hosting": {
+            "type": "string",
+            "enum": [
+              "demo",
+              "package"
+            ],
+            "description": "Default demo."
+          },
+          "client_request_id": {
+            "type": "string",
+            "description": "Optional UUID chosen by the caller. Repeating a call with the same value returns the original result instead of creating a duplicate.",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "workshop_id"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running",
+              "succeeded",
+              "failed",
+              "cancelled"
+            ]
+          },
+          "poll_after_seconds": {
+            "type": "integer"
+          },
+          "estimated_minutes": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "job_id",
+          "status"
+        ]
+      },
+      "annotations": {
+        "title": "Build MCP servers",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "create_presentation",
+      "description": "Create the workshop's PowerPoint deck. The job result names the deck artifact and its image slots: each slot has a slide number, size and a suggested image prompt for an image the caller generates and supplies with set_presentation_image. Returns a job ID to poll with get_job.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "workshop_id": {
+            "type": "string",
+            "description": "Workshop to present."
+          },
+          "style": {
+            "type": "string",
+            "enum": [
+              "executive",
+              "workshop"
+            ],
+            "description": "Default executive."
+          },
+          "audience": {
+            "type": "string",
+            "description": "Who will see the deck, for example 'customer business sponsor'."
+          },
+          "client_request_id": {
+            "type": "string",
+            "description": "Optional UUID chosen by the caller. Repeating a call with the same value returns the original result instead of creating a duplicate.",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "workshop_id"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running",
+              "succeeded",
+              "failed",
+              "cancelled"
+            ]
+          },
+          "poll_after_seconds": {
+            "type": "integer"
+          },
+          "estimated_minutes": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "job_id",
+          "status"
+        ]
+      },
+      "annotations": {
+        "title": "Create presentation",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "set_presentation_image",
+      "description": "Place an image the caller generated into an image slot of a deck created by create_presentation. The Studio fits it to the placeholder and returns the updated deck artifact. PNG or JPEG, landscape or matching the slot's aspect ratio.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "artifact_id": {
+            "type": "string",
+            "description": "Deck artifact ID from the create_presentation job result."
+          },
+          "slot_id": {
+            "type": "string",
+            "description": "Image slot ID from the job result."
+          },
+          "image": {
+            "type": "string",
+            "contentEncoding": "base64",
+            "description": "The generated image file from the workspace (PNG or JPEG)."
+          },
+          "alt_text": {
+            "type": "string",
+            "description": "Alternative text for the image."
+          }
+        },
+        "required": [
+          "artifact_id",
+          "slot_id",
+          "image"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Insert image into presentation",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "export_cowork_plugin",
+      "description": "Package the workshop's forged skills, and connectors for its demo-hosted MCP servers, as a Copilot Cowork plugin. The job result names the plugin artifact and the Studio's validation report against the Cowork upload rules. Returns a job ID to poll with get_job.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "workshop_id": {
+            "type": "string",
+            "description": "Workshop to export."
+          },
+          "skill_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Forged skill IDs to include; omit for all forged skills."
+          },
+          "include_connectors": {
+            "type": "boolean",
+            "description": "Add agent connectors for the demo-hosted MCP servers. Default true."
+          },
+          "version": {
+            "type": "string",
+            "description": "Plugin version, semver. Default 1.0.0.",
+            "pattern": "^\\d+\\.\\d+\\.\\d+$"
+          },
+          "client_request_id": {
+            "type": "string",
+            "description": "Optional UUID chosen by the caller. Repeating a call with the same value returns the original result instead of creating a duplicate.",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "workshop_id"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running",
+              "succeeded",
+              "failed",
+              "cancelled"
+            ]
+          },
+          "poll_after_seconds": {
+            "type": "integer"
+          },
+          "estimated_minutes": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "job_id",
+          "status"
+        ]
+      },
+      "annotations": {
+        "title": "Export Cowork plugin",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_artifacts",
+      "description": "List the files the Studio has produced for a workshop (decks, Cowork plugins, MCP server packages, Studio packages), with size, checksum and a short-lived download link for the user.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "workshop_id": {
+            "type": "string",
+            "description": "Workshop whose artifacts to list."
+          }
+        },
+        "required": [
+          "workshop_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "List artifacts",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_artifact",
+      "description": "Retrieve one artifact. Returns its metadata, a short-lived download link, and, when it is under the inline size limit and inline is not false, the file itself as an embedded resource.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "artifact_id": {
+            "type": "string",
+            "description": "Artifact ID from a job result or list_artifacts."
+          },
+          "inline": {
+            "type": "boolean",
+            "description": "Return the file content as an embedded resource when small enough. Default true."
+          }
+        },
+        "required": [
+          "artifact_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Retrieve artifact",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "deliver_artifacts",
+      "description": "Optional feature: save artifacts to the signed-in user's OneDrive, in Apps/Reimagination Studio/<customer>/<workshop>, and return their OneDrive links. Fails with FEATURE_DISABLED when the Studio is not configured for OneDrive delivery.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "artifact_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "description": "Artifacts to deliver."
+          },
+          "client_request_id": {
+            "type": "string",
+            "description": "Optional UUID chosen by the caller. Repeating a call with the same value returns the original result instead of creating a duplicate.",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "artifact_ids"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Save artifacts to OneDrive",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

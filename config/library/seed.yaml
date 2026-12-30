@@ -1,0 +1,39 @@
+# The scenario library's starting scenarios: reviewed packs built from the fictional Adventure Works sample (fixtures/adventure-works).
+#
+# Read by apps/studio/src/lib/studio-mcp/library.ts the first time the library is used. Each scenario becomes a library workshop (its skills,
+# demo servers and plan), with a customer pre-read deck and a scenario plugin that carry their own build tags. Curators add more with the
+# connector's publish_scenario tool. Change `version` when this file or a fixture changes: the studio then rebuilds the starting scenarios
+# (scenarios curators published are kept).
+
+version: v6-2026-12-07
+
+scenarios:
+  - id: click-and-collect-order-recovery
+    fixture: recovery.json
+    title: Click-and-collect order recovery
+    industry: Retail
+    persona_role: Store operations manager
+    segment: smec
+    summary: >-
+      Cowork checks the order system and stock, reserves and transfers routine recoveries once an adviser confirms them, and prepares the customer-choice
+      and approval decisions, so the team mainly reviews and sends.
+    tests:
+      suits_cowork: met
+      has_number: met
+      has_budget_owner: likely
+      designed_by_few_run_by_many: met
+
+  - id: range-forum-decision-briefs
+    fixture: seasonal.json
+    title: Range forum decision briefs
+    industry: Retail
+    persona_role: Range planner
+    segment: enterprise
+    summary: >-
+      Cowork drafts each decision brief in the house template with every figure sourced to the assortment snapshot, then checks it against the paper
+      standard and the finance checklist before the reviewers see it.
+    tests:
+      suits_cowork: met
+      has_number: likely
+      has_budget_owner: likely
+      designed_by_few_run_by_many: met

@@ -1,0 +1,56 @@
+/* Inlined with Start, Setup and Pipeline. The host supplies the theme and frame. */
+:root {
+  --bg: #fff; --ink: #0F1725; --body: #293E56; --muted: #41556F;
+  --brand: #2464B4; --on-brand: #fff; --link: #1356A0;
+  --line: #D4E3ED; --control: #8299AE; --wash: #F1F8FC; --tile: #DDEFFB;
+  --ok: #0F703B; --ok-soft: #E7F5EC; --warn: #874500; --warn-soft: #FFF4DF; --red: #B42318; --red-soft: #FDECEB;
+  --sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --pad: 16px;
+  color-scheme: light;
+}
+:root.dark {
+  --bg: #161E29; --ink: #F4F8FD; --body: #D6E2F0; --muted: #B2C4D8;
+  --brand: #8EC4FF; --on-brand: #092341; --link: #A5D1FF;
+  --line: #354960; --control: #758FA9; --wash: #1E2B3B; --tile: #253F5D;
+  --ok: #87DEA9; --ok-soft: #17382E; --warn: #FFD48A; --warn-soft: #40321D; --red: #FFA39B; --red-soft: #46232B;
+  color-scheme: dark;
+}
+:root:lang(he) { --sans: "Segoe UI", "Noto Sans Hebrew", Arial, system-ui, sans-serif; }
+:root:lang(ar) { --sans: "Segoe UI", Tahoma, "Noto Sans Arabic", "Geeza Pro", system-ui, sans-serif; }
+:root:lang(ar) * { letter-spacing: 0 !important; }
+[dir=rtl] .flip { transform: scaleX(-1); }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: transparent; color: var(--body); font: 400 13.5px/1.42 var(--sans); -webkit-font-smoothing: antialiased; }
+html { overflow: hidden; }
+html.tall { overflow-y: auto; }
+button, select, input { font: inherit; color: inherit; min-width: 0; max-width: 100%; }
+button, .card { overflow-wrap: anywhere; }
+svg { display: block; flex: none; }
+h1, h2, b { font-weight: 600; color: var(--ink); }
+h1, h2, p { margin: 0; }
+h1 { font-size: 16px; line-height: 1.3; }
+h2 { font-size: 14px; line-height: 1.35; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.card { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 16px; background: var(--bg); overflow: hidden; }
+.bar, .foot { flex: none; }
+.bar { display: flex; align-items: center; gap: 10px; padding: 10px var(--pad); border-bottom: 1px solid var(--line); }
+.mark svg { width: 28px; height: 28px; }
+.body { min-height: 0; overflow-y: auto; padding: 12px var(--pad); }
+.intro { font-size: 13px; }
+.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 12px; padding: 10px var(--pad); border-top: 1px solid var(--line); background: var(--wash); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 32px; padding: 5px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--link); cursor: pointer; font-size: 13px; line-height: 1.35; font-weight: 600; }
+.btn:not(:disabled):hover { border-color: var(--brand); background: var(--wash); }
+.btn.primary { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+.btn.primary:not(:disabled):hover { background: var(--link); border-color: var(--link); }
+.btn.plain { padding: 4px 6px; border-color: transparent; background: transparent; }
+.btn.plain:not(:disabled):hover { border-color: transparent; background: var(--tile); }
+.btn:disabled { opacity: .65; cursor: default; }
+.btn svg { width: 15px; height: 15px; }
+.note { margin-top: 8px; font-size: 12.5px; }
+.note.err { color: var(--red); }
+.note.ok { color: var(--ok); }
+@media (max-width: 440px) {
+  :root { --pad: 12px; }
+  .btn { padding-inline: 10px; }
+  .bar, .foot { padding-block: 8px; }
+}

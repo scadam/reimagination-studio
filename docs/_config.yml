@@ -1,0 +1,5 @@
+# GitHub Pages: Settings > Pages > Deploy from a branch > main, /docs. index.md, the user guide, is the front page.
+title: Reimagination Studio
+description: Turn what a team tells you about its work into a Copilot Cowork demo of a better way.
+theme: jekyll-theme-primer
+exclude: [reference]
