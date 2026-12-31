@@ -6,7 +6,7 @@ Use `AskUserQuestion`. One call can carry several questions; ask related questio
 
 - Use only permitted sources. Ask only what changes the output and cannot be found.
 - Before discovery, ask for a representative example only if the job itself is unclear. Keep missing customer
-  details (including the sponsor, baseline and review date) for Workshop 1. Never ask the seller to sign off on them.
+  details (including the sponsor, baseline and review date) for Workshop 1. Never ask the user to sign off on them.
 - Put the recommended option first and end its description with "(recommended)".
 - Ground every option in evidence: real roles, inputs, outputs and systems. Label hypotheses.
 - At most four rounds: Frame, Target, Design and After. Skip a round, or a question, when the answer is already known.

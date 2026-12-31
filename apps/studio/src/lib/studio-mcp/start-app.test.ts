@@ -77,7 +77,7 @@ describe('the start card', () => {
     expect(find().disabled).toBe(true);
     expect(messages).toEqual([
       'Continue the work for Woodgrove Insurance and Money Services (Motor and home claims file quality review): Workshop 1: add the evidence. [w_AbCdEfGh1234]',
-      'Start a new workshop for my customer: build the demo. Use what I provide and the scenario library. Do not search Work IQ or the web.',
+      'Reimagine a process with me: turn how we work today into a working plugin. Use what I provide and the scenario library. Do not search Work IQ or the web.',
       'Add evidence to an existing workshop. Help me identify inputs and examples of finished work. [w_AbCdEfGh1234]',
       'Show me the Copilot Cowork scenario library.',
     ]);
@@ -89,6 +89,6 @@ describe('the start card', () => {
     click('#work-iq');
     click('[data-act="demo"][data-id="choose"]');
     await until(() => messages.length > 4);
-    expect(messages[4]).toMatch(/choose a role and task before building anything\.\nContoso, CFO\nUse Work IQ only for this customer/);
+    expect(messages[4]).toMatch(/suggest a role and a task before building anything\.\nContoso, CFO\nUse Work IQ only for this work/);
   });
 });

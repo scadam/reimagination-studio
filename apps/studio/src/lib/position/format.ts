@@ -44,8 +44,8 @@ export type Persona = {
 // The journey's moments
 
 /**
- * The account can be planned once (plan); each team's work then has four moments (contract 2.14.0): the demo, then more evidence three
- * times, each refining the case and the skills: what Workshop 1 heard, the real examples Workshop 2 brought (after which the customer
+ * The account can be planned once (plan); each team's work then has four moments (contract 2.14.0): the first version (demo: the plugin,
+ * or a demo with its deck), then more evidence three times, each refining the case and the skills: what Workshop 1 heard, the real examples Workshop 2 brought (after which the customer
  * tests the plugin on their own), and what the pilot found.
  */
 export const STAGES = ['plan', 'demo', 'workshop_1', 'workshop_2', 'pilot'] as const;
@@ -55,12 +55,12 @@ export type Stage = (typeof STAGES)[number];
 export const WORK_STAGES = ['demo', 'workshop_1', 'workshop_2', 'pilot'] as const satisfies readonly Stage[];
 /** Each moment's name, as the journey shows it. */
 export const STAGE_NAMES: Record<Stage, string> = {
-  plan: 'Plan the account', demo: 'Build the demo', workshop_1: 'Workshop 1: add the evidence', workshop_2: 'Workshop 2: add real examples',
+  plan: 'Plan the account', demo: 'Build the first version', workshop_1: 'Workshop 1: add the evidence', workshop_2: 'Workshop 2: add real examples',
   pilot: 'Pilot: add the findings',
 };
-/** The plugin skill that takes each moment: the demo builds the deck, the plugin and the sample data; every later moment adds evidence. */
+/** The plugin skill that takes each moment: the first version turns the team's material into a plugin; every later moment adds evidence. */
 export const STAGE_SKILL: Record<Stage, string> = {
-  plan: 'reimagination-studio-plan-account', demo: 'reimagination-studio-build-demo', workshop_1: 'reimagination-studio-log-work',
+  plan: 'reimagination-studio-plan-account', demo: 'reimagination-studio-reimagine', workshop_1: 'reimagination-studio-log-work',
   workshop_2: 'reimagination-studio-log-work', pilot: 'reimagination-studio-log-work',
 };
 

@@ -8,7 +8,7 @@ const places = (outputs: Extract<Output, string>[]) => outputs.map((o) => destin
 const customerCopies = (kinds: WorkshopFile['kind'][]) => kinds.map((kind) => destination({ kind, audience: 'customer' }));
 
 describe('destination', () => {
-  it('tells what the seller keeps from what goes into a tenant', () => {
+  it('tells what the user keeps from what goes into a tenant', () => {
     expect(places(['deck', 'account-briefing', 'studio-plugin', 'workshop-export'])).toEqual(['you', 'you', 'you', 'you']);
     expect(places(['plugin', 'sample-data'])).toEqual(['demo', 'demo']);
     expect(places(['film', 'launchpad', 'app-package'])).toEqual(['customer', 'customer-tenant', 'customer-tenant']);

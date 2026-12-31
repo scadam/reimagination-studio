@@ -199,7 +199,7 @@ export const POST = api<Params<{ id: string }>>(async (user, request, { params }
       });
       break;
     }
-    // The walkthrough of the demo a seller presents full screen (Present the walkthrough on the Demo tab), written from the design.
+    // The walkthrough of the demo a person presents full screen (Present the walkthrough on the Demo tab), written from the design.
     case 'walkthrough': {
       if (!(await getWorkshop(user, id)).demoKit) throw new BadRequest('Design the demo first.');
       job = startWalkthrough(user, id);

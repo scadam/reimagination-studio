@@ -68,8 +68,8 @@ export type Facts = {
   /** The diagnosis of today's process in counts: problems by kind and by what the redesign does, how firm the evidence is. Never its words. */
   diagnosis?: DiagnosisCounts;
   /**
-   * The CRM pipeline of the latest proposal the seller approved (lib/pipeline): its records (the opportunity and its milestones), how many
-   * the seller's CRM tool wrote, and the opportunity's consumption in its first 12 months in USD, proposed and written.
+   * The CRM pipeline of the latest proposal the user approved (lib/pipeline): its records (the opportunity and its milestones), how many
+   * the user's CRM tool wrote, and the opportunity's consumption in its first 12 months in USD, proposed and written.
    */
   pipeline?: PipelineCounts;
   pilotAgreed?: string;

@@ -10,7 +10,7 @@ import { TERMS } from '../terms';
 /**
  * The pipeline proposal as an MCP App (text/html;profile=mcp-app) that Cowork opens: what Cowork would add to the CRM for a workshop (an
  * opportunity, and a milestone for each wave of the case's rollout) beside what the CRM already holds for the account, each line's state and,
- * once approved, how each write went, with the totals against the account's target and gap. Its two buttons send the seller's choice to
+ * once approved, how each write went, with the totals against the account's target and gap. Its two buttons send the user's choice to
  * the conversation (ui/message): approve, after which Cowork writes with the connected CRM tool, or get the Excel sheet. Its style sheet
  * and script are in config/mcp/pipeline; its words, in every language the Studio speaks, come from the Studio's catalogues. Nothing is
  * loaded from the network and it calls no tools, so its resource declares no domains. Kept until a file changes.
@@ -91,7 +91,7 @@ export function pipelineSentence(s: ReturnType<typeof pipelineState>): string {
       + 'Call approve_pipeline_proposal again with this proposal_id and the same existing to get what is left to write (to_do). '
       : `Nothing is written to ${TERMS.crm} until the user approves: say in one line what it would add, then wait. When they approve (the app sends `
       + `"I approve pipeline proposal ${s.proposal_id}"), call approve_pipeline_proposal with this proposal_id and the same existing. `)
-    + 'Write each operation in to_do with the connected CRM tool (msx-mcp or Dynamics 365 Sales), one at a time, the opportunity first, each description '
+    + 'Write each operation in to_do with the connected CRM tool (such as Dynamics 365 Sales), one at a time, the opportunity first, each description '
     + 'exactly as given (its reference finds the record again), and call record_pipeline_result after each write. When the user asks for the Excel sheet '
     + `(the app sends "Send me pipeline proposal ${s.proposal_id} as an Excel sheet"), or no CRM tool is connected, call record_pipeline_result with no results: it returns the sheet.`;
 }
@@ -129,5 +129,5 @@ export function pipelineResource() {
 /** How resources/list names the app. */
 export const PIPELINE_RESOURCE = {
   uri: PIPELINE_URI, name: `Reimagination Studio: pipeline for ${TERMS.crm}`, mimeType: PIPELINE_MIME,
-  description: `The opportunity and milestones a workshop proposes for ${TERMS.crm}, beside what ${TERMS.crm} already holds for the account, for the seller to approve.`,
+  description: `The opportunity and milestones a workshop proposes for ${TERMS.crm}, beside what ${TERMS.crm} already holds for the account, for the user to approve.`,
 };

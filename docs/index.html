@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Reimagination Studio: turn how you work today into skills and tools</title>
+    <meta
+      name="description"
+      content="Give it a transcript and a few documents. It maps how a job is done today, designs a better way, and builds it: skills and tools, in a plugin that works in Copilot Cowork. Open source, in your own Azure."
+    />
+    <meta name="author" content="Scott Adams" />
+    <meta name="theme-color" content="#0b0a18" />
+    <link rel="canonical" href="https://scott-adams.ai/reimagination-studio/" />
+
+    <!-- What LinkedIn, Teams and others show when somebody shares the page -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Reimagination Studio" />
+    <meta property="og:url" content="https://scott-adams.ai/reimagination-studio/" />
+    <meta name="title" property="og:title" content="Reimagine the process. Then run it." />
+    <meta
+      property="og:description"
+      content="Transcripts and documents go in. Skills and tools come out, in a plugin that works in Copilot Cowork. Open source, in your own Azure."
+    />
+    <meta name="image" property="og:image" content="https://scott-adams.ai/reimagination-studio/site/img/share.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="627" />
+    <meta
+      property="og:image:alt"
+      content="Reimagine the process. Then run it. Tangled lines from a transcript and documents run into the Studio, and come out straight, into a plugin."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="site/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="site/img/touch.png" />
+    <link rel="preload" href="site/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="site/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="site/base.css" />
+    <link rel="stylesheet" href="site/page.css" />
+    <script>
+      document.documentElement.classList.add('js')
+    </script>
+    <script src="site/page.js" defer></script>
+  </head>
+  <body>
+    <!-- icons: Lucide, ISC license. The GitHub mark is GitHub's -->
+    <svg class="sprite" aria-hidden="true">
+      <symbol id="i-mark" viewBox="0 0 32 32">
+        <path
+          d="M14 8Q15 17 24 18Q15 19 14 28Q13 19 4 18Q13 17 14 8ZM24 4Q24.5 7.5 28 8Q24.5 8.5 24 12Q23.5 8.5 20 8Q23.5 7.5 24 4Z"
+          fill="#fff"
+          stroke="#fff"
+          stroke-width="1.5"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="i-github" viewBox="0 0 16 16">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M8 0c4.42 0 8 3.58 8 8a8.01 8.01 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27s-1.36.09-2 .27c-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"
+        />
+      </symbol>
+      <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></symbol>
+      <symbol id="i-sheet" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M8 13h2" /><path d="M14 13h2" /><path d="M8 17h2" /><path d="M14 17h2" /></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></symbol>
+      <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 19v3" /><path d="M19 10v2a7 7 0 0 1-14 0v-2" /><rect x="9" y="2" width="6" height="13" rx="3" /></symbol>
+      <symbol id="i-note" viewBox="0 0 24 24"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /><path d="M2 6h4" /><path d="M2 10h4" /><path d="M2 14h4" /><path d="M2 18h4" /><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /><path d="M20 2v4" /><path d="M22 4h-4" /><circle cx="4" cy="20" r="2" /></symbol>
+      <symbol id="i-plug" viewBox="0 0 24 24"><path d="M12 22v-5" /><path d="M15 8V2" /><path d="M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z" /><path d="M9 8V2" /></symbol>
+      <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5" /><path d="M20 21a8 8 0 0 0-16 0" /></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+      <symbol id="i-flow" viewBox="0 0 24 24"><rect width="8" height="8" x="3" y="3" rx="2" /><path d="M7 11v4a2 2 0 0 0 2 2h4" /><rect width="8" height="8" x="13" y="13" rx="2" /></symbol>
+      <symbol id="i-box" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /><path d="M12 22V12" /><polyline points="3.29 7 12 12 20.71 7" /><path d="m7.5 4.27 9 5.15" /></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" /></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1" /><rect x="5" y="3" width="5" height="18" rx="1" /></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /><path d="M7 11h10" /><path d="M7 15h6" /><path d="M7 7h8" /></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></symbol>
+      <symbol id="i-list" viewBox="0 0 24 24"><path d="M13 5h8" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="m3 17 2 2 4-4" /><path d="m3 7 2 2 4-4" /></symbol>
+      <symbol id="i-template" viewBox="0 0 24 24"><rect width="18" height="7" x="3" y="3" rx="1" /><rect width="9" height="7" x="3" y="14" rx="1" /><rect width="5" height="7" x="16" y="14" rx="1" /></symbol>
+      <symbol id="i-rules" viewBox="0 0 24 24"><path d="M12 3v18" /><path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /><path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /><path d="M7 21h10" /></symbol>
+      <symbol id="i-flask" viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /><path d="M6.453 15h11.094" /><path d="M8.5 2h7" /></symbol>
+      <symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /><path d="M15 18H9" /><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /><circle cx="17" cy="18" r="2" /><circle cx="7" cy="18" r="2" /></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /><path d="M8 16H3v5" /></symbol>
+      <symbol id="i-app" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="M10 4v4" /><path d="M2 8h20" /><path d="M6 4v4" /></symbol>
+      <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /><path d="M9 18h6" /><path d="M10 22h4" /></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="M4 12.15V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2h-3.35" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="m5 16-3 3 3 3" /><path d="m9 22 3-3-3-3" /></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5v16" /><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /></symbol>
+      <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" /></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><circle cx="12" cy="16" r="1" /><rect x="3" y="10" width="18" height="12" rx="2" /><path d="M7 10V7a5 5 0 0 1 10 0v3" /></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M16 14v2.2l1.6 1" /><path d="M16 2v4" /><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5" /><path d="M3 10h5" /><path d="M8 2v4" /><circle cx="16" cy="16" r="6" /></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><path d="M18 21a8 8 0 0 0-16 0" /><circle cx="10" cy="8" r="5" /><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3" /></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></symbol>
+      <symbol id="i-coins" viewBox="0 0 24 24"><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48" /><path d="M15 6h1v4" /><path d="m6.134 14.768.866-.5 2 3.464" /><circle cx="16" cy="8" r="6" /></symbol>
+    </svg>
+
+    <a class="skip" href="#main">Skip to the content</a>
+
+    <header class="nav" id="top">
+      <a class="brand" href="#top"><span class="mark"><svg><use href="#i-mark" /></svg></span>Reimagination Studio</a>
+      <nav aria-label="On this page">
+        <a href="#change">How it works</a>
+        <a href="#cowork">From Cowork</a>
+        <a href="#inside">What you get</a>
+        <a href="#setup">Set it up</a>
+        <a class="guide" href="guide.html">User guide</a>
+      </nav>
+      <a class="btn small" href="https://github.com/scadam/reimagination-studio"><svg><use href="#i-github" /></svg>GitHub</a>
+    </header>
+
+    <main id="main">
+      <!-- ─────────── What it is ─────────── -->
+      <section class="hero night">
+        <div class="wrap hero-text">
+          <p class="eyebrow">Process reimagination. Open source, in your own Azure</p>
+          <h1>Reimagine the process. <em>Then run it.</em></h1>
+          <p class="lead">
+            Give it a transcript and the documents behind a job. It maps how the work is done today, designs a better way
+            with skills and tools, and builds it: a plugin that works in Copilot Cowork.
+          </p>
+          <div class="actions">
+            <a class="btn white" href="https://github.com/scadam/reimagination-studio"><svg><use href="#i-github" /></svg>Get it on GitHub</a>
+            <a class="btn ghost" href="#change">Watch a process change</a>
+          </div>
+        </div>
+
+        <div class="river" aria-hidden="true">
+          <canvas></canvas>
+          <span class="paper" style="--u: 0.085; --v: 0.17"><svg><use href="#i-mic" /></svg>Team meeting.vtt</span>
+          <span class="paper" style="--u: 0.05; --v: 0.42"><svg><use href="#i-doc" /></svg>Our rules.docx</span>
+          <span class="paper" style="--u: 0.09; --v: 0.67"><svg><use href="#i-sheet" /></svg>Open cases.xlsx</span>
+          <span class="paper" style="--u: 0.045; --v: 0.9"><svg><use href="#i-mail" /></svg>Emails</span>
+          <span class="core"><svg><use href="#i-mark" /></svg></span>
+          <span class="bead skill" style="--u: 0.665; --v: 0.26"><svg><use href="#i-spark" /></svg></span>
+          <span class="bead tool" style="--u: 0.765; --v: 0.26"><svg><use href="#i-plug" /></svg></span>
+          <span class="bead you" style="--u: 0.715; --v: 0.5"><svg><use href="#i-person" /></svg><b>You decide</b></span>
+          <span class="bead skill" style="--u: 0.665; --v: 0.74"><svg><use href="#i-spark" /></svg></span>
+          <span class="bead tool" style="--u: 0.765; --v: 0.74"><svg><use href="#i-plug" /></svg></span>
+          <span class="result" style="--u: 0.925; --v: 0.5">
+            <span class="result-icon"><svg><use href="#i-box" /></svg></span>
+            <b>Your plugin</b>
+            <span>Works in Cowork</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- ─────────── One process, from notes to a plugin ─────────── -->
+      <section class="change night" id="change">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Watch one process <em>change</em></h2>
+            <p>
+              A bicycle shop promised that your bike is ready on Saturday. It won’t be. Somebody now has to save that order,
+              and about 1,450 others this month.
+            </p>
+          </div>
+
+          <div class="steps" role="tablist" aria-label="From notes to a plugin">
+            <button role="tab" id="st-1" aria-controls="sp-1" aria-selected="true"><i>1</i><span>What people told it</span></button>
+            <button role="tab" id="st-2" aria-controls="sp-2" aria-selected="false" tabindex="-1"><i>2</i><span>How it works today</span></button>
+            <button role="tab" id="st-3" aria-controls="sp-3" aria-selected="false" tabindex="-1"><i>3</i><span>What goes wrong</span></button>
+            <button role="tab" id="st-4" aria-controls="sp-4" aria-selected="false" tabindex="-1"><i>4</i><span>The new way</span></button>
+            <button role="tab" id="st-5" aria-controls="sp-5" aria-selected="false" tabindex="-1"><i>5</i><span>The plugin</span></button>
+          </div>
+
+          <div class="stage">
+            <button class="playpause" type="button" aria-label="Pause"><svg><use href="#i-pause" /></svg></button>
+            <div class="board" data-step="1" aria-hidden="true">
+              <div class="scene s1">
+                <div class="notes">
+                  <p class="file"><svg><use href="#i-note" /></svg>Notes from the workshop</p>
+                  <p>
+                    Each morning, the advisers <i data-slot="n1">open the list</i> of orders at risk. For each one they
+                    <i data-slot="n2">check the order</i>. Then they <i data-slot="n3">look for the same bike</i> in other
+                    shops, and <i data-slot="n4">phone the shop</i> that seems to have it.
+                  </p>
+                  <p>
+                    Above £35, they <i data-slot="n5">ask for approval</i>. If nothing fits, they
+                    <i data-slot="n6">offer a choice</i>. Otherwise they <i data-slot="n7">reserve it and book the van</i>,
+                    <i data-slot="n8">update the order system</i>, and <i data-slot="n9">write to the customer</i>.
+                  </p>
+                </div>
+                <div class="voices">
+                  <blockquote>“Stores get three different requests for the same bike.”<cite>Grace, Store Fulfilment</cite></blockquote>
+                  <blockquote>
+                    “The customer update is often late because the adviser is still on the phone.”<cite>Erin, Customer Experience</cite>
+                  </blockquote>
+                  <p class="files">
+                    <span><svg><use href="#i-sheet" /></svg>At-risk orders</span><span><svg><use href="#i-sheet" /></svg>Stock</span>
+                    <span><svg><use href="#i-doc" /></svg>Recovery rules</span><span><svg><use href="#i-doc" /></svg>Message templates</span>
+                  </p>
+                </div>
+              </div>
+
+              <div class="scene s2">
+                <i data-slot="n1"></i><i data-slot="n2"></i><i data-slot="n3"></i><i data-slot="n4"></i><i data-slot="n6"></i><i data-slot="n5"></i>
+                <i data-slot="n7"></i><i data-slot="n8"></i><i data-slot="n9"></i>
+                <span class="hurt h1"><b>14 of 22 minutes</b> go here</span>
+                <span class="hurt h2"><b>Three calls</b> for one bike</span>
+                <span class="hurt h3"><b>Typed twice</b></span>
+                <span class="hurt h4"><b>Often late</b></span>
+              </div>
+
+              <div class="scene s4">
+                <div class="frame a1"><b><svg><use href="#i-spark" /></svg>Skill: recover the routine orders</b><i data-slot="n1"></i><i data-slot="n2"></i><i data-slot="n3"></i></div>
+                <span class="human p1"><svg data-slot="p1"><use href="#i-person" /></svg><b>Confirms the list</b><small>Adviser</small></span>
+                <div class="frame a2"><b><svg><use href="#i-spark" /></svg>The same skill goes on</b><i data-slot="n7"></i><i data-slot="n8"></i><i data-slot="n9"></i></div>
+                <span class="human p2"><svg data-slot="p2"><use href="#i-person" /></svg><b>Reads and sends</b><small>Adviser</small></span>
+                <div class="frame b1"><b><svg><use href="#i-spark" /></svg>Skill: prepare a decision</b><i data-slot="n6"></i><i data-slot="n5"></i></div>
+                <span class="human p3"><svg data-slot="p3"><use href="#i-person" /></svg><b>Chooses or approves</b><small>Customer, manager</small></span>
+                <div class="gone"><i data-slot="n4"></i><small>Nobody has to do this any more: the stock system knows which bike is free</small></div>
+              </div>
+
+              <div class="scene s5">
+                <div class="plugin">
+                  <p class="plugin-head"><span class="result-icon"><svg><use href="#i-box" /></svg></span><span><b>Order recovery</b><small>Plugin for Cowork, version 1.0.0</small></span></p>
+                  <p class="skill-row"><svg><use href="#i-spark" /></svg><b>Recover the routine orders</b><span class="dots"><i data-slot="n1"></i><i data-slot="n2"></i><i data-slot="n3"></i><i data-slot="n7"></i><i data-slot="n8"></i><i data-slot="n9"></i></span></p>
+                  <p class="skill-row"><svg><use href="#i-spark" /></svg><b>Prepare a decision</b><span class="dots"><i data-slot="n6"></i><i data-slot="n5"></i><i class="away" data-slot="n4"></i></span></p>
+                  <p class="tool-row"><span><svg><use href="#i-plug" /></svg>Orders</span><span><svg><use href="#i-plug" /></svg>Stock and vans</span><span><svg><use href="#i-plug" /></svg>Microsoft 365</span></p>
+                </div>
+                <div class="talk">
+                  <p class="say">Work today’s at-risk collection list</p>
+                  <p class="answer">20 orders are at risk. 14 are routine, and I’ve found a bike for each. 6 need a decision. <span class="go">Confirm the 14</span></p>
+                </div>
+              </div>
+
+              <svg class="wires"></svg>
+              <div class="nodes">
+                <div class="node" data-node="n1"><span>open the list</span><span><b>Open the list</b><small>Adviser</small></span><span><b>Read the list</b><small>Orders</small></span></div>
+                <div class="node" data-node="n2"><span>check the order</span><span><b>Check the order</b><small>Adviser</small></span><span><b>Check the order</b><small>Orders</small></span></div>
+                <div class="node" data-node="n3"><span>look for the same bike</span><span><b>Look for the same bike</b><small>Adviser</small></span><span><b>Find a free bike</b><small>Stock</small></span></div>
+                <div class="node" data-node="n4"><span>phone the shop</span><span><b>Phone the shop</b><small>Adviser</small></span><span><b>Phone the shop</b><small>Adviser</small></span></div>
+                <div class="node" data-node="n5"><span>ask for approval</span><span><b>Ask for approval</b><small>Manager</small></span><span><b>Prepare the approval</b><small>Outlook</small></span></div>
+                <div class="node" data-node="n6"><span>offer a choice</span><span><b>Offer a choice</b><small>Customer</small></span><span><b>Work out the choices</b><small>Stock, vans</small></span></div>
+                <div class="node" data-node="n7"><span>reserve it and book the van</span><span><b>Reserve it, book the van</b><small>Adviser</small></span><span><b>Reserve and book</b><small>Stock, vans</small></span></div>
+                <div class="node" data-node="n8"><span>update the order system</span><span><b>Update the order system</b><small>Adviser</small></span><span><b>Update the order</b><small>Orders</small></span></div>
+                <div class="node" data-node="n9"><span>write to the customer</span><span><b>Write to the customer</b><small>Adviser</small></span><span><b>Draft the message</b><small>Outlook</small></span></div>
+              </div>
+            </div>
+
+            <div class="told">
+              <div role="tabpanel" id="sp-1" aria-labelledby="st-1">
+                <div><h3>It starts with what you have</h3><p>Notes from a meeting, two exports, the rules, a few templates. Nobody had to draw a process first.</p></div>
+                <dl><div><dt>Went in</dt><dd>5 files</dd></div><div><dt>Diagrams</dt><dd>None</dd></div><div><dt>Also welcome</dt><dd>Transcripts, recordings, pictures</dd></div></dl>
+              </div>
+              <div role="tabpanel" id="sp-2" aria-labelledby="st-2" hidden>
+                <div><h3>It draws today’s process</h3><p>These are the words from the notes, put in order. The team looks at the map, and corrects it, before anything else happens.</p></div>
+                <dl><div><dt>Orders at risk</dt><dd>1,450 a month</dd></div><div><dt>Work for each</dt><dd>22 minutes</dd></div><div><dt>Saved on time</dt><dd>61%</dd></div></dl>
+              </div>
+              <div role="tabpanel" id="sp-3" aria-labelledby="st-3" hidden>
+                <div><h3>It shows where it hurts, and how it knows</h3><p>Each problem names its steps and its source: somebody said it, the files show it, or it’s an assumption to check.</p></div>
+                <dl><div><dt>The team said it</dt><dd>Searching and phoning hold up everything</dd></div><div><dt>The team said it</dt><dd>Shops get three calls for the same bike</dd></div><div><dt>The files show it</dt><dd>Two different times for the same van</dd></div></dl>
+              </div>
+              <div role="tabpanel" id="sp-4" aria-labelledby="st-4" hidden>
+                <div><h3>Skills do the routine. People decide</h3><p>One skill works through the list, and a second one prepares what isn’t routine. Nobody phones a shop about a bike that the system can see.</p></div>
+                <dl><div><dt>Saved on time</dt><dd>61% today, 85% is the target</dd></div><div><dt>Work for each</dt><dd>22 minutes today, under 6 is the target</dd></div><div><dt>Up to people</dt><dd>Confirm, choose, approve, send</dd></div></dl>
+              </div>
+              <div role="tabpanel" id="sp-5" aria-labelledby="st-5" hidden>
+                <div><h3>And then you can run it</h3><p>Two skills with their rules, templates, checks and test cases, and the tools they use. Upload the plugin in Cowork, and say what you need.</p></div>
+                <dl><div><dt>What you upload</dt><dd>1 file</dd></div><div><dt>The systems</dt><dd>Stand-ins with made-up data, until you connect your own</dd></div><div><dt>Next</dt><dd>Try it on cases you know, then a pilot</dd></div></dl>
+              </div>
+            </div>
+          </div>
+          <p class="fine">Adventure Works is made up, and shortened here. It comes with every Studio, so you can open this very piece of work and look at all of it.</p>
+        </div>
+      </section>
+
+      <!-- ─────────── From Cowork ─────────── -->
+      <section class="cowork" id="cowork">
+        <div class="wrap">
+          <div class="cowork-text">
+            <h2>All of it, without <em>leaving Cowork</em></h2>
+            <p class="lead">
+              The Studio brings its own plugin and MCP server. Hand over what you have in a conversation, check three things,
+              and get a plugin back.
+            </p>
+            <p class="ask" id="have">What do you have?</p>
+            <div class="have" role="tablist" aria-labelledby="have" aria-orientation="vertical">
+              <button role="tab" id="ht-1" aria-controls="hp-1" aria-selected="true"><svg><use href="#i-mic" /></svg>A transcript</button>
+              <button role="tab" id="ht-2" aria-controls="hp-2" aria-selected="false" tabindex="-1"><svg><use href="#i-doc" /></svg>A pile of documents</button>
+              <button role="tab" id="ht-3" aria-controls="hp-3" aria-selected="false" tabindex="-1"><svg><use href="#i-bulb" /></svg>Only an idea</button>
+              <button role="tab" id="ht-4" aria-controls="hp-4" aria-selected="false" tabindex="-1"><svg><use href="#i-search" /></svg>Nothing yet</button>
+            </div>
+            <p class="fine">The conversations are illustrations. <a href="connector.html">Connect your Studio to Cowork</a></p>
+          </div>
+
+          <div class="chat">
+            <div role="tabpanel" id="hp-1" aria-labelledby="ht-1">
+              <div class="me"><span class="att"><svg><use href="#i-mic" /></svg>Order recovery.vtt</span><span class="att"><svg><use href="#i-doc" /></svg>Recovery rules.docx</span><p>Turn this transcript into a plugin.</p></div>
+              <div class="it"><small>1 of 3 · What better looks like</small><p>Save 85% of these orders on time. Today it’s 61%. Is that the goal?</p></div>
+              <div class="me"><p>Yes.</p></div>
+              <div class="it"><small>2 of 3 · How it works today</small><p>It takes 22 minutes an order, and 14 of them go on searching and phoning. What I don’t know yet: who checks that a bike is safe to ride?</p></div>
+              <div class="me"><p>The workshop does. The rest is right.</p></div>
+              <div class="it"><small>3 of 3 · The new way</small><p>One skill works through the list, and a second one prepares the decisions. You still confirm the list, and you send every message. Shall I build it?</p></div>
+              <div class="me"><p>Build it.</p></div>
+              <div class="it"><p class="zip"><span class="result-icon"><svg><use href="#i-box" /></svg></span><span><b>order-recovery-1.0.0.zip</b><small>2 skills, 2 systems. Checked</small></span></p></div>
+            </div>
+            <div role="tabpanel" id="hp-2" aria-labelledby="ht-2" hidden>
+              <div class="me"><span class="att"><svg><use href="#i-doc" /></svg>Invoice rules.docx</span><span class="att"><svg><use href="#i-sheet" /></svg>Exceptions.xlsx</span><span class="att"><svg><use href="#i-mail" /></svg>Supplier emails</span><p>Reimagine how we handle supplier invoices.</p></div>
+              <div class="it"><small>1 of 3 · What better looks like</small><p>An answer to every supplier within two days. Is that the goal?</p></div>
+              <div class="me"><p>Within one day.</p></div>
+              <div class="it"><small>2 of 3 · How it works today</small><p>Your rules and your tracker don’t agree on who may accept a difference in price. Which one is right?</p></div>
+              <div class="me"><p>The rules. The tracker is out of date.</p></div>
+              <div class="it"><small>3 of 3 · The new way</small><p>A skill compares each invoice with the order and the delivery, and drafts the answer. A person accepts every difference in price. Shall I build it?</p></div>
+              <div class="me"><p>Build it.</p></div>
+              <div class="it"><p class="zip"><span class="result-icon"><svg><use href="#i-box" /></svg></span><span><b>supplier-invoices-1.0.0.zip</b><small>1 skill, 1 system. Checked</small></span></p></div>
+            </div>
+            <div role="tabpanel" id="hp-3" aria-labelledby="ht-3" hidden>
+              <div class="me"><p>Every Monday I collect the status of five teams and write one report. Can you turn that into a plugin?</p></div>
+              <div class="it"><small>1 of 3 · What better looks like</small><p>The report is ready on Monday at noon, and nobody has to be chased. Right?</p></div>
+              <div class="me"><p>Right.</p></div>
+              <div class="it"><small>2 of 3 · How it works today</small><p>What do the teams send you? And who reads the report?</p></div>
+              <div class="me"><p>Emails, and one spreadsheet. The board reads it.</p></div>
+              <div class="it"><small>3 of 3 · The new way</small><p>This is ongoing work, so it suits Autopilot. It collects the updates on Monday morning, asks whoever is late, and drafts the report. You approve it before the board sees it. Shall I build it?</p></div>
+              <div class="me"><p>Build it.</p></div>
+              <div class="it"><p class="zip"><span class="result-icon"><svg><use href="#i-box" /></svg></span><span><b>monday-report-1.0.0.zip</b><small>1 skill, written for Autopilot. Checked</small></span></p></div>
+            </div>
+            <div role="tabpanel" id="hp-4" aria-labelledby="ht-4" hidden>
+              <div class="me"><p>Where should we start?</p></div>
+              <div class="it"><p>What does your team do every week, in the same steps, with a result that somebody checks?</p></div>
+              <div class="me"><p>We compare offers from suppliers.</p></div>
+              <div class="it"><p>There’s a ready-made skill that comes close. Watch its movie, and tell me what’s different in your team.</p><a class="zip" href="https://scott-adams.ai/cowork-scenario-library/#commercial-bid-evaluation"><span class="result-icon film"><svg><use href="#i-play" /></svg></span><span><b>Evaluate commercial bids</b><small>From the scenario library</small></span></a></div>
+              <div class="me"><p>We also score how soon they can deliver.</p></div>
+              <div class="it"><p>Then let’s make your own. Can you show me one comparison that you’ve finished?</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─────────── In the browser ─────────── -->
+      <section class="screens" id="screens">
+        <div class="wrap section-head">
+          <h2>Every step is there to see. <em>And to correct.</em></h2>
+          <p>It’s the same work on the Studio’s own pages. Start in Cowork and go on in the browser, or the other way round.</p>
+        </div>
+        <div class="deck">
+          <article style="--i: 0" class="c-sky">
+            <div><h3>It says what it understood</h3><p>It reads all of your files, and tells you where they don’t agree. Then it asks only the questions whose answers would change something.</p></div>
+            <img src="site/img/evidence.webp" srcset="site/img/evidence-small.webp 900w, site/img/evidence.webp 1680w" sizes="(max-width: 900px) 150vw, 1600px" width="1800" height="998" loading="lazy" alt="Evidence. Five files on the left, what the Studio understood in the middle, and five open questions on the right, each with who could answer it." />
+          </article>
+          <article style="--i: 1" class="c-sand">
+            <div><h3>Today, as it really is</h3><p>Every step, every hand-over, every wait. Next to it, what goes wrong, and how firmly the files show it. Drag a step if it’s in the wrong place.</p></div>
+            <img src="site/img/today.webp" srcset="site/img/today-small.webp 900w, site/img/today.webp 1680w" sizes="(max-width: 900px) 150vw, 1600px" width="1800" height="942" loading="lazy" alt="Today. A map of the process with fifteen steps and decisions. On the right, six problems, each with its steps and where it was seen." />
+          </article>
+          <article style="--i: 2" class="c-lilac">
+            <div><h3>The new way, step by step</h3><p>Each frame is a skill, with the tools it calls. People stand outside the frames, because that’s where the decisions are.</p></div>
+            <img src="site/img/new-way.webp" srcset="site/img/new-way-small.webp 900w, site/img/new-way.webp 1680w" sizes="(max-width: 900px) 150vw, 1600px" width="1800" height="710" loading="lazy" alt="With agent. The new process: two skills, framed, with their tool calls, and five steps between them where a person confirms, reviews, chooses or approves." />
+          </article>
+          <article style="--i: 3" class="c-mint">
+            <div><h3>What it’s worth, and how sure that is</h3><p>Every number says where it comes from: your files, research, an assumption, or you. So you know which one to check first.</p></div>
+            <img src="site/img/case.webp" srcset="site/img/case-small.webp 900w, site/img/case.webp 1680w" sizes="(max-width: 900px) 150vw, 1600px" width="1800" height="937" loading="lazy" alt="The case. Orders recovered on time, from 61% to a target of 85%, the yearly benefit and cost for one team, and the rollout month by month." />
+          </article>
+          <article style="--i: 4" class="c-rose">
+            <div><h3>Skills that you can read</h3><p>It’s no black box. Open every file, change it yourself, or say in your own words what should be different.</p></div>
+            <img src="site/img/skill.webp" srcset="site/img/skill-small.webp 900w, site/img/skill.webp 1680w" sizes="(max-width: 900px) 150vw, 1600px" width="1800" height="938" loading="lazy" alt="Build. The skill Recover routine at-risk orders with its thirteen files, its checks passed, its instructions open, and a line to say what to change." />
+          </article>
+        </div>
+      </section>
+
+      <!-- ─────────── What is in a skill ─────────── -->
+      <section class="inside night" id="inside">
+        <div class="wrap">
+          <div class="inside-text">
+            <h2>A prompt helps once. <em>A skill helps every time.</em></h2>
+            <p class="lead">It brings along everything that makes the result right, for everyone who uses it.</p>
+          </div>
+          <div class="iso" aria-hidden="true">
+            <div class="pile">
+              <span class="sheet" data-layer="6"></span><span class="sheet" data-layer="5"></span><span class="sheet" data-layer="4"></span>
+              <span class="sheet" data-layer="3"></span><span class="sheet" data-layer="2"></span><span class="sheet" data-layer="1"></span>
+            </div>
+          </div>
+          <ol class="layers">
+            <li><button type="button" aria-expanded="true" aria-controls="lx-1"><svg><use href="#i-list" /></svg>Instructions</button><div id="lx-1"><p>What to do, in which order, and where to stop.</p><q>Never declare a bicycle safe or send customer messages.</q></div></li>
+            <li><button type="button" aria-expanded="false" aria-controls="lx-2"><svg><use href="#i-rules" /></svg>Your rules</button><div id="lx-2"><p>Who may decide what, from your own documents.</p><q>Up to £35, routine. Up to £120, the Duty Trading Manager. Above that, the Customer Operations Lead.</q></div></li>
+            <li><button type="button" aria-expanded="false" aria-controls="lx-3"><svg><use href="#i-template" /></svg>Templates</button><div id="lx-3"><p>So that each result looks the way you expect.</p><q>Hi {first_name}, good news — we’ve arranged for your {product} to be ready at {store}.</q></div></li>
+            <li><button type="button" aria-expanded="false" aria-controls="lx-4"><svg><use href="#i-code" /></svg>Checks</button><div id="lx-4"><p>Small programs that add up and compare, so that the model doesn’t have to.</p><code>require(total &lt;= Decimal(35), "spend", "full recovery cost exceeds GBP 35")</code></div></li>
+            <li><button type="button" aria-expanded="false" aria-controls="lx-5"><svg><use href="#i-flask" /></svg>Test cases</button><div id="lx-5"><p>Situations with a known answer, the awkward ones first.</p><q>Given: an order with a safety hold. Expect: no reservation, no transfer, no promise to the customer.</q></div></li>
+            <li><button type="button" aria-expanded="false" aria-controls="lx-6"><svg><use href="#i-plug" /></svg>Tools</button><div id="lx-6"><p>What it may do in your systems, through MCP. Microsoft 365 is built in.</p><p class="tools"><code>get_at_risk_orders</code><code>search_availability</code><code>reserve_unit</code><code>book_transfer</code></p></div></li>
+          </ol>
+          <p class="fine">From the skill <i>Recover routine at-risk orders</i> in the sample, shortened.</p>
+        </div>
+      </section>
+
+      <!-- ─────────── Where it runs ─────────── -->
+      <section class="runs" id="runs">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>The work decides <em>where it runs</em></h2>
+            <p>For each job, the Studio says which place suits it, and why.</p>
+          </div>
+          <ul class="bento">
+            <li class="big c-blue"><h3>Cowork</h3><p class="want">“Do this for me.”</p><p>You ask when you need it, and you check the result.</p></li>
+            <li class="big c-deep"><h3>Autopilot</h3><p class="want">“Keep this moving for me.”</p><p>Ongoing work with a goal, on a schedule or whenever something arrives. It comes to you for the approvals.</p></li>
+            <li class="c-mint"><svg><use href="#i-app" /></svg><h3>An app</h3><p class="want">“We all work on this.”</p><p>Many people, shared screens, shared data. You get the brief, and a prompt that builds it.</p></li>
+            <li class="c-sand"><svg><use href="#i-doc" /></svg><h3>Word, Excel, PowerPoint</h3><p class="want">“Help me with this document.”</p><p>The skill works on what you have open.</p></li>
+            <li class="c-rose"><svg><use href="#i-chat" /></svg><h3>None of these</h3><p class="want">“You don’t need an agent.”</p><p>If a question in Copilot Chat would do, or if it takes a person’s judgement, the Studio says so. And stops.</p></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ─────────── The scenario library ─────────── -->
+      <section class="library night" id="library">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Nothing written down yet? <em>Borrow a start.</em></h2>
+            <p>
+              The <a href="https://scott-adams.ai/cowork-scenario-library/">Cowork scenario library</a> is part of the Studio: more
+              than 70 ready-made skills for 13 industries, each with a short movie. Find work that looks like yours.
+            </p>
+          </div>
+          <div class="directory">
+            <div class="industries" role="tablist" aria-label="Industry" aria-orientation="vertical">
+              <button role="tab" id="lt-1" aria-controls="lp-1" aria-selected="true">Financial services</button>
+              <button role="tab" id="lt-2" aria-controls="lp-2" aria-selected="false" tabindex="-1">Manufacturing</button>
+              <button role="tab" id="lt-3" aria-controls="lp-3" aria-selected="false" tabindex="-1">Energy and utilities</button>
+              <button role="tab" id="lt-4" aria-controls="lp-4" aria-selected="false" tabindex="-1">Engineering, construction and real estate</button>
+              <button role="tab" id="lt-5" aria-controls="lp-5" aria-selected="false" tabindex="-1">Healthcare and life sciences</button>
+              <button role="tab" id="lt-6" aria-controls="lp-6" aria-selected="false" tabindex="-1">Retail, consumer and hospitality</button>
+              <button role="tab" id="lt-7" aria-controls="lp-7" aria-selected="false" tabindex="-1">Insurance</button>
+              <button role="tab" id="lt-8" aria-controls="lp-8" aria-selected="false" tabindex="-1">Technology and IT services</button>
+              <button role="tab" id="lt-9" aria-controls="lp-9" aria-selected="false" tabindex="-1">Telecom, media and advertising</button>
+              <button role="tab" id="lt-10" aria-controls="lp-10" aria-selected="false" tabindex="-1">Professional services</button>
+              <button role="tab" id="lt-11" aria-controls="lp-11" aria-selected="false" tabindex="-1">Public sector</button>
+              <button role="tab" id="lt-12" aria-controls="lp-12" aria-selected="false" tabindex="-1">Trading houses and conglomerates</button>
+              <button role="tab" id="lt-13" aria-controls="lp-13" aria-selected="false" tabindex="-1">Transportation and logistics</button>
+            </div>
+            <div class="shelves">
+              <p class="help">Help me …</p>
+              <div role="tabpanel" id="lp-1" aria-labelledby="lt-1" data-name="Financial services"><ul>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#check-interactions-and-draft-complaint-records">check my interactions and draft complaint records</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#draft-client-term-sheet-from-agreed-terms">draft a client term sheet from the agreed terms</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#draft-first-look-investment-committee-paper">draft a first-look investment committee paper</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#draft-borrower-section-credit-rationale">draft the borrower section of my credit rationale</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#board-and-committee-papers">get my board and committee papers right the first time</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#asset-based-lending-screening-memo-and-credit-pack">prepare an asset-based lending screening memo and credit pack</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#client-call-preparation-and-follow-up">prepare for client calls and handle the follow-up</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#at-risk-user-re-engagement">re-engage at-risk users on our data platform</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#kyc-refresh-and-due-diligence-file">refresh KYC and build the client due-diligence file</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#supplier-onboarding-and-assurance-checks">run supplier onboarding and assurance checks</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#prepare-credit-memo">with my credit memo and underwriting package</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#treasury-tenders-and-due-diligence-questionnaires">with my treasury tenders and due-diligence questionnaires</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#payment-investigations-queue">work through today’s payment investigations queue</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#prepare-monthly-pnl-variance">write my monthly P&amp;L variance commentary</a></li>
+              </ul></div>
+              <div role="tabpanel" id="lp-2" aria-labelledby="lt-2" data-name="Manufacturing" hidden><ul>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#rfq-response-pack">build my RFQ response pack</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#weekly-maintenance-spares-exception-brief">build my weekly maintenance spares exception brief</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#check-engineering-change">check an engineering change and design review</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#check-spares-readiness-before-schedule-lock">check spares readiness before the schedule lock</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#supplier-corrective-action-8d">drive a supplier corrective action (8D)</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#quarterly-business-review-pack">prepare my quarterly business review pack</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#review-supplier-price-change">review a supplier price change</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#approval-conditions-compliance-report">with my approval conditions compliance report</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#monthly-group-finance-and-planning-review-pack">with my monthly group finance and planning review pack</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#prepare-shortage-exception-brief">with my shortage and S&amp;OP exception brief</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#prepare-program-status-report">write my weekly program status report</a></li>
+              </ul></div>
+              <div role="tabpanel" id="lp-3" aria-labelledby="lt-3" data-name="Energy and utilities" hidden><ul>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#prepare-cash-forecast-scenarios">build my cash forecast with base, low and high price scenarios</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#build-escalated-complaint-case-file">build the case file for an escalated complaint</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#check-complaint-reply-against-evidence">check a complaint reply against the evidence before team-lead review</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#back-check-pid-drawings">check a new drawing and P&amp;ID revision against the last review</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#draft-reply-to-escalated-customer-complaint">draft the reply to an escalated customer complaint</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#commercial-bid-evaluation">evaluate commercial bids</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#lease-obligation-review">review our lease obligations</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#schedule-and-milestone-early-warning">spot schedule and milestone risks early</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#competitor-and-market-intelligence-brief">write a competitor and market intelligence brief</a></li>
+              </ul></div>
+              <div role="tabpanel" id="lp-4" aria-labelledby="lt-4" data-name="Engineering, construction and real estate" hidden><ul>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#prepare-profit-early-warning">catch profit risks early on my projects</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#bills-of-quantities-pricing-readiness">get bills of quantities ready for pricing</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#prepare-site-incident-escalation">prepare the escalation for a confirmed site incident</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#incident-reports-into-register-entries">turn this week’s incident reports into register entries</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#daily-exception-to-decision-brief">turn today’s exceptions into a decision brief</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#prepare-month-end-chargebacks">with my month-end chargebacks and close</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#tender-clarifications-and-bid-leveling">with tender clarifications and bid leveling</a></li>
+              </ul></div>
+              <div role="tabpanel" id="lp-5" aria-labelledby="lt-5" data-name="Healthcare and life sciences" hidden><ul>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#prepare-month-close-variance-packet">build my month-close variance packet</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#build-opportunity-radar">build my pipeline opportunity radar</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#follow-up-claim-exceptions">follow up on claims exceptions</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#prepare-tech-transfer-proposal">put together a technology-transfer proposal pack</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#triage-high-cost-claimants">triage an employer’s high-cost claimants</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#hr-system-change-impact-and-design-pack">with HR system change intake and release checks</a></li>
+              </ul></div>
+              <div role="tabpanel" id="lp-6" aria-labelledby="lt-6" data-name="Retail, consumer and hospitality" hidden><ul>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#prepare-campaign-insight-pack">build my weekly campaign and loyalty insight pack</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#complex-case-and-escalation-handling">handle complex cases and escalations</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#monthly-business-review-briefing">prepare my monthly business review briefing</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#prepare-launch-council-pre-read">prepare the launch council pre-read for a date change</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#review-supplier-cost-increase">review a supplier cost increase against our contract and category margins</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#weekly-property-performance-review">with my weekly property performance review</a></li>
+              </ul></div>
+              <div role="tabpanel" id="lp-7" aria-labelledby="lt-7" data-name="Insurance" hidden><ul>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#regulatory-change-impact-assessment">assess the impact of a regulatory change</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#prepare-people-insight-pack">build my monthly people insight pack for business leaders</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#prepare-client-review">prepare for my client reviews</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#policy-renewal-pack">put together my policy renewal pack</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#prepare-weekly-executive-brief">with my weekly executive brief and decision log</a></li>
+              </ul></div>
+              <div role="tabpanel" id="lp-8" aria-labelledby="lt-8" data-name="Technology and IT services" hidden><ul>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#offering-and-pipeline-alignment">align our offerings with the demand in our account pipeline</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#design-to-specification-check">check that a change’s design matches its specification</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#log-customer-emails-and-meetings-to-the-right-opportunity">log my customer emails and meetings to the right opportunity</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#contract-to-billing-assurance">make sure contracts are billed correctly</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#quarterly-balance-sheet-and-pnl-flux-review">with my quarterly balance sheet and P&amp;L flux review</a></li>
+              </ul></div>
+              <div role="tabpanel" id="lp-9" aria-labelledby="lt-9" data-name="Telecom, media and advertising" hidden><ul>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#corporate-contract-analysis">analyze a corporate contract</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#map-launch-conflicts-after-a-release-date-moves">map launch conflicts after a release date moves</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#contract-to-billing-reconciliation">reconcile contracts to billing</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#enterprise-tender-response">respond to an enterprise tender</a></li>
+              </ul></div>
+              <div role="tabpanel" id="lp-10" aria-labelledby="lt-10" data-name="Professional services" hidden><ul>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#tax-review-pack">put together my tax review pack</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#sectoral-report-response-pack">respond to a sectoral report</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#prepare-audit-committee-pack">with my audit committee deliverables</a></li>
+              </ul></div>
+              <div role="tabpanel" id="lp-11" aria-labelledby="lt-11" data-name="Public sector" hidden><ul>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#prepare-decision-briefing-pack">build a decision briefing pack</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#prepare-tax-appeal-statement-of-case">prepare the statement of case for a tax appeal</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#prepare-bill-fiscal-impact-brief">write a bill and fiscal impact brief</a></li>
+              </ul></div>
+              <div role="tabpanel" id="lp-12" aria-labelledby="lt-12" data-name="Trading houses and conglomerates" hidden><ul>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#screen-inbound-investment-opportunities">screen inbound investment opportunities against our criteria</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#decision-commitment-register">track CEO commitments and our operating rhythm</a></li>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#trade-claim-pack">with trade claims notification and recovery</a></li>
+              </ul></div>
+              <div role="tabpanel" id="lp-13" aria-labelledby="lt-13" data-name="Transportation and logistics" hidden><ul>
+                <li><a href="https://scott-adams.ai/cowork-scenario-library/#handle-shipment-exceptions">work through my shipment exception inbox</a></li>
+              </ul></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─────────── Questions ─────────── -->
+      <section class="questions" id="questions">
+        <div class="wrap">
+          <h2>Fair <em>questions</em></h2>
+          <div class="qa">
+            <details open><summary>Does the plugin really work, or is it a demo?</summary><p>It works. The skills run in Cowork, on your files and in Microsoft 365. Any other system starts as a stand-in with made-up data, so that you can try everything today. You connect the real one when you’re ready.</p></details>
+            <details><summary>Who takes the decisions?</summary><p>People do. For each step the Studio says who confirms, chooses or approves, and it writes that into the skill. You check it before anything is built.</p></details>
+            <details><summary>Where does our material go?</summary><p>It’s kept in your own Azure subscription. To read it, the Studio sends it to GitHub Copilot’s models, on the account of the person who asks. There is no telemetry to the author or to Microsoft. <a href="security.html">Security and privacy</a></p></details>
+            <details><summary>Can we trust the numbers?</summary><p>Check them. Each one says whether it comes from your files, from research, from an assumption or from you. The model proposes figures, and the Studio does the sums. A target is a target until a pilot has measured it.</p></details>
+            <details><summary>How good is the first version?</summary><p>Good enough to argue about. Run it on cases where you know the answer, and add the ones it got wrong as examples. That’s what makes it good.</p></details>
+            <details><summary>Our process isn’t written down anywhere. And now?</summary><p>Talk about it. Record a conversation with the people who do the work, or describe it in your own words. The Studio asks about what’s missing.</p></details>
+            <details><summary>Do we need developers?</summary><p>Not to reimagine a process. Somebody has to set up the Studio in Azure once. And where one of your systems has no MCP server yet, somebody has to build one.</p></details>
+            <details><summary>Which languages does it speak?</summary><p>Eleven: English, French, German, Spanish, Italian, Dutch, Japanese, Korean, Chinese, Hebrew and Arabic. It also writes in them.</p></details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─────────── Set it up ─────────── -->
+      <section class="setup" id="setup">
+        <div class="wrap">
+          <div>
+            <h2>Your own Studio, in <em>half an hour</em></h2>
+            <ol class="how">
+              <li><i>1</i><div><h3>Get the code</h3><p>Clone it, or download it as a ZIP file.</p></div></li>
+              <li><i>2</i><div><h3>Run one script</h3><p>It asks for a region and who runs the Studio. Then it says what it will create and what that costs, and waits for your yes.</p></div></li>
+              <li><i>3</i><div><h3>Connect</h3><p>Each person connects their own GitHub Copilot. A second script takes you through connecting Cowork.</p></div></li>
+            </ol>
+          </div>
+          <div>
+            <div class="code">
+              <div class="code-head">
+                <div role="tablist" aria-label="Where to run it">
+                  <button role="tab" id="ct-1" aria-controls="cp-1" aria-selected="true">In your Azure</button>
+                  <button role="tab" id="ct-2" aria-controls="cp-2" aria-selected="false" tabindex="-1">On your own machine</button>
+                </div>
+                <button class="copy" type="button"><svg><use href="#i-copy" /></svg><span role="status">Copy</span></button>
+              </div>
+              <div role="tabpanel" id="cp-1" aria-labelledby="ct-1">
+                <pre tabindex="0"><code>git clone https://github.com/scadam/reimagination-studio.git
+cd reimagination-studio
+az login
+./scripts/setup.ps1</code></pre>
+                <p>In PowerShell 7, or in Azure Cloud Shell, which is signed in already.</p>
+              </div>
+              <div role="tabpanel" id="cp-2" aria-labelledby="ct-2" hidden>
+                <pre tabindex="0"><code>git clone https://github.com/scadam/reimagination-studio.git
+cd reimagination-studio
+npm ci
+$env:STUDIO_LOCAL = $env:STUDIO_DEMO = '1'
+npm run dev</code></pre>
+                <p>A look around with made-up answers. Nothing leaves your machine. Needs Node.js 22.</p>
+              </div>
+            </div>
+            <ul class="facts">
+              <li><b>10 min</b>of it are yours. The rest is waiting</li>
+              <li><b>$135 to $480</b>a month in Azure, by region and use</li>
+              <li><b>MIT</b>licensed. Make it your own</li>
+            </ul>
+            <p class="fine">Each person who runs models needs a GitHub Copilot plan. To do it from Cowork, they need a Microsoft 365 Copilot license.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─────────── Go ─────────── -->
+      <section class="go night">
+        <canvas aria-hidden="true"></canvas>
+        <div class="wrap">
+          <h2>Pick one process. <em>Reimagine it today.</em></h2>
+          <a class="btn white" href="https://github.com/scadam/reimagination-studio"><svg><use href="#i-github" /></svg>Get it on GitHub</a>
+          <ul class="more">
+            <li><a href="https://github.com/scadam/reimagination-studio/blob/main/SETUP.md"><b>Set it up</b>Step by step, to your own Studio</a></li>
+            <li><a href="guide.html"><b>User guide</b>What to do on each page, with pictures</a></li>
+            <li><a href="connector.html"><b>From Cowork</b>The plugin and the MCP server</a></li>
+            <li><a href="security.html"><b>Security and privacy</b>What it keeps, and where data goes</a></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="night">
+      <div class="wrap">
+        <p>
+          An open-source sample, not a Microsoft product. Microsoft, Copilot, Azure and Microsoft 365 are trademarks of Microsoft.
+        </p>
+        <p>
+          <a href="https://scott-adams.ai/">Scott Adams</a><a href="https://scott-adams.ai/connector-studio/">Copilot Connector Studio</a><a href="https://scott-adams.ai/cowork-scenario-library/">Cowork scenario library</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

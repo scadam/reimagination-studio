@@ -93,12 +93,12 @@ You can press Enter to skip this and run setup again later. Until then, people c
 Setup ends with your Studio's address. Open it and sign in with your work account.
 
 1. Open **Settings** (top right), and choose **Connect** next to GitHub Copilot.
-2. Open **Adventure Works**, the sample customer. Three pieces of work are finished, from the goal to the demo.
-3. Follow the [user guide](docs/index.md) to start one of your own.
+2. Open **Adventure Works**, the sample. Three pieces of work are finished, from the goal to the plugin.
+3. Follow the [user guide](docs/guide.md) to start one of your own.
 
 ## 6. Use it from Copilot Cowork
 
-With the Studio's plugin, "Give me a demo for Contoso" in Cowork is enough. Run:
+With the Studio's plugin, people do all of this without leaving Cowork: they attach their files and say *"Turn this transcript into a plugin"*. Run:
 
 ```powershell
 ./scripts/connect-cowork.ps1

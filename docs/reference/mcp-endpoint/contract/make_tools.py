@@ -883,9 +883,9 @@ T["show_studio_start"]["description"] = (
 T["get_journey"]["description"] = (
     "Where the person's customers are, newest first: for " + W["journey_position"] +
     "each workshop (one team's work) the moments done, the current one and the next step, with a message the user can send to take it and "
-    "the plugin skill that does, and its web_url. Since 2.14.0 a team's work has four moments: demo (the deck, the plugin and the sample "
-    "data), workshop_1 (Workshop 1's evidence), workshop_2 (Workshop 2's real examples, after which the customer tests the plugin on their "
-    "own) and pilot (the pilot's findings); each after the demo is more evidence (add_evidence with its moment), which refines the case and "
+    "the plugin skill that does, and its web_url. Since 2.14.0 a team's work has four moments: demo (the first version: the plugin "
+    "with its skills, or a demo with its deck and sample data), workshop_1 (Workshop 1's evidence), workshop_2 (Workshop 2's real examples, "
+    "after which the customer tests the plugin on their own) and pilot (the pilot's findings); each after the first is more evidence (add_evidence with its moment), which refines the case and "
     f"the skills. {W['journey_plan']}From what the Studio holds; no model runs. Filter by customer name (the "
     f"words typed or a similar name), {W['number']} or a workshop. Since 2.13.0 each workshop's latest review (record_review).")
 T["get_studio_status"]["description"] += " Since 2.14.0 also evidence_moment."

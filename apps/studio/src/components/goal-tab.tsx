@@ -53,7 +53,7 @@ const sessionLine = (t: T, items: number, minutes: number) =>
 /** An idea as the analysis matches it to its verdict: the same words, whatever their case and punctuation. */
 const ideaKey = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 
-/** What the evidence says about one of the seller's ideas: the Today tab's icons and colours, in words that stand on their own. */
+/** What the evidence says about one of the user's ideas: the Today tab's icons and colours, in words that stand on their own. */
 const VERDICT: Record<HypothesisVerdict['verdict'], { icon: typeof CircleCheck; key: Key; tone: string }> = {
   yes: { icon: CircleCheck, key: 'goal.verdict.yes', tone: 'bg-[#E7F6EC] text-[#1A7F37]' },
   partly: { icon: CircleMinus, key: 'goal.verdict.partly', tone: 'bg-[#FFF3DC] text-[#8A5A00]' },
@@ -95,7 +95,7 @@ function Figure({ label, value, strong }: { label: string; value: string; strong
  */
 function Confirmed({ brief, verdicts, onEdit }: { brief: WorkshopBrief; verdicts: HypothesisVerdict[]; onEdit: () => void }) {
   const { t, f, dir } = useT();
-  // What the seller wrote reads in its own direction: an English goal stays left to right in a Hebrew or Arabic page.
+  // What the user wrote reads in its own direction: an English goal stays left to right in a Hebrew or Arabic page.
   const own = (text?: string) => ownDirection(text, dir);
   const measures = (brief.measures ?? []).filter((m) => m.name);
   const ideas = brief.expect ?? [];
@@ -260,9 +260,9 @@ function Header({ confirmed, skip, aside }: { confirmed?: string; skip?: boolean
 
 /**
  * The Goal tab, the first step: what success looks like. The outcome the customer wants (the end state when the work is done the new way),
- * up to three measures that show it (today, the target, by when) and, if the seller wants, what they expect to find (the analysis checks
+ * up to three measures that show it (today, the target, by when) and, if the user wants, what they expect to find (the analysis checks
  * each idea against the evidence). The plan of a working session about it (objective, agenda, length, who attends) is there too, folded
- * away. The model can draft it all; the seller confirms it with the customer, and the analysis, the skills and the value case build on it.
+ * away. The model can draft it all; the user confirms it with the customer, and the analysis, the skills and the value case build on it.
  * Changes are saved as the person leaves each field.
  */
 export function GoalTab() {
@@ -400,7 +400,7 @@ export function GoalTab() {
             </ul>
           </div>
 
-          {/* Facilitation for an in-person working session: there when the seller wants it, out of the way when not. Its text fields grow
+          {/* Facilitation for an in-person working session: there when the user wants it, out of the way when not. Its text fields grow
               with their text, so nothing is cut off in the narrow column. */}
           <details className="surface group rounded-2xl">
             <PlanSummary title={t('goal.session')} line={sessionLine(t, items, Number(form.minutes) || 0)} />

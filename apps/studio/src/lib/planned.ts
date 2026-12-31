@@ -149,9 +149,9 @@ export async function planSkill(user: User, workshopId: string, brief: string, f
 }
 
 /**
- * Where a planned skill runs, as the seller chose it (Skills → Where it runs): a Cowork skill, an Autopilot, an app on Copilot Managed
+ * Where a planned skill runs, as the user chose it (Skills → Where it runs): a Cowork skill, an Autopilot, an app on Copilot Managed
  * Runtime or an Office app skill. The analysis's own choice is kept in `recommended` while the two differ, so that analysing again keeps
- * the seller's choice; choosing the recommendation again clears it.
+ * the user's choice; choosing the recommendation again clears it.
  */
 export function routeTo(s: SkillSuggestion, routing: PlanTarget): void {
   const recommended = s.recommended ?? s.routing;
@@ -160,7 +160,7 @@ export function routeTo(s: SkillSuggestion, routing: PlanTarget): void {
   else s.recommended = recommended;
 }
 
-/** Saves where a planned skill runs, as the seller chose it (see routeTo). */
+/** Saves where a planned skill runs, as the user chose it (see routeTo). */
 export async function setRouting(user: User, workshopId: string, id: string, routing: PlanTarget): Promise<SkillSuggestion> {
   return updateWorkshop(user, workshopId, (w) => {
     const s = w.suggestions.find((x) => x.id === id);

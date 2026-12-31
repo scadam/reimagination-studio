@@ -810,7 +810,7 @@ export const HANDLERS: Record<string, Handler> = {
 };
 
 /** What the model does with an approved pipeline proposal (contract 2.17.0). */
-const WRITE_PIPELINE = 'Write each operation in to_do with the connected CRM tool (msx-mcp or Dynamics 365 Sales), one at a time, the opportunity first, '
+const WRITE_PIPELINE = 'Write each operation in to_do with the connected CRM tool (such as Dynamics 365 Sales), one at a time, the opportunity first, '
   + 'each description exactly as given: its reference finds the record again. After each write, call record_pipeline_result with its key and state: '
   + 'committed with crm_id, failed with the error, or unknown. After a timeout or an answer that is not clear, read the CRM again before any retry. '
   + 'If no CRM tool is connected, record each key as failed with the error "No CRM tool is connected": the answer has the Excel sheet.';
@@ -846,7 +846,7 @@ function resultOf(r: Args): OperationResult {
 function journeyNext(customers: CustomerJourney[], asked?: string): string {
   if (!customers.length) {
     const who = asked?.trim() || 'the customer';
-    if (!ACCOUNT_POSITION) return `Nothing for ${who} is in Reimagination Studio yet. Offer to build a demo for one team's work (reimagination-studio-build-demo), or to suggest one (reimagination-studio-suggest-demo).`;
+    if (!ACCOUNT_POSITION) return `Nothing for ${who} is in Reimagination Studio yet. Offer to reimagine one team's process from its own material (reimagination-studio-reimagine), or to suggest work worth changing (reimagination-studio-suggest-demo).`;
     return `Nothing for ${who} is in Reimagination Studio yet. Offer two ways to start: plan the account, once (reimagination-studio-plan-account: `
       + `the account's figures with reimagination-studio-account-position, the play, and the teams' work to target, in the account briefing deck), or build a `
       + 'demo for one team\'s work (reimagination-studio-build-demo).';

@@ -4,7 +4,7 @@ Every tool belongs to the Reimagination Studio connector (contract 2.4.0; 2.5.0 
 
 ## Resume a stopped demo
 
-When the seller explicitly asks to retry an earlier pre-workshop demo stopped for lack of customer confirmation:
+When the user explicitly asks to retry an earlier pre-workshop demo stopped for lack of customer confirmation:
 
 1. Use the supplied workshop ID or find the same work with `find_customer_processes`. Resolve ambiguity.
    Read `get_workshop` including `analysis`, `evidence` and `suggestions`.
@@ -71,7 +71,7 @@ Mark only a real logo (`logo`: PNG, JPEG or WebP) or blank Office template (`tem
 This alone does not package it. If the user explicitly approves distribution in a named skill, keep the accepted
 `evidence_id` and pass it in `approved_asset_ids` (up to five) with **one** plan ID in `suggestion_ids` to
 `forge_skills`. Exclude that plan from any subsequent batch. Check the result; flag omissions. Do not overwrite an
-import. If approval is missing, leave the asset out and tell the seller. With no `work_evidence`, describe file roles
+import. If approval is missing, leave the asset out and tell the user. With no `work_evidence`, describe file roles
 in `description` and use Build in the Studio for approved files. No unsupported parameters.
 
 - `kind`: `solution_brief` for the customer copy of a brief, `document` for procedures, process maps, reference scenarios and the customer's own documents, `transcript` or `notes` for meetings, `workshop_summary` or `task_canvas` for what was confirmed with the customer, `other` otherwise.

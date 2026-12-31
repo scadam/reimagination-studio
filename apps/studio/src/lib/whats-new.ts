@@ -12,16 +12,8 @@ import type { Key } from './i18n/translate';
  */
 export type Release = { id: string; version: string; title: Key; points: Key[] };
 export const RELEASES: Release[] = [
+  { id: '2026-12-31', version: '2.18.0', title: 'whatsNew.r20261231.title', points: ['whatsNew.r20261231.p1', 'whatsNew.r20261231.p2'] },
   { id: '2026-12-30', version: '2.17.0', title: 'whatsNew.r20261230.title', points: ['whatsNew.r20261230.p1', 'whatsNew.r20261230.p2'] },
-  { id: '2026-12-18.2', version: '2.16.3', title: 'downloads.launchpad.title', points: ['whatsNew.r20261218b.p1'] },
-  { id: '2026-12-18', version: '2.16.2', title: 'whatsNew.r20261218.title', points: ['whatsNew.r20261218.p1', 'whatsNew.r20261218.p2'] },
-  { id: '2026-12-17.3', version: '2.16.1', title: 'whatsNew.r20261217c.title', points: ['whatsNew.r20261217c.p1', 'whatsNew.r20261217c.p2'] },
-  { id: '2026-12-17.2', version: '2.16.0', title: 'whatsNew.r20261217b.title', points: ['whatsNew.r20261217b.p1', 'whatsNew.r20261217b.p2'] },
-  { id: '2026-12-17', version: '2.15.0', title: 'whatsNew.r20261217.title', points: ['whatsNew.r20261217.p1', 'whatsNew.r20261217.p2'] },
-  { id: '2026-12-13.2', version: '2.14.1', title: 'whatsNew.r20261213b.title', points: ['whatsNew.r20261213b.p1', 'whatsNew.r20261213b.p2', 'whatsNew.r20261213b.p3'] },
-  { id: '2026-12-13', version: '2.14.0', title: 'whatsNew.r20261213.title', points: ['whatsNew.r20261213.p1', 'whatsNew.r20261213.p2'] },
-  { id: '2026-12-12', version: '2.13.1', title: 'whatsNew.r20261212.title', points: ['whatsNew.r20261212.p1', 'whatsNew.r20261212.p2'] },
-  { id: '2026-12-10', version: '2.13.0', title: 'whatsNew.r20261210.title', points: ['whatsNew.r20261210.p1', 'whatsNew.r20261210.p2', 'whatsNew.r20261210.p3'] },
 ];
 
 /**

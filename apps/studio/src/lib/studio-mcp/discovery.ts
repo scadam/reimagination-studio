@@ -136,7 +136,7 @@ export function nextStep(best: BestFit | null): string {
   }
   if (best) {
     return `Nothing fits closely; the nearest is "${best.title}" (${best.source === 'library' ? 'the Studio\'s scenario library' : 'the Copilot Cowork scenario library'}). Tell the user so and offer two ways on: `
-      + 'adapt that scenario, or build a new customer-specific scenario from the seller’s description of a recurring task. Before discovery, use an illustrative brief and synthetic inputs, not invented customer facts.';
+      + 'adapt that scenario, or build a new customer-specific scenario from the user’s description of a recurring task. Before discovery, use an illustrative brief and synthetic inputs, not invented customer facts.';
   }
   return 'Nothing in the Studio\'s scenario library or the Copilot Cowork scenario library fits. Offer to build a new customer-specific scenario from a concrete description of the recurring task. '
     + 'Before discovery, use an illustrative brief with synthetic inputs. Ask for any missing task details, not pilot commitments.';

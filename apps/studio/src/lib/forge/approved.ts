@@ -22,7 +22,7 @@ export async function logoBytes(name: string, bytes: Buffer) {
   return image.rotate().toBuffer();
 }
 
-/** Only a seller can establish that a template is blank and approved. Reject unsuitable Office packages rather than altering their meaning. */
+/** Only a person can establish that a template is blank and approved. Reject unsuitable Office packages rather than altering their meaning. */
 async function templateBytes(name: string, bytes: Buffer) {
   const root = ROOTS[extOf(name)];
   if (!root) throw new Error(`${name}: use an approved blank .docx, .xlsx or .pptx template.`);

@@ -39,8 +39,8 @@ function sourcedFor(d: DiagramOut, f: Facts) {
 }
 
 /**
- * What the evidence says about each idea the seller expected, from the words it shares with the evidence: most of them there is a yes,
- * some a partly, none a no. A first view for the seller to check, as the model's would be.
+ * What the evidence says about each idea the user expected, from the words it shares with the evidence: most of them there is a yes,
+ * some a partly, none a no. A first view for the user to check, as the model's would be.
  */
 export function verdictsFor(f: Facts, ideas: string[]) {
   const docs = [...f.docs.map((d) => ({ name: d.name, text: d.text.toLowerCase() })),
@@ -146,7 +146,7 @@ export function storyFor(f: Facts, plans: Plan[], systems: SystemPlan[]) {
 /**
  * An analysis in place of a model, for the scope the run asks for (the tools it offers): today (the summary, today's process with where each
  * step comes from, and its problems), design (what changes for each of today's problems, the process with Cowork, the case, the skills and
- * the tools) or all of it; and what the evidence says about the seller's ideas when there are any.
+ * the tools) or all of it; and what the evidence says about the user's ideas when there are any.
  */
 export async function demoAnalysis(run: DemoRun, { workshop, documents, scope = 'all' }: Input): Promise<void> {
   const f = factsOf(workshop, documents);

@@ -384,7 +384,7 @@ const SceneArgs = z.object({
   title: text(LIMIT.title).describe(`At most ${LIMIT.title} characters: the point of the scene in plain words.`),
   lead: text(LIMIT.lead).optional().describe(`One or two sentences under the title, at most ${LIMIT.lead} characters.`),
   items: many(ItemArgs).optional().describe('What the screen shows, at most six.'),
-  say: text(LIMIT.say).describe(`What the seller says over the scene: one to three short sentences, at most ${LIMIT.say} characters.`),
+  say: text(LIMIT.say).describe(`What the presenter says over the scene: one to three short sentences, at most ${LIMIT.say} characters.`),
 });
 /** What the model sends to save_walkthrough: the scenes, in order. */
 export const WalkthroughArgs = z.object({ scenes: many(SceneArgs).describe('Every scene listed under "The scenes to write", in that order.') });

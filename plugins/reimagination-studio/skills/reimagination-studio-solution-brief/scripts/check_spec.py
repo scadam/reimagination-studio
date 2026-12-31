@@ -153,7 +153,7 @@ def main():
                 E.append(f"{f.get('name')}: rows_csv not found: {sh['rows_csv']}")
     prompts = d.get("prompts", [])
     if files and (not prompts or not prompts[0].get("text", "").strip()):
-        W.append("give the seller a short request that starts the job")
+        W.append("give the user a short request that starts the job")
     if files and not d.get("routine_items"):
         W.append("describe the finished result to show the customer in demo.routine_items")
     for p in prompts:

@@ -19,11 +19,11 @@ describe('figures as people say them', () => {
 describe('the journey', () => {
   const said = (moment?: 'workshop_1' | 'workshop_2' | 'pilot') => ({ id: `e_${moment ?? 'x'}`, name: 'notes.md', size: 10, type: 'text/markdown', uploadedAt: '2026-11-20T09:00:00Z', note: '', status: 'read' as const, chars: 10, images: 0, ...(moment ? { moment } : {}) });
 
-  it('finds the next step of each workshop: the demo, then more evidence from each moment', () => {
+  it('finds the next step of each workshop: the first version, then more evidence from each moment', () => {
     const fresh = workshop({ analysedAt: '2026-11-01T09:00:00Z', evidence: [said()] });
-    expect(workshopJourney(fresh, [], now)).toMatchObject({ kind: 'demo', current: 'demo', next: { say: 'Build the demo for Contoso Bank', skill: 'reimagination-studio-build-demo' } });
+    expect(workshopJourney(fresh, [], now)).toMatchObject({ kind: 'demo', current: 'demo', next: { say: `Reimagine ${lowerFirst(fresh.context.process)} for Contoso Bank`, skill: 'reimagination-studio-reimagine' } });
     expect(workshopJourney(fresh, [], now).steps.map((s) => s.stage)).toEqual(['demo', 'workshop_1', 'workshop_2', 'pilot']);
-    // Evidence the person logs without a moment (their own notes before the demo) moves nothing on.
+    // Evidence the person logs without a moment (their own notes before the first version) moves nothing on.
     const demo = workshop({ analysedAt: '2026-11-01T09:00:00Z', evidence: [said()], skills: [{ id: 's', name: 'n', title: 't', target: 'cowork', version: 1, updatedAt: '' }] });
     expect(workshopJourney(demo, [{ style: 'executive', created_at: '' }], now)).toMatchObject({
       current: 'workshop_1', next: { stage: 'workshop_1', say: 'Add the evidence from Workshop 1 for Contoso Bank', skill: 'reimagination-studio-log-work' },
@@ -53,14 +53,14 @@ describe('the journey', () => {
     expect(workshopJourney(read, [{ style: 'readout', created_at: '' }], now).steps.every((s) => s.done)).toBe(true);
   });
 
-  it('takes the first team straight to its demo for a customer with nothing planned, newest work first', () => {
+  it('takes the first team straight to its first version for a customer with nothing planned, newest work first', () => {
     const older = workshop({ id: 'w1', updatedAt: '2026-11-20T09:00:00Z' });
     const newer = workshop({ id: 'w2', updatedAt: '2026-11-26T09:00:00Z', context: { customer: 'Contoso Bank', process: 'Treasury reconciliations' } });
     const j = customerJourney('Contoso Bank', 1234567, [{ w: older, decks: [] }, { w: newer, decks: [] }], now);
     expect(j).toMatchObject({ customer_name: 'Contoso Bank', tpid: 1234567 });
     expect(j.position).toBeUndefined();
     expect(j.workshops.map((w) => [w.workshop_id, w.kind, w.current, w.next.say])).toEqual([
-      ['w2', 'demo', 'demo', 'Build the demo for Contoso Bank'], ['w1', 'demo', 'demo', 'Build the demo for Contoso Bank'],
+      ['w2', 'demo', 'demo', 'Reimagine treasury reconciliations for Contoso Bank'], ['w1', 'demo', 'demo', `Reimagine ${lowerFirst(older.context.process)} for Contoso Bank`],
     ]);
   });
 });

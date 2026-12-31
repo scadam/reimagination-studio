@@ -45,7 +45,6 @@ describe('what’s new', () => {
   it('opens at the newest release, or at the oldest unseen one when several are unseen', () => {
     expect(openingIndex([])).toBe(0);
     expect(openingIndex(unseenReleases(RELEASES[1].id))).toBe(0);
-    expect(openingIndex(unseenReleases(RELEASES[2].id))).toBe(1);
     expect(openingIndex(unseenReleases('2000-01-01'))).toBe(RELEASES.length - 1);
   });
 });

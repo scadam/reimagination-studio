@@ -35,7 +35,7 @@ result. Only for work that qualifies, design the new process, outcome case, plan
 Rules:
 - Capture the person's work, not a standard set of outputs. Use the file roles and working instructions below.
 ${WORK_EVIDENCE}
-- Qualify the job, not the readiness of a pilot. Before the workshop a concrete seller brief or selected scenario
+- Qualify the job, not the readiness of a pilot. Before the workshop a concrete brief from the user or selected scenario
   can support an illustrative workflow, not claims about the customer. File counts or a request for a demo alone
   never establish fit. Keep the decision with its owner.
   Never invent a job, process steps, a tool or a return on investment to fill out a plan.
@@ -172,7 +172,7 @@ validation lists, links to other workbooks, what-if data tables, pivot tables, q
 /** What an analysis makes: today's process alone, the new way from today's, or both in one run (as before the stages). */
 export type AnalysisScope = 'today' | 'design' | 'all';
 
-/** The ideas the seller expects to find (the goal's "What do you expect to find?"), to be tested against the evidence. */
+/** The ideas the user expects to find (the goal's "What do you expect to find?"), to be tested against the evidence. */
 const ideasOf = (w: Workshop) => (w.brief?.expect ?? []).map((e) => e.trim()).filter(Boolean).slice(0, 8);
 const sameIdea = (a: string, b: string) => a.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim() === b.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 
@@ -193,11 +193,11 @@ function sourced(d: Diagram, w: Workshop, documents: { name: string; text: strin
   return { ...d, nodes: d.nodes.map(({ source, quote, ...n }) => (source && known(source) ? { ...n, source, ...(quote && verbatim(quote, corpus) ? { quote } : {}) } : n)) };
 }
 
-/** The seller's ideas as the analysis tests them: never evidence, each answered in save_verdicts. */
+/** The user's ideas as the analysis tests them: never evidence, each answered in save_verdicts. */
 function ideasText(ideas: string[]): string {
   return `
-# What the seller expects to find (ideas to test, never evidence)
-The seller wrote these before this analysis. Test each one against the evidence, as a fair and sceptical colleague would.
+# What the user expects to find (ideas to test, never evidence)
+The user wrote these before this analysis. Test each one against the evidence, as a fair and sceptical colleague would.
 Never bend the evidence, the map or the problems to fit an idea, and never treat an idea as a fact. Where the evidence
 shows an idea is wrong, say so plainly and say what it shows instead.
 ${ideas.map((i) => `- ${i}`).join('\n')}
@@ -220,8 +220,8 @@ function todayText(w: Workshop): string {
   const verdicts = (w.verdicts ?? []).map((v) => `- ${v.verdict}: ${v.idea}. ${v.why}${v.effect ? ` For the new way: ${v.effect}` : ''}`).join('\n');
   const preWorkshop = isPreWorkshop(w);
   const status = preWorkshop
-    ? `demo hypothesis${w.todayConfirmedAt ? ' reviewed by the seller' : ''}; not customer confirmation`
-    : `${w.todayConfirmedAt ? 'confirmed by the seller with the customer' : 'as analysed; the seller has not confirmed it yet'}; authoritative`;
+    ? `demo hypothesis${w.todayConfirmedAt ? ' reviewed by the user' : ''}; not customer confirmation`
+    : `${w.todayConfirmedAt ? 'confirmed by the user with the customer' : 'as analysed; the user has not confirmed it yet'}; authoritative`;
   return `
 # Today's process (${status})
 Make the new way from this. Never change it or draw it again. ${preWorkshop ? 'Use these steps for the example, not as facts about the customer. Flag conflicting evidence for discovery.' : "Where the evidence seems to say otherwise, today's process stands."}
@@ -229,12 +229,12 @@ ${dg?.outcome ? `The outcome that matters: ${dg.outcome}\n` : ''}Steps, in order
 ${d.nodes.map((n) => `- [${n.kind}${lane(n.lane) ? ` · ${lane(n.lane)}` : ''}] ${n.label}${n.detail ? `: ${n.detail}` : ''}${n.flags?.length ? ` (${n.flags.join(', ')})` : ''}`).join('\n')}
 Connections:
 ${d.edges.map((e) => `- ${label.get(e.from) ?? e.from} -> ${label.get(e.to) ?? e.to}${e.label ? ` (${e.label})` : ''}`).join('\n') || '(none)'}
-${problems ? `Problems, by id:\n${problems}\n` : ''}${practices ? `Practice gaps, by id:\n${practices}\n` : ''}${verdicts ? `What the seller expected to find, and what the evidence says (build on a yes; never design for a no):\n${verdicts}\n` : ''}`;
+${problems ? `Problems, by id:\n${problems}\n` : ''}${practices ? `Practice gaps, by id:\n${practices}\n` : ''}${verdicts ? `What the user expected to find, and what the evidence says (build on a yes; never design for a no):\n${verdicts}\n` : ''}`;
 }
 
 const SUMMARY_TODAY = `save_summary — headline (what the process is and where the effort goes today), 3-6 findings about today, and
    open questions: at most 5, only those whose answer would change today's process, the case figures, a skill's behaviour
-   or which tools are needed (say which). Ask here about anything you had to assume about today's process, so the seller
+   or which tools are needed (say which). Ask here about anything you had to assume about today's process, so the user
    can confirm it with the customer. Never repeat an answered question; ask a follow-up only if new evidence contradicts an
    answer. Return none when nothing material is open. Leave builtins empty: the new way comes later.`;
 const SUMMARY_ALL = `save_summary — headline, 3-6 findings, built-in capabilities used, and open questions: at most 5, only those whose
@@ -251,7 +251,7 @@ const AS_IS = `save_as_is — today's process as a process map. Lanes are the ro
    a few words ("yes", "no: returned"). Mark a step with flags only where the diagnosis finds something there
    (bottleneck, waiting, rework, handoff, check, variation, removable). For each step, give its source (the evidence
    file it comes from, by its name exactly as listed) and a quote (a few exact words from that file that show the step,
-   20 words at most), so the seller can check it. Leave both out for a step you inferred, and ask about it in the open
+   20 words at most), so the user can check it. Leave both out for a step you inferred, and ask about it in the open
    questions.`;
 const DIAGNOSIS_ALL = `save_diagnosis — today's process through the diagnosis lens above: the outcome that matters; 3-8 problems, the most
    consequential first, each with its kind, a title, the steps it concerns, its evidence and how firmly it stands, its
@@ -266,7 +266,7 @@ const DIAGNOSIS_ALL = `save_diagnosis — today's process through the diagnosis 
 const DIAGNOSIS_TODAY = `save_diagnosis — today's process through the diagnosis lens above: the outcome that matters; 3-8 problems, the most
    consequential first, each with its kind, a title, the steps it concerns, its evidence and how firmly it stands, its
    likely cause, and a question where the evidence is too thin. Do not say yet what changes: the new way is made once
-   the seller has confirmed today with the customer. Where the grounding or Microsoft Learn gives a recommended practice
+   the user has confirmed today with the customer. Where the grounding or Microsoft Learn gives a recommended practice
    that today's process does not follow and the difference matters, add it to practices (0-5), each with its named
    source, what is done today and why it matters. Word it by the writing rules above.`;
 const DIAGNOSIS_DESIGN = `save_diagnosis — for each problem in today's process above, by its id: what the redesign does with the work (remove,
@@ -373,7 +373,7 @@ const SKILLS = `save_skills — qualify first, using the routing rules above. If
    title) besides. Choose the work where the value is highest and the build is simplest, not the hardest part of the
    work. For each: kebab name, title (the work in the person's words), job, routing (cowork, app, cmr or autopilot),
    why (one plain sentence: why this job, route and outcome, with the evidence), alternatives (0-3 other pieces of
-   work it could take on instead, each with a title, its job and why, best first, so the seller can choose),
+   work it could take on instead, each with a title, its job and why, best first, so the user can choose),
    3-6 trigger phrases in the user's words, inputs (with where they
    come from), outputs, 4-12 steps in the order of its own steps on the to-be map (one to three for each, specific
    enough to build the skill from), each tagged workiq / cowork / mcp / human / judgement (with the tool name where
@@ -391,15 +391,15 @@ const TOOLS = `save_tools — only systems of record that genuinely need an MCP 
    (snake_case name, description, readOnly, and app when a person needs more than chat as the tool runs: collect to
    pick from many records, review to approve proposed changes, present for a dashboard of the results, record for one
    record in depth). Call it with an empty list if none are needed.`;
-const VERDICTS = `save_verdicts — for each idea the seller expects to find (above), in order: yes, partly or no; why, from the evidence;
+const VERDICTS = `save_verdicts — for each idea the user expects to find (above), in order: yes, partly or no; why, from the evidence;
    the file and the exact words it rests on; and what it changes in the design of the new way.`;
 
-/** What a run of each scope delivers, in order: today's tools, then the new way's, then the verdicts on the seller's ideas. */
+/** What a run of each scope delivers, in order: today's tools, then the new way's, then the verdicts on the user's ideas. */
 function deliverText(scope: AnalysisScope, ideas: boolean, known: boolean): string {
   const items = scope === 'today' ? [SUMMARY_TODAY, AS_IS, DIAGNOSIS_TODAY]
     : scope === 'design' ? [known ? DIAGNOSIS_DESIGN : DIAGNOSIS_ALL, SKILLS, TO_BE, CASE, TOOLS]
       : [SUMMARY_ALL, AS_IS, DIAGNOSIS_ALL, SKILLS, TO_BE, CASE, TOOLS];
-  const lead = scope === 'today' ? 'This run is about today\'s process only. Show the seller what to check. Do not design the new way yet.\n'
+  const lead = scope === 'today' ? 'This run is about today\'s process only. Show the user what to check. Do not design the new way yet.\n'
     : scope === 'design' ? 'Use the map above for the design. Respect its confirmation status and do not draw today again.\n' : '';
   const qualify = scope === 'today' ? '' : `If no job qualifies, call save_skills with the qualification, plus save_summary and save_verdicts
 when offered. Save today's steps and diagnosis only where supported. Skip save_to_be, save_case and save_tools:
@@ -418,7 +418,7 @@ function promptFor(scope: AnalysisScope, workshop: Workshop, evidence: string, i
   const built = design ? workshop.skills.map((k) => ({ k, s: links.get(k.id) })).filter(({ s }) => s?.origin !== 'person') : [];
   const goal = briefText(workshop.brief, isPreWorkshop(workshop));
   const context = engagementText(workshop);
-  const notes = isPreWorkshop(workshop) ? 'Seller notes for the proposed demo' : 'Notes from the room (authoritative where they conflict with documents)';
+  const notes = isPreWorkshop(workshop) ? 'The user\'s notes for the proposed demo' : 'Notes from the room (authoritative where they conflict with documents)';
   return `# Workshop
 Customer: ${workshop.context.customer}
 Process: ${workshop.context.process}
@@ -556,7 +556,7 @@ export function inStep(skills: SkillSuggestion[], toBe: Diagram | undefined, min
 
 /**
  * Analyse the evidence, in one of three scopes. today: the summary, today's process with where each step comes from, its problems and open
- * questions, and what the evidence says about the ideas the seller expected to find; it sets todayAt and clears the seller's confirmation,
+ * questions, and what the evidence says about the ideas the user expected to find; it sets todayAt and clears the user's confirmation,
  * and leaves the new way, the case, the skills and the tools as they are. design: the new way made from today's process (which it needs and
  * never changes): what changes for each of today's problems, the process with Cowork, the case, the skills and the tools; it sets
  * analysedAt. all (the default, as before the stages): both in one run, with todayAt the same as analysedAt.
@@ -623,7 +623,7 @@ export async function analyseWorkshop(user: User, workshopId: string, say: Progr
       const problems = v.problems.filter((p) => p.title).slice(0, 8);
       if (!problems.length) return 'Not saved: name the problems in today\'s process.';
       const practices = v.practices.filter((p) => p.practice && p.source).slice(0, 5);
-      // What changes for each problem is decided with the new way, once the seller has confirmed today.
+      // What changes for each problem is decided with the new way, once the user has confirmed today.
       saved.diagnosis = {
         outcome: v.outcome, human: [], controls: [],
         problems: problems.map((p, i) => ({ id: `p${i + 1}`, ...p, redesign: 'keep' as const, change: '', outcomes: [] })),
@@ -701,7 +701,7 @@ export async function analyseWorkshop(user: User, workshopId: string, say: Progr
     saved.tools = v.systems.filter((s) => s.system && s.tools.length).map((s) => ({ id: newId('t_'), ...s }));
     return `Saved ${saved.tools.length} systems.`;
   });
-  const verdictsTool = structuredTool('save_verdicts', 'Save what the evidence says about each idea the seller expected to find: yes, partly or no, why, and what it changes.', VerdictsArgs, (v) => {
+  const verdictsTool = structuredTool('save_verdicts', 'Save what the evidence says about each idea the user expected to find: yes, partly or no, why, and what it changes.', VerdictsArgs, (v) => {
     const found = ideas.map((idea, i) => {
       const x = v.verdicts.find((y) => sameIdea(y.idea, idea)) ?? v.verdicts[i];
       return x?.why ? { idea, verdict: x.verdict, why: x.why, ...(x.evidence ? { evidence: x.evidence } : {}), ...(x.effect ? { effect: x.effect } : {}) } : undefined;

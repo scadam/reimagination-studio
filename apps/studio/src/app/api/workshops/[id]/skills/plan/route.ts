@@ -6,7 +6,7 @@ import { planAlternative, setRouting } from '@/lib/planned';
 export const dynamic = 'force-dynamic';
 
 /**
- * PATCH /api/workshops/<id>/skills/plan { id, routing }: where a planned skill runs, as the seller chose it: cowork (a Cowork skill),
+ * PATCH /api/workshops/<id>/skills/plan { id, routing }: where a planned skill runs, as the user chose it: cowork (a Cowork skill),
  * autopilot, cmr (an app on Copilot Managed Runtime) or app (an Office app skill). Any signed-in, admitted person (api()), in the
  * workspace they work in.
  */

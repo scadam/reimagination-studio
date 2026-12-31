@@ -19,14 +19,14 @@ import { walkthroughBasis } from './basis';
 import { readExampleRun, type ExampleRun } from './run';
 import { factsFor, fallbackScenes, LIMIT, MAX_SCENES, slotName, slots, tidyScenes, WalkthroughArgs, type WalkthroughFacts } from './scenes';
 
-const SYSTEM = `You write the walkthrough a seller presents in a meeting with a customer: a click-through of a live Copilot
-Cowork demo, shown full screen one scene at a time, with what the seller says over each scene. It explains the real example run of the
+const SYSTEM = `You write the walkthrough somebody presents in a meeting about how a team works: a click-through of a live Copilot
+Cowork demo, shown full screen one scene at a time, with what the presenter says over each scene. It explains the real example run of the
 demo, not a mock-up: what the person asks, what Cowork reads (the demo's files: what each is, what it stands for in the customer's world,
 what Cowork takes from it, and the issue planted in one of them), what Cowork does step by step and why (the skill's own steps and its
 example run), and what it makes and why that form (who uses it next). It also says how this meets the customer's goal: the person and
 their work today, what success looks like, why it matters to this customer, and what to say next.
 
-Sellers worldwide read it, many in a second language. Write plain words in short sentences (15 words or fewer), one idea a sentence:
+People worldwide read it, many in a second language. Write plain words in short sentences (15 words or fewer), one idea a sentence:
 no jargon, no internal names, no hype, no exclamation marks, sentence case. Name people by their role. Be specific to this customer and
 this demo: use the files' names, the skills' steps, and the figures and words in the brief. Invent nothing: no figure, file, step,
 output or result the brief does not give. Cowork helps one person with their own work: it makes the work possible, faster, better or
@@ -54,7 +54,7 @@ Write the scenes listed under "The scenes to write", in that order, each with it
   matters: the headline measure it moves (kind measure; tag today and the target), the value the case models (kind value; say that it
   is modelled), and what stays with people (kind people).
   next: one question for the customer (kind question) and the next step (kind next): Workshop 1 or a pilot, with who and what it measures.
-- say: what the seller says over the scene to the customer, one to three short sentences, at most ${LIMIT.say} characters.
+- say: what the presenter says over the scene to the customer, one to three short sentences, at most ${LIMIT.say} characters.
 Respond only by calling save_walkthrough once with every scene; if it answers with problems, fix exactly those and call it again.`;
 
 /** A demo document's content in a few lines, for the model: its email's header, its sheets' columns and first rows, its opening blocks. */
@@ -115,7 +115,7 @@ The demo: ${kit.title}
 ${kit.premise}
 
 ${briefText(w.brief, isPreWorkshop(w)) || '# Proposed outcome\n(no goal is written yet: use the case\'s headline outcome)'}
-${w.verdicts?.length ? `\n# The seller's ideas, and what the evidence says\n${w.verdicts.map((v) => `- ${v.idea}: ${v.verdict}. ${v.why}`).join('\n')}\n` : ''}
+${w.verdicts?.length ? `\n# The user's ideas, and what the evidence says\n${w.verdicts.map((v) => `- ${v.idea}: ${v.verdict}. ${v.why}`).join('\n')}\n` : ''}
 # Today's work (the diagnosis of today's process)
 ${diagnosisText(w.diagnosis)}
 

@@ -81,7 +81,8 @@ for (const file of routeFiles()) {
 const cell = (s: string) => s.replace(/\|/g, '\\|');
 const table = [
   START,
-  `<details><summary>Every route handler (${rows.length}), from the code: <code>npm run docs:routes</code> writes this list again</summary>`,
+  '<details markdown="1">',
+  `<summary>Every route handler (${rows.length}), from the code: <code>npm run docs:routes</code> writes this list again</summary>`,
   '',
   '| Method | Path | Who may call it | What it does |',
   '|---|---|---|---|',

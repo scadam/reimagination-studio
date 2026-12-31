@@ -62,7 +62,7 @@ describe('how far each of a customer\'s teams has got', () => {
       process_id: outage, workshop_id: further, current: 'workshop_2', done: 2, total: 4,
       next: { stage: 'workshop_2', say: `Add the real examples from Workshop 2 for ${CUSTOMER}` }, review: blocked,
     });
-    expect(body.areas.find((a) => a.process_id === meter)).toMatchObject({ current: 'demo', done: 0, next: { say: `Build the demo for ${CUSTOMER}` } });
+    expect(body.areas.find((a) => a.process_id === meter)).toMatchObject({ current: 'demo', done: 0, next: { say: `Reimagine meter reading exceptions for ${CUSTOMER}` } });
     expect(body.areas.find((a) => a.process_id === meter)?.review).toBeUndefined();
     expect(body.workshops.find((w) => w.workshop_id === newer)).toEqual({ workshop_id: newer, current: 'demo', done: 0, total: 4 });
   });

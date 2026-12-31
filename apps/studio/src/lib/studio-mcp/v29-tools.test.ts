@@ -24,13 +24,13 @@ describe('contract 2.9.0: the journey, in a Studio that keeps no account positio
     }
     const all = await ok(t, 'get_journey', {});
     expect(all.customers.map((c: { customer_name: string }) => c.customer_name)).toEqual(['Fabrikam', 'Contoso Bank']);
-    expect(all.customers[0].workshops[0]).toMatchObject({ kind: 'demo', current: 'demo', next: { say: 'Build the demo for Fabrikam', skill: 'reimagination-studio-build-demo' } });
+    expect(all.customers[0].workshops[0]).toMatchObject({ kind: 'demo', current: 'demo', next: { say: 'Reimagine claims triage for Fabrikam', skill: 'reimagination-studio-reimagine' } });
     expect(all.customers[0]).not.toHaveProperty('position');
     const one = await ok(t, 'get_journey', { customer_name: 'contoso' });
     expect(one.customers).toHaveLength(1);
     const none = await ok(t, 'get_journey', { customer_name: 'Northwind' });
     expect(none.customers).toEqual([]);
-    expect(none.next_step).toContain('reimagination-studio-build-demo');
+    expect(none.next_step).toContain('reimagination-studio-reimagine');
     expect(none.next_step).not.toContain('account-position');
   });
 

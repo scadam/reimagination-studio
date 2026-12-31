@@ -2,13 +2,13 @@
   "name": "reimagination-studio",
   "version": "2.0.0",
   "private": true,
-  "description": "Reimagination Studio: turns evidence of how a team works into a Copilot Cowork demo, with its case, its skills and a deck to show.",
+  "description": "Reimagination Studio: turns how a team works today into skills and tools. Transcripts and documents in, a working plugin for Copilot Cowork out.",
   "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/scadam/reimagination-studio.git"
   },
-  "homepage": "https://github.com/scadam/reimagination-studio#readme",
+  "homepage": "https://scott-adams.ai/reimagination-studio/",
   "workspaces": [
     "apps/studio"
   ],

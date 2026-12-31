@@ -19,7 +19,7 @@ export const STATE_WORDS: Record<LineState | OperationState, string> = {
 };
 
 /**
- * The proposal as a workbook the seller can enter in the CRM by hand when Cowork could not: the opportunity first, then each milestone, each
+ * The proposal as a workbook the user can enter in the CRM by hand when Cowork could not: the opportunity first, then each milestone, each
  * line with its state (its operation's, when the proposal was approved, else how it stands against the CRM), and a short sheet on how to use it.
  */
 export async function pipelineWorkbook(p: PipelineProposal): Promise<Buffer> {

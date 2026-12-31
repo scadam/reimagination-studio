@@ -55,7 +55,7 @@ const DIAGNOSIS = {
 };
 let diagnosis: unknown;
 let outcomes: unknown[] = KPI_ONLY;
-// What else the stand-in model saves: today's steps, its answers about the seller's ideas, and its skills.
+// What else the stand-in model saves: today's steps, its answers about the user's ideas, and its skills.
 const STEPS = [{ id: 'a', lane: 'team', kind: 'step', label: 'Chase the papers' }, { id: 'b', lane: 'team', kind: 'step', label: 'Issue the pack' }];
 let steps: unknown[] = STEPS;
 let verdicts: unknown;
@@ -296,7 +296,7 @@ describe('analysing in stages: today first, then the new way', () => {
     seen.agents = []; seen.cash = []; grounding = undefined; outcomes = KPI_ONLY; diagnosis = undefined; steps = STEPS; verdicts = undefined; skills = SKILLS;
   });
 
-  it('draws today alone, keeps where each step comes from only as the evidence bears it out, and tests the seller\'s ideas', async () => {
+  it('draws today alone, keeps where each step comes from only as the evidence bears it out, and tests the user\'s ideas', async () => {
     const w = await workshop();
     await updateWorkshop(ann, w.id, (x) => {
       x.brief = { ...GOAL, expect: ['Papers are chased by hand', 'The Chair reads papers on paper'] };
@@ -319,7 +319,7 @@ describe('analysing in stages: today first, then the new way', () => {
     ].join('\n'));
     // The analysis aims at what moves the customer's measures, and says so when the evidence points elsewhere.
     expect(seen.agents[0].prompt).toContain('that move this outcome and its measures most.\nIf the evidence shows that another outcome or measure matters more, say so plainly');
-    expect(seen.agents[0].prompt).toContain('# What the seller expects to find (ideas to test, never evidence)');
+    expect(seen.agents[0].prompt).toContain('# What the user expects to find (ideas to test, never evidence)');
     expect(seen.agents[0].prompt).toContain('- The Chair reads papers on paper');
     expect(seen.agents[0].prompt).not.toContain('# Capability guide');
     const saved = await getWorkshop(ann, w.id);
@@ -328,7 +328,7 @@ describe('analysing in stages: today first, then the new way', () => {
     ]);
     expect(saved.diagnosis!.problems[0]).toMatchObject({ id: 'p1', title: 'Papers wait for missing appendices', cause: 'Nobody checks the pack early.', change: '', outcomes: [] });
     expect(saved.diagnosis!.practices![0]).toMatchObject({ id: 'g1', practice: 'Issue the pack a week before the meeting.', change: '' });
-    // Each verdict carries the seller's own words for the idea.
+    // Each verdict carries the user's own words for the idea.
     expect(saved.verdicts).toEqual([
       { idea: 'Papers are chased by hand', verdict: 'yes', why: 'The notes say so.' },
       { idea: 'The Chair reads papers on paper', verdict: 'no', why: 'Nothing shows it.', effect: 'Do not design for paper.' },
@@ -373,7 +373,7 @@ describe('analysing in stages: today first, then the new way', () => {
     seen.agents = [];
     await analyseWorkshop(ann, w.id, say, { scope: 'design' });
     expect(seen.agents[0].tools).toEqual(['save_diagnosis', 'save_to_be', 'save_case', 'save_skills', 'save_tools']);
-    expect(seen.agents[0].prompt).toContain('# Today\'s process (confirmed by the seller with the customer; authoritative)');
+    expect(seen.agents[0].prompt).toContain('# Today\'s process (confirmed by the user with the customer; authoritative)');
     expect(seen.agents[0].prompt).toContain('- p1 [waiting; statement]: Papers wait for missing appendices');
     expect(seen.agents[0].prompt).toContain('# Capability guide');
     const saved = await getWorkshop(ann, w.id);

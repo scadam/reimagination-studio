@@ -70,7 +70,7 @@ Then run `./scripts/deploy.ps1`. These files are small and change rarely, so tha
 
 | Setting | What it does | Without it |
 | --- | --- | --- |
-| `STUDIO_GUIDE_URL` | The guide that **?** links to | This repository's [user guide](index.md) |
+| `STUDIO_GUIDE_URL` | The guide that **?** links to | This repository's [user guide](guide.md) |
 | `STUDIO_FEEDBACK_URL` | A page for feedback, which **?** then links to | No link |
 | `STUDIO_VOICE` | `off`: movies have music and no narration | On |
 | `STUDIO_FILMS` | `0`: no movies | On |

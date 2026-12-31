@@ -1,22 +1,22 @@
 ---
 name: reimagination-studio-suggest-demo
 description: >-
-  Suggests a role and job or browses the scenario library without building. Use for "I am meeting [customer]'s CFO,
-  what do you suggest?", "what demo should I show?", "help me choose", "I need a demo idea", "show me the Cowork
-  scenario library" or "find a scenario". Do NOT use for a request to make or deliver a demo, even when only a
+  Suggests work worth changing, by role and job, or browses the scenario library, without building. Use for "help me choose a process",
+  "where should we start?", "what could Cowork do for our finance team?", "I am meeting [customer]'s CFO, what do you suggest?", "what
+  demo should I show?", "show me the Cowork scenario library" or "find a scenario". Do NOT use for a request to make or deliver a demo, even when only a
   customer name was supplied. Send that straight to reimagination-studio-build-demo.
 metadata:
-  version: "2.16.3"
+  version: "2.18.0"
   author: "Reimagination Studio"
   plugin: "Reimagination Studio"
 ---
 
-# Reimagination Studio: suggest a demo
+# Reimagination Studio: suggest work worth changing
 
 If asked to **give, make or build** a demo for a customer, hand over immediately to reimagination-studio-build-demo,
 even without a role or task. The following steps are for ideas and browsing only.
 
-The user knows whom they are meeting but not what to show. The Copilot Cowork scenario library (https://aka.ms/cowork-scenario-library) holds ready-made Cowork skills: each starts from one prompt, is for one persona in an industry and a function, runs four tasks on made-up sample files and comes with a movie of Cowork doing the work and an example of what it makes. It is read live, so new skills show as soon as they are published. The Studio's scenario library holds reviewed packs ready to personalise. This skill says how closely they fit, opens the Copilot Cowork scenario library in the conversation, points to the skills that fit, and lets the user choose; when nothing fits closely it says so and offers a new customer-specific scenario. The build itself is reimagination-studio-build-demo.
+The user knows the team, or whom they are meeting, but not which work to take on. The Copilot Cowork scenario library (https://aka.ms/cowork-scenario-library) holds ready-made Cowork skills: each starts from one prompt, is for one persona in an industry and a function, runs four tasks on made-up sample files and comes with a movie of Cowork doing the work and an example of what it makes. It is read live, so new skills show as soon as they are published. The Studio's scenario library holds reviewed packs ready to personalise. This skill says how closely they fit, opens the Copilot Cowork scenario library in the conversation, points to the skills that fit, and lets the user choose; when nothing fits closely it says so and offers a new customer-specific scenario. The build itself is reimagination-studio-build-demo.
 
 ## Rules
 
@@ -63,8 +63,10 @@ If the app cannot show here (the tool answers but nothing appears), list the two
 
 ## Step 4. Hand over
 
+- **The work is the user's own process:** follow reimagination-studio-reimagine with it. A skill they liked shows what good looks like; their own
+  material says how the work is done.
 - **The user chose Build this demo:** the app sends "Build a new Cowork demo from the Copilot Cowork scenario library skill "…" (skill: …; scenario_id: …; …)" as their next message. Follow reimagination-studio-build-demo with it.
 - **The user named a skill in words:** follow reimagination-studio-build-demo with that `skill`, the customer and the people being met.
 - **The user chose a new scenario, or gave their own documents, meetings or context instead:** follow reimagination-studio-build-demo with those; the skills were only suggestions.
 - **The user wants to try a skill themselves:** the app's **Skill** and **Sample files** buttons download them (reimagination-studio-get-files brings them into the output folder too); in Cowork, Plugins > Add > Upload adds the skill, then a new conversation with the sample files and the skill's prompt runs it.
-- **The user only wanted ideas:** stop. Remind them in one line that "build the demo for [customer]" builds it end to end when they are ready, and "make a video and deck for [customer]" makes just the movie and the deck.
+- **The user only wanted ideas:** stop. Remind them in one line that "reimagine [process]", with a transcript or documents, turns their own work into a plugin when they are ready, and "build a demo for [customer]" makes a made-up example to show.

@@ -34,7 +34,7 @@ export type PipelineLine = {
   description: string;
 };
 
-/** A record the CRM already holds, as the seller's CRM tool read it (msx-mcp, Dynamics 365 Sales, or the account position's milestones). */
+/** A record the CRM already holds, as the user's CRM tool read it (Dynamics 365 Sales, for example, or the account position's milestones). */
 export type ExistingRecord = {
   kind: PipelineKind;
   id?: string;
@@ -55,7 +55,7 @@ export type ExistingRecord = {
 
 /**
  * How a proposed line stands against the CRM: new (nothing like it there), update (the record with its key differs), covered (the record
- * with its key already says this) or conflict (a record that may be the same work, or a closed one: the seller decides).
+ * with its key already says this) or conflict (a record that may be the same work, or a closed one: the user decides).
  */
 export type LineState = 'new' | 'update' | 'covered' | 'conflict';
 /** A proposed line with how it stands against the CRM, the record it matched and, for update and conflict, why in a sentence. */
@@ -76,13 +76,13 @@ export type PipelineOperation = {
   parent?: { id?: string; number?: string };
   state: OperationState;
   attempts: number;
-  /** The CRM tool that wrote it (msx-mcp, Dynamics 365 Sales), and what went wrong when it did not. */
+  /** The CRM tool that wrote it (Dynamics 365 Sales, for example), and what went wrong when it did not. */
   tool?: string;
   error?: string;
   /** When its state last changed. */
   at?: string;
 };
-/** A proposal the seller approved, with its operations; the lines already in the CRM and those left to the seller, by key. */
+/** A proposal the user approved, with its operations; the lines already in the CRM and those left to the user, by key. */
 export type ApprovedProposal = {
   id: string;
   approvedAt: string;

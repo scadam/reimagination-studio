@@ -192,11 +192,11 @@ describe('a skill the person describes', () => {
 });
 
 describe('where a planned skill runs, and other parts of the work', () => {
-  it('keeps the seller’s choice of where it runs through a new analysis, beside the analysis’s own', () => {
+  it('keeps the user’s choice of where it runs through a new analysis, beside the analysis’s own', () => {
     const s = suggestion('s_a', 'clear-queue', 'Clear the queue');
     routeTo(s, 'autopilot');
     expect(s).toMatchObject({ routing: 'autopilot', recommended: 'cowork' });
-    // The analysis still recommends a Cowork skill: the seller's Autopilot stays.
+    // The analysis still recommends a Cowork skill: the user's Autopilot stays.
     const [kept] = mergeSuggestions([suggestion('s_n', 'clear-queue', 'Clear the queue')], [s], '2026-12-10T10:00:00.000Z');
     expect(kept).toMatchObject({ id: 's_a', routing: 'autopilot', recommended: 'cowork' });
     // Once the analysis agrees, nothing is kept apart.

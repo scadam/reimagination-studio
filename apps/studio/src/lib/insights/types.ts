@@ -249,7 +249,7 @@ export type Impact = {
   /** People who used the Studio through its Cowork plugin (a connector call that is the field's own use), in this period and the one before. */
   cowork: Pair;
   /**
-   * The latest pipeline proposal a seller approved for each real workshop, in all: the workshops with one, the records approved and
+   * The latest pipeline proposal a person approved for each real workshop, in all: the workshops with one, the records approved and
    * written to the CRM, and the opportunity's first 12 months of consumption in USD, approved and written.
    */
   pipeline: { workshops: number; records: number; written: number; revenue: number; writtenRevenue: number };
@@ -267,7 +267,7 @@ export type Impact = {
   demos: { sessions: number; films: number; decks: number };
   /** Of the real customers worked on in the period, those shown each product. */
   products: { cowork: number; studio: number; autopilot: number; code: number };
-  /** Distinct real workshops with a seller-confirmed demo in the period, and their subsequent pilot evidence. */
+  /** Distinct real workshops with a demo a person confirmed in the period, and their subsequent pilot evidence. */
   proof: { rehearsed: number; shown: number; agreed: number; measured: number };
   /** The real customers worked on in the period, and how many reached each stage in at least one of those workshops. */
   journey: { base: number; stages: { stage: Stage; count: number }[] };

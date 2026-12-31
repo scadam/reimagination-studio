@@ -2,33 +2,71 @@
 {%- assign code = site.github.repository_url | append: '/blob/main/' -%}
 {%- assign outside = 'href="' | append: code -%}
 {%- assign reference = outside | append: 'docs/reference/' -%}
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8">
+    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fcfcff">
 {% seo %}
-    <link rel="stylesheet" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
+    <link rel="icon" href="{{ '/site/favicon.svg' | relative_url }}" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="{{ '/site/img/touch.png' | relative_url }}">
+    <link rel="preload" href="{{ '/site/fonts/mona-sans.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{ '/site/base.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/site/guide.css' | relative_url }}">
   </head>
-  <body>
-    <div class="container-lg px-3 my-5 markdown-body">
-      <header>
-        <p><strong>{{ site.title }}</strong></p>
-        <nav aria-label="Pages">
-          <p>
-            <a href="{{ '/' | relative_url }}">User guide</a> &middot;
-            <a href="{{ code }}SETUP.md">Set it up</a> &middot;
-            <a href="{{ '/connector.html' | relative_url }}">Copilot Cowork</a> &middot;
-            <a href="{{ '/configuration.html' | relative_url }}">Settings</a> &middot;
-            <a href="{{ '/security.html' | relative_url }}">Security and privacy</a> &middot;
-            <a href="{{ '/architecture.html' | relative_url }}">Architecture</a> &middot;
-            <a href="{{ site.github.repository_url }}">Code on GitHub</a>
-          </p>
-        </nav>
-      </header>
-      <main>
+  <body class="reading">
+    <a class="skip" href="#main">Skip to the content</a>
+    <header class="nav day">
+      <a class="brand" href="{{ '/' | relative_url }}"><span class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" stroke="#fff" stroke-width="1.5" d="M14 8Q15 17 24 18Q15 19 14 28Q13 19 4 18Q13 17 14 8ZM24 4Q24.5 7.5 28 8Q24.5 8.5 24 12Q23.5 8.5 20 8Q23.5 7.5 24 4Z"/></svg></span>Reimagination Studio</a>
+      <a class="btn small" href="{{ site.github.repository_url }}">GitHub</a>
+    </header>
+    <div class="wrap">
+      <nav class="pages" aria-label="Pages">
+        <a href="{{ '/guide.html' | relative_url }}"{% if page.url == '/guide.html' %} aria-current="page"{% endif %}>User guide</a>
+        <a href="{{ code }}SETUP.md">Set it up</a>
+        <a href="{{ '/connector.html' | relative_url }}"{% if page.url == '/connector.html' %} aria-current="page"{% endif %}>From Cowork</a>
+        <a href="{{ '/configuration.html' | relative_url }}"{% if page.url == '/configuration.html' %} aria-current="page"{% endif %}>Settings</a>
+        <a href="{{ '/security.html' | relative_url }}"{% if page.url == '/security.html' %} aria-current="page"{% endif %}>Security and privacy</a>
+        <a href="{{ '/architecture.html' | relative_url }}"{% if page.url == '/architecture.html' %} aria-current="page"{% endif %}>Architecture</a>
+      </nav>
+      <main id="main">
         {{ content | replace: 'href="../', outside | replace: 'href="reference/', reference }}
       </main>
     </div>
+    <footer class="night">
+      <div class="wrap">
+        <p>An open-source sample, not a Microsoft product. Microsoft, Copilot, Azure and Microsoft 365 are trademarks of Microsoft.</p>
+        <p><a href="{{ '/' | relative_url }}">Reimagination Studio</a><a href="{{ site.github.repository_url }}">Code on GitHub</a><a href="{{ site.github.repository_url }}/issues">Report a problem</a></p>
+      </div>
+    </footer>
+{%- if content contains 'language-mermaid' %}
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/mermaid.min.js" integrity="sha384-TxQHtmX41zT7+Usuq2Lc2q3Scx8O5jnvSSzQp9Gc4i6ikEsihcZ8gi3eLehP3b5F" crossorigin="anonymous"></script>
+    <script>
+      for (const code of document.querySelectorAll('.language-mermaid')) {
+        const drawing = document.createElement('div')
+        drawing.className = 'mermaid'
+        drawing.textContent = code.textContent
+        ;(code.closest('pre') ?? code).replaceWith(drawing)
+      }
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: 'base',
+        themeVariables: {
+          fontFamily: "'Mona Sans', 'Segoe UI', sans-serif",
+          fontSize: '15px',
+          primaryColor: '#eaf2ff',
+          primaryBorderColor: '#7fa9ea',
+          primaryTextColor: '#15132c',
+          lineColor: '#66637e',
+          clusterBkg: '#f6f5fc',
+          clusterBorder: '#cfcbe4',
+          edgeLabelBackground: '#fcfcff',
+        },
+        flowchart: { curve: 'basis', nodeSpacing: 34, rankSpacing: 44 },
+      })
+      document.fonts.ready.then(() => mermaid.run())
+    </script>
+{%- endif %}
   </body>
 </html>

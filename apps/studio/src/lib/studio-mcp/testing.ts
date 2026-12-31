@@ -164,7 +164,7 @@ export type Pack = {
   tpid: number; opportunity: string; hubId: string;
 };
 
-/** Everything a seller does for one account: a process and workshop, evidence, analysis, skills, a demo server, a customer pre-read and a customer plugin. `between` runs after the skills and servers exist and before the pre-read and plugin are made. */
+/** Everything a person does for one account: a process and workshop, evidence, analysis, skills, a demo server, a customer pre-read and a customer plugin. `between` runs after the skills and servers exist and before the pre-read and plugin are made. */
 export async function buildPack(token: string, o: { customer: string; tpid: number; opportunity: string; process?: string; skills?: string[]; between?: (workshopId: string) => Promise<void> }): Promise<Pack> {
   const hubId = `hub-${o.tpid}`;
   const proc = await ok(token, 'create_customer_process', {

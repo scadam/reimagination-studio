@@ -16,13 +16,13 @@ How Reimagination Studio is built, for people who run it or change it. For what 
 
 ## The parts
 
-It's one application: a Next.js service that has the pages, the API, the connector for Copilot Cowork, and the demo systems.
+It's one application: a Next.js service that has the pages, the API, the connector for Copilot Cowork, and the demo systems that stand in for real ones.
 
 ```mermaid
-flowchart LR
+flowchart TB
   person(["Person, in the browser"])
   cowork(["Copilot Cowork, as the person"])
-  tester(["Cowork, using a demo"])
+  tester(["Cowork, trying a plugin<br/>with stand-in systems"])
 
   subgraph azure["Your Azure subscription"]
     entra["Sign-in<br/>Microsoft Entra ID"]
@@ -64,9 +64,9 @@ flowchart TD
   design --> skills["Skills<br/>written, checked, reviewed"]
   design --> systems["Demo systems<br/>data, tools, views"]
   systems -->|"exact names of tools"| skills
-  skills --> demo["Demo<br/>story, sample files, movie, walkthrough"]
-  systems --> demo
-  demo --> files["Deck, plugin, sample files, movie"]
+  skills --> plugin["The plugin<br/>checked, for Cowork"]
+  systems --> plugin
+  plugin -.->|"only when asked for"| demo["Demo<br/>story, sample files, movie, deck"]
 ```
 
 - **A model never does the arithmetic.** It proposes figures, each with where it comes from. [lib/case](../apps/studio/src/lib/case) does the sums, always the same way.
@@ -185,7 +185,8 @@ The tests need no network, no Azure and no models. A few need Python, ffmpeg or 
 Made from the code by `npm run docs:routes`.
 
 <!-- route-inventory:start -->
-<details><summary>Every route handler (80), from the code: <code>npm run docs:routes</code> writes this list again</summary>
+<details markdown="1">
+<summary>Every route handler (80), from the code: <code>npm run docs:routes</code> writes this list again</summary>
 
 | Method | Path | Who may call it | What it does |
 |---|---|---|---|
@@ -262,7 +263,7 @@ Made from the code by `npm run docs:routes`.
 | POST | `/api/workshops/<id>/skills/<sid>` | Signed-in person | Changes the skill's files, saved as a new version. A form adds assets (images, Office or PDF templates, fonts or text, never .css or .js, at most 5 MB each); JSON saves a file (its text at most 4 × 1024 × 1024 characters), deletes one (never SKILL.md) or restores an earlier version. |
 | DELETE | `/api/workshops/<id>/skills/<sid>` | Signed-in person | Deletes the skill with every version of its files. |
 | POST | `/api/workshops/<id>/skills/import` | Signed-in person | Skills or a plugin built with the customer in Cowork (Import from Cowork): each becomes its skill's current version. |
-| PATCH | `/api/workshops/<id>/skills/plan` | Signed-in person | PATCH /api/workshops/<id>/skills/plan { id, routing }: where a planned skill runs, as the seller chose it: cowork (a Cowork skill), autopilot, cmr (an app on Copilot Managed Runtime) or app (an Office app skill). |
+| PATCH | `/api/workshops/<id>/skills/plan` | Signed-in person | PATCH /api/workshops/<id>/skills/plan { id, routing }: where a planned skill runs, as the user chose it: cowork (a Cowork skill), autopilot, cmr (an app on Copilot Managed Runtime) or app (an Office app skill). |
 | POST | `/api/workshops/<id>/skills/plan` | Signed-in person | POST /api/workshops/<id>/skills/plan { from, alternative }: plans another part of the work the analysis offered for a skill (the alternative at that position in its list) as a new skill of the person's, below it. |
 | GET | `/connect/github` | Signed-in person | A link that starts connecting GitHub Copilot, for the Cowork connector to hand to a person whose model tools need it. The page is behind the sign-in like every page; GitHub shows its account picker. The person comes back to the home page or, when the link came from Cowork (`from=cowork`, as the setup card's does), to a page in their language (`lang`) that sends them back to Cowork. |
 | GET | `/launchpad/plugin` | Anyone (public download) | The standalone Launchpad for Cowork plugin, available without a Studio account or connector. |

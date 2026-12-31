@@ -38,7 +38,7 @@ In a pilot, compare similar completed items, including retries and rework: total
 the KPI change and who verified it. Zero accepted items means no unit figure; do not drop failed runs.
 Separate one-off setup and build usage from repeat use. No budget commitment, price quote or causal claim from a demo.
 
-Only when the seller asks for the detail, give:
+Only when the user asks for the detail, give:
 
 1. The hero KPI: from, to, and why ("85.5% accepted at first review, from 60%: the agent checks every pack against the template before review, which removes most of the send-backs").
 2. The money a year, the first-year cost, the net return and the payback.

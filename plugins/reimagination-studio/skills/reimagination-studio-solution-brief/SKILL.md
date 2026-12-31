@@ -19,7 +19,7 @@ metadata:
 
 First decide whether a real job suits Copilot Cowork. A brief is evidence for Reimagination Studio, not an instruction to build. When the job qualifies, state the value case in the Studio's words (goal, strategy, tactic by enabler, KPI, risk adjustment, return, complexity); only the customer copy goes into the workshop.
 
-**Before discovery (`pre_workshop`):** qualify the work separately from readiness to pilot. A seller's concrete
+**Before discovery (`pre_workshop`):** qualify the work separately from readiness to pilot. The user's concrete
 description or a selected reference can define a credible recurring job without customer files. Mark the workflow
 as proposed, use synthetic examples and identify what to validate in Workshop 1. Missing customer confirmation of
 the owner, measure, baseline, funding or review date means **to confirm**, not **fail**. Never claim a role, system,

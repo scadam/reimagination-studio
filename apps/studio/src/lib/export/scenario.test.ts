@@ -132,7 +132,7 @@ describe('a customer scenario plugin', () => {
     expect(notes).toMatch(/Customize, then Plugins, then Upload/);
     expect(notes).toMatch(/Choose who can use the plugin/);
     expect(notes).toMatch(/Remove the plugin when the trial ends/);
-    expect(notes).toMatch(/1 demonstration server hosted by Microsoft/);
+    expect(notes).toMatch(/1 demonstration server on the Reimagination Studio that made this plugin/);
     expect(notes).toMatch(/synthetic data only and stops when the trial period ends/);
 
     // The workshop remembers the plugin: its own id, the version and the name.
@@ -151,7 +151,7 @@ describe('a customer scenario plugin', () => {
     const policy = await host(s.user, s.workshop.id, { name: 'PolicyHub (demo)', toolName: 'get_policy', id: 'm_2' });
     const two = { ...s.workshop, servers: [...s.workshop.servers, policy.ref] };
     const both = await open((await buildScenarioPlugin(request(s, { workshop: two }))).zip);
-    expect(await both.text('README-INSTALL.md')).toMatch(/It calls 2 demonstration servers hosted by Microsoft\. The servers hold synthetic data only and stop when the trial period ends\./);
+    expect(await both.text('README-INSTALL.md')).toMatch(/It calls 2 demonstration servers on the Reimagination Studio that made this plugin\. The servers hold synthetic data only and stop when the trial period ends\./);
     expect((await both.json('manifest.json')).agentConnectors.map((c: { id: string }) => c.id)).toEqual(['claimshub-demo', 'policyhub-demo']);
 
     const files = await buildScenarioPlugin(request(s, { skills: [pack('write-paper', 'Write the paper from the notes.')] }));
@@ -350,14 +350,14 @@ describe('the demo servers a plugin calls', () => {
     expect(only.validation).toEqual({ passed: true, customer_safe: true, errors: [], warnings: [] });
     expect(only.connectors).toEqual([{ id: 'partner-service-1', url: 'https://partner.example.org/mcp/1', authorization: 'None', server_ref_id: 'x_1' }]);
     expect(only.connectors[0]).not.toHaveProperty('expires_at');
-    expect(await (await open(only.zip)).text('README-INSTALL.md')).toMatch(/It calls 1 MCP server that is not a Microsoft demonstration server\./);
+    expect(await (await open(only.zip)).text('README-INSTALL.md')).toMatch(/It calls 1 MCP server that is not a demonstration server\./);
 
     const both = await buildScenarioPlugin(request(s, { workshop: { ...s.workshop, servers: [...s.workshop.servers, connected(1)] } }));
     expect(both.validation).toEqual({ passed: true, customer_safe: true, errors: [], warnings: [] });
     expect(both.connectors.map((c) => c.server_ref_id)).toEqual(['m_1', 'x_1']);
     const notes = await (await open(both.zip)).text('README-INSTALL.md');
-    expect(notes).toMatch(/It calls 1 demonstration server hosted by Microsoft\./);
-    expect(notes).toMatch(/It also calls 1 other MCP server that is not a Microsoft demonstration server\./);
+    expect(notes).toMatch(/It calls 1 demonstration server on the Reimagination Studio that made this plugin\./);
+    expect(notes).toMatch(/It also calls 1 other MCP server that is not a demonstration server\./);
   });
 
   it('carry a connected server\'s sign-in into the manifest, the install notes and the connector list, never a secret', async () => {

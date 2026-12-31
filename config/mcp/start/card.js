@@ -1,7 +1,7 @@
 /*
  * The Reimagination Studio start card: an MCP App (SEP-1865, io.modelcontextprotocol/ui) that the Studio serves to Copilot Cowork, opened by
  * show_studio_start when someone asks what the Studio can do. First where the person left off (their three newest customers, each with its
- * next step and a Continue button), then the job the seller is here to do. Choosing one sends its example to the conversation (ui/message), and the
+ * next step and a Continue button), then what they are here to do. Choosing one sends its example to the conversation (ui/message), and the
  * Reimagination Studio plugin's skills take it from there. The footer says whether their GitHub Copilot connection, which runs every
  * Studio step, is set up, with a button that asks Cowork to set it up.
  *
@@ -30,7 +30,7 @@ var ICONS = {
   meeting: svg('<rect x="2" y="3" width="20" height="14" rx="2"/><path d="m10 7 5 3-5 3zM12 17v4M7 21h10"/>'),
   search: svg('<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/>'),
   account: svg('<path d="M4 21V4"/><path d="M4 4h12l-2 4 2 4H4"/>'),
-  workshop: svg('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18.5 20a6.5 6.5 0 0 0-3-5.5"/>'),
+  workshop: svg('<rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/><path d="M10 7h4.5a3 3 0 0 1 3 3v4"/><path d="m14.8 11.6 2.7 2.7 2.7-2.7"/>'),
   resume: svg('<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/>'),
   plus: svg('<path d="M12 5v14M5 12h14"/>'),
   send: svg('<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>').replace('<svg ', '<svg class="flip" '),

@@ -1,0 +1,412 @@
+/* What the front page and the guide share: fonts, colors, the bar at the top, buttons, the foot. */
+@font-face {
+  font-family: 'Mona Sans';
+  src: url('fonts/mona-sans.woff2') format('woff2');
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('fonts/instrument-serif-italic.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --night: #0b0a18;
+  --night-ink: #f8f7ff;
+  --night-body: #bcb9d6;
+  --night-line: rgb(255 255 255 / 0.13);
+  --ink: #15132c;
+  --body: #474560;
+  --muted: #66637e;
+  --paper: #fcfcff;
+  --line: #e2e0ee;
+  --link: #2257b6;
+  --warm: #ffb35c;
+  --warm-2: #f2683c;
+  --cool: #5ec8ff;
+  --cool-2: #2b6be4;
+  --tool: #45d3bf;
+  --tool-2: #0c7d79;
+  --you: #c9acff;
+  --you-2: #7a50dc;
+  --sans: 'Mona Sans', 'Segoe UI Variable Display', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --serif: 'Instrument Serif', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
+  --wrap: min(1200px, 100vw - 64px);
+  --gap: clamp(84px, 11vw, 164px);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--body);
+  font: 400 17px/1.55 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+pre,
+blockquote {
+  margin: 0;
+  padding: 0;
+}
+
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2 {
+  color: var(--ink);
+  font-weight: 650;
+  letter-spacing: -0.036em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.7rem, 6.6vw, 5.5rem);
+  line-height: 0.96;
+}
+
+h2 {
+  font-size: clamp(2.1rem, 4.6vw, 3.9rem);
+}
+
+h3 {
+  color: var(--ink);
+  font-size: 1.35rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+em {
+  font-family: var(--serif);
+  font-size: 1.12em;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.014em;
+}
+
+svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 3px;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--cool);
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.wrap {
+  width: var(--wrap);
+  margin-inline: auto;
+}
+
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.skip {
+  position: absolute;
+  top: -70px;
+  left: 16px;
+  z-index: 30;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.skip:focus {
+  top: 12px;
+}
+
+.night {
+  background: var(--night);
+  color: var(--night-body);
+}
+
+.night :is(h1, h2, h3) {
+  color: var(--night-ink);
+}
+
+.night a:not([class]) {
+  color: #9bd8ff;
+}
+
+.fine {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.night .fine {
+  color: #9a97b8;
+}
+
+.lead {
+  font-size: clamp(1.08rem, 1.45vw, 1.28rem);
+  line-height: 1.5;
+}
+
+.section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 22px 56px;
+}
+
+.section-head p {
+  max-width: 46ch;
+  padding-bottom: 0.3em;
+  font-size: 1.12rem;
+}
+
+/* ─── Buttons ─── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 0 26px;
+  border-radius: 100px;
+  font-size: 1.05rem;
+  font-weight: 620;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition:
+    transform 0.25s var(--ease),
+    box-shadow 0.25s var(--ease),
+    background 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn.white {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 14px 44px rgb(94 160 255 / 0.34);
+}
+
+.btn.white:hover {
+  box-shadow: 0 20px 60px rgb(94 160 255 / 0.5);
+}
+
+.btn.ghost {
+  border: 1px solid rgb(255 255 255 / 0.3);
+  background: rgb(255 255 255 / 0.06);
+  color: #fff;
+}
+
+.btn.ghost:hover {
+  background: rgb(255 255 255 / 0.13);
+}
+
+.btn.small {
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 17px;
+  background: rgb(255 255 255 / 0.13);
+  color: #fff;
+  font-size: 0.95rem;
+}
+
+.btn.small svg {
+  width: 18px;
+  height: 18px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* ─── The bar at the top ─── */
+.nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  height: 68px;
+  padding: 0 24px;
+  color: #fff;
+  transition:
+    color 0.3s,
+    background 0.3s,
+    box-shadow 0.3s;
+}
+
+.nav.stuck {
+  background: rgb(11 10 24 / 0.72);
+  backdrop-filter: blur(18px) saturate(1.5);
+}
+
+.nav.day {
+  background: rgb(252 252 255 / 0.82);
+  color: var(--ink);
+  box-shadow: 0 1px 0 var(--line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: auto;
+  color: inherit;
+  font-size: 1.05rem;
+  font-weight: 660;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: linear-gradient(140deg, #4b8df5, #2458b8);
+}
+
+.mark svg {
+  width: 30px;
+  height: 30px;
+}
+
+.nav nav {
+  display: flex;
+  gap: 30px;
+}
+
+.nav nav a {
+  color: inherit;
+  font-size: 0.97rem;
+  font-weight: 540;
+  text-decoration: none;
+  opacity: 0.86;
+}
+
+.nav nav a:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+.nav.day .btn.small {
+  background: var(--ink);
+}
+
+/* ─── The foot ─── */
+footer {
+  padding: 8px 0 44px;
+  font-size: 0.92rem;
+}
+
+footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 14px 40px;
+}
+
+footer p:first-child {
+  max-width: 52em;
+}
+
+footer p:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+}
+
+@media (max-width: 900px) {
+  :root {
+    --wrap: calc(100vw - 40px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}

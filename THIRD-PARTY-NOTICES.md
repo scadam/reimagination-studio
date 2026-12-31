@@ -7,10 +7,13 @@ Reimagination Studio is under the [MIT license](LICENSE). These parts of it, or 
 | Part | Where | License |
 | --- | --- | --- |
 | **Rubik**, **Noto Sans** and **Noto Serif**, cut down to the characters the movies use | [config/scenarios/media/fonts](config/scenarios/media/fonts) | [SIL Open Font License 1.1](config/scenarios/media/fonts/OFL.txt) |
-| **Lucide** icons | [config/scenarios/app/icons.json](config/scenarios/app/icons.json) | ISC, and MIT for the icons that come from Feather: see below |
+| **Mona Sans** and **Instrument Serif**, on the website | [docs/site/fonts](docs/site/fonts) | SIL Open Font License 1.1, one text for [Mona Sans](docs/site/fonts/mona-sans-LICENSE.txt) and one for [Instrument Serif](docs/site/fonts/instrument-serif-LICENSE.txt) |
+| **Lucide** icons | [config/scenarios/app/icons.json](config/scenarios/app/icons.json), and in [docs/index.html](docs/index.html) | ISC, and MIT for the icons that come from Feather: see below |
 | **The Copilot Cowork scenario library**: its catalogue, movie player and examples | [config/scenario-library](config/scenario-library), [config/scenarios/library](config/scenarios) | MIT, from [scadam/cowork-scenario-library](https://github.com/scadam/cowork-scenario-library) |
 
 The movies' music and sound effects are original. [config/film/compose.py](config/film/compose.py) makes them, and they are under this repository's license. The narrations of the sample movies are spoken by voices of Azure AI Speech.
+
+The website's architecture page loads **Mermaid** (MIT) from jsDelivr, to draw its diagrams. The GitHub mark on the website is GitHub's.
 
 Adventure Works, Contoso and the other companies, people and figures in the samples are made up.
 

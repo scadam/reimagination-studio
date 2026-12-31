@@ -258,7 +258,7 @@ export function goalResult(id: string, goal: GoalView | null): GoalResult {
       `[Review the goal](${web_url})`,
       'Use this goal, change it, or do it all now without confirming?',
     ].join('\n'),
-    next_step: SHOW_REVIEW + 'Call set_goal with confirm true only on explicit agreement. “Do it all now” skips confirmation. Seller review is not customer sign-off.',
+    next_step: SHOW_REVIEW + 'Call set_goal with confirm true only on explicit agreement. “Do it all now” skips confirmation. The user’s review is not customer sign-off.',
   };
 }
 

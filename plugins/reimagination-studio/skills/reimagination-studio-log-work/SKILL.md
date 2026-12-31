@@ -1,23 +1,24 @@
 ---
 name: reimagination-studio-log-work
 description: >-
-  Adds evidence to a customer's workshop in Reimagination Studio: the meetings, Teams transcripts, emails and documents the user picks,
-  each as its own evidence, and skills or a plugin built with the customer in Cowork, which become the workshop's skills; then the
-  analysis runs. Video and audio recordings go on the Studio's Evidence tab. Evidence from a moment of a team's work (Workshop 1's
-  notes, Workshop 2's real examples, the pilot's findings) refines the case and the skills, and brings the deck, the plugin and the
-  sample data up to date. Use when the user says "Add the evidence from Workshop 1 for [customer]", "Add the real examples from
-  Workshop 2 for [customer]", "Add the pilot's findings for [customer]", "here is all the evidence for [customer]", "add this
-  transcript", "log this plugin we built with [customer]", "log all of this" or "add these to my workshop for [customer]". Do NOT use
-  to build a first demo (reimagination-studio-build-demo) or to fetch files (reimagination-studio-get-files).
+  Adds evidence to a customer's workshop in Reimagination Studio: the meetings, Teams transcripts, emails and documents the user
+  picks, each as its own evidence, and skills or a plugin built in Cowork, which become the workshop's skills. Then the analysis
+  runs. Video and audio recordings go on the Studio's Evidence tab. Evidence from a moment of a team's work (Workshop 1's notes,
+  real examples, the pilot's findings) refines the case and the skills, and brings the plugin up to date, with the deck and the
+  sample data when there are any. Use when the user says "Add the evidence from Workshop 1 for [customer]", "Add real examples for
+  [customer]", "Add the pilot's findings for [customer]", "here is all the evidence for [customer]", "log this plugin we built
+  with [customer]", "log all of this" or "add these to my workshop for [customer]". Do NOT use for a first plugin from this
+  material (reimagination-studio-reimagine), a first demo (reimagination-studio-build-demo) or existing files
+  (reimagination-studio-get-files).
 metadata:
-  version: "2.16.0"
+  version: "2.18.0"
   author: "Reimagination Studio"
   plugin: "Reimagination Studio"
 ---
 
 # Reimagination Studio: add the evidence
 
-The user has done work with a customer (meetings, emails, documents, skills built in Cowork) and wants it in Reimagination Studio, where it becomes evidence for the analysis and, across the team, for the scenario library. This skill reads what they picked, puts each item in the customer's workshop as its own piece of evidence and starts the analysis. A team's work has two kinds of step, the demo and more evidence: when the evidence comes from one of its moments and the work has a demo, this skill goes straight on to bring the demo up to date (step 5), so the user does nothing twice.
+The user has done work with a customer (meetings, emails, documents, skills built in Cowork) and wants it in Reimagination Studio, where it becomes evidence for the analysis and, across the team, for the scenario library. This skill reads what they picked, puts each item in the customer's workshop as its own piece of evidence and starts the analysis. A team's work has two kinds of step, the first version and more evidence: when the evidence comes from one of its moments and the work has its skills or a demo, this skill goes straight on to bring them up to date (step 5), so the user does nothing twice.
 
 ## Rules
 
@@ -47,13 +48,13 @@ Read every item in full: the documents attached or picked, the meetings (the tra
 
 Work in `working/rs-log/<customer-slug>/`.
 
-Use what the seller picked, not a new mailbox search. With capability `work_evidence`, send `purpose` on each
+Use what the user picked, not a new mailbox search. With capability `work_evidence`, send `purpose` on each
 `add_evidence` item when known: `input` for a representative starting file, `output` for an accepted example,
 `source` for the location and selection rules, `automation` for a trigger or follow-up, `logo` for an image or
 `template` for a blank Office document. Omit it for general context. Include diagrams as PNG or JPEG with a short
 description. With older versions, describe the purpose in `description` and do not upload unsupported images.
 Confirm ambiguous input/output pairs, not every file. Mark what a new example supersedes. A role is not approval
-to package a file: pass any explicit distribution approval and its evidence ID to build-demo, scoped to one skill.
+to package a file: pass any explicit distribution approval and its evidence ID to the skill that builds, scoped to one skill.
 Never put real input records in the demonstration data.
 
 Record an exact location in notes, not just "use SharePoint". For a recurring request, preserve the trigger, time
@@ -86,21 +87,23 @@ Then say in one line where the evidence goes: "**Working in:** <customer> › <p
 
 Call `add_evidence` with the workshop and the files, at most `limits.max_files_per_call` a call, each with its `file`, `file_name`, `kind`, `classification` (from its label: `general`, `non_business` or `public`) and `description`, and, when the material has a moment (step 1) and `capabilities` has `evidence_moment` (contract 2.14.0), `moment` (`workshop_1`, `workshop_2` or `pilot`) on every call. Task canvases filled in the room go in as `task_canvas`, each its own file, roles only: the analysis treats them as confirmed. Pass `analyse: true` on the last call: the Studio then starts the full analysis on its own and answers at once. Its `analysis` says how it went: started or `queued` (with its `job_id`; an analysis already waiting reads these files too), or `not_started` with the reason and `connect_url`. Do not call `get_job`.
 
-**Skills or a plugin built in Cowork** (with `skill_import`): call `import_skills` with the workshop, the zip as `file` and `file_name`, the `moment` when the material has one, and a `client_request_id`; one call per zip. Each skill becomes the workshop's current version of it: a new version of the skill with the same name, or a new skill. The Studio keeps them as they are when the demo is updated, and the customer plugin carries them. When only skills were logged, nothing needs analysing: skip `analyse: true`.
+**Skills or a plugin built in Cowork** (with `skill_import`): call `import_skills` with the workshop, the zip as `file` and `file_name`, the `moment` when the material has one, and a `client_request_id`; one call per zip. Each skill becomes the workshop's current version of it: a new version of the skill with the same name, or a new skill. The Studio keeps them as they are when the work is updated, and the customer plugin carries them. When only skills were logged, nothing needs analysing: skip `analyse: true`.
 
 For each item refused or skipped, keep the reason for the reply. After a workshop session, record it with `record_outcome` (the workshop, the session's date): `workshop_held` for Workshop 1 or 2, and `canvases_confirmed` when canvases were logged.
 
-## Step 5. More evidence refines the demo
+## Step 5. More evidence refines the work
 
-When the material has a moment, call `get_journey` with the workshop. When its `demo` moment is done, the evidence refines the case and the skills now: say so in one line, then hand over at once, asking nothing:
+When the material has a moment, call `get_journey` with the workshop. When its `demo` moment (the first version) is done, the evidence refines the case and the skills now: say so in one line, then hand over at once, asking nothing. The workshop's `decks` say what to bring up to date: with a deck the work has a demo, without one it has its skills and their plugin only, and a deck or a movie nobody asked for stays unmade.
 
 | Moment | Hand over to | With |
 |---|---|---|
-| `workshop_1` | reimagination-studio-build-demo | "Update the demo for <customer> [w_…]": the case and the skills refined from what the room said; the deck, the plugin and the sample data back up to date |
-| `workshop_2` | reimagination-studio-build-demo | "Update the demo for <customer> for the customer to test [w_…]": the skills refined with the real examples; the plugin made for the customer to test on their own |
+| `workshop_1`, no deck | reimagination-studio-reimagine | "Update the plugin for <customer> [w_…]": the case, the skills and the plugin refined from what the room said |
+| `workshop_1`, a deck | reimagination-studio-build-demo | "Update the demo for <customer> [w_…]": the same, with the deck and the sample data back up to date |
+| `workshop_2`, no deck | reimagination-studio-reimagine | "Update the plugin for <customer> with the real examples [w_…]": the skills refined with the real examples |
+| `workshop_2`, a deck | reimagination-studio-build-demo | "Update the demo for <customer> for the customer to test [w_…]": the same, with the plugin made for the customer to test on their own |
 | `pilot` | reimagination-studio-customer-plugin | "Update <customer>'s cost and benefit with the pilot's findings [w_…]", with each figure measured and who measured it, by role |
 
-Skip the reply below: the skill handed over replies, with this step's list of what was added and anything refused. When the work has no demo yet, or the analysis did not start (GitHub Copilot not connected), reply as below.
+Skip the reply below: the skill handed over replies, with this step's list of what was added and anything refused. When the work has no first version yet, or the analysis did not start (GitHub Copilot not connected), reply as below.
 
 ## Step 6. Reply
 
@@ -110,7 +113,7 @@ Reply in a few lines:
 - what was added: one line per item with its kind, one line per skill imported (its name, and new skill, new version or unchanged), and any item left out with the reason;
 - any recording, with the link to the workshop's Evidence tab, where the user adds it to be turned into text;
 - that the analysis is running in the Studio (or why it has not started: when GitHub Copilot is not connected, that it starts once they have finished in the setup card), and that the workshop's Evidence and Today tabs show the result when it finishes;
-- **one next step**, in bold: the workshop's `next.say` from `get_journey` (contract 2.9.0); with no demo yet, "Build the demo for <customer>". Without the journey, say in one line that "build the demo for [customer]" builds the deck, the sample data and the plugin from this evidence.
+- **one next step**, in bold: the workshop's `next.say` from `get_journey` (contract 2.9.0); with no skills yet, "Reimagine <process> for <customer>", which turns this evidence into a plugin. Without the journey, say that in one line.
 
 Reply in the user's language. When they sent "all the evidence" and some of it could not be read (a protected file, a link they cannot
 open), list it in one line each and carry on with the rest; never stop the whole upload for one item.

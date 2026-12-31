@@ -524,7 +524,7 @@ export function MilestoneList({ milestones, f }: { milestones: RolloutMilestone[
   );
 }
 
-/** The milestones against the account's target and gap, in US dollars as the account's figures are. For the seller only. */
+/** The milestones against the account's target and gap, in US dollars as the account's figures are. For the user only. */
 export function TargetFitNote({ fit, f }: { fit: TargetFit; f: Fmt }) {
   const year = fit.year ?? '';
   const dollars = (v: number) => usd(Math.round(v));

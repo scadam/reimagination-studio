@@ -16,9 +16,9 @@ metadata:
 
 # Reimagination Studio: the pipeline in the CRM
 
-When a customer scales a piece of work, the seller needs it in the CRM: an opportunity for the work, and a milestone for each wave of the
-rollout, with its date and its use a month. The Studio proposes them from the workshop's case. Cowork writes them with the seller's
-own CRM tool, and only after the seller says yes. When a write fails, nothing is lost: the seller gets an Excel sheet.
+When a customer scales a piece of work, the user may need it in a CRM: an opportunity for the work, and a milestone for each wave of the
+rollout, with its date and its use a month. The Studio proposes them from the workshop's case. Cowork writes them with the user's
+own CRM tool, and only after the user says yes. When a write fails, nothing is lost: the user gets an Excel sheet.
 
 ## Rules
 

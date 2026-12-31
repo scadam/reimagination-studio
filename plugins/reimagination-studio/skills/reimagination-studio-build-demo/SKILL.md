@@ -4,12 +4,13 @@ description: >-
   Builds and delivers a Cowork demo. "Give me a demo for Contoso", "make me a demo for [customer]" or
   "build a demo for [customer]" needs only a customer name. Choose the work and return the plugin ZIP, PowerPoint
   deck with the movie embedded and sample files ZIP without asking questions. Also use for "I am meeting [team] at
-  [customer] and need a demo", a named task, "Start a new workshop", "Do it all now", "Do everything", "retry the
+  [customer] and need a demo", a demo of a named task, "Do it all now", "Do everything", "retry the
   demo", "update the demo", "make a video and PowerPoint", an extra movie language or a build from the scenario
-  library. Do NOT use for suggestions only (reimagination-studio-suggest-demo), logging evidence
+  library. Do NOT use to turn a team's own transcripts or documents into a plugin (reimagination-studio-reimagine), for
+  suggestions only (reimagination-studio-suggest-demo), logging evidence
   (reimagination-studio-log-work) or fetching existing files (reimagination-studio-get-files).
 metadata:
-  version: "2.16.3"
+  version: "2.18.0"
   author: "Reimagination Studio"
   plugin: "Reimagination Studio"
 ---
@@ -41,9 +42,9 @@ task, supplied evidence or a request for guidance or research.
 
 ## Other builds
 
-For a specified task, guide the seller through two checks by default. **Do it all now** skips pauses, not qualification or validation.
+For a specified task, guide the user through two checks by default. **Do it all now** skips pauses, not qualification or validation.
 
-**Before the first meeting is a normal time to build.** A Studio workshop is a workspace, not a meeting that must have happened. Use `pre_workshop` for a first conversation or a hypothetical customer. A seller's task description or chosen library example can define the work. Demonstrate it on labelled synthetic inputs. The pilot owner, baseline, measure, funding and review date are discovery questions, not prerequisites. Never claim the customer confirmed the example or fabricate evidence to get past a check.
+**Before the first meeting is a normal time to build.** A Studio workshop is a workspace, not a meeting that must have happened. Use `pre_workshop` for a first conversation or a hypothetical customer. The user's description of the task or a chosen library example can define the work. Demonstrate it on labelled synthetic inputs. The pilot owner, baseline, measure, funding and review date are discovery questions, not prerequisites. Never claim the customer confirmed the example or fabricate evidence to get past a check.
 
 ## Outputs of one run
 
@@ -55,7 +56,7 @@ Up to three files land in `output/` for qualifying work (step 0: **V** video and
 | **The deck** (PowerPoint, internal): the story and the case, the movie on its video slide, the demo with every prompt in the speaker notes, the process maps, the skills, Workshops 1 and 2 (agendas; questions in the notes) and the pilot plan | V I E |
 | **The sample data** (zip): just the synthetic inputs needed to complete this task | I E |
 | **The plugin** (zip): only checked Cowork skills and Autopilot routines, with demo connectors in E | I E when eligible |
-| A one-minute seller story and a pilot decision. Keep detailed figures in the internal case unless asked | V I E |
+| A one-minute story and a pilot decision. Keep detailed figures in the internal case unless asked | V I E |
 
 Nothing else lands in `output/`. A Word brief, the video on its own or the movie in another language come only when the user asks (reimagination-studio-get-files, reimagination-studio-solution-brief).
 
@@ -160,13 +161,13 @@ Follow references/files.md for the deck, sample data and **only a plugin that pa
 
 ## Step 11. Reply
 
-**Give the seller words they can say in a minute**, not a build report. Lead with any missing or failed part, how to fix it,
+**Give the user words they can say in a minute**, not a build report. Lead with any missing or failed part, how to fix it,
 or a material assumption. Never call a generated pack a successful run. A supervised demo is not an enabled automation.
 
 Use `design.meeting` (older Studio: `persona`, `premise`, first step's `documents`, `shows`, `value` and the case).
 Link the title to `design.web_url`. Four short lines, roughly 100 words:
 
-1. **The job:** who needs what by when and what is at stake. Name the input the seller should open.
+1. **The job:** who needs what by when and what is at stake. Name the input to open.
 2. **Why a skill:** the two or three things it does with that input which a one-off prompt would leave the user to specify or repeat.
 3. **Show the result:** name the finished work and exactly where to point. Explain the next human decision. Only discuss an exception if it changes that decision.
 4. **Worth a pilot?** Give a sourced baseline and proposed target if known, and `estimated_credits` as a planning range, not a quote. Ask what change and credits per accepted result would justify continuing. Never invent a number.

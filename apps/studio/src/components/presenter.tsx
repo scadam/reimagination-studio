@@ -7,7 +7,7 @@ type Ctx = { presenting: boolean; setPresenting: (on: boolean) => void };
 const Presenter = createContext<Ctx>({ presenting: false, setPresenting: () => undefined });
 
 /**
- * Hide names (presenter mode): customer names are hidden so a seller can share the whole window with a customer. The choice stays in
+ * Hide names (presenter mode): customer names are hidden so a person can share the whole window with a customer. The choice stays in
  * this browser until it is turned off, every open Studio tab follows it, and Alt+Shift+H turns it on and off from anywhere. Names only
  * arrive with the data, after the page has read the choice, so they never show first.
  */

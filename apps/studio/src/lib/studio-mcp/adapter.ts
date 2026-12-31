@@ -193,7 +193,7 @@ export interface StudioAdapter {
   checkProduction(p: Principal, workshopId: string, scope?: ProductionScope): Promise<void>;
   /** contract 2.17.0: the film in the style `theme` names, and its versions in `languages` beside the main one. */
   produceDemo(p: Principal, workshopId: string, options: { redesign?: boolean; scope?: ProductionScope; pluginAudience?: Audience; theme?: FilmTheme; languages?: Locale[]; requireComplete?: boolean }, ctx: JobContext): Promise<ProductionResult>;
-  /** A seller explicitly requested an illustrative build from the customer name alone. */
+  /** A person explicitly requested an illustrative build from the customer name alone. */
   buildCustomerDemo(p: Principal, customer: string, ctx: JobContext): Promise<{
     workshop_id: string; web_url: string; downloads_url: string; meeting: unknown;
     reference: { skill: string; persona: string; process: string; illustrative: boolean };

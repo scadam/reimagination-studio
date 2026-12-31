@@ -1,13 +1,13 @@
 # Use it from Copilot Cowork
 
-Your Studio can work inside Copilot Cowork. People say *"Give me a demo for Contoso"*, and Cowork uses the Studio as them: the same workshops, the same rights, their own GitHub Copilot.
+Your Studio works inside Copilot Cowork, from start to finish. People attach what they have and say *"Turn this transcript into a plugin"*. Cowork uses the Studio as them: the same work, the same rights, their own GitHub Copilot. The new plugin lands in their output folder.
 
 It takes two parts, and both come with this repository:
 
 - **The connector** is an MCP server that your Studio runs at `/api/mcp`. It has 56 tools.
 - **The plugin** teaches Cowork how to use them. Your Studio makes it for its own address, so a plugin from one Studio doesn't work with another.
 
-What people can say: see the [user guide](index.md#do-it-from-copilot-cowork).
+What people can say: see the [user guide](guide.md#do-it-from-copilot-cowork).
 
 ## What you need
 
@@ -79,18 +79,19 @@ The tools work in the workspace of the person who asks. Nothing takes another pe
 | To | Tools |
 | --- | --- |
 | Start | `show_studio_start`, `set_up_studio`, `get_studio_status`, `get_journey` |
-| Find something to show | `browse_cowork_scenarios`, `find_scenarios`, `prepare_cowork_demo`, `personalise_scenario` |
 | Set up work | `find_customer_processes`, `create_customer_process`, `create_workshop`, `move_workshop`, `set_goal`, `set_engagement` |
-| Work with evidence | `add_evidence`, `analyse_workshop`, `get_workshop`, `get_question_bank`, `next_questions` |
+| Map today, and design the new way | `add_evidence`, `analyse_workshop`, `get_workshop`, `get_question_bank`, `next_questions` |
 | Work out the value | `review_case`, `adjust_case`, `plan_pilot`, `record_outcome`, `record_review` |
-| Build | `forge_skills`, `build_mcp_servers`, `import_skills`, `build_customer_demo`, `produce_demo`, `get_demo_design` |
-| Take away | `create_presentation`, `export_cowork_plugin`, `export_app_package`, `list_artifacts`, `get_artifact` |
+| Build the skills and the tools | `forge_skills`, `build_mcp_servers`, `import_skills` |
+| Take away | `export_cowork_plugin`, `export_app_package`, `list_artifacts`, `get_artifact` |
+| Find work worth changing | `browse_cowork_scenarios`, `find_scenarios`, `personalise_scenario` |
+| Show it to others | `create_presentation`, `produce_demo`, `get_demo_design`, `prepare_cowork_demo`, `build_customer_demo` |
 | Propose to a CRM | `get_pipeline_proposal`, `approve_pipeline_proposal`, `record_pipeline_result`. The person's own CRM connector writes it, after they approve |
 | See how it's used | `get_usage_report`, `get_patterns`, `inspect_workshops`. Administrators only |
 
 Long work runs as a job: the tool answers at once, and Cowork asks how far it is.
 
-**Cowork doesn't stop to ask before each step.** The tools say that they only read, because what they change is the person's own work in the Studio, and a complete demo has dozens of steps. If you want Cowork to ask, set `confirm_changes: true` in [config/mcp.yaml](../config/mcp.yaml) and run `./scripts/deploy.ps1`.
+**Cowork doesn't stop to ask before each step.** The tools say that they only read, because what they change is the person's own work in the Studio, and one process from start to finish takes dozens of steps. If you want Cowork to ask, set `confirm_changes: true` in [config/mcp.yaml](../config/mcp.yaml) and run `./scripts/deploy.ps1`.
 
 **Who gets in** is decided as in the browser: see [who gets in](security.md#who-gets-in). The other limits (how many calls, how large a file, how long links work) are in [config/mcp.yaml](../config/mcp.yaml).
 

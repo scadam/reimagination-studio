@@ -120,7 +120,7 @@ function AppPackageButton({ s, primary }: { s: SkillSuggestion; primary?: boolea
 
 /**
  * Where a planned skill runs: a Cowork skill, an Autopilot, an app or an Office app skill, with the reason in a line. The analysis's
- * choice is marked as recommended; the seller's choice is saved on the plan.
+ * choice is marked as recommended; the user's choice is saved on the plan.
  */
 function WhereItRuns({ s }: { s: SkillSuggestion }) {
   const { workshop, reload, notify } = useWorkshop();

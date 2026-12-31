@@ -250,8 +250,8 @@ function installNotes(name: string, buildTag: string, version: string, servers: 
   const demo = servers.filter((s) => s.kind === 'demo' && s.token).length;
   const other = servers.length - demo;
   const uses = [
-    demo ? `It calls ${demo} demonstration ${plural(demo, 'server', 'servers')} hosted by Microsoft. ${plural(demo, 'The server holds', 'The servers hold')} synthetic data only and ${plural(demo, 'stops', 'stop')} when the trial period ends.` : '',
-    other ? `It ${demo ? 'also ' : ''}calls ${other} ${demo ? 'other ' : ''}MCP ${plural(other, 'server that is not a Microsoft demonstration server', 'servers that are not Microsoft demonstration servers')}.` : '',
+    demo ? `It calls ${demo} demonstration ${plural(demo, 'server', 'servers')} on the Reimagination Studio that made this plugin. ${plural(demo, 'The server holds', 'The servers hold')} synthetic data only and ${plural(demo, 'stops', 'stop')} when the trial period ends.` : '',
+    other ? `It ${demo ? 'also ' : ''}calls ${other} ${demo ? 'other ' : ''}MCP ${plural(other, 'server that is not a demonstration server', 'servers that are not demonstration servers')}.` : '',
   ].filter(Boolean);
   // A connector that signs in names its registration; the registration (and its secret) must exist in the tenant before people use it.
   const signIn = servers.map((s) => ({ s, a: connectorAuth(s) })).filter((x) => x.a.type !== 'None')

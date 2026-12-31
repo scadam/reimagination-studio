@@ -1,5 +1,15 @@
-# GitHub Pages: Settings > Pages > Deploy from a branch > main, /docs. index.md, the user guide, is the front page.
+# GitHub Pages: Settings > Pages > Deploy from a branch > main, /docs.
+# index.html is the front page, published as it is. The .md files get the look of _layouts/default.html.
 title: Reimagination Studio
-description: Turn what a team tells you about its work into a Copilot Cowork demo of a better way.
+description: Turn how you work today into skills and tools. Transcripts and documents go in, a working plugin for Copilot Cowork comes out.
+url: https://scott-adams.ai
 theme: jekyll-theme-primer
 exclude: [reference]
+defaults:
+  - scope: { path: '' }
+    values:
+      image:
+        path: /site/img/share.png
+        width: 1200
+        height: 627
+        alt: Reimagine the process. Then run it. Transcripts and documents run into the Studio, and come out as a plugin.

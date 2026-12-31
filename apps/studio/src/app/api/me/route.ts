@@ -14,7 +14,7 @@ export const dynamic = 'force-dynamic';
 export const GET = api(async (user) => {
   const me = actorOf(user);
   const link = (v: string | undefined) => (v && /^https:\/\/\S+$/.test(v.trim()) ? v.trim() : undefined);
-  const links = { guide: link(process.env.STUDIO_GUIDE_URL) ?? projectDoc('docs/index.md'), feedback: link(process.env.STUDIO_FEEDBACK_URL) };
+  const links = { guide: link(process.env.STUDIO_GUIDE_URL) ?? projectDoc('docs/guide.md'), feedback: link(process.env.STUDIO_FEEDBACK_URL) };
   return {
     user: { name: me.name, email: me.email, local: me.local, admin: isAdmin(me) },
     ...(user.actor ? { workspace: { partition: user.partition, name: user.name, email: user.email } } : {}),

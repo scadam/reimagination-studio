@@ -7,7 +7,7 @@ const WALKTHROUGH_VERSION = 1;
 
 /**
  * What the walkthrough depends on: the demo's design (its version and when it was designed), the skills (each version), the goal (the
- * outcome, its measures and the seller's ideas), the analysis (today's diagnosis and the case come with it, and the verdicts on the ideas)
+ * outcome, its measures and the user's ideas), the analysis (today's diagnosis and the case come with it, and the verdicts on the ideas)
  * and the case's headline outcome, in one language. When any of it changes the Demo tab says the walkthrough is out of date and offers to
  * write it again. Shared by the server (when it is saved) and the browser.
  */

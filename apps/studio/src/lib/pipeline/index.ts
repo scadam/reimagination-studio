@@ -11,8 +11,8 @@ export * from './proposal';
 export { PIPELINE_COLUMNS, pipelineWorkbook, STATE_WORDS } from './excel';
 
 /*
- * The pipeline for the MCP layer: what Cowork calls to show a workshop's proposal, approve it, record what the seller's CRM tool wrote
- * (msx-mcp or Dynamics 365 Sales; any connected one), and get the Excel sheet when the writing failed. Nothing is written to a CRM here.
+ * The pipeline for the MCP layer: what Cowork calls to show a workshop's proposal, approve it, record what the user's CRM tool wrote
+ * (Dynamics 365 Sales, or any other that is connected), and get the Excel sheet when the writing failed. Nothing is written to a CRM here.
  */
 
 /** What the proposal needs besides the workshop: the account's links and number, and the newest account position for the customer. */
@@ -33,7 +33,7 @@ function journalView(entry: ApprovedProposal) {
 }
 
 /**
- * get_pipeline_proposal: the workshop's pipeline proposal, reconciled with `existing` (the records the seller's CRM tool read for the
+ * get_pipeline_proposal: the workshop's pipeline proposal, reconciled with `existing` (the records the user's CRM tool read for the
  * account; without them, the account position's milestones). The latest approved proposal is first settled against `existing`: an
  * operation whose record the CRM now shows is committed, and kept so. Throws PipelineError (with a remedy) when there is no case to use.
  */
@@ -52,15 +52,15 @@ export async function getPipelineProposal(user: User, workshopId: string, existi
 }
 
 /**
- * approve_pipeline_proposal: the seller approved the proposal they were shown (`proposalId`), so it becomes the journal's operations, all
- * outstanding. `existing` must be what the proposal was shown with; `include` names conflicts (by key) the seller chose to create anyway.
+ * approve_pipeline_proposal: the user approved the proposal they were shown (`proposalId`), so it becomes the journal's operations, all
+ * outstanding. `existing` must be what the proposal was shown with; `include` names conflicts (by key) the user chose to create anyway.
  * A proposal that changed since it was shown is refused; approving the same one again changes nothing.
  */
 export async function approvePipelineProposal(user: User, workshopId: string, proposalId: string, existing?: ExistingRecord[], include: string[] = []) {
   const w = await getWorkshop(user, workshopId);
   const proposal = pipelineProposal(w, existing, await contextOf(user, w));
   if (proposal.proposal_id !== proposalId) {
-    throw new PipelineError('The proposal has changed since the seller saw it.', 'Show the proposal again with get_pipeline_proposal, and ask the seller to approve the new one.');
+    throw new PipelineError('The proposal has changed since the user saw it.', 'Show the proposal again with get_pipeline_proposal, and ask the user to approve the new one.');
   }
   const at = new Date().toISOString();
   const entry = await updateWorkshop(user, workshopId, (x) => {
@@ -73,14 +73,14 @@ export async function approvePipelineProposal(user: User, workshopId: string, pr
 
 /**
  * record_pipeline_result: what the CRM tool did with each operation of an approved proposal (the latest, unless `proposalId` names one):
- * committed with the record it made or changed, or unresolved with its error. `excel_needed` says the seller should get the Excel sheet.
+ * committed with the record it made or changed, or unresolved with its error. `excel_needed` says the user should get the Excel sheet.
  */
 export async function recordPipelineResult(user: User, workshopId: string, results: OperationResult[], proposalId?: string) {
   const at = new Date().toISOString();
   const { entry, unknown } = await updateWorkshop(user, workshopId, (x) => {
     const list = x.pipeline?.proposals ?? [];
     const i = proposalId ? list.findIndex((p) => p.id === proposalId) : list.length - 1;
-    if (i < 0) throw new PipelineError('This workshop has no approved pipeline proposal to record against.', 'Show the proposal with get_pipeline_proposal and ask the seller to approve it first.');
+    if (i < 0) throw new PipelineError('This workshop has no approved pipeline proposal to record against.', 'Show the proposal with get_pipeline_proposal and ask the user to approve it first.');
     const done = recordResults(list[i], results, at);
     x.pipeline = { proposals: list.map((p, k) => (k === i ? done.entry : p)) };
     return done;
@@ -90,7 +90,7 @@ export async function recordPipelineResult(user: User, workshopId: string, resul
 }
 
 /**
- * get_pipeline_excel: the proposal as an Excel workbook with the CRM's columns and each line's state, for the seller to enter by hand when
+ * get_pipeline_excel: the proposal as an Excel workbook with the CRM's columns and each line's state, for the user to enter by hand when
  * Cowork could not; named for the customer and the work.
  */
 export async function pipelineExcel(user: User, workshopId: string, existing?: ExistingRecord[]): Promise<{ name: string; bytes: Buffer; proposal: PipelineProposal }> {

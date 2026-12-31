@@ -2,15 +2,15 @@
 name: reimagination-studio-customer-plugin
 description: >-
   Makes what the customer runs from a workshop, each piece of work where it fits: a Cowork plugin with the skills (and Autopilot
-  routines, written to run on their own) and connectors to the systems they use, and an app package for work many people share in a
-  web app on Copilot Managed Runtime. Keeps the cost and benefit up to date: the customer's own figures, or what the pilot measured, go
-  into the case in Reimagination Studio. Use when the user says "Make the plugin for [customer]", "[customer]'s plugin", "Make the app
-  package for [customer]", "Make [work] an Autopilot routine", "Update [customer]'s cost and benefit: ...", "Update [customer]'s cost
-  and benefit with the pilot's findings", "Update the case for [customer] with ..." or "The pilot measured ... for [customer]", and
-  when reimagination-studio-log-work hands over the pilot's findings. Do NOT use to build or update the demo
-  (reimagination-studio-build-demo) or to add evidence (reimagination-studio-log-work).
+  routines, written to run on their own) and connectors to the systems they use, and an app package for work many people share in
+  a web app on Copilot Managed Runtime. Keeps the cost and benefit up to date: the customer's own figures, or what the pilot
+  measured, go into the case in Reimagination Studio. Use when the user says "Make the plugin for [customer]", "[customer]'s
+  plugin", "Make the app package for [customer]", "Make [work] an Autopilot routine", "Update [customer]'s cost and benefit: ..."
+  or "The pilot measured ... for [customer]", and when reimagination-studio-log-work hands over the pilot's findings. Do NOT use
+  for a first plugin from transcripts or documents (reimagination-studio-reimagine), a demo (reimagination-studio-build-demo) or
+  new evidence (reimagination-studio-log-work).
 metadata:
-  version: "2.16.0"
+  version: "2.18.0"
   author: "Reimagination Studio"
   plugin: "Reimagination Studio"
 ---
@@ -24,7 +24,7 @@ update the case. This skill does both. Asked only to update the cost and benefit
 ## Where each piece of work runs
 
 `get_workshop` gives the planned `routing` and, when built, the actual `target`. A supervised demo can differ from
-the intended customer version. The seller changes the plan on the Studio's Build tab; forging is not a change of plan.
+the intended customer version. The user changes the plan on the Studio's Build tab; forging is not a change of plan.
 
 | Where it runs | `routing` | Fits when | What this skill makes |
 |---|---|---|---|

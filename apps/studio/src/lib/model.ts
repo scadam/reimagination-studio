@@ -524,7 +524,7 @@ export type SkillSuggestion = {
   why?: string;
   /** Other parts of the work the skill could take on instead, best first: a person can choose one before the skill is made. */
   alternatives?: SkillAlternative[];
-  /** The analysis's choice of where it runs, kept while the seller's own choice (routing) differs from it (Skills → Where it runs). */
+  /** The analysis's choice of where it runs, kept while the user's own choice (routing) differs from it (Skills → Where it runs). */
   recommended?: Routing;
 };
 /** Another part of the work a skill could take on: its title, the job in a sentence and why it is a good choice. */
@@ -628,8 +628,8 @@ export type ReviewStatus = (typeof REVIEW_STATUSES)[number];
 /** How the customer will know the work succeeded: a measure, its value today and the target, and by when, in the customer's own words. */
 export type GoalMeasure = { name: string; today?: string; target?: string; by?: string };
 /**
- * What the customer wants to achieve, which the seller agrees with them first (the Goal tab) and everything after builds on: the outcome
- * (the end state when the work is done the new way), up to three measures of success, and what the seller expects to find. Optionally the
+ * What the customer wants to achieve, which the user agrees with them first (the Goal tab) and everything after builds on: the outcome
+ * (the end state when the work is done the new way), up to three measures of success, and what the user expects to find. Optionally the
  * plan of a working session about it: its objective, agenda with minutes, length and who attends (roles).
  */
 export type WorkshopBrief = {
@@ -642,14 +642,14 @@ export type WorkshopBrief = {
   agenda: { minutes: number; item: string }[];
   minutes?: number;
   attendees?: string;
-  /** What the seller expects to find going in (their hypotheses): the analysis says for each whether the evidence agrees, and why. */
+  /** What the user expects to find going in (their hypotheses): the analysis says for each whether the evidence agrees, and why. */
   expect?: string[];
   signedOffAt?: string;
   updatedAt: string;
   /** The model that drafted it, when "Draft it for me" was used. */
   model?: string;
 };
-/** What the evidence says about one idea the seller expected to find: yes, partly or no, why, the evidence, and what it changes. */
+/** What the evidence says about one idea the user expected to find: yes, partly or no, why, the evidence, and what it changes. */
 export type HypothesisVerdict = { idea: string; verdict: 'yes' | 'partly' | 'no'; why: string; evidence?: string; effect?: string };
 
 /** One monthly review of a piece of a customer's work (record_review, contract 2.13.0), as its leaders said it: roles, never names. */
@@ -677,9 +677,9 @@ export type Workshop = {
   context: { customer: string; process: string };
   notes: string;
   evidence: Evidence[];
-  /** The goal of the session, signed off by the seller (the Goal tab). */
+  /** The goal of the session, signed off by the user (the Goal tab). */
   brief?: WorkshopBrief;
-  /** What the evidence says about each idea the seller expected to find (the brief's expect), from the last analysis of today. */
+  /** What the evidence says about each idea the user expected to find (the brief's expect), from the last analysis of today. */
   verdicts?: HypothesisVerdict[];
   /**
    * When an analysis last drew today's process (its summary, map and problems). Analysing today alone sets this and not analysedAt, which
@@ -687,7 +687,7 @@ export type Workshop = {
    * date. Workshops analysed before the stages have no todayAt: analysedAt stands for both.
    */
   todayAt?: string;
-  /** When the seller confirmed today's process as right, before the new way is made from it. Cleared when today is analysed again. */
+  /** When the user confirmed today's process as right, before the new way is made from it. Cleared when today is analysed again. */
   todayConfirmedAt?: string;
   analysedAt?: string;
   analysisModel?: string;
@@ -718,9 +718,9 @@ export type Workshop = {
   demoKit?: DemoKit;
   /** Only opt into inferred colours and logos for new outputs after reviewing their use. */
   customerBrand?: boolean;
-  /** Seller confirmation, tied to the precise design and package versions checked in a rehearsal. */
+  /** The user’s confirmation, tied to the precise design and package versions checked in a rehearsal. */
   rehearsal?: { basis: string; at: string; shownAt?: string };
-  /** The click-through of the demo a seller presents full screen, scene by scene, with what to say (the Demo tab's "Present the walkthrough"). */
+  /** The click-through of the demo a person presents full screen, scene by scene, with what to say (the Demo tab's "Present the walkthrough"). */
   walkthrough?: Walkthrough;
   sample?: boolean;
   /**
@@ -741,7 +741,7 @@ export type Workshop = {
   position?: AccountPosition;
   /** The headline figures of the positions set before, oldest first, for the briefing's trend. */
   positionHistory?: PositionSnapshot[];
-  /** The pipeline proposals the seller approved for the CRM (lib/pipeline), each operation with its state: the last ten. */
+  /** The pipeline proposals the user approved for the CRM (lib/pipeline), each operation with its state: the last ten. */
   pipeline?: PipelineJournal;
   /** The monthly reviews of this piece of work (record_review), oldest first: the last twelve. */
   reviews?: WorkshopReview[];
@@ -759,7 +759,7 @@ export type Workshop = {
 
 export type EngagementContext = Pick<Workshop, 'engagement' | 'evidence' | 'pilot'>;
 
-/** The original stage is retained even after the seller logs a meeting or plans a pilot. */
+/** The original stage is retained even after the user logs a meeting or plans a pilot. */
 export const isPreWorkshop = (w: EngagementContext) =>
   w.engagement?.stage === 'pre_workshop' && !w.pilot && !w.evidence.some((e) => e.moment);
 
@@ -913,7 +913,7 @@ export type DemoKit = {
   /** The situation the demo plays out, in two or three sentences. */
   premise: string;
   persona: string;
-  /** The short seller story for this task. Older designs use the facts already in the kit and case. */
+  /** The short story for this task. Older designs use the facts already in the kit and case. */
   meeting?: { why: string; method: string; result: string; decision: string };
   steps: DemoStep[];
   documents: DemoDocument[];
@@ -990,7 +990,7 @@ export type WalkthroughItem = {
   note?: string;
   kind?: WalkthroughItemKind;
 };
-/** One scene of the walkthrough: what the screen shows and what the seller says over it. */
+/** One scene of the walkthrough: what the screen shows and what the user says over it. */
 export type WalkthroughScene = {
   kind: WalkthroughKind;
   /** The demo step it explains (1 for the first), for the ask, what Cowork reads, what it does and what you get. */
@@ -1001,7 +1001,7 @@ export type WalkthroughScene = {
   /** The ask: the prompt exactly as the presenter types it (from the demo's design). */
   prompt?: string;
   items: WalkthroughItem[];
-  /** What the seller says: one to three sentences. */
+  /** What the user says: one to three sentences. */
   say: string;
 };
 /**

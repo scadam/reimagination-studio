@@ -11,7 +11,7 @@ import type {
 /*
  * The pipeline a workshop proposes for the CRM, from its case's rollout: an opportunity for the work, and a milestone for each wave with its
  * date and its consumption a month. Each line has a stable key, written into the CRM record's description, so the proposal can be
- * reconciled with what the CRM holds: new, update, covered or conflict. Cowork writes nothing until the seller approves; the approved
+ * reconciled with what the CRM holds: new, update, covered or conflict. Cowork writes nothing until the user approves; the approved
  * proposal becomes a journal of operations, each committed, unresolved or outstanding. Nothing here reads or writes storage.
  */
 
@@ -92,7 +92,7 @@ function differences(line: PipelineLine, e: ExistingRecord): string[] {
 /**
  * How each line stands against the CRM's records. A record carrying the line's key is the line: covered when it says the same, an update
  * when it does not, a conflict when it is closed. Otherwise a record of the same kind, without any Studio key, whose name says the same
- * may be the same work, entered by hand: a conflict for the seller to decide. Anything else is new.
+ * may be the same work, entered by hand: a conflict for the user to decide. Anything else is new.
  */
 export function reconcile(lines: PipelineLine[], existing: ExistingRecord[]): ReconciledLine[] {
   const keyed = new Map<string, ExistingRecord>();
@@ -104,16 +104,16 @@ export function reconcile(lines: PipelineLine[], existing: ExistingRecord[]): Re
     if (match) {
       const diff = differences(line, match);
       if (!diff.length) return { ...line, state: 'covered', match };
-      if (CLOSED.test(match.status ?? '')) return { ...line, state: 'conflict', match, why: `${capital(TERMS.crm)} has ${named(match)} as ${match.status}, so it cannot be changed: ${diff.join(' and ')}. The seller decides.` };
+      if (CLOSED.test(match.status ?? '')) return { ...line, state: 'conflict', match, why: `${capital(TERMS.crm)} has ${named(match)} as ${match.status}, so it cannot be changed: ${diff.join(' and ')}. The user decides.` };
       return { ...line, state: 'update', match, why: `${capital(TERMS.crm)} has ${named(match)}, but ${diff.join(' and ')}.` };
     }
     const like = loose.find((e) => e.kind === line.kind && alike(e.name, line.name));
-    if (like) return { ...line, state: 'conflict', match: like, why: `${capital(TERMS.crm)} has ${named(like)}, which may be the same work. The seller decides.` };
+    if (like) return { ...line, state: 'conflict', match: like, why: `${capital(TERMS.crm)} has ${named(like)}, which may be the same work. The user decides.` };
     return { ...line, state: 'new' };
   });
 }
 
-/** A short, stable ID for what the seller is shown: the same lines in the same states give the same ID. */
+/** A short, stable ID for what the user is shown: the same lines in the same states give the same ID. */
 function digest(text: string): string {
   let a = 0x811c9dc5, b = 0x9e3779b9;
   for (let i = 0; i < text.length; i++) {
@@ -137,7 +137,7 @@ export type PipelineProposal = {
   customer: string;
   process: string;
   account: { name: string; tpid?: number; msx_account_id?: string; opportunity_numbers?: string[] };
-  /** The rollout the lines come from; `filled` when it is the Studio's, not yet confirmed by the seller. */
+  /** The rollout the lines come from; `filled` when it is the Studio's, not yet confirmed by the user. */
   rollout: { start: string; ramp: number; waves: RolloutWave[]; filled: boolean };
   usd_per_credit: number;
   rate_from: 'account' | 'case' | 'list';
@@ -194,7 +194,7 @@ export function pipelineProposal(
 }
 
 /**
- * The journal with a proposal approved: an outstanding operation for each line to create (new, and any conflict the seller chose to create
+ * The journal with a proposal approved: an outstanding operation for each line to create (new, and any conflict the user chose to create
  * anyway, by key in `include`) or update. A milestone goes under the opportunity the CRM already has when the opportunity line matched one.
  * Approving the same proposal again changes nothing; the journal keeps the last ten.
  */

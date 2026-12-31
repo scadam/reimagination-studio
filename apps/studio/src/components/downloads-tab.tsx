@@ -120,7 +120,7 @@ function Needs({ text, tab }: { text: string; tab: 'skills' | 'demo' }) {
 }
 
 /**
- * The workshop's Downloads tab: everything a seller takes away, under the place it goes. For you: the one deck (its story and demo design
+ * The workshop's Downloads tab: everything a person takes away, under the place it goes. For you: the one deck (its story and demo design
  * made again first when out of date), the account briefing, the Studio's own plugin and the workshop to share. For your demo tenant: the
  * Cowork plugin of the skills and the sample data. For the customer: the film in each of its languages. For the customer's tenant:
  * Launchpad for Cowork and each app's package. The files Cowork made go where their kind and audience say. While names are hidden, what

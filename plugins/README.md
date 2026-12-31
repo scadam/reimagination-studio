@@ -1,6 +1,6 @@
 # The plugin for Copilot Cowork
 
-[reimagination-studio](reimagination-studio) is the plugin's source: a manifest, two icons, a README, a change log and 14 skills. Each Studio makes its own plugin from it. The manifest has blanks for what differs, such as `{{STUDIO_HOST}}`, and the Studio fills them in when someone downloads the plugin: see [plugin-offer.ts](../apps/studio/src/lib/plugin-offer.ts). How to connect a Studio to Cowork: [docs/connector.md](../docs/connector.md).
+[reimagination-studio](reimagination-studio) is the plugin's source: a manifest, two icons, a README, a change log and 15 skills. Each Studio makes its own plugin from it. The manifest has blanks for what differs, such as `{{STUDIO_HOST}}`, and the Studio fills them in when someone downloads the plugin: see [plugin-offer.ts](../apps/studio/src/lib/plugin-offer.ts). How to connect a Studio to Cowork: [docs/connector.md](../docs/connector.md).
 
 ## Change it
 

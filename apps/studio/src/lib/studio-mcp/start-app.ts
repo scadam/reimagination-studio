@@ -21,7 +21,7 @@ export const START_URI = 'ui://reimagination-studio/studio-start.html';
 /** The MIME type that marks the card's HTML as an MCP App. */
 export const START_MIME = 'text/html;profile=mcp-app';
 
-/** The ways to start, in the order the card shows them: the account plan (once for each customer), then a team's workshop, from its demo. */
+/** The ways to start, in the order the card shows them: the account plan (once for each customer), then a team's work, from its first version. */
 export const START_CHOICES = ['account', 'workshop'] as const;
 /** The ways this Studio offers: planning an account needs the organisation's own account-position module (lib/position). */
 export const offeredChoices = () => START_CHOICES.filter((c) => ACCOUNT_POSITION || c !== 'account');
@@ -80,10 +80,11 @@ export function startSentence(state: ReturnType<typeof startState>): string {
       + 'Its Continue button sends "Continue the work for <customer> (<work>): <step>. [<workshop ID>]": work in that workshop. '
     : '';
   return `The Reimagination Studio start card is open in the conversation. ` + resume
-    + 'They can build a demo from a known task or choose a role and task first. Search the user’s Microsoft 365 content only when they opt in to Work IQ. '
+    + 'They can reimagine a process they know, or ask for help to choose one: their transcripts and documents become a working plugin (the plugin skill reimagination-studio-reimagine). '
+    + 'Search the user’s Microsoft 365 content only when they opt in to Work IQ. '
     + `They can also ${ACCOUNT_POSITION ? 'plan an account once, ' : ''}add evidence to a specific workshop or open an existing demo for the room without rebuilding it. `
     + 'Find a scenario asks to open the Copilot Cowork scenario library (browse_cowork_scenarios); it needs no setup and starts no workshop. '
-    + 'Say one line inviting them to choose or describe the meeting, then wait. Do not list the features or start a job. '
+    + 'Say one line inviting them to choose or to name the process they want to change, then wait. Do not list the features or start a job. '
     + (state.setup_needed ? 'Their GitHub Copilot connection is not set up: when they pick a step that runs a model, call set_up_studio first.' : '');
 }
 
@@ -120,5 +121,5 @@ export function startResource() {
 /** How resources/list names the start card. */
 export const START_RESOURCE = {
   uri: START_URI, name: 'Reimagination Studio: what it can do', mimeType: START_MIME,
-  description: 'Continue a workshop, choose a demo, add evidence or open a live meeting. Browse examples without a build.',
+  description: 'Continue a workshop, reimagine a process, add evidence or open a live meeting. Browse examples without a build.',
 };

@@ -11,7 +11,7 @@ what happens, what they hand over and who checks and decides. Compare the work, 
 outputs. One weekly extract can contain several exceptions to reconcile. Ten files can still need only a summary.
 Where a scorecard uses the older “finished pack” heading for test 4, give this job-based evidence, not a file count.
 
-**Before a workshop:** use the selected scenario or seller's description as the source of the method, not proof of
+**Before a workshop:** use the selected scenario or the user's description as the source of the method, not proof of
 customer practice. Test the job against realistic synthetic inputs. Distinguish a missing answer from contrary
 evidence. Unverified customer details, including all three conversion terms, score `confirm` and become discovery
 questions. Use “to confirm” in the value map and Appendix A rather than inventing names or dates. This does not

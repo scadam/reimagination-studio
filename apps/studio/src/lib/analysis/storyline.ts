@@ -16,13 +16,13 @@ ${canvases.map((c, i) => `<canvas index="${i + 1}">\n${JSON.stringify(c, null, 1
 
 const STAGE_WORDS: Record<NonNullable<NonNullable<Workshop['engagement']>['stage']>, string> = {
   pre_workshop: `pre_workshop — a demonstration before discovery, not a pilot or a production commitment.
-Use the seller's description, solution brief or selected library reference to establish the role, recurring trigger,
+Use the user's description, solution brief or selected library reference to establish the role, recurring trigger,
 inputs, method, checkable output and reviewer for a synthetic example. They need not prove the customer's current
-practice. Label unverified details as hypotheses, figures as assumptions and pilot terms as "to confirm". The seller
+practice. Label unverified details as hypotheses, figures as assumptions and pilot terms as "to confirm". The user
 can review a proposed example without the customer agreeing to it. Real customer data and pilot sign-off are not
 required. Never infer permission, access, a live action or a measured result.`,
   post_workshop: 'after the workshop (the tasks were confirmed in the room)',
-  self_serve: 'self-serve (the tasks were found by the customer with a task finder)',
+  self_serve: 'self-serve (the people who own the work described it themselves, or found it with a task finder)',
 };
 
 /** What the person who created the workshop said it is for, when they said. */

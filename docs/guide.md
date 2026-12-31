@@ -1,8 +1,9 @@
 # User guide
 
-Reimagination Studio turns what a team tells you about its work into a demo of a better way, with the case for doing it. This guide goes through it page by page. The pictures show Adventure Works, a made-up bicycle shop that every Studio comes with.
+Reimagination Studio turns how you work today into skills and tools that do the routine part, with people in charge. You give it transcripts and documents. You get a working plugin for Copilot Cowork. You can do all of it from Cowork itself, or on the Studio's own pages, which this guide goes through one by one. The pictures show Adventure Works, a made-up bicycle shop that every Studio comes with.
 
 - [Start](#start)
+- [Do it from Copilot Cowork](#do-it-from-copilot-cowork)
 - [Find work worth doing](#find-work-worth-doing)
 - [Set up a piece of work](#set-up-a-piece-of-work)
 - [1. Goal](#1-goal)
@@ -12,13 +13,12 @@ Reimagination Studio turns what a team tells you about its work into a demo of a
 - [5. Build](#5-build)
 - [6. Demo](#6-demo)
 - [7. Downloads](#7-downloads)
-- [Do it from Copilot Cowork](#do-it-from-copilot-cowork)
 - [Work with other people](#work-with-other-people)
 - [Good habits](#good-habits)
 - [If something doesn't work](#if-something-doesnt-work)
 - [Words you will meet](#words-you-will-meet)
 
-**In a hurry?** Connect GitHub Copilot, open **Customers**, add a customer, a team and a workshop, put your files on **Evidence**, and press **Do it all now**. Come back in a quarter of an hour. Then read what it understood before you show it to anyone.
+**In a hurry?** In Cowork, attach a transcript and say *"Turn this into a plugin"*. In the browser: connect GitHub Copilot, open **Customers**, add a customer, a team and a workshop, put your files on **Evidence**, and press **Do it all now**. Come back in a quarter of an hour. Read what it understood before you build on it.
 
 ## Start
 
@@ -39,23 +39,53 @@ You can leave the rest of Settings as it is:
 
 **At the top of every page** there are three more buttons. **Hide names** replaces customers' names, for when you share your screen. The megaphone shows what's new in the Studio. **?** explains the page you are on.
 
+## Do it from Copilot Cowork
+
+With the Studio's own plugin, you do all of this in a conversation. The home page offers it when your Studio is connected to Cowork: choose **Download plugin**, then **How to install**.
+
+Then attach what shows how the work is done today, and say **"Turn this transcript into a plugin"**. Cowork reads it, and asks you to check three things:
+
+1. **What better looks like:** the outcome, and how you will measure it.
+2. **How it works today:** the steps, the problems, and what it doesn't know yet.
+3. **The new way:** what each skill does, the tools it uses, what people still decide, and what it could be worth.
+
+After that it builds, for 10 to 45 minutes. The plugin lands in your output folder. *"Do it all now"* skips the three checks.
+
+Say **"Reimagination Studio"** at any time, and a card shows where you left off.
+
+![The start card in Cowork: pick up where you left off, reimagine a process, add evidence or run a workshop](images/cowork-start.png)
+
+| Say | What you get |
+| --- | --- |
+| "Turn this transcript into a plugin", with the file | Today's process, the new way, and a working plugin |
+| "Reimagine how we handle supplier invoices", with documents or in your own words | The same, from whatever you have |
+| "Where should we start?" | Work worth changing, from the scenario library. Nothing is built |
+| "Add real examples for the finance team", with finished cases | Better skills, and the plugin brought up to date |
+| "The team is six people", "The pilot measured 83%" | The case, with your own figures |
+| "Prepare Workshop 1 for the finance team" | An agenda, and the questions that matter most |
+| "What should I ask next?", with your notes | The next questions, while you are in the room |
+| "Plan the pilot for the finance team" | A plan with dates, people and what it should prove |
+| "Give me a demo for Contoso" | A made-up example to show others: a plugin, a deck with a movie, and sample files |
+
+It's the same work as in the browser. Start in one and go on in the other.
+
+![The scenario library in Cowork: skills by industry, each with a movie](images/cowork-scenarios.png)
+
 ## Find work worth doing
 
 No evidence yet? Start on **Discover**. It has the [Copilot Cowork scenario library](https://github.com/scadam/cowork-scenario-library): ready-made skills for 13 industries. Search for a task or a role, or browse by industry or by function.
 
 ![Discover: search for work by task, role or outcome, or browse by industry](images/discover.png)
 
-Open one to see the work, what goes in, what comes out, and a movie of it. **Use in a new workshop** takes it into a workshop of your own. It's marked as a reference there: it says nothing yet about how your customer works.
+Open one to see the work, what goes in, what comes out, and a movie of it. **Use in a new workshop** takes it into a workshop of your own. It's marked as a reference there: it says nothing yet about how your own team works.
 
 **Good candidates** are done often, by people you can name, in steps that follow each other, with a result someone can check. If a question in Copilot Chat would do, the Studio says so.
 
 ## Set up a piece of work
 
-**Customers** has three columns, from left to right: a customer, a team or process there, and a workshop. The workshop holds the evidence, the case and the skills.
+**Customers** has three columns, from left to right: a customer, a team or process there, and a workshop. The workshop holds the evidence, the case and the skills. **In your own organisation, a customer is a department or a business area.**
 
 ![Customers: the customer, its teams and processes, and the workshops for the chosen one](images/home.png)
-
-Using it inside your own organisation? Then a customer is a department or a business area.
 
 The **⋯** next to each name renames, copies, moves or deletes it. **Duplicate** a workshop to try something without touching the original.
 
@@ -108,7 +138,7 @@ Today's process as a map, with what goes wrong in it.
 
 ## 4. With agent
 
-This page has three parts.
+This is where the process is reimagined. The page has three parts.
 
 **Process** is the new way. Each skill is a frame around the work it does, with the tools it uses. People, and what they decide, stand outside the frames.
 
@@ -144,12 +174,12 @@ You can also say in your own words what to change: *"the team is six people"*, *
 
 | | When |
 | --- | --- |
-| **Cowork** | A person asks for it when they need it, and checks the result |
-| **Autopilot** | It runs by itself, on a schedule or when something arrives |
+| **Cowork** | *"Do this for me."* A person asks for it when they need it, and checks the result |
+| **Autopilot** | *"Keep this moving for me."* Ongoing work, on a schedule or when something arrives |
 | **App** | Many people use it, with screens and shared data |
 | **Office app** | It works on the document that is open in Word, Excel or PowerPoint |
 
-**Create this skill** writes the whole package in a few minutes: the instructions, reference material, templates, scripts and test cases.
+**Create this skill** writes the whole package in a few minutes: the instructions, reference material, templates, scripts and test cases. A second model reviews it before you see it.
 
 ![A finished skill: its files, its checks, and a line to refine it](images/skill.png)
 
@@ -163,8 +193,10 @@ You can also say in your own words what to change: *"the team is six people"*, *
 
 ![Connections: Microsoft 365 is built in, and two systems are ready with sample data](images/connections.png)
 
-- **Create a demo connection** makes a stand-in with made-up data that really searches, creates and updates. It lasts 30 days, and you can extend it.
-- **Connect the live system** uses its MCP server. The Studio only ever reads from it.
+- **Create a demo connection** makes a stand-in with made-up data that really searches, creates and updates, so that you can try the skill today. It lasts 30 days, and you can extend it.
+- **Connect the live system** uses its MCP server, and replaces the stand-in when you're ready. The Studio itself only ever reads from it.
+
+**Download plugin**, at the bottom of **Skills**, packs every skill with its connections. That's what you run in Cowork.
 
 A demo connection also has views that Cowork opens in the chat, for the moments when a person needs more than text.
 
@@ -174,7 +206,9 @@ A demo connection also has views that Cowork opens in the chat, for the moments 
 
 ## 6. Demo
 
-**The demo in one minute** is the page to have open in a meeting: why this task, why a skill rather than one prompt, and the finished work. **Example output** shows what comes out.
+This step is for other people, and you can leave it out. A change goes down better when those it concerns have seen it.
+
+**The story in one minute** is the page to have open when you talk to them: why this task, why a skill rather than one prompt, and the finished work. **Example output** shows what comes out.
 
 ![Demo: the story in three cards, the measure, the walkthrough, and the movie](images/demo.png)
 
@@ -184,46 +218,26 @@ A demo connection also has views that Cowork opens in the chat, for the moments 
 
 ![The walkthrough: one scene at a time, with the sample files. Reveal shows what is hidden in them](images/walkthrough.png)
 
-**Before you show it, run it once yourself.** Take the plugin and the sample files from Downloads, and do the demo in Cowork. The movie is an illustration, not a recording.
+**Before you show it, run it once yourself.** Take the plugin and the sample files from Downloads, and go through it in Cowork. The movie is an illustration, not a recording.
 
 ## 7. Downloads
 
 Everything you take away, grouped by where it goes.
 
-![Downloads: whether the demo is ready for a meeting, then the files for you, for your demo tenant and for the customer](images/downloads.png)
+![Downloads: whether the skills pass their checks, then the plugin to try in Cowork, and the files for you and for others](images/downloads.png)
 
 | Group | What's in it |
 | --- | --- |
+| **To try in Cowork** | The plugin, with the skills you choose and their connections, and the sample files |
 | **For you** | The deck with everything in it, including notes for the presenter. **Share this workshop** makes one file that a colleague can import |
-| **For your demo tenant** | The Cowork plugin with the skills you choose, and the sample files |
 | **For the customer** | The movie, and a deck to read beforehand. It leaves out notes, prices, email addresses and telephone numbers |
 | **For the customer's tenant** | The plugin to test there, and Launchpad for Cowork, which helps people start using Cowork with their own work |
 
 **To use a plugin:** in Cowork, open **Plugins** (or **Customize**, **Plugins**), upload the ZIP file as it is, and share it with **Only you**. Remove an older version first.
 
-**Meeting readiness** says whether the skills pass their checks. Press **Record rehearsal** when you have run the demo.
+**Then compare.** Run it on two or three finished cases, and hold the result against what the team did. Add those cases on **Evidence** as examples, and make the skill again: this is what makes it good.
 
-## Do it from Copilot Cowork
-
-With the Studio's own plugin, you can do all this from a conversation. The home page offers it when your Studio is connected to Cowork: choose **Download plugin**, then **How to install**.
-
-Then say **"Reimagination Studio"**, and a card shows where you left off.
-
-![The start card in Cowork: pick up where you left off, or choose what you need](images/cowork-start.png)
-
-| Say | What you get |
-| --- | --- |
-| "Give me a demo for Contoso" | A complete demo with made-up data: a plugin, a deck with a movie, and sample files. No questions |
-| "I'm meeting the finance team at Contoso and need a demo" | A demo for that team's work. It checks with you twice on the way |
-| "What should I show Contoso?" | Ideas from the scenario library. Nothing is built |
-| "Here is all the evidence for Contoso", with your files or meetings | The evidence in the Studio, and an analysis |
-| "Prepare the first workshop for Contoso" | An agenda, and the questions that matter most |
-| "What should I ask next?", with your notes | The next questions, while you are in the room |
-| "Plan the pilot for Contoso" | A plan with dates, people and what it should prove |
-
-It's the same work as in the browser. Start in one and go on in the other.
-
-![The scenario library in Cowork: skills by industry, each with a movie](images/cowork-scenarios.png)
+**Is it ready?** says whether the skills pass their checks. Press **I have tried it** when you have run the plugin on the sample files.
 
 ## Work with other people
 
@@ -233,7 +247,7 @@ It's the same work as in the browser. Start in one and go on in the other.
 
 ## Good habits
 
-1. **Show, then ask.** Take the demo to the people who do the work, and ask what's wrong with it.
+1. **Ask the people who do the work.** Take today's map to them first, and then the new way. Ask what's wrong with it.
 2. **Replace assumptions.** Look for the yellow dots in the case. One real figure is worth more than ten good guesses.
 3. **Say what's made up.** The systems, the sample files and the movie are illustrations.
 4. **Keep a person in charge** wherever money, customers or safety are involved. The Studio plans for it. Check that it did.
@@ -262,7 +276,7 @@ It's the same work as in the browser. Start in one and go on in the other.
 | **MCP server** | How a system offers what it can do to an AI. Each thing it can do is a *tool* |
 | **Work IQ** | What Copilot knows of your mail, meetings, chats and files, within your permissions |
 | **Demo connection** | A stand-in for a system, with made-up data |
-| **Autopilot** | Copilot working by itself, on a schedule or when something happens |
+| **Autopilot** | Copilot keeping ongoing work moving, on a schedule or when something happens |
 | **Copilot Credits** | What usage of agents is measured in. The case turns them into money |
 
 ---

@@ -17,7 +17,7 @@ metadata:
 
 ## Live meeting shortcut
 
-When the seller is in the room, skip preparation. Use the workshop ID or find the customer and team's workshop with
+When the user is in the room, skip preparation. Use the workshop ID or find the customer and team's workshop with
 `get_journey`. If ambiguous, show short choices by team; never pick the newest on a guess. Read `get_demo_design`
 without `documents`. Give its **Open Demo** link, then at most four spoken lines from `meeting`:
 the role and job; the inputs and why the repeatable skill matters; the finished result to open and who decides;

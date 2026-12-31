@@ -61,12 +61,12 @@ describe('the kind of work each action in the log counts under', () => {
   it('counts the Studio used through Cowork, and the service owners’ own work, apart from the field’s', () => {
     expect(categoryOf('connector.call')).toBe('Cowork');
     for (const a of ['admin.endpoint', 'admin.workspace', 'library.promote', 'library.publish', 'run.library', 'run.library-movie']) expect(categoryOf(a), a).toBe('Service owners');
-    // A seller starting accounts from a library scenario is the field's work.
+    // A person starting accounts from a library scenario is the field's work.
     expect(categoryOf('library.personalise')).toBe('Setup');
     expect(categoryOf('run.personalise')).toBe('Setup');
   });
 
-  it('puts the demo, its film, recordings, downloads and plans where a seller looks for them', () => {
+  it('puts the demo, its film, recordings, downloads and plans where a person looks for them', () => {
     for (const a of ['run.kit', 'run.film', 'run.film-edit', 'run.film-theme', 'run.film-language', 'run.produce', 'run.deck', 'run.export', 'export.film', 'export.documents', 'files.download', 'launchpad.download']) {
       expect(categoryOf(a), a).toBe('Exports');
     }

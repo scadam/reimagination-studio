@@ -43,7 +43,7 @@ const Block = z.object({
 });
 const Sheet = z.object({ name: text(31), columns: list(14, 80), rows: many(many(cell)) });
 
-/** What the model sends to save_demo: the seller story, documents, demo steps, optional check, film, narration and flow. */
+/** What the model sends to save_demo: the story, documents, demo steps, optional check, film, narration and flow. */
 export const KitArgs = z.object({
   title: text(90).describe('At most 60 characters: the demo as a promise, for example "October close commentary, every variance sourced".'),
   premise: text(700).describe('Two or three sentences: who, at which moment, what they need and why it matters today.'),
@@ -274,7 +274,7 @@ introduces it. Everything you write must agree, because the presenter uses all o
 documents those prompts use, the completed work the person receives, the movie of the same task and its narration.
 ${WORK_EVIDENCE}
 
-Give the seller four short sentences in meeting, in the customer's vocabulary. Start with the work the person is paid to
+Give the user four short sentences in meeting, in the customer's vocabulary. Start with the work the person is paid to
 complete. Explain why they would reuse this method instead of re-explaining it in Chat, not that Chat is incapable. Show
 the finished result, where to look in it and the decision it enables. Never open with a puzzle, QA exercise or feature tour.
 Do not sell a list of files. A rehearsal shows a possible outcome, never a live run, active schedule or realised saving.
@@ -502,7 +502,7 @@ function designText(k: NonNullable<ReturnType<typeof tidyKit>['kit']>, w: Pick<W
     `Movie, the reply: ${film.reply.join(' ')}`,
     `Movie, the outputs:\n${film.outputs.map((o) => `- ${o.name} (${o.type})${o.cols ? `: ${o.cols.join(' | ')}; ${cells(o.rows ?? [], 4)}` : ''}`).join('\n')}`,
     `Movie, the hand-off: to ${film.decider}, "${film.decide_line}". Result: ${film.kpi.label}`,
-    `Seller story: ${JSON.stringify(k.meeting)}`,
+    `Story: ${JSON.stringify(k.meeting)}`,
     `The live demo's steps:\n${k.steps.map((s, i) => `${i + 1}. ${s.title}: ${s.prompt} Shows: ${s.shows}`).join('\n')}`,
     `The documents:\n${k.documents.map((d) => `- ${d.file}${d.basis ? ` (stands for: ${d.basis.data})` : ''}: ${body(d)}`).join('\n')}`,
     k.flaw ? `The planted issue: ${k.flaw.what} (in ${k.flaw.document}; caught at step ${k.flaw.step})` : '',

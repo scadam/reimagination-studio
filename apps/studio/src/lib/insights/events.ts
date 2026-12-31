@@ -20,15 +20,15 @@ export type UsageEvent = {
 };
 
 /*
- * The kind of work each action in the log counts under, in the order the Activity tab lists them: a seller's way through a workshop,
+ * The kind of work each action in the log counts under, in the order the Activity tab lists them: a person's way through a workshop,
  * then the Studio used through the Cowork plugin, then the service owners' own work. `run.<kind>` is a run of that kind ending
- * (lib/jobs.ts). The first rule that matches wins, so a seller starting accounts from a library scenario counts under Setup, not with
+ * (lib/jobs.ts). The first rule that matches wins, so a person starting accounts from a library scenario counts under Setup, not with
  * the owners' work on the library. An action no rule knows counts as Other until it is given its place here.
  */
 const CATEGORY: Array<[RegExp, string]> = [
   [/^visit$/, 'Visits'],
   // Customers, processes and workshops made, changed or started from the library; the goal and plans of the engagement; the plugin a
-  // seller sets up in their own Cowork.
+  // person sets up in their own Cowork.
   [/^(customer|process|workshop|tree|sample|import|plugin|pack)\.|^library\.personalise$|^run\.(import|brief|personalise)$/, 'Setup'],
   [/^evidence\.|^run\.media$/, 'Evidence'],
   [/^run\.analyse$/, 'Analyse'],

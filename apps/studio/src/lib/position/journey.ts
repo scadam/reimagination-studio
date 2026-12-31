@@ -8,8 +8,8 @@ export { STAGE_NAMES, STAGE_SKILL, STAGES, WORK_STAGES, type Stage };
 /*
  * The journey of each workshop, from what the Studio already holds: the account position, the demo, the decks made (their styles), the
  * evidence and the moment each piece comes from, and the pilot. The account is planned once (its position, the play and the teams' work
- * suggested, in the account briefing); each of its other workshops is one team's work, in four moments (contract 2.14.0): the demo (the
- * deck, the plugin and the sample data), then more evidence, which refines the case and the skills: Workshop 1's, Workshop 2's real
+ * suggested, in the account briefing); each of its other workshops is one team's work, in four moments (contract 2.14.0): the first version
+ * (demo: the plugin with its skills, or a demo with its deck), then more evidence, which refines the case and the skills: Workshop 1's, Workshop 2's real
  * examples (after which the customer tests the plugin on their own) and the pilot's findings. The first moment not done is the next
  * step, with a message the person can send to take it. Nothing is asked of anyone and nothing calls a model.
  */
@@ -87,7 +87,7 @@ function accountNext(w: Workshop, planned: boolean, lead?: Persona): JourneyNext
   // Once the account plan is made, each team's work starts with its demo, in a workshop of its own.
   if (planned) {
     return {
-      stage: 'demo', name: STAGE_NAMES.demo, say: lead ? `Build a demo for ${c}: ${lowerFirst(lead.work)}` : `Build a demo for ${c}`, skill: STAGE_SKILL.demo,
+      stage: 'demo', name: STAGE_NAMES.demo, say: lead ? `Build a demo for ${c}: ${lowerFirst(lead.work)}` : `Build a demo for ${c}`, skill: 'reimagination-studio-build-demo',
       why: `The account plan is made: the deck, the plugin and the sample data for ${lead ? `the first team's work it suggests (${lead.persona})` : 'the team\'s work you choose'}. Each team's work is a workshop of its own.`,
     };
   }
@@ -102,14 +102,14 @@ function nextFor(w: Workshop, stage: Stage, findings: boolean): JourneyNext {
   const at = (say: string, why: string): JourneyNext => ({ stage, name: STAGE_NAMES[stage], say, skill: STAGE_SKILL[stage], why });
   switch (stage) {
     case 'workshop_1': return at(`Add the evidence from Workshop 1 for ${c}`,
-      'The notes, the recording and the canvases from Workshop 1 refine the case and the skills; the deck and the plugin come back up to date.');
+      'The notes, the recording and the canvases from Workshop 1 refine the case and the skills; the plugin comes back up to date, with the deck when there is one.');
     case 'workshop_2': return at(`Add the real examples from Workshop 2 for ${c}`,
-      'The customer\'s real examples refine the skills: the plugin comes back ready for the customer to test on their own, with the deck.');
+      'The customer\'s real examples refine the skills: the plugin comes back ready for the customer to test on their own, with the deck when there is one.');
     case 'pilot': return at(`Add the pilot's findings for ${c}`, findings
       ? 'More of what the customer measured: each finding updates the case (the cost and benefit) and the plugin again.'
       : 'What the customer measured in the pilot updates the case (the cost and benefit) and the plugin.');
-    default: return at(`Build the demo for ${c}`,
-      'One run: the deck with everything (the movie, the case, the skills, the demo\'s prompts, and the Workshop 1 and 2 agendas and questions), the plugin and the sample data.');
+    default: return at(`Reimagine ${lowerFirst(w.context.process)} for ${c}`,
+      'From the team\'s own material: today\'s process, the new way, and a plugin with its skills. With no material yet, a demo shows a made-up example first.');
   }
 }
 

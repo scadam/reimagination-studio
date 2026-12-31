@@ -57,5 +57,4 @@ export const enUS: Catalog = {
   'admin.impact.c.discoveryHint': 'Real workshops worked on in this period that were analyzed. Own evidence: files from the customer, not library reference scenarios.',
   'admin.impact.c.valueHint': 'Money a year that the cases model, after the risk adjustment, in the main currency. Modeled, not realized.',
   'walkthrough.fb.valueText': 'What the case models, after a {risk}% allowance for risk. Modeled, not promised.',
-  'whatsNew.r20261213b.p3': 'Movies use the customer’s colors, and their logo when the Studio has it.',
 };

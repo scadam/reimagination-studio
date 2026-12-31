@@ -46,7 +46,7 @@ const REDESIGN_STYLE: Record<Redesign, string> = {
   remove: 'bg-[#E7F6EC] text-[#1A7F37]', prevent: 'bg-[#E7F6EC] text-[#1A7F37]', delegate: 'bg-brand-soft text-brand-dark',
   prepare: 'bg-brand-soft text-brand-dark', keep: 'bg-[#EEF0F4] text-muted', control: 'bg-brand-soft text-eyebrow',
 };
-/** What the evidence says about one of the seller's ideas: an icon and a word for each answer, never the colour alone. */
+/** What the evidence says about one of the user's ideas: an icon and a word for each answer, never the colour alone. */
 const VERDICT: Record<HypothesisVerdict['verdict'], { icon: typeof CircleCheck; key: Key; tone: string }> = {
   yes: { icon: CircleCheck, key: 'today.verdict.yes', tone: 'text-[#1A7F37]' },
   partly: { icon: CircleMinus, key: 'today.verdict.partly', tone: 'text-[#8A5A00]' },
@@ -98,7 +98,7 @@ function ProblemItem({ p, view, lit, onFocus }: { p: ProcessProblem; view: 'asIs
   );
 }
 
-/** One idea the seller expected to find, on one line with the evidence's answer; why, the evidence and what it changes on demand. */
+/** One idea the user expected to find, on one line with the evidence's answer; why, the evidence and what it changes on demand. */
 function VerdictItem({ v }: { v: HypothesisVerdict }) {
   const { t, dir } = useT();
   const [open, setOpen] = useState(false);
@@ -127,7 +127,7 @@ function VerdictItem({ v }: { v: HypothesisVerdict }) {
 
 /**
  * Today's process through a Lean and Six Sigma lens, in plain words: what goes wrong, how sure we are, and what the evidence says about the
- * seller's ideas; with Cowork, what it does about each problem, what people still decide and how we check it works. Its sections are tabs
+ * user's ideas; with Cowork, what it does about each problem, what people still decide and how we check it works. Its sections are tabs
  * with their counts, so none is hidden below the fold; each problem opens for its detail. Pointing at a problem lights up its steps on the
  * canvas. Beside the canvas on a wide screen, below it on a narrow one.
  */
@@ -629,7 +629,7 @@ function UndrawnBar({ skills }: { skills: SkillSuggestion[] }) {
 /**
  * A process map of the workshop on a canvas whose edits are saved: today's process (the Today tab, with the confirmation that makes the new
  * way) or the process with the agent (the With agent tab, with a notice when today has changed since), with the diagnosis and the verdicts
- * on the seller's ideas beside it, or below it on a narrow screen (it can be hidden). `toolbar` adds controls at the start of its bar.
+ * on the user's ideas beside it, or below it on a narrow screen (it can be hidden). `toolbar` adds controls at the start of its bar.
  */
 export function DiagramTab({ view, toolbar }: { view: 'toBe' | 'asIs'; toolbar?: ReactNode }) {
   const { t } = useT();

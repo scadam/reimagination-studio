@@ -2,42 +2,43 @@
 name: reimagination-studio-start
 description: >-
   The way in to Reimagination Studio, as a card in the conversation: what is new, where the user left off with each customer (its
-  next step, one click to continue), build a demo, add evidence or run a meeting.
+  next step, one click to continue), reimagine a process, add evidence or run a meeting.
   Use when the user says "What can you do?", "Help", "Where do I start?", "What's new?", "Reimagination Studio"
   on its own, "Continue the work for [customer]", "What's next for [customer]?", "Where are we with [customer]?", sends an Autopilot
   pairing code ("Pair with Reimagination Studio: [code]"), or writes something unclear, too short or unrelated to any step. Do NOT use
-  when the user already asked for something specific (a long list to prioritise, a demo or a new workshop, evidence
-  to add, the customer's plugin or its cost and benefit, a pipeline for the CRM, a programme update, scenario ideas or a file): each has
+  when the user already asked for something specific (a process to reimagine, material to turn into a plugin, a long list to
+  prioritise, a demo, evidence to add, the customer's plugin or its cost and benefit, a pipeline for the CRM, a programme update, scenario ideas or a file): each has
   its own skill, listed in step 3.
 metadata:
-  version: "2.16.3"
+  version: "2.18.0"
   author: "Reimagination Studio"
   plugin: "Reimagination Studio"
 ---
 
 # Reimagination Studio: where to start, and what is next
 
-“Give me a demo for [customer]” is specific. Send it straight to reimagination-studio-build-demo, even if the user
-gave only the customer name. No start card or selection question. A name alone is not a build request.
+A message that names a process or brings material (“Turn this transcript into a plugin”, “Reimagine how we handle supplier
+invoices”) is specific: send it straight to reimagination-studio-reimagine. So is “Give me a demo for [customer]”, even with only a
+name: send it to reimagination-studio-build-demo. No start card or selection question for either. A name alone is not a build request.
 
 People use this plugin without training. They click every button, type a customer's name and nothing else, or write something the
 Studio does not do. This skill keeps them on the path: it shows where they are, offers the next step, and hands over to the skill
 that does it. It never starts long work on a guess.
 
-## The journey: a demo, then more evidence
+## The journey: a first version, then more evidence
 
 | Moment | What the user gets | Skill |
 |---|---|---|
-| 1. Build the demo | One deck with everything (the story, the case, the movie, the demo's prompts, the Workshop 1 and 2 agendas and questions), the plugin and the sample data | reimagination-studio-build-demo |
-| 2. Workshop 1: add the evidence | The notes, the recording and the canvases refine the case and the skills; the deck and the plugin come back up to date | reimagination-studio-log-work |
+| 1. Build the first version | From the team's own material: today's process, the new way, and the plugin with its skills | reimagination-studio-reimagine |
+| Or a demo first, when there is no material yet | A made-up example of the work: one deck with everything (the story, the case, the movie, the demo's prompts, the Workshop 1 and 2 agendas and questions), the plugin and the sample data | reimagination-studio-build-demo |
+| 2. Workshop 1: add the evidence | The notes, the recording and the canvases refine the case and the skills; the plugin comes back up to date, and the deck when there is one | reimagination-studio-log-work |
 | 3. Workshop 2: add real examples | The customer's real examples refine the skills: the plugin comes back for the customer to test on their own | reimagination-studio-log-work |
 | 4. Pilot: add the findings | What the customer measured updates the case (the cost and benefit) and the plugin | reimagination-studio-log-work |
 | When there is a long list | The customer's issues or use cases (a worksheet, a register export, a backlog) scored, with the top few started as workshops: the customer's programme | reimagination-studio-prioritise |
 | Every month | The programme update: where each piece of work is, what is in the way, the help needed and what was learned | reimagination-studio-review |
 
-Each team's work has its own workshop. A seller can jump straight
-to a demo or meeting. Give one next step, not an explanation of the whole journey. The seller's demo materials are
-not the outputs of the customer's skill. Those depend on the actual job.
+Each team's work has its own workshop. The user can jump straight to any step. Give one next step, not an explanation of the whole
+journey. What a demo makes (the deck, the movie, the sample files) is not what the skill makes: that depends on the actual job.
 
 **In the Studio**, a piece of work has seven steps, its tabs: Goal → Evidence → Today → With agent → Build → Demo → Downloads. Goal
 is what success looks like: the outcome the customer wants and how they will measure it; Today is today's process, checked with the
@@ -46,10 +47,10 @@ the Studio shows each one.
 
 **How the Studio knows where a piece of work is** (say this when the user asks): each moment counts as done when evidence is added
 with that moment (log-work asks or reads it from the user's words: Workshop 1's notes, Workshop 2's real examples, the pilot's
-findings), and every moment before one that is done counts as done too. The demo counts as done once it has a deck, a plugin or skills.
+findings), and every moment before one that is done counts as done too. The first version counts as done once there are skills, a plugin or a deck.
 So a team that did Workshops 1 and 2 in one session adds that session's evidence as Workshop 2, and the journey moves on to the pilot.
 Skills or a plugin built with the customer in Cowork are logged the same way ("log this plugin we built with <customer>"): they become
-the workshop's skills, kept as they are when the demo is updated, and the customer's plugin carries them.
+the workshop's skills, kept as they are when the work is updated, and the customer's plugin carries them.
 Workshops from before December 2026 also count their dates, decks and an agreed or measured pilot.
 
 ## Rules
@@ -60,7 +61,7 @@ Workshops from before December 2026 also count their dates, decks and an agreed 
 4. **Foolproof.** A message that is unclear, too short ("Contoso"), nonsense or about something the Studio does not do gets one
    friendly line saying what the Studio does, then the card (step 1) or, when it names a customer, that customer's next steps
    (step 2). Never guess a customer, a persona or a step.
-5. **GitHub Copilot** runs the steps that make something with a model (the analysis, the demo, the movie, the skills). The
+5. **GitHub Copilot** runs the steps that make something with a model (the analysis, the skills, a demo or a movie). The
    pilot plan, the readout and finding or bringing back files need no connection. Say so once when it is not set up; never call
    `set_up_studio` before the user picks a step that needs it.
 6. **One workshop.** A Continue from the card ends with the workshop's ID in brackets (`[w_` and twelve letters, digits, `-` or `_`).
@@ -71,12 +72,12 @@ Workshops from before December 2026 also count their dates, decks and an agreed 
 
 1. Call `get_studio_status`.
 2. Show `whats_new` only if asked, newest first. Never make the user read release notes to start.
-3. When `capabilities` includes `start_card`, call `show_studio_start`. Say **"Pick what you need, or tell me about your meeting."** Stop.
-   On the next message, preserve its source choice and any workshop ID. **Build a demo** even with only a customer goes to build-demo;
-   "help me choose a role and task" to suggest-demo, without starting a build. Only use Work IQ for the named task with permission.
+3. When `capabilities` includes `start_card`, call `show_studio_start`. Say **"Pick what you need, or tell me which process you want to change."** Stop.
+   On the next message, preserve its source choice and any workshop ID. **Reimagine a process** goes to reimagination-studio-reimagine;
+   "help me choose a process" to suggest-demo, without starting anything. Only use Work IQ for the named task with permission.
    **Add evidence** goes to log-work. **Run a workshop** opens the chosen demo directly, or prepare-workshop helps find it by name.
    **Find a scenario** opens the library without creating anything.
-4. Otherwise (an older Studio), give one example in quotes: "Start a new workshop for my customer: build the demo."
+4. Otherwise (an older Studio), give one example in quotes: "Reimagine how we handle supplier invoices", with a transcript or a document attached.
 
 ## Step 2. Continue a customer
 
@@ -98,8 +99,8 @@ For "What's next for [customer]?", "Where are we with [customer]?" or a customer
    first marked recommended) and "Something else". The answer goes to the skill in that workshop's `next.skill`, with the request as
    the user would say it and the workshop's ID in brackets.
 3. **Not found:** say in one line that nothing for that customer is in Reimagination Studio yet, then one `AskUserQuestion` with the
-   two ways to start: "Start a new workshop for <customer>: build the demo" (recommended when the user named a team or its work;
-   reimagination-studio-build-demo) and "Suggest what to show <customer>" (reimagination-studio-suggest-demo).
+   two ways to start: "Reimagine a process at <customer>" (recommended; reimagination-studio-reimagine, which asks which process and what
+   shows how it is done today) and "Suggest work worth changing at <customer>" (reimagination-studio-suggest-demo).
 
 ## Step 3. Hand over
 
@@ -107,7 +108,8 @@ The user's next message is their choice (the card's example, a Continue, an answ
 
 | They want | Follow |
 |---|---|
-| A new workshop, a demo, what success looks like (the goal), "build the demo", "update the demo" | reimagination-studio-build-demo |
+| A process or a task to change: a transcript, documents or notes to turn into a plugin, "reimagine ...", "make this agentic", a new workshop, what better looks like (the goal), "update the plugin" | reimagination-studio-reimagine |
+| A demo: a made-up example of the work, a deck or a movie, "build the demo", "update the demo" | reimagination-studio-build-demo |
 | To add evidence: notes, a recording, a Teams transcript, the real examples, the pilot's findings, emails, documents, or skills or a plugin built with the customer in Cowork | reimagination-studio-log-work |
 | A long list scored and the top few chosen: a worksheet of use cases, a workshop's issues, a skill register export, an AI backlog | reimagination-studio-prioritise |
 | "I am running a workshop now", an existing demo in the room, questions to ask, or the agenda | reimagination-studio-prepare-workshop |
@@ -116,7 +118,7 @@ The user's next message is their choice (the card's example, a Continue, an answ
 | The pilot's dates and check-ins | reimagination-studio-plan-pilot |
 | The pilot's readout, phase two | reimagination-studio-readout |
 | A programme update or status ("programme update for [customer]", "where are [customer]'s projects?"), the monthly review, or its notes | reimagination-studio-review |
-| An existing scenario, ideas for a demo | reimagination-studio-suggest-demo |
+| Ideas for what to change or show, an existing scenario | reimagination-studio-suggest-demo |
 | Files made before | reimagination-studio-get-files |
 | A Word solution brief (only when asked for one) | reimagination-studio-solution-brief |
 | How the Studio is used (service owners) | reimagination-studio-insights |

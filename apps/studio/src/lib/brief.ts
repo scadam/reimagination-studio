@@ -97,7 +97,7 @@ export function applyBrief(w: Workshop, input: unknown, at = now()): WorkshopBri
   return next;
 }
 
-/** The seller confirms today's process with the customer (the Today tab): the new way is then made from it. */
+/** The user confirms today's process with the customer (the Today tab): the new way is then made from it. */
 export function applyConfirmToday(w: Workshop, at = now()): void {
   if (!hasToday(w)) throw new BadRequest(TODAY_FIRST);
   w.todayConfirmedAt = at;
@@ -130,7 +130,7 @@ export function briefText(b: WorkshopBrief | undefined, preWorkshop = false): st
   const session = b.objective || rows.length || b.minutes || b.attendees;
   return [
     preWorkshop
-      ? `# Proposed demo outcome (${b.signedOffAt ? 'reviewed by the seller' : 'draft'}; not customer sign-off)`
+      ? `# Proposed demo outcome (${b.signedOffAt ? 'reviewed by the user' : 'draft'}; not customer sign-off)`
       : `# What the customer wants to achieve (${b.signedOffAt ? 'agreed with the customer' : 'a draft the customer has not agreed yet'})`,
     b.outcome ? `The outcome (the end state when this works): ${b.outcome}` : '',
     measures.length ? `How success is measured:\n${measures.map((m) => `- ${measureText(m)}`).join('\n')}` : '',
@@ -163,10 +163,10 @@ export const GoalArgs = z.object({
     .describe('4-7 items in order: the outcome and its measures, today\'s process and what goes wrong, then ideas for the new way, then next steps. The minutes add up to the session length.'),
 });
 
-const SYSTEM = `You help a seller agree with a customer what success looks like for one piece of their work. Draft, in order:
+const SYSTEM = `You help somebody agree with a team what success looks like for one piece of their work. Draft, in order:
 1. The outcome: the end state when the work is done the new way, in one or two short sentences, in the customer's words.
 2. One to three measures that show the outcome is reached: what is counted, its value today, the target and by when. Take figures
-   only from the inputs (the seller's own measures, the task canvases, the notes). Never invent a figure for today: leave it empty
+   only from the inputs (the user's own measures, the task canvases, the notes). Never invent a figure for today: leave it empty
    unless the inputs state it.
 3. The plan of a working session about it: one objective and an agenda. The session first agrees the outcome, then how the work is
    done today and what goes wrong; only then does it look at a new way of working with an agent.
@@ -195,12 +195,12 @@ function promptFor(w: Workshop): string {
     `Process: ${w.context.process}`,
     `Piece of work: ${w.name}`,
     engagementText(w),
-    b?.outcome ? `The seller's own outcome so far (improve it, keep its intent): ${b.outcome}` : '',
-    measures.length ? `The seller's own measures so far (keep them and their figures; improve the words):\n${measures.map((m) => `- ${measureText(m)}`).join('\n')}` : '',
-    b?.expect?.length ? `What the seller expects to find (ideas to check in the session):\n${b.expect.map((e) => `- ${e}`).join('\n')}` : '',
+    b?.outcome ? `The user's own outcome so far (improve it, keep its intent): ${b.outcome}` : '',
+    measures.length ? `The user's own measures so far (keep them and their figures; improve the words):\n${measures.map((m) => `- ${measureText(m)}`).join('\n')}` : '',
+    b?.expect?.length ? `What the user expects to find (ideas to check in the session):\n${b.expect.map((e) => `- ${e}`).join('\n')}` : '',
     b?.minutes ? `Session length: ${b.minutes} minutes` : 'Session length: not set (plan 60 minutes)',
     b?.attendees ? `Who attends (roles): ${b.attendees}` : '',
-    b?.objective ? `The seller's own session objective so far (improve it, keep its intent): ${b.objective}` : '',
+    b?.objective ? `The user's own session objective so far (improve it, keep its intent): ${b.objective}` : '',
     w.notes.trim() ? `Workshop notes:\n${w.notes.trim().slice(0, 4000)}` : '',
     w.evidence.length ? `Evidence files: ${w.evidence.slice(0, 40).map((e) => e.name).join(', ')}` : '',
     canvases ? `Task canvases:\n${canvases}` : '',
@@ -234,7 +234,7 @@ export function draftFor(w: Workshop): z.input<typeof GoalArgs> {
 
 /**
  * Drafts the goal (the Goal tab's "Draft it for me"): the outcome and one to three measures first, then the objective and agenda of a
- * working session about it, from the customer, the process, the engagement, what the seller wrote so far, the notes, the names of the
+ * working session about it, from the customer, the process, the engagement, what the user wrote so far, the notes, the names of the
  * evidence files and the task canvases with their measures, in the person's language. The draft replaces the outcome, the measures, the
  * objective and the agenda, so a goal confirmed before is confirmed again; the length, the people and the ideas stay as they are.
  */

@@ -1,0 +1,277 @@
+/* The guide and the other pages to read: the look of the front page, with more calm. */
+.reading .wrap {
+  display: grid;
+  grid-template-columns: 196px minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(36px, 6vw, 88px);
+}
+
+.reading > .wrap {
+  padding: 124px 0 120px;
+}
+
+.reading .nav {
+  backdrop-filter: blur(18px) saturate(1.5);
+}
+
+.pages {
+  position: sticky;
+  top: 116px;
+  display: grid;
+  gap: 2px;
+  margin-left: -14px;
+}
+
+.pages a {
+  padding: 9px 14px;
+  border-radius: 12px;
+  color: var(--body);
+  font-size: 0.98rem;
+  font-weight: 560;
+  text-decoration: none;
+}
+
+.pages a:not([aria-current]):hover {
+  background: rgb(21 19 44 / 0.06);
+  color: var(--ink);
+}
+
+.pages [aria-current] {
+  background: var(--ink);
+  color: #fff;
+}
+
+.reading main {
+  max-width: 800px;
+  overflow-wrap: break-word;
+  font-size: 1.06rem;
+  line-height: 1.65;
+}
+
+.reading main > * {
+  margin-bottom: 1.1em;
+}
+
+.reading main > h1 {
+  margin-bottom: 0.45em;
+  font-size: clamp(2.5rem, 5vw, 3.9rem);
+}
+
+.reading main > h1 + p {
+  font-size: 1.2rem;
+  line-height: 1.55;
+}
+
+.reading main > h2 {
+  margin: 2.2em 0 0.7em;
+  font-size: clamp(1.75rem, 3vw, 2.3rem);
+  line-height: 1.1;
+}
+
+.reading main > h3 {
+  margin: 1.9em 0 0.5em;
+}
+
+.reading main strong {
+  color: var(--ink);
+  font-weight: 640;
+}
+
+.reading main em {
+  font: inherit;
+  font-style: normal;
+  letter-spacing: normal;
+  color: var(--ink);
+}
+
+.reading main a {
+  overflow-wrap: anywhere;
+}
+
+.reading main :is(ul, ol) {
+  padding-left: 1.35em;
+}
+
+.reading main ul {
+  list-style: disc;
+}
+
+.reading main ol {
+  list-style: decimal;
+}
+
+.reading main li {
+  margin-bottom: 0.42em;
+  padding-left: 0.15em;
+}
+
+.reading main li::marker {
+  color: #8e8aa8;
+}
+
+/* What is on the page: the list of links that opens it */
+.reading main > ul:has(> li:first-child > a[href^='#']:first-child:last-child) {
+  columns: 15em 3;
+  column-gap: 32px;
+  margin: 1.9em 0 2.4em;
+  padding: 20px 24px 14px;
+  border-radius: 20px;
+  background: #f2f1fa;
+  font-size: 0.98rem;
+  list-style: none;
+}
+
+.reading main > ul:has(> li:first-child > a[href^='#']:first-child:last-child) a {
+  text-decoration: none;
+}
+
+.reading main > ul:has(> li:first-child > a[href^='#']:first-child:last-child) a:hover {
+  text-decoration: underline;
+}
+
+.reading main img {
+  margin-block: 1.7em;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 26px 64px rgb(38 32 90 / 0.13);
+}
+
+.reading main code {
+  padding: 0.14em 0.4em;
+  border-radius: 6px;
+  background: #eeecf8;
+  color: #2f2b52;
+  font: 0.88em var(--mono);
+}
+
+.reading main pre {
+  padding: 20px 24px;
+  overflow-x: auto;
+  border-radius: 20px;
+  background: #0f0d20;
+}
+
+.reading main pre code {
+  padding: 0;
+  background: none;
+  color: #f3f2ff;
+  font: 0.9rem/1.8 var(--mono);
+}
+
+/* Colors in code: words, options, strings, comments */
+.highlight :is(.nt, .nv, .nf, .kr, .k) {
+  color: #8fd3ff;
+}
+
+.highlight :is(.s1, .s2, .s, .se) {
+  color: #ffc78d;
+}
+
+.highlight :is(.c, .c1, .cm) {
+  color: #a5a1c4;
+}
+
+.reading main table {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.97rem;
+  line-height: 1.5;
+}
+
+.reading main :is(th, td) {
+  min-width: 7.5em;
+  padding: 11px 22px 11px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.reading main th {
+  color: var(--ink);
+  font-weight: 640;
+}
+
+.reading main blockquote {
+  padding: 18px 22px;
+  border-radius: 18px;
+  background: #e8f1ff;
+  color: #2f3d62;
+}
+
+.reading main blockquote p + p {
+  margin-top: 0.7em;
+}
+
+.reading main details {
+  padding: 16px 22px;
+  border-radius: 18px;
+  background: #f2f1fa;
+}
+
+.reading main summary {
+  color: var(--ink);
+  font-weight: 560;
+  cursor: pointer;
+}
+
+.reading main details table {
+  margin-top: 1em;
+  font-size: 0.88rem;
+}
+
+.mermaid {
+  margin-block: 1.8em;
+  overflow-x: auto;
+}
+
+.mermaid svg {
+  width: 100%;
+  height: auto;
+  stroke: none;
+}
+
+.reading footer .wrap {
+  display: flex;
+  align-items: baseline;
+}
+
+.reading footer {
+  padding: 40px 0 44px;
+}
+
+@media (max-width: 900px) {
+  .reading .wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .reading > .wrap {
+    padding: 82px 0 84px;
+  }
+
+  .pages {
+    position: static;
+    display: flex;
+    margin-inline: -20px;
+    padding: 4px 20px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .pages a {
+    flex: none;
+    white-space: nowrap;
+  }
+
+  .reading main {
+    font-size: 1.02rem;
+  }
+
+  .reading main pre {
+    padding: 18px;
+    border-radius: 16px;
+  }
+}

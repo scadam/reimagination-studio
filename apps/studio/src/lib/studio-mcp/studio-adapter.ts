@@ -993,7 +993,7 @@ async function keptExisting(user: User, workshopId: string): Promise<ExistingRec
 }
 
 /**
- * The pipeline as an Excel sheet for the seller to enter by hand: reconciled with what the CRM tool last read (within a day), each line
+ * The pipeline as an Excel sheet for the user to enter by hand: reconciled with what the CRM tool last read (within a day), each line
  * with how its approved operation went when the proposal was approved. Kept as one sheet a workshop: a new version replaces the one
  * before in the lists, with the same build tag.
  */

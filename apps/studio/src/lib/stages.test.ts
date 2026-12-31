@@ -29,7 +29,7 @@ describe('the stages of a piece of work', () => {
     expect(nextStage({ ...w, brief: { objective: 'Agree today', agenda: [], signedOffAt: '2026-11-01T09:00:00Z', updatedAt: '' } })).toBe('today');
   });
 
-  it('waits for the seller to confirm today once it is drawn, and only then moves on to the new way', () => {
+  it('waits for the user to confirm today once it is drawn, and only then moves on to the new way', () => {
     const drawn = work({ ...evidence, todayAt: '2026-11-02T10:00:00Z', asIs: MAP, brief: { objective: 'Agree today', agenda: [], signedOffAt: '2026-11-01T09:00:00Z', updatedAt: '' } });
     expect(hasToday(drawn)).toBe(true);
     expect(stagesDone(drawn)).toMatchObject({ goal: true, today: false, design: false });
@@ -66,7 +66,7 @@ describe('the stages of a piece of work', () => {
     expect(nextStage({ ...both, skills: [{ id: 'k' }] as Workshop['skills'], demoKit: {} as Workshop['demoKit'] })).toBe('downloads');
   });
 
-  it('directs the seller to Build when a saved demo outlives its package or target', () => {
+  it('directs the user to Build when a saved demo outlives its package or target', () => {
     const w = work({ ...evidence, demoKit: {} as Workshop['demoKit'], skills: [
       { id: 'k', name: 'check', title: 'Check', target: 'cowork', suggestionId: 's', version: 1, updatedAt: '' },
     ], suggestions: [{ id: 's', name: 'check', title: 'Check', job: 'Check', routing: 'autopilot', triggers: [], steps: [], inputs: [], outputs: [], tools: [], builtins: [] }] });

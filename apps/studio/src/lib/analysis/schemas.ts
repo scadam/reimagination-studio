@@ -39,7 +39,7 @@ export const SummaryArgs = z.object({
   questions: z.preprocess((v) => (v === undefined || v === null ? [] : Array.isArray(v) ? v : [v]), z.array(Question))
     .transform((a) => a.filter((q) => q.text).slice(0, 5))
     .describe('At most 5 open questions, only those whose answer would change today\'s process, the case figures, a skill\'s behaviour or which tools are needed. ' +
-      'Something you had to assume about today\'s process is asked here, so the seller can confirm it. ' +
+      'Something you had to assume about today\'s process is asked here, so the user can confirm it. ' +
       'Each: text starting with a short topic and a colon ("Baseline: …") and ending with who can answer in brackets ("(Owners: …)") when known; ' +
       'affects: which of case, skills, tools the answer changes. Never repeat a question that has been answered. Return none when nothing material is open.'),
   builtins: list(30, 80).describe('Built-in Cowork / Work IQ capabilities the to-be process relies on, e.g. SearchM365, ReadFileContent, Word, Excel, Email.'),
@@ -320,7 +320,7 @@ const PRACTICES = '0-5 places where today\'s process differs from recommended pr
 
 /**
  * Today's process alone (save_diagnosis when only today is analysed): what goes wrong, why and how firmly each finding stands, and where it
- * differs from recommended practice; what changes comes once the seller has confirmed today.
+ * differs from recommended practice; what changes comes once the user has confirmed today.
  */
 export const TodayDiagnosisArgs = z.object({
   outcome: outcomeArg,
@@ -347,10 +347,10 @@ export const DiagnosisArgs = z.object({
   practices: z.array(z.object({ ...practiceArgs, change: practiceChange, ...practiceSource })).default([]).describe(PRACTICES),
 }).describe(`Today's process: what goes wrong, why, and what changes. ${PLAIN_WORDS}`);
 
-/** What the evidence says about each idea the seller expected to find (save_verdicts): yes, partly or no, why, and what it changes. */
+/** What the evidence says about each idea the user expected to find (save_verdicts): yes, partly or no, why, and what it changes. */
 export const VerdictsArgs = z.object({
   verdicts: z.array(z.object({
-    idea: text(300).describe('The idea, exactly as the seller wrote it.'),
+    idea: text(300).describe('The idea, exactly as the user wrote it.'),
     verdict: z.enum(['yes', 'partly', 'no']).catch('partly').describe('yes: the evidence agrees. partly: it agrees with part of it. no: the evidence does not support it, or shows the opposite.'),
     why: text(400).describe('Why, in one or two short sentences, from the evidence. When the idea is wrong, say plainly what the evidence shows instead.'),
     evidence: text(300).optional().describe('The file it rests on and a few exact words from it.'),
@@ -384,7 +384,7 @@ export const SkillArgs = z.object({
     job: text(300).describe('The job the skill would do instead, in one sentence.'),
     why: text(300).describe('Why it is a good choice, and what it gives up, in one sentence.'),
   }))).transform((a) => a.filter((x) => x.title && x.job).slice(0, 3))
-    .describe('0-3 other parts of the work this skill could take on instead, best first, so the seller can choose. Leave empty when there is no real choice.'),
+    .describe('0-3 other parts of the work this skill could take on instead, best first, so the user can choose. Leave empty when there is no real choice.'),
   triggers: list(8, 200),
   inputs: list(12, 300).describe('Each input and where the user says to find it, including the document, folder, mailbox or system, its selection rule, fields and period. Never invent a location.'),
   routine: z.object({

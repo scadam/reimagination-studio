@@ -86,7 +86,7 @@ export const carrySuggestionIds = (next: SkillSuggestion[], previous: SkillSugge
 export const carryNeedIds = (next: ToolNeed[], previous: ToolNeed[]) => carryIds(next, previous, needScore);
 
 /**
- * Where a re-proposed plan runs: the analysis decides, unless the seller chose another place (Skills → Where it runs, which keeps the
+ * Where a re-proposed plan runs: the analysis decides, unless the user chose another place (Skills → Where it runs, which keeps the
  * analysis's choice in `recommended`). Their choice stays, with the new recommendation beside it while the two differ.
  */
 function routed(next: SkillSuggestion, before: SkillSuggestion | undefined, routing: Routing = next.routing): SkillSuggestion {
@@ -101,7 +101,7 @@ function routed(next: SkillSuggestion, before: SkillSuggestion | undefined, rout
 /**
  * A new analysis's skills with the person's own kept first. Each skill the person defined keeps its id, name, title,
  * routing and words, and takes the analysis's detail when the analysis returned it (by name, else by close wording);
- * one the analysis left out stays, marked as not fitted. The analysis's other skills carry ids as before. Where the seller
+ * one the analysis left out stays, marked as not fitted. The analysis's other skills carry ids as before. Where the user
  * chose to run a skill stays as they chose it.
  */
 export function mergeSuggestions(next: SkillSuggestion[], previous: SkillSuggestion[], at: string): SkillSuggestion[] {

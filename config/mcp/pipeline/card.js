@@ -2,7 +2,7 @@
  * The Reimagination Studio pipeline proposal: an MCP App (SEP-1865, io.modelcontextprotocol/ui) that the Studio serves to Copilot Cowork.
  * It shows what Cowork would add to the CRM for one workshop (an opportunity and a milestone for each wave of the case's rollout) beside what
  * the CRM already holds for the account, each line's state, the totals against the account's target and, once approved, how each write went.
- * Nothing is written until the seller approves: the Approve button sends that to the conversation (ui/message), and Cowork then writes
+ * Nothing is written until the user approves: the Approve button sends that to the conversation (ui/message), and Cowork then writes
  * with the CRM tool that is connected. The other button asks for the Excel sheet.
  *
  * Plain JavaScript, no build step: the Studio inlines this file, its style sheet and the card's words in every language it speaks
@@ -223,7 +223,7 @@ document.addEventListener('click', function (e) {
     layout();
     return;
   }
-  // The proposal's ID goes with the words, so Cowork approves exactly what the seller saw.
+  // The proposal's ID goes with the words, so Cowork approves exactly what the user saw.
   if (act === 'approve') say(t('pipeline.approvePrompt', { id: state.proposal_id }) + ' [' + state.workshop_id + ']', 'approve');
   else if (act === 'excel') say(t('pipeline.excelPrompt', { id: state.proposal_id }) + ' [' + state.workshop_id + ']', 'excel');
 });

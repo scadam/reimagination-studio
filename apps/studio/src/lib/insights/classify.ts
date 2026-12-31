@@ -71,7 +71,7 @@ const Checks = z.object({
 });
 
 const SYSTEM = [
-  'You help the owner of a sales tool tell the real customers in its usage report from the made-up ones. The people who use the tool are sellers and solution specialists. They create a "customer" for each account they work on, and also for practice and demonstrations, often with an invented name.',
+  'You help the owner of a tool for reimagining processes tell the real customers in its usage report from the made-up ones. The people who use the tool work for the organisation itself, or help others change how they work. They create a "customer" for each organisation or department they work on, and also for practice and demonstrations, often with an invented name.',
   '',
   'For each customer decide:',
   '- real: an organisation that actually exists (a company, public body, charity, university or other body, of any size).',

@@ -187,7 +187,7 @@ const pictures: [string[], () => Promise<void>][] = [
   }],
   // The demo as the sample brings it: agreeing the goal, below, puts it out of date.
   [['demo', 'walkthrough'], async () => {
-    const p = await open(tab('demo'), (q) => q.getByRole('region', { name: 'The demo in one minute' }));
+    const p = await open(tab('demo'), (q) => q.getByRole('region', { name: 'The story in one minute' }));
     await picture(p, 'demo');
     if (process.env.STUDIO_DEMO === '0') return;
     await p.getByRole('button', { name: 'Present the walkthrough', exact: true }).click();
@@ -273,11 +273,11 @@ const pictures: [string[], () => Promise<void>][] = [
     result: {
       app: 'studio-start', user: { name: 'Alex Wilber' }, github: { status: 'connected', login: 'alexw-contoso' }, setup_needed: false, web_url: `${ORIGIN}/`,
       resume: [
-        { customer: 'Contoso Bank', work: null, workshop_id: 'w_Contoso00001', stage: 'demo', next: 'Build a demo for Contoso Bank: invoice exception resolution' },
+        { customer: 'Contoso Finance', work: 'Supplier invoice exceptions', workshop_id: 'w_Contoso00001', stage: 'demo', next: 'Reimagine supplier invoice exceptions for Contoso Finance' },
         { customer: 'Adventure Works', work: 'Click-and-collect promise', workshop_id: 'w_Adventure0002', stage: 'workshop_1', next: 'Add the evidence from Workshop 1 for Adventure Works' },
         { customer: 'Woodgrove Bank', work: 'Supplier onboarding', workshop_id: 'w_Woodgrove0003', stage: 'workshop_2', next: 'Add the real examples from Workshop 2 for Woodgrove Bank' },
       ],
-      choices: [{ id: 'account' }, { id: 'workshop' }],
+      choices: [{ id: 'workshop' }],
     },
   })],
   [['cowork-scenarios'], async () => card('cowork-scenarios', scenariosApp(), {

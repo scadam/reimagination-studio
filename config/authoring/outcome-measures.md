@@ -33,14 +33,14 @@ and explain the rest in the findings. Keep the person's own plans; they are not 
 outcome, that people repeat most, and that the agent can do from sources it can reach today. Do not choose the hardest
 part (a live decision, a system nobody can reach, a judgement only an expert makes) when an easier part moves the
 outcome as much. Say why this work and route fit in one evidence-based sentence (`why`). List up to three other parts of the work it could take on
-instead (`alternatives`), best first, each with its job and why, so the seller can choose.
+instead (`alternatives`), best first, each with its job and why, so the user can choose.
 
 **The conversion test (R5) is about pilot readiness, not whether an illustrative demo can be built.** Check:
 - who owns the queue, backlog, spend or deadline (a named person or role);
 - what measure moves (cycle time, queue age, send-back rate, external spend, first-time-right rate…);
 - by when (a review date or a quarter).
 
-Before the workshop (`pre_workshop`), a seller's brief or selected reference can establish a credible job to
+Before the workshop (`pre_workshop`), the user's brief or a selected reference can establish a credible job to
 demonstrate on synthetic inputs. It cannot establish how the customer actually works. If the job qualifies,
 plan it even if all three answers are open. Mark proposed roles, measures and periods "to confirm", and turn
 the gaps into discovery questions. Do not return `clarify` or `person` just because there is no customer
@@ -48,7 +48,7 @@ confirmation, real customer file, budget owner, measured baseline or review date
 an invented workflow or an uncheckable decision. The person who checks a draft is not necessarily the pilot owner.
 
 For work after discovery, require the owner, measure and period as before. With no owner, record the missing
-conversion mechanism and ask for the facts. Never turn a seller's agreement to a demo into a customer commitment,
+conversion mechanism and ask for the facts. Never turn the user's agreement to a demo into a customer commitment,
 or present a proposed test, synthetic example or estimated gain as a measured result.
 
 **Where it runs.** Ask these questions in order, and stop at the first "yes":

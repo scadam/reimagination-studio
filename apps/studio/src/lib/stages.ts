@@ -3,7 +3,7 @@ import { buildStatus } from './links';
 import type { Workshop } from './model';
 
 /**
- * The stages of a piece of work, in the order a seller goes through them; they are the workshop page's tabs. Goal: what success looks
+ * The stages of a piece of work, in the order a person goes through them; they are the workshop page's tabs. Goal: what success looks
  * like (the outcome the customer wants and how it is measured), signed off. Evidence: the customer's documents and notes. Today: today's
  * process and its problems, confirmed. Design (shown as "With agent"): the new way of working and its case. Build: the skills and what
  * they connect to. Demo, then Downloads.
@@ -55,7 +55,7 @@ export function stagesDone(w: Workshop): Record<Stage, boolean> {
 
 /**
  * The next stage to work on: the first one not done after the furthest one that is, so the way only leads forward (a goal or a
- * confirmation the seller went past is not asked for again); the goal for new work; Downloads once everything before it is done.
+ * confirmation the user went past is not asked for again); the goal for new work; Downloads once everything before it is done.
  */
 export function nextStage(w: Workshop): Stage {
   const done = stagesDone(w);
