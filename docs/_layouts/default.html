@@ -40,6 +40,10 @@
         <p><a href="{{ '/' | relative_url }}">Reimagination Studio</a><a href="{{ site.github.repository_url }}">Code on GitHub</a><a href="{{ site.github.repository_url }}/issues">Report a problem</a></p>
       </div>
     </footer>
+    <script>
+      /* What scrolls sideways can be reached with the keyboard. */
+      for (const box of document.querySelectorAll('main pre, main table')) if (box.scrollWidth > box.clientWidth) box.tabIndex = 0
+    </script>
 {%- if content contains 'language-mermaid' %}
     <script src="https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/mermaid.min.js" integrity="sha384-TxQHtmX41zT7+Usuq2Lc2q3Scx8O5jnvSSzQp9Gc4i6ikEsihcZ8gi3eLehP3b5F" crossorigin="anonymous"></script>
     <script>

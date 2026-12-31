@@ -1,12 +1,9 @@
 /* The guide and the other pages to read: the look of the front page, with more calm. */
-.reading .wrap {
+.reading > .wrap {
   display: grid;
   grid-template-columns: 196px minmax(0, 1fr);
   align-items: start;
   gap: clamp(36px, 6vw, 88px);
-}
-
-.reading > .wrap {
   padding: 124px 0 120px;
 }
 
@@ -233,22 +230,14 @@
   stroke: none;
 }
 
-.reading footer .wrap {
-  display: flex;
-  align-items: baseline;
-}
-
 .reading footer {
   padding: 40px 0 44px;
 }
 
 @media (max-width: 900px) {
-  .reading .wrap {
+  .reading > .wrap {
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
-  }
-
-  .reading > .wrap {
     padding: 82px 0 84px;
   }
 

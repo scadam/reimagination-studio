@@ -113,7 +113,7 @@ Add what you have: Word, Excel, PowerPoint, PDF, text, CSV, emails, pictures, Te
 
 Then there are two ways on:
 
-| | What it does | Takes |
+| Press | What it does | Takes |
 | --- | --- | --- |
 | **Analyse** | Draws today's process first, for you to check. After that it designs the new way | A few minutes for each |
 | **Do it all now** | Both at once, without the check | 5 to 15 minutes |
@@ -172,7 +172,7 @@ You can also say in your own words what to change: *"the team is six people"*, *
 
 **Where it runs** says which of these fits, and why:
 
-| | When |
+| Where | When |
 | --- | --- |
 | **Cowork** | *"Do this for me."* A person asks for it when they need it, and checks the result |
 | **Autopilot** | *"Keep this moving for me."* Ongoing work, on a schedule or when something arrives |

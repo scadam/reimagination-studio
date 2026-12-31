@@ -50,7 +50,7 @@ There is no telemetry to the author of this sample, to Microsoft or to anyone el
 
 ## What protects it
 
-| | |
+| Part | How it is protected |
 | --- | --- |
 | **Storage** | No keys and no public access. Only the app's managed identity can use it, through a private endpoint |
 | **Secrets** | The GitHub client secret and three keys that setup makes are secrets of the Container App. People's GitHub tokens are encrypted with AES-256-GCM. Disconnecting deletes the token and has GitHub revoke it |

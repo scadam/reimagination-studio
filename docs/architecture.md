@@ -20,6 +20,7 @@ It's one application: a Next.js service that has the pages, the API, the connect
 
 ```mermaid
 flowchart TB
+  accTitle: The parts of the Studio, and what they talk to
   person(["Person, in the browser"])
   cowork(["Copilot Cowork, as the person"])
   tester(["Cowork, trying a plugin<br/>with stand-in systems"])
@@ -56,6 +57,7 @@ There is no database, no queue and no cache. Everything the Studio knows is file
 
 ```mermaid
 flowchart TD
+  accTitle: From the goal and the evidence to skills, a demo and downloads
   goal["Goal<br/>the outcome and its measures"] --> analysis
   evidence["Evidence<br/>files, notes, answers"] --> analysis["Analysis<br/>one run reads all of it"]
   research["Web research<br/>only when asked for"] -.-> analysis
