@@ -57,7 +57,7 @@ export function verdictsFor(f: Facts, ideas: string[]) {
         idea, verdict,
         why: verdict === 'yes' ? 'The evidence describes this in its own words.' : verdict === 'partly' ? 'The evidence shows part of this, not all of it.' : 'Nothing in the evidence shows this yet.',
         ...(where ? { evidence: where.name } : {}),
-        effect: verdict === 'no' ? 'Do not build the new way on it until the customer confirms it.' : 'The new way can build on it.',
+        effect: verdict === 'no' ? 'Do not build the new way on it until the team confirms it.' : 'The new way can build on it.',
       };
     }),
   };

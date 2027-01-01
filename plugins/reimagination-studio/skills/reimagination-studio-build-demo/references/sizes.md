@@ -2,7 +2,7 @@
 
 Read this at step 0. The default is the **Interactive demo**: the deck, the sample data and the plugin, the three files a team's work
 keeps. Every size starts from the same brief, workshop, grounded analysis and checked case, so a smaller size can grow later ("build
-the interactive demo for [customer]") without starting again.
+the interactive demo for [organisation]") without starting again.
 
 | Size | When the user says | `scope` | Makes | Skips | About |
 |---|---|---|---|---|---|

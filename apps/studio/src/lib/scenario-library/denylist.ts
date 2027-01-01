@@ -1,8 +1,8 @@
 import { hasPhone, withoutGuids, withoutUrls } from '../export/contacts';
 
 /**
- * Gate 1 of a promotion, deterministic: everything that could identify the customer or the project a skill was forged for (the
- * customer's names, its account number and identifiers, the specific words of the workshop's and the process's names, the people, email
+ * Gate 1 of a promotion, deterministic: everything that could identify the organisation or the project a skill was forged for (the
+ * organisation's names, its account number and identifiers, the specific words of the workshop's and the process's names, the people, email
  * addresses, domains and host names in the evidence and the package, the demo servers' addresses and tokens, the brand colours and the
  * logo files), and a scan of text for any of it: case-insensitive and by whole word, the account number's digits however they are grouped, and
  * any email address, link or telephone number that is not one the library itself uses. A single word goes on the list only when it is
@@ -19,10 +19,10 @@ export type DenyTerm = { term: string; kind: DenyKind };
 /** The deny-list: the terms, the identifiers found by their digits, and the brand colours. */
 export type DenyList = { terms: DenyTerm[]; digits: string[]; colours: string[] };
 
-/** What the Studio holds about a workshop and its customer that the deny-list is made from. */
+/** What the Studio holds about a workshop and its organisation that the deny-list is made from. */
 export type DenySource = {
   customer: string;
-  /** The other names of the same account in the tree (customers with the same account number). */
+  /** The other names of the same account in the tree (organisations with the same account number). */
   otherNames?: string[];
   tpid?: number;
   account?: { msxAccountId?: string; opportunityNumbers?: string[]; engagementHubId?: string };
@@ -38,7 +38,7 @@ export type DenySource = {
   colours?: string[];
   /** The names of the logos and other pictures the package carried. */
   files?: string[];
-  /** The skill's own name and title: their words describe the work, so they never go on the list unless the customer's names use them. */
+  /** The skill's own name and title: their words describe the work, so they never go on the list unless the organisation's names use them. */
   job?: string[];
 };
 
@@ -81,7 +81,7 @@ export function vocabulary(texts: string[]): Set<string> {
   return out;
 }
 
-/** Domains anyone uses, which name no customer: mail and cloud services, standards bodies, governments and the reserved example domains. */
+/** Domains anyone uses, which name no organisation: mail and cloud services, standards bodies, governments and the reserved example domains. */
 const PUBLIC_DOMAINS = /(^|\.)(example(\.(com|org|net))?|microsoft\.com|office\.com|office365\.com|outlook\.com|hotmail\.com|live\.com|gmail\.com|googlemail\.com|yahoo\.com|icloud\.com|github\.com|githubusercontent\.com|github\.io|linkedin\.com|google\.com|bing\.com|aka\.ms|w3\.org|json-schema\.org|schema\.org|ietf\.org|iso\.org|wikipedia\.org|adaptivecards\.io|openxmlformats\.org|sharepoint\.com|teams\.microsoft\.com|azurewebsites\.net|azurecontainerapps\.io|windows\.net|gov|gov\.[a-z]{2}|gouv\.fr|bund\.de|europa\.eu|nhs\.uk)$/i;
 /** The labels a host name starts with that say nothing about whose it is. */
 const HOST_LABELS = new Set(['www', 'mail', 'email', 'web', 'api', 'app', 'apps', 'portal', 'login', 'secure', 'cdn', 'static', 'docs', 'help', 'support', 'intranet', 'extranet', 'my', 'm']);
@@ -115,8 +115,8 @@ const withoutLegal = (name: string) => {
 
 /**
  * How a name goes on the list: the whole name when it has several words, one of them not generic and at least three letters long (or
- * `always`, for the customer's own names, whose one-word name is a name too unless it is one of the commonest words, such as "Next");
- * and each of its words that is not generic, at least four letters long (three for the customer's), and not one of the job's own words.
+ * `always`, for the organisation's own names, whose one-word name is a name too unless it is one of the commonest words, such as "Next");
+ * and each of its words that is not generic, at least four letters long (three for the organisation's), and not one of the job's own words.
  * A name that is only whole (a workshop's, or `words: 'none'`) gives no phrase or no words.
  */
 type NameRule = { always?: boolean; phrase?: boolean; words?: 'all' | 'none'; job?: ReadonlySet<string> };
@@ -162,7 +162,7 @@ export function buildDenyList(source: DenySource, generic: Set<string>, names: R
   const terms: DenyTerm[] = [];
   const add = (list: DenyTerm[]) => terms.push(...list);
   const personal = names.size ? new Set([...generic].filter((w) => !names.has(w))) : generic;
-  // The words of the skill's own job (its name and title) describe the work, not the customer: a model that lists them is not followed.
+  // The words of the skill's own job (its name and title) describe the work, not the organisation: a model that lists them is not followed.
   const job = new Set((source.job ?? []).flatMap((j) => words(j)));
   const customers = [source.customer, ...(source.otherNames ?? [])];
   for (const n of customers) add(nameTerms(n, 'customer', personal, { always: true }));
@@ -226,7 +226,7 @@ export function buildDenyList(source: DenySource, generic: Set<string>, names: R
   }
   const digits = source.tpid && Number.isSafeInteger(source.tpid) && source.tpid > 0 ? [String(source.tpid)] : [];
   const colours = [...new Set((source.colours ?? []).map((c) => c.trim().toLowerCase()).filter((c) => /^#[0-9a-f]{6}$/.test(c) && !NEUTRAL_COLOURS.has(c)))];
-  // One entry for each term, whatever its case; the more specific kind (the customer before a word of a host) is kept.
+  // One entry for each term, whatever its case; the more specific kind (the organisation before a word of a host) is kept.
   const seen = new Map<string, DenyTerm>();
   for (const t of terms) { const key = t.term.toLowerCase(); if (!seen.has(key)) seen.set(key, t); }
   return { terms: [...seen.values()], digits, colours };
@@ -234,8 +234,8 @@ export function buildDenyList(source: DenySource, generic: Set<string>, names: R
 
 /**
  * One deny-list from the lists of a group's skills, each made from its own workshop: every term, identifier and colour of each, once.
- * The customers' names come first, so that every customer of the group leads the list the author is shown; a term on two lists keeps
- * the kind it has on the first, a customer's name before anything else.
+ * The organisations' names come first, so that every organisation of the group leads the list the author is shown; a term on two lists keeps
+ * the kind it has on the first, an organisation's name before anything else.
  */
 export function mergeDenyLists(lists: DenyList[]): DenyList {
   const all = lists.flatMap((l) => l.terms);

@@ -14,18 +14,18 @@
 
 1. **The chain holds for every KPI:** a process problem, what the agent changes, how the work then behaves, the KPI, the business outcome. A KPI whose `why` does not name the problem and the change has no mechanism; say so.
 2. **Not timid:** when the redesign removes the main cause of a problem, most of the shortfall that problem causes goes. A movement of a few percent on a KPI the agent works on directly needs a reason; "Size it" on the case (the Studio's With agent tab) derives the target from share and effect.
-3. **Not inflated:** a share or an effect of 90% or more needs evidence (observed in the customer's data, or the customer's own statement), not an assumption. A target better than the best published benchmark for the process needs a reason.
-4. **The full year:** the yearly scale comes from the customer's own volumes (orders, cases, claims, invoices, filings a year), not from a pilot team.
+3. **Not inflated:** a share or an effect of 90% or more needs evidence (observed in the organisation's data, or the team's own statement), not an assumption. A target better than the best published benchmark for the process needs a reason.
+4. **The full year:** the yearly scale comes from the organisation's own volumes (orders, cases, claims, invoices, filings a year), not from a pilot team.
 5. **Money once, and the right money:** the money for each item is margin kept, a fee or penalty avoided, an expected loss or an external spend that stops, never revenue or headcount; no pound is counted under two KPIs; hours saved are never priced.
 6. **The cost is honest:** build and test months only for builders and early adopters; the running team every month; an app's runtime credits when the output is an app; the one-off cost only where the evidence names it.
 7. **The return:** quote the first-year net benefit and the payback as stated. If the return is negative or the payback beyond a year, say so plainly with the reason (a small team, a low value per item, a high cost) rather than looking for a better number.
-8. **What is still open:** each item in `open` is a figure to confirm with the customer or a question for the workshop.
+8. **What is still open:** each item in `open` is a figure to confirm with the team or a question for the workshop.
 
 ## The diagnosis
 
 Each problem in `diagnosis.problems` has a `kind` (waiting, hand-offs, searching, re-keying, duplicate work, over-processing, information nobody uses, work piling up, rework, a bottleneck, work done too early or too late, inconsistent work, defects found late, incomplete inputs, unnecessary steps), the `steps` it concerns, `evidence` with how firmly it stands, a `cause` (a hypothesis unless the evidence shows it), the `redesign`, the `change` and the `outcomes` it moves.
 
-- **How firm:** `observed` (seen in the evidence) and `statement` (the customer said it) can be presented as findings; `calculated` shows its working; a `hypothesis` or an `assumption` is presented as something to confirm, and its `question` is a question for the workshop.
+- **How firm:** `observed` (seen in the evidence) and `statement` (the team said it) can be presented as findings; `calculated` shows its working; a `hypothesis` or an `assumption` is presented as something to confirm, and its `question` is a question for the workshop.
 - **Redesign before automation:** prefer problems the redesign removes or prevents (a step that need not exist, a check moved upstream so the defect never happens) over work that is merely done faster.
 - **What stays human:** `human` lists the judgements and approvals people keep; the agent prepares the evidence for them.
 - **How it is proven and kept:** `controls` lists the owner, the measure and its threshold, the evaluation cases, the monitoring and what happens on an exception. A case whose KPIs nobody owns or measures is not ready to be presented.
@@ -44,4 +44,4 @@ Only when the user asks for the detail, give:
 2. The money a year, the first-year cost, the net return and the payback.
 3. The two or three findings that matter most, each with how firmly the evidence shows it.
 4. Your challenge, if a check found one, with what to change in the case (the Studio's With agent tab).
-5. What the customer must confirm.
+5. What the team must confirm.

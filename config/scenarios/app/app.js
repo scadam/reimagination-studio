@@ -3,7 +3,7 @@
  * Copilot Cowork scenario library (github.com/scadam/cowork-scenario-library, published at aka.ms/cowork-scenario-library) inside Cowork:
  * search the ready-made skills by task, role, prompt or output, filter them by industry and function, watch each skill's movie, copy the
  * prompt that starts it, download the skill, its sample files and its example output, read its "What Cowork did" page, and choose Build
- * this demo for my customer, which sends the request to the conversation for the Reimagination Studio plugin to build. Plain JavaScript,
+ * this for my organisation, which sends the request to the conversation for the Reimagination Studio plugin to build. Plain JavaScript,
  * no build step: the Studio inlines this file and the icons (window.__ICONS__) into one HTML document.
  *
  * Cowork's rules it keeps (learn.microsoft.com/copilot/cowork/mcp-apps-support): the ui/initialize handshake within 10 seconds; inline
@@ -457,8 +457,8 @@ function renderSkill(page) {
             '<button class="btn small" data-act="get" data-key="skill">' + icon('download') + 'Skill</button><button class="btn small" data-act="get" data-key="samples">' + icon('fileSheet') + 'Sample files</button>' +
             '<button class="btn small primary" data-act="build">' + icon('wand') + 'Build this demo</button></div>' +
           '<div class="panel files-panel"><p class="label">Get the skill</p><ul class="files" id="files">' + filesHtml(s, d) + '</ul></div>' +
-          '<div class="panel build-panel"><h3>Build this demo for my customer</h3><p>Reimagination Studio writes the solution brief from this skill and what you know, builds the workshop, the skills and the demo servers, and brings back the deck, the demo documents and the plugin.</p>' +
-            '<button class="btn primary" data-act="build">' + icon('wand') + 'Build this demo for my customer</button></div>' +
+          '<div class="panel build-panel"><h3>Build this for my organisation</h3><p>Reimagination Studio writes the solution brief from this skill and what you know, builds the workshop, the skills and the demo servers, and brings back the deck, the demo documents and the plugin.</p>' +
+            '<button class="btn primary" data-act="build">' + icon('wand') + 'Build this for my organisation</button></div>' +
         '</aside>' +
         '<section class="section does" id="does" aria-labelledby="does-h">' + doesHtml(s, d) + '</section></div>' +
       '<div class="wrap sections" id="sections">' + sectionsHtml(s, d) + '</div>' +
@@ -532,7 +532,7 @@ function sectionsHtml(s, d) {
       d.prompts.map(function (p) { return '<li>“' + esc(p) + '”</li>'; }).join('') + '</ul></section>' : '') +
     '<section class="section" aria-labelledby="add-h"><h2 id="add-h">How to add it to Cowork</h2><ol class="add-steps">' +
       ADD.map(function (x) { return '<li><b>' + esc(x[0]) + '</b>' + esc(x[1]) + '</li>'; }).join('') + '</ol></section>' +
-    '<div class="build-cta"><div><h2>Build this demo for my customer</h2><p>Reimagination Studio writes the solution brief from this skill and what you know, builds the workshop, the skills and the demo servers, and brings back the deck with the demo movie built in, the demo documents and the Cowork plugin.</p></div>' +
+    '<div class="build-cta"><div><h2>Build this for my organisation</h2><p>Reimagination Studio writes the solution brief from this skill and what you know, builds the workshop, the skills and the demo servers, and brings back the deck with the demo movie built in, the demo documents and the Cowork plugin.</p></div>' +
       '<button class="btn primary" data-act="build">' + icon('wand') + 'Build this demo</button></div>' +
     relatedHtml(s);
 }
@@ -719,22 +719,22 @@ function openBuild() {
   buildPanel(s);
 }
 function buildPanel(s) {
-  var layer = openLayer('<div class="sheet"><div class="sheet-head"><b>Build this demo for my customer</b><button class="x" data-act="close" aria-label="Close">×</button></div>' +
+  var layer = openLayer('<div class="sheet"><div class="sheet-head"><b>Build this for my organisation</b><button class="x" data-act="close" aria-label="Close">×</button></div>' +
     '<div class="sheet-body" id="buildbody"><h2>' + esc(s.title) + '</h2>' +
-    '<p class="lead">Reimagination Studio builds it for your customer, in your Reimagination Studio workspace:</p>' +
-    '<ul class="plan"><li>A solution brief for the customer, from this skill and what you know</li>' +
+    '<p class="lead">Reimagination Studio builds it for your organisation, in your Reimagination Studio workspace:</p>' +
+    '<ul class="plan"><li>A solution brief for the organisation, from this skill and what you know</li>' +
       '<li>A workshop with the brief as evidence: the analysis, the case, the skills and the demo servers</li>' +
       '<li>The deck with the demo movie built in, the demo documents and the Cowork plugin, to download</li></ul>' +
     '<form class="form" id="buildform" novalidate onsubmit="return false">' +
-      '<label>Customer<input type="text" name="customer" maxlength="120" autocomplete="off" placeholder="For example, Contoso Bank"></label>' +
+      '<label>Organisation<input type="text" name="customer" maxlength="120" autocomplete="off" placeholder="For example, Contoso Bank"></label>' +
       '<label><span>Persona to target <span class="opt">A role, not a person</span></span><input type="text" name="persona" maxlength="120" value="' + esc(s.persona) + '"></label>' +
       '<label><span>Business unit <span class="opt">Optional</span></span><input type="text" name="unit" maxlength="120" placeholder="' + esc(s.function || groupOf(s).name) + '"></label>' +
       '<label><span>What you know <span class="opt">Meetings, emails, documents, volumes, KPIs and the buyer, by role. No names or contact details.</span></span><textarea name="notes" maxlength="4000"></textarea></label>' +
-      '<label>Stage<select name="stage"><option value="pre_workshop">Before meeting the customer</option><option value="post_workshop">After meeting the customer</option></select></label>' +
-      '<label class="check"><input type="checkbox" name="m365"><span>Look in my mail, meetings and files for this customer</span></label>' +
+      '<label>Stage<select name="stage"><option value="pre_workshop">Before meeting the team</option><option value="post_workshop">After meeting the team</option></select></label>' +
+      '<label class="check"><input type="checkbox" name="m365"><span>Look in my mail, meetings and files for this organisation</span></label>' +
       '<p class="hint" style="margin:0">Before the first meeting, use this example and synthetic data. You can attach approved documents in the chat.</p>' +
       '<p class="err" id="builderr" role="alert"></p>' +
-      '<div><button class="btn primary" type="button" id="buildgo" data-act="build-send">' + icon('wand') + 'Build this demo</button></div></form></div></div>', 'Build this demo for my customer');
+      '<div><button class="btn primary" type="button" id="buildgo" data-act="build-send">' + icon('wand') + 'Build this demo</button></div></form></div></div>', 'Build this for my organisation');
   // A sandboxed frame without allow-forms never submits a form, so the button and the Enter key send it themselves.
   var form = layer.querySelector('#buildform');
   form.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); submitBuild(form, s); } });
@@ -745,14 +745,14 @@ function buildMessage(s, f) {
   var ind = industryOf(s);
   var lines = [
     'Build a new Cowork demo from the Copilot Cowork scenario library skill “' + s.title + '” (skill: ' + s.skill + '; scenario_id: ' + s.scenario_id + '; ' + s.persona + ', ' + (s.function || groupOf(s).name) + ', ' + ind.name + ').',
-    'Customer: ' + f.customer,
+    'Organisation: ' + f.customer,
     'Persona to target: ' + (f.persona || s.persona),
   ];
   if (f.unit) lines.push('Business unit: ' + f.unit);
-  lines.push('Stage: ' + (f.stage === 'post_workshop' ? 'after meeting the customer' : 'before meeting the customer'));
+  lines.push('Stage: ' + (f.stage === 'post_workshop' ? 'after meeting the team' : 'before meeting the team'));
   if (f.stage === 'pre_workshop') lines.push('Use synthetic examples. Leave pilot details for discovery, not as agreed facts.');
   if (f.notes) lines.push('What I know: ' + f.notes);
-  lines.push('Look in my mail, meetings and files for this customer: ' + (f.m365 ? 'yes' : 'no'));
+  lines.push('Look in my mail, meetings and files for this organisation: ' + (f.m365 ? 'yes' : 'no'));
   lines.push('Use the Reimagination Studio plugin (reimagination-studio-build-demo): call prepare_cowork_demo, write the solution brief and reuse the workshop for this work if there is one. If the task qualifies, build everything and bring back the deck with movie, sample files and plugin.');
   return lines.join('\n');
 }
@@ -760,7 +760,7 @@ function submitBuild(form, s) {
   var val = function (n) { var el = form.elements[n]; return el ? String(el.value || '').trim() : ''; };
   var f = { customer: val('customer'), persona: val('persona'), unit: val('unit'), notes: val('notes'), stage: val('stage'), m365: Boolean(form.elements.m365 && form.elements.m365.checked) };
   var err = form.querySelector('#builderr'), go = form.querySelector('#buildgo');
-  if (!f.customer) { err.textContent = 'Name the customer the demo is for.'; form.elements.customer.focus(); return; }
+  if (!f.customer) { err.textContent = 'Name the organisation it is for.'; form.elements.customer.focus(); return; }
   if (/[\w.+-]+@[\w-]+\.[\w.]+/.test(f.notes + ' ' + f.persona + ' ' + f.unit)) { err.textContent = 'Leave out email addresses: name roles, not people.'; return; }
   err.textContent = '';
   go.disabled = true;

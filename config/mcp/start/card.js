@@ -1,6 +1,6 @@
 /*
  * The Reimagination Studio start card: an MCP App (SEP-1865, io.modelcontextprotocol/ui) that the Studio serves to Copilot Cowork, opened by
- * show_studio_start when someone asks what the Studio can do. First where the person left off (their three newest customers, each with its
+ * show_studio_start when someone asks what the Studio can do. First where the person left off (their three newest organisations, each with its
  * next step and a Continue button), then what they are here to do. Choosing one sends its example to the conversation (ui/message), and the
  * Reimagination Studio plugin's skills take it from there. The footer says whether their GitHub Copilot connection, which runs every
  * Studio step, is set up, with a button that asks Cowork to set it up.
@@ -112,7 +112,7 @@ function tile(id) {
     + (done ? '<span class="sent">' + esc(t('start.sent')) + '</span>' : '') + '</span></button>';
 }
 
-/* Where the person left off: their newest customers, each with its next step on the journey. */
+/* Where the person left off: their newest organisations, each with its next step on the journey. */
 function resumeRows() {
   var rows = (state && state.resume) || [];
   if (!rows.length) return '';
@@ -258,7 +258,7 @@ document.addEventListener('click', function (e) {
   else if (act === 'scenario') { view = ''; workIQ = false; context = ''; say(t('start.scenario.prompt'), 'scenario'); }
   else if (act === 'resume') {
     var i = Number(b.getAttribute('data-i')), r = state && state.resume && state.resume[i];
-    // The workshop's ID goes with the words, so the plugin continues that workshop and no other (a customer can have several).
+    // The workshop's ID goes with the words, so the plugin continues that workshop and no other (an organisation can have several).
     if (r) say(t('start.continue.prompt', { customer: r.customer, work: r.work || t('start.continue.briefing'), step: t('start.stage.' + r.stage) })
       + (r.workshop_id ? ' [' + r.workshop_id + ']' : ''), 'resume-' + i);
   }

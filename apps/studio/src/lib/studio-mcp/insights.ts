@@ -151,7 +151,7 @@ export function patternsView(r: Report, locale: Locale): Record<string, unknown>
       on_firm_evidence: d.firm, open_questions: d.open, workshops_with_controls: d.controls, judgements_kept_with_people: d.human,
     },
     commentary: r.commentary ? commentary(r.commentary) : null,
-    note: 'Values are modelled a year after the risk adjustment, never realised, and never added across currencies. Only customers marked real count.',
+    note: 'Values are modelled a year after the risk adjustment, never realised, and never added across currencies. Only organisations marked real count.',
   };
 }
 
@@ -275,8 +275,8 @@ function mentions(value: unknown, names: string[], at = ''): string[] {
 
 /**
  * A draft entry for the offline scenario library, in the shape of the Cowork industry scenarios (config/scenarios/catalog.json), built
- * from what the workshop holds: the storyline, the case, the diagnosis and the skills. It is a draft for a service owner: the customer's
- * name may still appear (listed under to_check), the figures are this customer's, and the goal and output types are guesses from words.
+ * from what the workshop holds: the storyline, the case, the diagnosis and the skills. It is a draft for a service owner: the organisation's
+ * name may still appear (listed under to_check), the figures are this organisation's, and the goal and output types are guesses from words.
  */
 export function libraryEntry(w: Workshop, row: PatternInput | undefined, locale: Locale): Record<string, unknown> {
   const story = storylineFor(w);
@@ -324,8 +324,8 @@ export function libraryEntry(w: Workshop, row: PatternInput | undefined, locale:
     draft: true,
     source: { workshop_id: w.id, customer_kind: row ? KIND[row.kind] ?? row.kind : null, stage: row?.stage ?? null, analysed_at: w.analysedAt ?? null },
     to_check: [
-      ...(named.length ? [`The customer is named in ${named.slice(0, 12).join(', ')}${named.length > 12 ? ` and ${named.length - 12} more` : ''}: anonymise before it joins the library.`] : []),
-      'The figures are this customer\'s: round them, and check they hold for the industry before publishing.',
+      ...(named.length ? [`The organisation is named in ${named.slice(0, 12).join(', ')}${named.length > 12 ? ` and ${named.length - 12} more` : ''}: anonymise before it joins the library.`] : []),
+      'The figures are this organisation\'s: round them, and check they hold for the industry before publishing.',
       'The goal (revenue, cost or risk) and each output\'s type are guessed from their words.',
       ...(!w.analysedAt ? ['The workshop has not been analysed: most of the entry is empty.'] : []),
       ...(cv && cv.benefit_per_year === null ? ['The case has no benefit in money yet.'] : []),

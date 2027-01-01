@@ -128,7 +128,7 @@ function plainQuestion(text: string): string {
 /**
  * What the walkthrough is made from: the persona and their problems today, the goal and its measures, the demo's main steps with their
  * files, skills and example runs (`runs`, by skill name), the case's headline outcome and value, what stays with people, a question for the
- * customer and the next step. Undefined when the demo is not designed.
+ * organisation and the next step. Undefined when the demo is not designed.
  */
 export function factsFor(w: Workshop, runs: Map<string, ExampleRun>, locale: Locale, t: T): WalkthroughFacts | undefined {
   const kit = w.demoKit;

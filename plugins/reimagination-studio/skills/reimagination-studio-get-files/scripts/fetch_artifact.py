@@ -609,7 +609,7 @@ def main():
     if n >= ATTEMPTS:
         print(f"DOWNLOAD BLOCKED: {reason}. This was attempt {n} of {ATTEMPTS}: stop here. Tell the user in one line that "
               f"{os.path.basename(out)} could not be brought into Cowork, and why, and that asking Cowork again later "
-              "(\"get me the deck for <customer>\") tries once more. Do not send them to Reimagination Studio to download it instead, "
+              "(\"get me the deck for <organisation>\") tries once more. Do not send them to Reimagination Studio to download it instead, "
               "and do not try another way (a download link, the user's PC): the parts are the way.")
         sys.exit(2)
     if guessed:

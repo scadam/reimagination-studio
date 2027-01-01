@@ -51,13 +51,13 @@
     },
     {
       "name": "find_customer_processes",
-      "description": "Find existing customer processes, and their workshops, by customer name, account number (tpid) or CRM opportunity number (give at least one), so that a run can reuse a process rather than create a duplicate, and so that a call brief can show what has already been built for the account.",
+      "description": "Find existing processes of an organisation, and their workshops, by the organisation's name, account number (tpid) or CRM opportunity number (give at least one), so that a run can reuse a process rather than create a duplicate, and so that a call brief can show what has already been built for the account.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "customer_name": {
             "type": "string",
-            "description": "Customer name as it appears in the Studio, for example 'Contoso Bank'. Partial matches are returned."
+            "description": "The organisation's name as it appears in the Studio, for example 'Contoso Bank'. Partial matches are returned."
           },
           "process_name": {
             "type": "string",
@@ -66,7 +66,7 @@
           "tpid": {
             "type": "integer",
             "minimum": 1,
-            "description": "Your account number for the customer, a whole number, for example 4242421."
+            "description": "Your account number for the organisation, a whole number, for example 4242421."
           },
           "msx_opportunity_number": {
             "type": "string",
@@ -83,7 +83,7 @@
         "additionalProperties": false
       },
       "annotations": {
-        "title": "Find customer processes",
+        "title": "Find processes",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -92,13 +92,13 @@
     },
     {
       "name": "create_customer_process",
-      "description": "Create a customer process in Reimagination Studio: the customer, the business unit and the business process to reimagine. Returns the process ID and its web link. Pass account to link the process to the CRM account and opportunities. Pass account.tpid whenever the account number is known: the Studio keeps one customer for each account number, so the process goes under the customer with that account number whatever name is given (since 2.15.1).",
+      "description": "Create a process in Reimagination Studio: the organisation it belongs to (a company, a department or a business area), the business unit and the business process to reimagine. Returns the process ID and its web link. Pass account to link the process to the CRM account and opportunities. Pass account.tpid whenever the account number is known: the Studio keeps one organisation for each account number, so the process goes under the organisation with that account number whatever name is given (since 2.15.1).",
       "inputSchema": {
         "type": "object",
         "properties": {
           "customer_name": {
             "type": "string",
-            "description": "Customer organisation name."
+            "description": "The organisation's name: a company, a department or a business area."
           },
           "process_name": {
             "type": "string",
@@ -134,7 +134,7 @@
               "tpid": {
                 "type": "integer",
                 "minimum": 1,
-                "description": "Your account number for the customer, a whole number, for example 4242421."
+                "description": "Your account number for the organisation, a whole number, for example 4242421."
               },
               "msx_account_id": {
                 "type": "string",
@@ -179,7 +179,7 @@
         "additionalProperties": false
       },
       "annotations": {
-        "title": "Create customer process",
+        "title": "Create a process",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -188,7 +188,7 @@
     },
     {
       "name": "create_workshop",
-      "description": "Create a workshop under a customer process. The workshop holds the evidence, the analysis, the suggested skills and MCP servers, and the exports. Task canvases from a workshop kit can be passed directly: they must name roles, never people, and use rounded or public figures; canvases containing email addresses or telephone numbers are refused.",
+      "description": "Create a workshop under a process. The workshop holds the evidence, the analysis, the suggested skills and MCP servers, and the exports. Task canvases from a workshop kit can be passed directly: they must name roles, never people, and use rounded or public figures; canvases containing email addresses or telephone numbers are refused.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -229,7 +229,7 @@
               "post_workshop",
               "self_serve"
             ],
-            "description": "pre_workshop: likely tasks before meeting the customer. post_workshop: tasks confirmed in the room. self_serve: tasks found by a customer through a task finder. Default pre_workshop."
+            "description": "pre_workshop: likely tasks before meeting the team. post_workshop: tasks confirmed in the room. self_serve: tasks people found through a task finder. Default pre_workshop."
           },
           "task_canvases": {
             "type": "array",
@@ -404,7 +404,7 @@
     },
     {
       "name": "add_evidence",
-      "description": "Upload up to eight files from the Cowork workspace to a workshop as evidence: the solution brief, the synthetic demonstration files, MCP specifications, transcripts or notes. Accepts Word, Excel, PowerPoint, PDF, Markdown, text, CSV, JSON and email (.eml) files up to the size limit from get_studio_status. Files must be unencrypted and classified General, Non-Business or Public; labelled or encrypted files are rejected. Task canvases and workshop summaries come from real customer meetings: they must name roles, never people, and are rejected when they contain email addresses or telephone numbers. With analyse, the full analysis starts once the files are added and the call answers at once with its job: there is no need to wait for it. Since 2.14.0 moment says where on the journey the files come from.",
+      "description": "Upload up to eight files from the Cowork workspace to a workshop as evidence: the solution brief, the synthetic demonstration files, MCP specifications, transcripts or notes. Accepts Word, Excel, PowerPoint, PDF, Markdown, text, CSV, JSON and email (.eml) files up to the size limit from get_studio_status. Files must be unencrypted and classified General, Non-Business or Public; labelled or encrypted files are rejected. Task canvases and workshop summaries come from real meetings: they must name roles, never people, and are rejected when they contain email addresses or telephone numbers. With analyse, the full analysis starts once the files are added and the call answers at once with its job: there is no need to wait for it. Since 2.14.0 moment says where on the journey the files come from.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -500,7 +500,7 @@
               "workshop_2",
               "pilot"
             ],
-            "description": "Since 2.14.0. Where on the team's journey every file in this call comes from: workshop_1 (what Workshop 1 heard), workshop_2 (the real examples Workshop 2 brought) or pilot (what the customer's pilot found). get_journey counts that moment done. Leave it out for anything else."
+            "description": "Since 2.14.0. Where on the team's journey every file in this call comes from: workshop_1 (what Workshop 1 heard), workshop_2 (the real examples Workshop 2 brought) or pilot (what the pilot found). get_journey counts that moment done. Leave it out for anything else."
           }
         },
         "required": [
@@ -519,7 +519,7 @@
     },
     {
       "name": "analyse_workshop",
-      "description": "Analyse a workshop as a job. Before discovery a concrete brief or chosen reference can support a synthetic demo without customer files or pilot sign-off. Qualify the task, not pilot readiness. Guided: scope today draws the current process. Show review_text, the link, problems and verdicts in the same visible reply as the question. Wait. Then scope design makes the new way, case and suggestions. Set confirm_today only after explicit agreement. For \"Do it all now\" omit confirmation: scope all (default), or design if today is ready. A quick analysis (depth quick, about two minutes) gives only the storyline and the top suggestions, for a meeting within 24 hours: it draws no process maps and builds no case, so run the full analysis after it and before create_presentation. With web_research, the full analysis first reads the customer's published figures and benchmarks for the process (about ten minutes more). Returns a job ID to poll with get_job.",
+      "description": "Analyse a workshop as a job. Before discovery a concrete brief or chosen reference can support a synthetic demo without real files or pilot sign-off. Qualify the task, not pilot readiness. Guided: scope today draws the current process. Show review_text, the link, problems and verdicts in the same visible reply as the question. Wait. Then scope design makes the new way, case and suggestions. Set confirm_today only after explicit agreement. For \"Do it all now\" omit confirmation: scope all (default), or design if today is ready. A quick analysis (depth quick, about two minutes) gives only the storyline and the top suggestions, for a meeting within 24 hours: it draws no process maps and builds no case, so run the full analysis after it and before create_presentation. With web_research, the full analysis first reads the organisation's published figures and benchmarks for the process (about ten minutes more). Returns a job ID to poll with get_job.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -546,7 +546,7 @@
           },
           "web_research": {
             "type": "boolean",
-            "description": "Full analysis only: research the customer's published results and targets and the process's industry benchmarks on the web before analysing, and size the case from them. Several minutes longer. Default false."
+            "description": "Full analysis only: research the organisation's published results and targets and the process's industry benchmarks on the web before analysing, and size the case from them. Several minutes longer. Default false."
           },
           "as_user": {
             "type": "string",
@@ -858,7 +858,7 @@
     },
     {
       "name": "create_presentation",
-      "description": "Create the workshop's PowerPoint deck. The job result names the deck artifact and its image slots: each slot has a slide number, size and a suggested image prompt for an image the caller generates and supplies with set_presentation_image. Returns a job ID to poll with get_job. Every deck carries a build tag in its file name and document properties so that a tracking email can be traced back to the account. Since 2.8.0 the workshop-pack styles: set the account plan first with set_engagement and the pilot with plan_pilot; the pilot, readout and account_plan decks run no model and need no GitHub Copilot connection. Since 2.11.2 a deck for the customer leaves out email addresses and telephone numbers, each replaced by what it is, and the job result's contacts_removed says how many, on which slides, with a sentence for the user; the account's identifiers are still refused, and the refusal names the slides they are on.",
+      "description": "Create the workshop's PowerPoint deck. The job result names the deck artifact and its image slots: each slot has a slide number, size and a suggested image prompt for an image the caller generates and supplies with set_presentation_image. Returns a job ID to poll with get_job. Every deck carries a build tag in its file name and document properties so that a tracking email can be traced back to the account. Since 2.8.0 the workshop-pack styles: set the account plan first with set_engagement and the pilot with plan_pilot; the pilot, readout and account_plan decks run no model and need no GitHub Copilot connection. Since 2.11.2 a deck to share leaves out email addresses and telephone numbers, each replaced by what it is, and the job result's contacts_removed says how many, on which slides, with a sentence for the user; the account's identifiers are still refused, and the refusal names the slides they are on.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -879,11 +879,11 @@
               "account_plan",
               "account_briefing"
             ],
-            "description": "executive, workshop (the demonstration block of a facilitated workshop), customer_pre_read (five to seven slides to send ahead), or the workshop pack: discovery (Workshop 1: the agenda, the sponsor's number, KPI cards, a draft of today's work to correct, capture canvases, redesign options with the four tests, measures, readiness and the pilot hypothesis; the internal deck adds the facilitator guide, objection handling, the question bank, the account context and the case), build (Workshop 2: the brief, the redesign to correct, agent charters, the build list, a test plan, controls, the FinOps checklist and the pilot plan), pilot (the dated pilot plan, measures, roles and the FinOps checklist), readout (results against the baseline, use, phase two and the decision) or account_plan (the account team's page and the sponsor prep; always internal). Default executive. Since 2.9.0 also account_briefing: the account's position and plan, in a Studio that keeps account positions (set_account_position); always internal, no model runs. Since 2.14.0 executive is the one deck for a piece of work: the story, the case, the movie, the demo with every prompt, the process maps and the skills, then Workshop 1 (its agenda, and the slides the room works on with their questions in the speaker notes), Workshop 2 (its agenda and what the room settles), the pilot plan and, once measured, the pilot's results. The other workshop-pack styles stay for older plugins. Since 2.14.1 each part of the one deck is a PowerPoint section that opens with a slide of its own (Workshop 1 and Workshop 2 with their agendas, the pilot once measured, the appendix)."
+            "description": "executive, workshop (the demonstration block of a facilitated workshop), customer_pre_read (five to seven slides to send ahead), or the workshop pack: discovery (Workshop 1: the agenda, the sponsor's number, KPI cards, a draft of today's work to correct, capture canvases, redesign options with the four tests, measures, readiness and the pilot hypothesis; the internal deck adds the facilitator guide, objection handling, the question bank, the account context and the case), build (Workshop 2: the brief, the redesign to correct, agent charters, the build list, a test plan, controls, the FinOps checklist and the pilot plan), pilot (the dated pilot plan, measures, roles and the FinOps checklist), readout (results against the baseline, use, phase two and the decision) or account_plan (the internal page and the sponsor prep; always internal). Default executive. Since 2.9.0 also account_briefing: the account's position and plan, in a Studio that keeps account positions (set_account_position); always internal, no model runs. Since 2.14.0 executive is the one deck for a piece of work: the story, the case, the movie, the demo with every prompt, the process maps and the skills, then Workshop 1 (its agenda, and the slides the room works on with their questions in the speaker notes), Workshop 2 (its agenda and what the room settles), the pilot plan and, once measured, the pilot's results. The other workshop-pack styles stay for older plugins. Since 2.14.1 each part of the one deck is a PowerPoint section that opens with a slide of its own (Workshop 1 and Workshop 2 with their agendas, the pilot once measured, the appendix)."
           },
           "audience": {
             "type": "string",
-            "description": "Who will see the deck, for example 'customer business sponsor'."
+            "description": "Who will see the deck, for example 'business sponsor'."
           },
           "client_request_id": {
             "type": "string",
@@ -991,7 +991,7 @@
     },
     {
       "name": "export_cowork_plugin",
-      "description": "Package the workshop's forged skills, and connectors for its demo-hosted MCP servers, as a Copilot Cowork plugin. The job result names the plugin artifact and the Studio's validation report against the Cowork upload rules. Returns a job ID to poll with get_job. A customer export is checked for internal content (account identifiers, opportunity numbers, email addresses) and fails validation if any is found. The result carries the build tag. Since 2.12.0 the result's plugin_version says which version was made.",
+      "description": "Package the workshop's forged skills, and connectors for its demo-hosted MCP servers, as a Copilot Cowork plugin. The job result names the plugin artifact and the Studio's validation report against the Cowork upload rules. Returns a job ID to poll with get_job. An export to share is checked for internal content (account identifiers, opportunity numbers, email addresses) and fails validation if any is found. The result carries the build tag. Since 2.12.0 the result's plugin_version says which version was made.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1026,7 +1026,7 @@
               "customer",
               "internal"
             ],
-            "description": "customer: a scenario plugin a customer can install, with synthetic data only, installation notes for their administrator and no internal identifiers. Default internal."
+            "description": "customer: a scenario plugin an organisation can install, with synthetic data only, installation notes for their administrator and no internal identifiers. Default internal."
           },
           "include_task_finder": {
             "type": "boolean",
@@ -1191,7 +1191,7 @@
     },
     {
       "name": "find_scenarios",
-      "description": "Find a scenario to start a customer demo from: the Studio's scenario library (reviewed packs ready to personalise: a pre-read deck, a plugin with synthetic data and any demo MCP servers) and, unless include_cowork is false, the skills of the Copilot Cowork scenario library (ready-made Cowork skills across 13 industries, each with a movie and sample files; cowork_scenarios, each with its skill). Filter by words describing the task, industry, persona role or segment. Each result says how closely it fits (fit: close, related or loose, with the words it matched); best_fit names the closest and next_step says what to do: personalise a close library scenario, prepare a demo from a close library skill, or, when nothing fits closely, offer a new demo from a concrete description of the work or permitted evidence. Library results carry the four tests and, unless include_stats is false, how they have performed.",
+      "description": "Find a scenario to start from: the Studio's scenario library (reviewed packs ready to personalise: a pre-read deck, a plugin with synthetic data and any demo MCP servers) and, unless include_cowork is false, the skills of the Copilot Cowork scenario library (ready-made Cowork skills across 13 industries, each with a movie and sample files; cowork_scenarios, each with its skill). Filter by words describing the task, industry, persona role or segment. Each result says how closely it fits (fit: close, related or loose, with the words it matched); best_fit names the closest and next_step says what to do: personalise a close library scenario, prepare a demo from a close library skill, or, when nothing fits closely, offer a new demo from a concrete description of the work or permitted evidence. Library results carry the four tests and, unless include_stats is false, how they have performed.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1245,7 +1245,7 @@
     },
     {
       "name": "personalise_scenario",
-      "description": "Create personalised copies of a library scenario for up to 50 accounts in one call. For each account the Studio creates a customer process and workshop linked to the account, a customer pre-read deck with the customer's name and a scenario plugin with synthetic data, each with its own build tag. Nothing is sent or published. Returns a job ID to poll with get_job; the result lists each account's workshop and artifacts.",
+      "description": "Create personalised copies of a library scenario for up to 50 accounts in one call. For each account the Studio creates a process and workshop linked to the account, a pre-read deck with the organisation's name and a scenario plugin with synthetic data, each with its own build tag. Nothing is sent or published. Returns a job ID to poll with get_job; the result lists each account's workshop and artifacts.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1277,7 +1277,7 @@
                 "tpid": {
                   "type": "integer",
                   "minimum": 1,
-                  "description": "Your account number for the customer, a whole number, for example 4242421."
+                  "description": "Your account number for the organisation, a whole number, for example 4242421."
                 },
                 "msx_opportunity_number": {
                   "type": "string",
@@ -1303,7 +1303,7 @@
                 "hook": {
                   "type": "string",
                   "maxLength": 300,
-                  "description": "One or two sentences on why this scenario matters to this customer, from public sources."
+                  "description": "One or two sentences on why this scenario matters to this organisation, from public sources."
                 }
               }
             }
@@ -1374,7 +1374,7 @@
     },
     {
       "name": "publish_scenario",
-      "description": "Publish a de-identified copy of a workshop's reviewed demonstration pack to the scenario library so that colleagues can reuse it. Only library curators can publish; other users receive FORBIDDEN. The workshop must have a customer pre-read deck and a customer plugin export that passed validation. The library copy replaces the customer's name with the industry, and task canvases, workshop summaries and account links are not copied.",
+      "description": "Publish a de-identified copy of a workshop's reviewed demonstration pack to the scenario library so that colleagues can reuse it. Only library curators can publish; other users receive FORBIDDEN. The workshop must have a pre-read deck and an exported plugin for the organisation that passed validation. The library copy replaces the organisation's name with the industry, and task canvases, workshop summaries and account links are not copied.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1391,7 +1391,7 @@
           "title": {
             "type": "string",
             "maxLength": 120,
-            "description": "Scenario title without a customer name, for example 'Supplier enhanced due diligence pack'."
+            "description": "Scenario title without an organisation's name, for example 'Supplier enhanced due diligence pack'."
           },
           "industry": {
             "type": "string",
@@ -1412,7 +1412,7 @@
           "summary": {
             "type": "string",
             "maxLength": 1000,
-            "description": "What the scenario shows and why it works, without customer names."
+            "description": "What the scenario shows and why it works, without names of organisations."
           },
           "client_request_id": {
             "type": "string",
@@ -1478,7 +1478,7 @@
           "tpid": {
             "type": "integer",
             "minimum": 1,
-            "description": "Your account number for the customer, a whole number, for example 4242421."
+            "description": "Your account number for the organisation, a whole number, for example 4242421."
           },
           "limit": {
             "type": "integer",
@@ -1498,7 +1498,7 @@
     },
     {
       "name": "find_artifacts",
-      "description": "Find artifacts by build tag, by the file name shown in a tracking email, or by account (account number or customer name). Give at least one. Returns each artifact with its workshop, customer, account number and opportunity links and a short-lived download link, so that a signal can be traced to the account and the pack. Since 2.17.0 each artifact says where it goes (destination: you, demo, customer or customer_tenant).",
+      "description": "Find artifacts by build tag, by the file name shown in a tracking email, or by account (account number or the organisation's name). Give at least one. Returns each artifact with its workshop, organisation, account number and opportunity links and a short-lived download link, so that a signal can be traced to the account and the pack. Since 2.17.0 each artifact says where it goes (destination: you, demo, customer or customer_tenant).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1516,7 +1516,7 @@
           "tpid": {
             "type": "integer",
             "minimum": 1,
-            "description": "Your account number for the customer, a whole number, for example 4242421."
+            "description": "Your account number for the organisation, a whole number, for example 4242421."
           },
           "customer_name": {
             "type": "string",
@@ -1559,7 +1559,7 @@
     },
     {
       "name": "get_demo_hosting",
-      "description": "List the signed-in user's demo-hosted MCP servers, optionally for one workshop or account or only those expiring soon, with their endpoint, status, expiry, the build tags of the plugins that use them, when they were last called and how many calls they received in the last seven days. Calls are counted, never recorded, so this shows that a customer is trying a scenario plugin without showing what they did.",
+      "description": "List the signed-in user's demo-hosted MCP servers, optionally for one workshop or account or only those expiring soon, with their endpoint, status, expiry, the build tags of the plugins that use them, when they were last called and how many calls they received in the last seven days. Calls are counted, never recorded, so this shows that an organisation is trying a scenario plugin without showing what they did.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1570,7 +1570,7 @@
           "tpid": {
             "type": "integer",
             "minimum": 1,
-            "description": "Your account number for the customer, a whole number, for example 4242421."
+            "description": "Your account number for the organisation, a whole number, for example 4242421."
           },
           "expiring_within_days": {
             "type": "integer",
@@ -1595,7 +1595,7 @@
     },
     {
       "name": "set_demo_hosting",
-      "description": "Extend or stop a demo-hosted MCP server. Stopping it breaks every scenario plugin that uses it, including copies a customer has installed, so call this only with the user's explicit approval. Returns the server's new status and expiry.",
+      "description": "Extend or stop a demo-hosted MCP server. Stopping it breaks every scenario plugin that uses it, including copies an organisation has installed, so call this only with the user's explicit approval. Returns the server's new status and expiry.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1643,7 +1643,7 @@
     },
     {
       "name": "record_outcome",
-      "description": "Record what happened after the Studio's work was used: a workshop held, task canvases confirmed, a demo shown, a pack published, a plugin downloaded, a pilot agreed or live, usage reported, or no go. Give a workshop or a library scenario. Figures and roles only, never names or customer content. Outcomes feed the scenario library's statistics and the improvement of the workshop kit.",
+      "description": "Record what happened after the Studio's work was used: a workshop held, task canvases confirmed, a demo shown, a pack published, a plugin downloaded, a pilot agreed or live, usage reported, or no go. Give a workshop or a library scenario. Figures and roles only, never names or an organisation's content. Outcomes feed the scenario library's statistics and the improvement of the workshop kit.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1722,7 +1722,7 @@
           "note": {
             "type": "string",
             "maxLength": 500,
-            "description": "One or two sentences, without names or customer content."
+            "description": "One or two sentences, without names or an organisation's content."
           },
           "client_request_id": {
             "type": "string",
@@ -1746,7 +1746,7 @@
     },
     {
       "name": "review_case",
-      "description": "Check an analysed workshop's outcome case and make it realistic. For each KPI the Studio finds the money behind it (its revenue, cost or risk reason) and sizes how far it moves from the mechanism: the share of today's shortfall the redesign reaches and how much of that it removes, rather than a cautious guess. It works from the evidence and, unless web_research is false, from the customer's published figures and benchmarks for the process. Returns a job ID to poll with get_job; the result is the case in figures with every formula written out, the first-year cost and return, a note on what changed and what is still open (KPIs with no money, figures that are assumptions, movements with no mechanism). Run it after analyse_workshop (full) and before create_presentation or produce_demo.",
+      "description": "Check an analysed workshop's outcome case and make it realistic. For each KPI the Studio finds the money behind it (its revenue, cost or risk reason) and sizes how far it moves from the mechanism: the share of today's shortfall the redesign reaches and how much of that it removes, rather than a cautious guess. It works from the evidence and, unless web_research is false, from the organisation's published figures and benchmarks for the process. Returns a job ID to poll with get_job; the result is the case in figures with every formula written out, the first-year cost and return, a note on what changed and what is still open (KPIs with no money, figures that are assumptions, movements with no mechanism). Run it after analyse_workshop (full) and before create_presentation or produce_demo.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1759,7 +1759,7 @@
           },
           "web_research": {
             "type": "boolean",
-            "description": "Research the customer's published figures and the process's benchmarks on the web. Default true."
+            "description": "Research the organisation's published figures and the process's benchmarks on the web. Default true."
           },
           "client_request_id": {
             "type": "string",
@@ -1878,7 +1878,7 @@
               "internal",
               "customer"
             ],
-            "description": "Since 2.14.0. Who the pack's plugin is for: internal (the default: the account team's demo) or customer (from Workshop 2 on, the plugin the customer tests on their own: synthetic data only, notes for their administrator and no account identifiers; check its validation)."
+            "description": "Since 2.14.0. Who the pack's plugin is for: internal (the default: your own demo) or customer (from Workshop 2 on, the plugin the team tests on their own: synthetic data only, notes for their administrator and no account identifiers; check its validation)."
           },
           "film_style": {
             "type": "string",
@@ -1953,7 +1953,7 @@
     },
     {
       "name": "get_usage_report",
-      "description": "Service owners only (platform_admins in the Studio's access policy); anyone else receives FORBIDDEN. The Studio's Impact and usage report for the last 7, 30 or 90 days, as the service owners' page shows it: people building for real customers, real customers and workshops worked on and how far each got, analyses, skills, demo servers and hand-offs against the period before, the modelled value of the cases a year after the risk adjustment by currency (never realised), sectors, kinds of work, workshops gone quiet, insights in plain words and a summary to paste into an update. Add include for the lists behind it: customers (each once however typed, real or demo, with sector, stage and value), workshops (customer, process, owner, stage, value, return, hero KPI, kind of work), people (activity by colleague) and activity (daily use, run times, actions). Only customers marked real count in the headline numbers.",
+      "description": "Service owners only (platform_admins in the Studio's access policy); anyone else receives FORBIDDEN. The Studio's Impact and usage report for the last 7, 30 or 90 days, as the service owners' page shows it: people building for real organisations, real organisations and workshops worked on and how far each got, analyses, skills, demo servers and hand-offs against the period before, the modelled value of the cases a year after the risk adjustment by currency (never realised), sectors, kinds of work, workshops gone quiet, insights in plain words and a summary to paste into an update. Add include for the lists behind it: customers (each once however typed, real or demo, with sector, stage and value), workshops (organisation, process, owner, stage, value, return, hero KPI, kind of work), people (activity by colleague) and activity (daily use, run times, actions). Only organisations marked real count in the headline numbers.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1999,14 +1999,14 @@
     },
     {
       "name": "get_patterns",
-      "description": "Service owners only (platform_admins in the Studio's access policy); anyone else receives FORBIDDEN. The Studio's Patterns page: all real work so far grouped by kind of work, to see what recurs across customers and what to package for reuse. For each kind of work: how many real customers, sectors and colleagues it spans, how many workshops were analysed, built and handed on, the yearly value its cases claim in their commonest currency (typical is the median, best the highest case, and the total), the commonest problems found in today's process, what the redesigns do, the systems reached, its readiness (package: built for two or more customers; emerging: seen with two or more) and its workshops with their IDs. Also the value cases and the Lean and Six Sigma diagnoses across all real work, and Copilot's last commentary for scaling (named patterns, why they recur, what to package, findings, gaps, next steps; the numbers are the Studio's own). Read the work behind a pattern with inspect_workshops.",
+      "description": "Service owners only (platform_admins in the Studio's access policy); anyone else receives FORBIDDEN. The Studio's Patterns page: all real work so far grouped by kind of work, to see what recurs across organisations and what to package for reuse. For each kind of work: how many real organisations, sectors and colleagues it spans, how many workshops were analysed, built and handed on, the yearly value its cases claim in their commonest currency (typical is the median, best the highest case, and the total), the commonest problems found in today's process, what the redesigns do, the systems reached, its readiness (package: built for two or more organisations; emerging: seen with two or more) and its workshops with their IDs. Also the value cases and the Lean and Six Sigma diagnoses across all real work, and Copilot's last commentary for scaling (named patterns, why they recur, what to package, findings, gaps, next steps; the numbers are the Studio's own). Read the work behind a pattern with inspect_workshops.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
         "properties": {}
       },
       "annotations": {
-        "title": "Read the patterns across customers",
+        "title": "Read the patterns across organisations",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -2015,7 +2015,7 @@
     },
     {
       "name": "inspect_workshops",
-      "description": "Service owners only (platform_admins in the Studio's access policy); anyone else receives FORBIDDEN. Read up to 10 workshops by ID, whoever owns them (IDs from get_patterns or get_usage_report), to understand the work behind a pattern. For each: customer, process, owner, stage, kind of work and sector; the evidence summary (the files by name and kind, the analysis summary, the questions and their answers, task canvases); the outcome case in figures; the diagnosis of today's process; the skills, planned and forged (what each does, when it runs, its inputs, outputs and steps, the tools it uses, its SKILL.md description, and with skill_text the SKILL.md itself); and the tools (the MCP servers built with each tool's purpose, and the systems the analysis said are needed). With evidence_text, the text of each evidence file; with library_entry, a draft scenario-library entry. The workshop notes and demo server addresses are never returned. Each read is recorded in the usage log.",
+      "description": "Service owners only (platform_admins in the Studio's access policy); anyone else receives FORBIDDEN. Read up to 10 workshops by ID, whoever owns them (IDs from get_patterns or get_usage_report), to understand the work behind a pattern. For each: organisation, process, owner, stage, kind of work and sector; the evidence summary (the files by name and kind, the analysis summary, the questions and their answers, task canvases); the outcome case in figures; the diagnosis of today's process; the skills, planned and forged (what each does, when it runs, its inputs, outputs and steps, the tools it uses, its SKILL.md description, and with skill_text the SKILL.md itself); and the tools (the MCP servers built with each tool's purpose, and the systems the analysis said are needed). With evidence_text, the text of each evidence file; with library_entry, a draft scenario-library entry. The workshop notes and demo server addresses are never returned. Each read is recorded in the usage log.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2063,7 +2063,7 @@
     },
     {
       "name": "browse_cowork_scenarios",
-      "description": "Open the Copilot Cowork scenario library in Copilot Cowork (an app): ready-made Cowork skills across 13 industries and 8 business functions, each with a movie of Cowork running it on made-up sample files, the sample files, an example of what it produces and its 'What Cowork did' page, read live from github.com/scadam/cowork-scenario-library (aka.ms/cowork-scenario-library). The user searches by task, role, prompt or output, watches a skill's movie, copies its prompt and downloads the skill to add to Cowork. Use it when the user says 'I need to build a new Cowork demo', 'show me the Cowork scenarios', or asks what Cowork does in an industry, a function or a role. Give industry, function, query or skill to open it there. The user chooses Build this demo for my customer; the app then sends the request (the skill, the customer, the persona and what they know) as the user's next message. Wait for it, then call prepare_cowork_demo.",
+      "description": "Open the Copilot Cowork scenario library in Copilot Cowork (an app): ready-made Cowork skills across 13 industries and 8 business functions, each with a movie of Cowork running it on made-up sample files, the sample files, an example of what it produces and its 'What Cowork did' page, read live from github.com/scadam/cowork-scenario-library (aka.ms/cowork-scenario-library). The user searches by task, role, prompt or output, watches a skill's movie, copies its prompt and downloads the skill to add to Cowork. Use it when the user says 'I need to build a new Cowork demo', 'show me the Cowork scenarios', or asks what Cowork does in an industry, a function or a role. Give industry, function, query or skill to open it there. The user chooses Build this for my organisation; the app then sends the request (the skill, the organisation, the persona and what they know) as the user's next message. Wait for it, then call prepare_cowork_demo.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2258,7 +2258,7 @@
     },
     {
       "name": "prepare_cowork_demo",
-      "description": "Gather what building a new Cowork demo from a skill of the Copilot Cowork scenario library needs, for one customer: the skill in full, the inputs for the solution brief (the work, the persona, the industry and function, what the skill does, its four tasks, what it reads and makes, its movie), a reference file to upload to the new workshop as evidence (the skill and its guide), and the steps to build everything. Call it when the user chooses Build this demo for my customer in browse_cowork_scenarios, or asks to build a demo from a library skill. Give skill (or the scenario_id the catalogue gives it). When customer_name is left out, the Studio asks the user in a form where the client supports one, and otherwise answers needs_input: ask the user, then call again. Changes nothing in the Studio. For pre_workshop, use brief_inputs to illustrate the job on synthetic data. Customer files, pilot commitments and downloading a library ZIP are not required.",
+      "description": "Gather what building a new Cowork demo from a skill of the Copilot Cowork scenario library needs, for one organisation: the skill in full, the inputs for the solution brief (the work, the persona, the industry and function, what the skill does, its four tasks, what it reads and makes, its movie), a reference file to upload to the new workshop as evidence (the skill and its guide), and the steps to build everything. Call it when the user chooses Build this for my organisation in browse_cowork_scenarios, or asks to build a demo from a library skill. Give skill (or the scenario_id the catalogue gives it). When customer_name is left out, the Studio asks the user in a form where the client supports one, and otherwise answers needs_input: ask the user, then call again. Changes nothing in the Studio. For pre_workshop, use brief_inputs to illustrate the job on synthetic data. Real files, pilot commitments and downloading a library ZIP are not required.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2278,17 +2278,17 @@
           "customer_name": {
             "type": "string",
             "maxLength": 120,
-            "description": "The customer the demo is for."
+            "description": "The organisation the demo is for."
           },
           "persona_role": {
             "type": "string",
             "maxLength": 120,
-            "description": "The role to target at the customer, if not the scenario's own persona. A role, never a person's name."
+            "description": "The role to start with, if not the scenario's own persona. A role, never a person's name."
           },
           "business_unit": {
             "type": "string",
             "maxLength": 120,
-            "description": "The customer's business unit or function, when known."
+            "description": "The organisation's business unit or function, when known."
           },
           "notes": {
             "type": "string",
@@ -2301,7 +2301,7 @@
               "pre_workshop",
               "post_workshop"
             ],
-            "description": "Before or after meeting the customer. Default pre_workshop."
+            "description": "Before or after meeting the team. Default pre_workshop."
           },
           "look_in_microsoft_365": {
             "type": "boolean",
@@ -2319,7 +2319,7 @@
     },
     {
       "name": "move_workshop",
-      "description": "Move a workshop, with everything in it, under another customer process of the same workspace: for example to bring together the work of one customer entered twice. Give the workshop and the process to move it to (from find_customer_processes; create the process first when it does not exist). The workshop keeps its ID, evidence, analysis, skills, servers and files. Returns where it is now.",
+      "description": "Move a workshop, with everything in it, under another process of the same workspace: for example to bring together the work of one organisation entered twice. Give the workshop and the process to move it to (from find_customer_processes; create the process first when it does not exist). The workshop keeps its ID, evidence, analysis, skills, servers and files. Returns where it is now.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2526,7 +2526,7 @@
     },
     {
       "name": "set_engagement",
-      "description": "Record the account plan on a workshop, for the workshop-pack decks: the play (1 drive usage of a budget already approved, 2 fund from an Azure commitment with room left, 3 a new budget for one persona), the path that comes first (personal or process) and the five path questions, the Cowork scenario the persona was chosen from, the sponsor, attendees and leads by role, the dates (sponsor call, Workshops 1 to 3, pilot start, readout), the pilot cohort, the budget owner and the account team's figures (budget used, commitment left), which never reach a customer deck. Roles, never names. Only the fields given change. Returns the engagement and the path the five answers point to. Since 2.11.0 also targets: the teams' work the account plan suggests.",
+      "description": "Record the account plan on a workshop, for the workshop-pack decks: the play (1 drive usage of a budget already approved, 2 fund from an Azure commitment with room left, 3 a new budget for one persona), the path that comes first (personal or process) and the five path questions, the Cowork scenario the persona was chosen from, the sponsor, attendees and leads by role, the dates (sponsor call, Workshops 1 to 3, pilot start, readout), the pilot cohort, the budget owner and the internal figures (budget used, commitment left), which never reach a deck to share. Roles, never names. Only the fields given change. Returns the engagement and the path the five answers point to. Since 2.11.0 also targets: the teams' work the account plan suggests.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2682,7 +2682,7 @@
           "account": {
             "type": "object",
             "additionalProperties": false,
-            "description": "For the account team only: never on a customer deck.",
+            "description": "Internal only: never on a deck to share.",
             "properties": {
               "budget_used_pct": {
                 "type": "number",
@@ -2996,7 +2996,7 @@
     },
     {
       "name": "set_account_position",
-      "description": "Keep a customer's account position, for the account briefing and the journey: the compact form (schema rs.account_position, version 1) that your organisation's own skill writes from its systems. Send the file's content unchanged: every figure is checked against its digest. Kept on workshop_id when given (the workshop the user is working in); otherwise with the customer the Studio knows by customer_name, the account number or the account's name: on the workshop keeping its position, its account workshop or its only workshop, else an account workshop made under 'Account plan'. A name only like one or more customers' is never guessed: the answer is status needs_input with the candidates and nothing is kept; ask the user, then call again. Internal; no model runs. Returns where it is kept, the headline, the plays, who to target and why, and the journey. Then create_presentation with style account_briefing.",
+      "description": "Keep an organisation's account position, for the account briefing and the journey: the compact form (schema rs.account_position, version 1) that your organisation's own skill writes from its systems. Send the file's content unchanged: every figure is checked against its digest. Kept on workshop_id when given (the workshop the user is working in); otherwise with the organisation the Studio knows by customer_name, the account number or the account's name: on the workshop keeping its position, its account workshop or its only workshop, else an account workshop made under 'Account plan'. A name only like one or more organisations' is never guessed: the answer is status needs_input with the candidates and nothing is kept; ask the user, then call again. Internal; no model runs. Returns where it is kept, the headline, the plays, who to target and why, and the journey. Then create_presentation with style account_briefing.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -3010,16 +3010,16 @@
           },
           "workshop_id": {
             "type": "string",
-            "description": "Keep it on this workshop: the one the user is working in. Default: with the customer, as described."
+            "description": "Keep it on this workshop: the one the user is working in. Default: with the organisation, as described."
           },
           "customer_name": {
             "type": "string",
             "maxLength": 120,
-            "description": "The customer exactly as the Studio names it (from get_journey), when it differs from the position's account name."
+            "description": "The organisation exactly as the Studio names it (from get_journey), when it differs from the position's account name."
           },
           "new_customer": {
             "type": "boolean",
-            "description": "Since 2.9.1. Keep it under a new customer named customer_name (or the account's name), even when the Studio has a customer with a similar name. Only when the user chose a new customer."
+            "description": "Since 2.9.1. Keep it under a new organisation named customer_name (or the account's name), even when the Studio has an organisation with a similar name. Only when the user chose a new organisation."
           },
           "client_request_id": {
             "type": "string",
@@ -3043,7 +3043,7 @@
     },
     {
       "name": "get_journey",
-      "description": "Where the person's customers are, newest first: for each customer, each workshop (one team's work) the moments done, the current one and the next step, with a message the user can send to take it and the plugin skill that does, and its web_url. Since 2.14.0 a team's work has four moments: demo (the first version: the plugin with its skills, or a demo with its deck and sample data), workshop_1 (Workshop 1's evidence), workshop_2 (Workshop 2's real examples, after which the customer tests the plugin on their own) and pilot (the pilot's findings); each after the first is more evidence (add_evidence with its moment), which refines the case and the skills. From what the Studio holds; no model runs. Filter by customer name (the words typed or a similar name), account number or a workshop. Since 2.13.0 each workshop's latest review (record_review).",
+      "description": "Where the person's organisations are, newest first: for each organisation, each workshop (one team's work) the moments done, the current one and the next step, with a message the user can send to take it and the plugin skill that does, and its web_url. Since 2.14.0 a team's work has four moments: demo (the first version: the plugin with its skills, or a demo with its deck and sample data), workshop_1 (Workshop 1's evidence), workshop_2 (Workshop 2's real examples, after which the team tests the plugin on their own) and pilot (the pilot's findings); each after the first is more evidence (add_evidence with its moment), which refines the case and the skills. From what the Studio holds; no model runs. Filter by the organisation's name (the words typed or a similar name), account number or a workshop. Since 2.13.0 each workshop's latest review (record_review).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -3055,17 +3055,17 @@
           "tpid": {
             "type": "integer",
             "minimum": 1,
-            "description": "Your account number for the customer, a whole number, for example 4242421."
+            "description": "Your account number for the organisation, a whole number, for example 4242421."
           },
           "workshop_id": {
             "type": "string",
-            "description": "That workshop's customer."
+            "description": "That workshop's organisation."
           },
           "limit": {
             "type": "integer",
             "minimum": 1,
             "maximum": 20,
-            "description": "Most customers to return. Default 10."
+            "description": "Most organisations to return. Default 10."
           },
           "as_user": {
             "type": "string",
@@ -3084,7 +3084,7 @@
     },
     {
       "name": "adjust_case",
-      "description": "Change a workshop's outcome case (its cost and benefit) in plain words, as the Case tab's Adjust does: the customer's own figures (\"the team is six advisers; cancellations are 12% today\") or results measured in the pilot (\"on-time recovery reached 83% in the pilot, measured by the operations lead\"). Only what the words change is changed; every other figure keeps its source. The figures changed become the user's, and the earlier case is kept, so Undo on the Case tab brings it back. Roles and figures only: an instruction with an email address or a telephone number is refused. Returns a job ID to poll with get_job; the result is the case in figures with every formula written out, the first-year cost and return, a note on what changed and the list of what changed. Run it after analyse_workshop (full).",
+      "description": "Change a workshop's outcome case (its cost and benefit) in plain words, as the Case tab's Adjust does: the organisation's own figures (\"the team is six advisers; cancellations are 12% today\") or results measured in the pilot (\"on-time recovery reached 83% in the pilot, measured by the operations lead\"). Only what the words change is changed; every other figure keeps its source. The figures changed become the user's, and the earlier case is kept, so Undo on the Case tab brings it back. Roles and figures only: an instruction with an email address or a telephone number is refused. Returns a job ID to poll with get_job; the result is the case in figures with every formula written out, the first-year cost and return, a note on what changed and the list of what changed. Run it after analyse_workshop (full).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -3151,7 +3151,7 @@
     },
     {
       "name": "record_review",
-      "description": "Record the monthly review of one piece of a customer's work (a workshop), as its leaders said it: whether it is on track, at risk, blocked or done, what is in the way, the help needed and from whom, what was learned and the next steps agreed. Roles and figures, never names: text with an email address or a telephone number is refused. Dated today; a second call on the same day updates that day's review (only the fields given change), and the last twelve reviews are kept. get_journey returns each workshop's latest review, and the Studio's home page shows it. No model runs. Returns the review kept and the one before it.",
+      "description": "Record the monthly review of one piece of an organisation's work (a workshop), as its leaders said it: whether it is on track, at risk, blocked or done, what is in the way, the help needed and from whom, what was learned and the next steps agreed. Roles and figures, never names: text with an email address or a telephone number is refused. Dated today; a second call on the same day updates that day's review (only the fields given change), and the last twelve reviews are kept. get_journey returns each workshop's latest review, and the Studio's home page shows it. No model runs. Returns the review kept and the one before it.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -3214,7 +3214,7 @@
     },
     {
       "name": "import_skills",
-      "description": "Import skills, or a whole plugin, built with the customer in Copilot Cowork into a workshop's skills, so that the workshop keeps what the team built and the plugin the Studio exports carries it. Send a .zip (a Cowork plugin, one skill folder or several: every folder with a SKILL.md is a skill) or one SKILL.md. Each skill becomes the current version of its skill: a new version of the workshop's skill with the same name in its front matter, else a new skill (linked to the suggested skill of that name). Files that are the current version already make no new version. A plugin's connectors and commands are not imported. The skills' SKILL.md files are kept as one evidence document, which the next analysis reads. Later forge_skills calls without suggestion_ids keep imported skills as they are. No model runs. At most 20 skills and 500 files, 50 MB unpacked.",
+      "description": "Import skills, or a whole plugin, built with the team in Copilot Cowork into a workshop's skills, so that the workshop keeps what the team built and the plugin the Studio exports carries it. Send a .zip (a Cowork plugin, one skill folder or several: every folder with a SKILL.md is a skill) or one SKILL.md. Each skill becomes the current version of its skill: a new version of the workshop's skill with the same name in its front matter, else a new skill (linked to the suggested skill of that name). Files that are the current version already make no new version. A plugin's connectors and commands are not imported. The skills' SKILL.md files are kept as one evidence document, which the next analysis reads. Later forge_skills calls without suggestion_ids keep imported skills as they are. No model runs. At most 20 skills and 500 files, 50 MB unpacked.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -3378,7 +3378,7 @@
     },
     {
       "name": "set_goal",
-      "description": "Set the goal for a workshop (the Goal step): what success looks like. outcome is the end state when the work is done the new way, in a sentence or two, in the customer's words; measures (up to three) say how the customer will know: each measure, its value today, the target and by when. expect holds the ideas the user expects to find, which the analysis checks against the evidence. The agenda is optional: the plan of a working session about it, with its objective, minutes and who attends (roles, never names). Only the fields given change. With draft, the Studio drafts the outcome, the measures and the session plan with a model, as a job: poll it with get_job. Show review_text including the goal, measures, link and question in one visible chat reply. Wait for explicit agreement before calling again with confirm true. A later change to the outcome, the measures, the objective or the agenda needs a new confirmation. Text with an email address or a telephone number is refused. Returns the goal.",
+      "description": "Set the goal for a workshop (the Goal step): what success looks like. outcome is the end state when the work is done the new way, in a sentence or two, in the team's words; measures (up to three) say how the team will know: each measure, its value today, the target and by when. expect holds the ideas the user expects to find, which the analysis checks against the evidence. The agenda is optional: the plan of a working session about it, with its objective, minutes and who attends (roles, never names). Only the fields given change. With draft, the Studio drafts the outcome, the measures and the session plan with a model, as a job: poll it with get_job. Show review_text including the goal, measures, link and question in one visible chat reply. Wait for explicit agreement before calling again with confirm true. A later change to the outcome, the measures, the objective or the agenda needs a new confirmation. Text with an email address or a telephone number is refused. Returns the goal.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -3392,12 +3392,12 @@
           "outcome": {
             "type": "string",
             "maxLength": 400,
-            "description": "Since 2.18.0. The end state when this works, in a sentence or two, in the customer's words, for example \"Every amended contract is billed right the first time, and nobody chases billing errors at month end.\""
+            "description": "Since 2.18.0. The end state when this works, in a sentence or two, in the team's words, for example \"Every amended contract is billed right the first time, and nobody chases billing errors at month end.\""
           },
           "measures": {
             "type": "array",
             "maxItems": 3,
-            "description": "Since 2.18.0. How the customer will know it worked, at most three; the list given replaces the one before. Each value as the user says it (\"about 6%\", \"under 1%\", \"June 2027\"); leave today out when nobody knows it.",
+            "description": "Since 2.18.0. How the team will know it worked, at most three; the list given replaces the one before. Each value as the user says it (\"about 6%\", \"under 1%\", \"June 2027\"); leave today out when nobody knows it.",
             "items": {
               "type": "object",
               "additionalProperties": false,
@@ -3947,7 +3947,7 @@
     },
     {
       "name": "build_customer_demo",
-      "description": "For an explicit request such as 'Give me a demo for [customer]' with no task or evidence, build the complete interactive Cowork demo in one job. Pass only the customer name and a new client_request_id. No account plan, scenario selection, questions, Work IQ, web research, customer documents or pilot agreement needed. The Studio chooses one published reference, creates an illustrative pre-workshop example with synthetic inputs, analyses it, checks the case, builds the skill and packages the result. Poll get_job with wait_seconds 25 until finished. Fetch exactly plugin, deck (movie embedded) and demo_documents with get_artifact; verify and publish all three. Do not use for suggestions, existing files, an update, a named task, supplied evidence or a guided build. Never represent an example as confirmed customer practice.",
+      "description": "For an explicit request such as 'Give me a demo for [organisation]' with no task or evidence, build the complete interactive Cowork demo in one job. Pass only the organisation's name and a new client_request_id. No account plan, scenario selection, questions, Work IQ, web research, documents or pilot agreement needed. The Studio chooses one published reference, creates an illustrative pre-workshop example with synthetic inputs, analyses it, checks the case, builds the skill and packages the result. Poll get_job with wait_seconds 25 until finished. Fetch exactly plugin, deck (movie embedded) and demo_documents with get_artifact; verify and publish all three. Do not use for suggestions, existing files, an update, a named task, supplied evidence or a guided build. Never represent an example as how the organisation works.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -3997,7 +3997,7 @@
         ]
       },
       "annotations": {
-        "title": "Build a demo from a customer name",
+        "title": "Build a demo from an organisation's name",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,

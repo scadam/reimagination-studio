@@ -1,6 +1,6 @@
 // Conformance scenarios: each one plays a skill that drives Reimagination Studio from Copilot Cowork, against the Studio's /api/mcp
 // endpoint, and checks that the Studio gives the skill what it needs. Scenarios run in order and share state; a scenario whose prerequisite failed
-// is skipped. Writes create test records only (customer names end in "(conformance)" unless you override them).
+// is skipped. Writes create test records only (organisation names end in "(conformance)" unless you override them).
 import { createHash, randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { McpClient, type CallResult } from './mcp-client.ts';
@@ -14,7 +14,7 @@ export type Check = { name: string; status: Level; detail?: string };
 /** One scenario's outcome: the skills it plays, its checks and their overall result, and its time in milliseconds. */
 export type ScenarioResult = { id: string; title: string; skills: string[]; status: Level; checks: Check[]; ms: number };
 
-/** The test customer the scenarios work on: its name, account number, CRM opportunity and engagement ID when given, industry and segment. */
+/** The test organisation the scenarios work on: its name, account number, CRM opportunity and engagement ID when given, industry and segment. */
 export type Account = { customer_name: string; tpid: number; msx_opportunity_number?: string; engagement_hub_id?: string; industry: string; segment: 'enterprise' | 'smec' };
 
 /** How to run the scenarios: the clients (a seller, a curator, a second person), what to include, the accounts, the waits, the contract. */
@@ -193,7 +193,7 @@ export const SCENARIOS: Scenario[] = [
       c.check('find_scenarios says what to do next', typeof sc.structured.next_step === 'string' && sc.structured.next_step.length > 0 && 'best_fit' in sc.structured, JSON.stringify(sc.structured).slice(0, 200));
       c.check('find_scenarios also searches the Cowork industry scenarios', Array.isArray(sc.structured.cowork_scenarios), 'No cowork_scenarios in the answer.');
       const odd = await c.call('find_scenarios', { query: 'zebra husbandry quarterly migration census', include_cowork: true, limit: 3 });
-      c.check('a request nothing fits closely says so and offers a new scenario', !odd.isError && odd.structured.best_fit?.fit !== 'close' && /new customer-specific scenario/.test(odd.structured.next_step ?? ''), JSON.stringify(odd.structured ?? {}).slice(0, 300));
+      c.check('a request nothing fits closely says so and offers a new scenario', !odd.isError && odd.structured.best_fit?.fit !== 'close' && /new (scenario of their own|customer-specific scenario)/.test(odd.structured.next_step ?? ''), JSON.stringify(odd.structured ?? {}).slice(0, 300));
     }
     const list = sc.structured.scenarios;
     if (list.length === 0) { c.warn('library has a scenario for the industry', `No ${a.industry} scenario in the library yet.`); return; }
@@ -253,7 +253,7 @@ export const SCENARIOS: Scenario[] = [
     c.check('storyline is available for the talk track', !!v.structured?.storyline?.title, err(v));
   } },
 
-  { id: 'S4', title: 'Demo build: custom demo, customer pre-read and scenario plugin', skills: ['demo-build (planned)'], write: true, needs: (s) => (s.workshopId ? undefined : 'S2 did not create a workshop'), async run(c, s) {
+  { id: 'S4', title: 'Demo build: custom demo, pre-read and scenario plugin', skills: ['demo-build (planned)'], write: true, needs: (s) => (s.workshopId ? undefined : 'S2 did not create a workshop'), async run(c, s) {
     const spec = { name: 'supplier-records', description: 'Synthetic supplier master records and screening results', tools: [{ name: 'search_suppliers' }, { name: 'get_screening_result' }] };
     const ev = await c.call('add_evidence', { workshop_id: s.workshopId, items: [{ file: Buffer.from(JSON.stringify(spec, null, 2)).toString('base64'), file_name: 'supplier-records.mcp.json', kind: 'mcp_specification', classification: 'non_business', description: 'Synthetic MCP server specification' }] });
     c.check('MCP specification is accepted as evidence', !ev.isError && ev.structured.accepted === 1, err(ev));
@@ -329,7 +329,7 @@ export const SCENARIOS: Scenario[] = [
         c.check('a name-only demo refuses a placeholder deck when movies are unavailable', direct.start.code === 'FEATURE_DISABLED', err(direct.start));
       } else {
         const pack = direct.job?.result;
-        c.check('a customer name produces the validated plugin, deck with movie and samples together',
+        c.check('an organisation name produces the validated plugin, deck with movie and samples together',
           direct.job?.status === 'succeeded' && pack?.plugin?.validation?.passed === true && pack.film?.embedded_in_deck === true &&
           [pack.deck, pack.plugin, pack.demo_documents].every((file) => file?.artifact_id && file.sha256 && file.bytes > 0),
           direct.start.isError ? err(direct.start) : `Job ${direct.job?.status}`);
@@ -342,11 +342,11 @@ export const SCENARIOS: Scenario[] = [
       const nowhere = await c.call('move_workshop', { workshop_id: s.workshopId, process_id: 'p_doesnotexist0' });
       c.check('a move to a process that does not exist is refused', nowhere.isError && nowhere.code === 'NOT_FOUND', err(nowhere));
     } else c.skip('a workshop moved to its own process stays where it is', 'The Studio does not offer move_workshop (contract 2.4.0).');
-    const dk = await c.job('create_presentation', { workshop_id: s.workshopId, style: 'customer_pre_read', variant: 'customer', audience: 'customer business sponsor' });
+    const dk = await c.job('create_presentation', { workshop_id: s.workshopId, style: 'customer_pre_read', variant: 'customer', audience: 'the business sponsor' });
     if (dk.start.structured?.job_id) s.jobIds.push(dk.start.structured.job_id);
-    if (c.check('customer pre-read deck is created', dk.job?.status === 'succeeded', dk.start.isError ? err(dk.start) : `Job ${dk.job?.status}`)) {
+    if (c.check('pre-read deck is created', dk.job?.status === 'succeeded', dk.start.isError ? err(dk.start) : `Job ${dk.job?.status}`)) {
       const art = dk.job.result.artifact;
-      c.check('pre-read is marked for customers and tagged', art?.audience === 'customer' && TAG.test(art?.build_tag ?? ''), JSON.stringify(art ?? {}).slice(0, 200));
+      c.check('pre-read is marked to share and tagged', art?.audience === 'customer' && TAG.test(art?.build_tag ?? ''), JSON.stringify(art ?? {}).slice(0, 200));
       s.deckCustomer = art;
       const slot = (dk.job.result.image_slots ?? [])[0];
       if (slot) {
@@ -359,7 +359,7 @@ export const SCENARIOS: Scenario[] = [
     const finder = readFileSync(new URL('./fixtures/cowork-task-finder.SKILL.md', import.meta.url));
     const ex = await c.job('export_cowork_plugin', { workshop_id: s.workshopId, audience: 'customer', include_task_finder: true, task_finder_file: finder.toString('base64'), version: '1.0.0' });
     if (ex.start.structured?.job_id) s.jobIds.push(ex.start.structured.job_id);
-    if (!c.check('customer scenario plugin is exported', ex.job?.status === 'succeeded', ex.start.isError ? err(ex.start) : `Job ${ex.job?.status}`)) return;
+    if (!c.check('scenario plugin to share is exported', ex.job?.status === 'succeeded', ex.start.isError ? err(ex.start) : `Job ${ex.job?.status}`)) return;
     const r = ex.job.result;
     c.check('plugin passes validation', r.validation?.passed === true, (r.validation?.errors ?? []).join(' '));
     c.check('plugin is confirmed customer-safe', r.validation?.customer_safe === true, (r.validation?.errors ?? []).join(' '));
@@ -402,14 +402,14 @@ export const SCENARIOS: Scenario[] = [
     const manifest = JSON.parse(zip.get('manifest.json')?.().toString('utf8') ?? '{}');
     // Microsoft's documented manifest form is "./skills/<name>" (Build plugins for Copilot Cowork); the form without "./" is accepted too.
     c.check('plugin includes the task finder skill', names.includes('skills/cowork-task-finder/SKILL.md') && (manifest.agentSkills ?? []).some((x: any) => String(x.folder).replace(/^\.\//, '') === 'skills/cowork-task-finder'), names.join(', '));
-    c.check('plugin includes installation notes for the customer\'s administrator', names.some((n) => /^readme-install\.md$/i.test(n)), names.join(', '), 'warn');
+    c.check('plugin includes installation notes for the organisation\'s administrator', names.some((n) => /^readme-install\.md$/i.test(n)), names.join(', '), 'warn');
     const build = JSON.parse(zip.get('rs-build.json')?.().toString('utf8') ?? 'null');
     c.check('plugin records its build tag', build?.build_tag === (r.build_tag ?? r.artifact.build_tag), JSON.stringify(build));
     c.check('build record holds no internal identifiers', !!build && !('tpid' in build) && !('workshop_id' in build) && !('msx_opportunity_numbers' in build), JSON.stringify(build));
     const text = names.filter((n) => /\.(md|json)$/.test(n)).map((n) => zip.get(n)!().toString('utf8')).join('\n');
     const leaks = [/\b7-[A-Z0-9]{10}\b/.test(text) ? 'an opportunity number' : '', new RegExp(`\\b${c.o.account.tpid}\\b`).test(text) ? 'the account number' : '',
       /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/.test(text.replace(/https?:\/\/\S+/g, '')) ? 'an email address' : ''].filter(Boolean);
-    c.check('nothing internal is inside the customer package', leaks.length === 0, `Found ${leaks.join(', ')}.`);
+    c.check('nothing internal is inside the package to share', leaks.length === 0, `Found ${leaks.join(', ')}.`);
     const dv = await c.call('deliver_artifacts', { artifact_ids: [r.artifact.artifact_id] });
     c.check('optional OneDrive delivery answers or reports FEATURE_DISABLED', !dv.isError || dv.code === 'FEATURE_DISABLED', err(dv));
     const link = g.content.find((x: any) => x.type === 'resource_link')?.uri;
@@ -420,7 +420,7 @@ export const SCENARIOS: Scenario[] = [
       } catch (e) { c.warn('the short-lived download link works', String((e as Error).message)); }
     }
     if ((s.status?.capabilities ?? []).includes('skill_import')) {
-      // Contract 2.15.0: a skill built with the customer in Cowork comes back to the workshop, with the evidence that records it.
+      // Contract 2.15.0: a skill built with the team in Cowork comes back to the workshop, with the evidence that records it.
       const md = '---\nname: conformance-imported-skill\ndescription: Lists the open supplier checks. Use when asked "which supplier checks are open?".\n---\n\n# Open supplier checks\n\nList the open checks, oldest first.\n';
       const im = await c.call('import_skills', { workshop_id: s.workshopId, file: Buffer.from(md).toString('base64'), file_name: 'SKILL.md' });
       const got = im.structured?.imported?.[0];
@@ -429,7 +429,7 @@ export const SCENARIOS: Scenario[] = [
     } else c.skip('a skill built in Cowork is imported into the workshop', 'The Studio does not offer import_skills (contract 2.15.0).');
   } },
 
-  { id: 'S5', title: 'Signal watcher and outreach: trace a file someone opened to the account', skills: ['signal-watcher', 'outreach'], write: false, needs: (s) => (s.deckCustomer && s.plugin ? undefined : 'S4 did not produce the customer pack'), async run(c, s) {
+  { id: 'S5', title: 'Signal watcher and outreach: trace a file someone opened to the account', skills: ['signal-watcher', 'outreach'], write: false, needs: (s) => (s.deckCustomer && s.plugin ? undefined : 'S4 did not produce the pack to share'), async run(c, s) {
     const shown = String(s.deckCustomer.file_name).replace(/\.pptx$/i, '');
     const a1 = await c.call('find_artifacts', { file_name: shown });
     const hit = (a1.structured?.artifacts ?? []).find((x: any) => x.build_tag === s.deckCustomer.build_tag);
@@ -442,7 +442,7 @@ export const SCENARIOS: Scenario[] = [
     c.check('finds the plugin by build tag', (a3.structured?.artifacts ?? []).some((x: any) => x.kind === 'cowork_plugin'), err(a3));
     const la = await c.call('list_artifacts', { workshop_id: s.deckCustomer.workshop_id });
     const pack = (la.structured?.artifacts ?? []).filter((x: any) => x.audience === 'customer');
-    c.check('lists the customer pack for the outreach email, with build tags and links', !la.isError && pack.length >= 2 && pack.every((x: any) => TAG.test(x.build_tag ?? '') && !!x.download_url), err(la));
+    c.check('lists the pack to share for the outreach email, with build tags and links', !la.isError && pack.length >= 2 && pack.every((x: any) => TAG.test(x.build_tag ?? '') && !!x.download_url), err(la));
     const a4 = await c.call('find_artifacts', {});
     c.check('refuses a search with no filter', a4.isError, 'An empty search should be refused.', 'warn');
   } },
@@ -487,7 +487,7 @@ export const SCENARIOS: Scenario[] = [
   { id: 'S8', title: 'Campaign: personalise a library scenario for many accounts', skills: ['portfolio-campaign (planned)'], write: true, async run(c, s) {
     let sc = await c.call('find_scenarios', { segment: 'smec', query: 'stock replenishment', limit: 3 });
     if (!sc.isError && (sc.structured.scenarios ?? []).length === 0) sc = await c.call('find_scenarios', { segment: 'smec', limit: 3 });
-    if (!c.check('find_scenarios finds a scenario for the segment', !sc.isError && (sc.structured.scenarios ?? []).length > 0, sc.isError ? err(sc) : 'The library has no scenario for smaller customers.')) return;
+    if (!c.check('find_scenarios finds a scenario for the segment', !sc.isError && (sc.structured.scenarios ?? []).length > 0, sc.isError ? err(sc) : 'The library has no scenario for smaller organisations.')) return;
     const scenario = sc.structured.scenarios[0];
     const before = scenario.stats?.times_used ?? 0;
     const accounts = c.o.smecAccounts.map((x) => ({ ...x, segment: 'smec', persona_role: scenario.persona_role ?? 'Operations manager', hook: `Public results show ${x.customer_name.replace(/ \(conformance\)$/, '')} is growing its store network.` }));
@@ -514,7 +514,7 @@ export const SCENARIOS: Scenario[] = [
     c.check('scenario statistics count the new uses', (now?.stats?.times_used ?? 0) >= before + accounts.length, `times_used ${now?.stats?.times_used}, before ${before}.`, 'warn');
   } },
 
-  { id: 'S9', title: 'Scenario library: curators publish a de-identified pack', skills: ['approval-queue (library publication)'], write: true, needs: (s) => (s.plugin ? undefined : 'S4 did not produce a customer pack'), async run(c, s) {
+  { id: 'S9', title: 'Scenario library: curators publish a de-identified pack', skills: ['approval-queue (library publication)'], write: true, needs: (s) => (s.plugin ? undefined : 'S4 did not produce a pack to share'), async run(c, s) {
     const args = { workshop_id: s.workshopId, title: 'Supplier enhanced due diligence pack (conformance)', industry: c.o.account.industry, persona_role: 'Third-party risk analyst', segment: 'enterprise',
       summary: 'Cowork assembles the due diligence pack from the supplier record, screening results and checklist for the analyst to review.' };
     if (!(s.status?.roles ?? []).includes('curator')) {
@@ -523,14 +523,14 @@ export const SCENARIOS: Scenario[] = [
     } else c.skip('a user who is not a curator cannot publish', 'The signed-in user is a curator.');
     if (!c.o.curator) { c.skip('a curator publishes the pack', 'No curator token was given (--curator-token-file).'); return; }
     const named = await c.call('publish_scenario', { ...args, title: `${c.o.account.customer_name} supplier pack` }, c.o.curator);
-    c.check('a title that names the customer is refused', named.isError, 'The library accepted a customer name in the title.', 'warn');
+    c.check('a title that names the organisation is refused', named.isError, 'The library accepted an organisation name in the title.', 'warn');
     const yes = await c.call('publish_scenario', args, c.o.curator);
     if (!c.check('a curator publishes the pack', !yes.isError && !!yes.structured.scenario_id, err(yes))) return;
     s.scenarioId = yes.structured.scenario_id;
     const f = await c.call('find_scenarios', { query: 'supplier enhanced due diligence conformance', industry: c.o.account.industry, limit: 10 });
     const hit = (f.structured?.scenarios ?? []).find((x: any) => x.scenario_id === s.scenarioId);
     c.check('the published scenario can be found by every user', !!hit, err(f));
-    c.check('the library copy does not name the customer', !!hit && !JSON.stringify(hit).includes(c.o.account.customer_name), 'The customer name appears in the library copy.');
+    c.check('the library copy does not name the organisation', !!hit && !JSON.stringify(hit).includes(c.o.account.customer_name), 'The organisation name appears in the library copy.');
   } },
 
   { id: 'S10', title: 'Demo hosting: extend, and stop only with approval', skills: ['approval-queue (hosting changes)', 'morning-brief'], write: true, needs: (s) => (s.serverId ? undefined : 'S4 did not build a demo-hosted server'), async run(c, s) {
@@ -545,7 +545,7 @@ export const SCENARIOS: Scenario[] = [
       c.check('a stopped server no longer answers', !e.ok, `HTTP ${e.status}.`, 'warn');
     }
     const ex = await c.job('export_cowork_plugin', { workshop_id: s.workshopId, audience: 'customer', include_task_finder: true, version: '1.0.1' });
-    c.check('a customer export that depends on a stopped server fails validation', ex.job?.status === 'succeeded' && ex.job.result?.validation?.passed === false, JSON.stringify(ex.job?.result?.validation ?? ex.start.structured).slice(0, 200));
+    c.check('an export to share that depends on a stopped server fails validation', ex.job?.status === 'succeeded' && ex.job.result?.validation?.passed === false, JSON.stringify(ex.job?.result?.validation ?? ex.start.structured).slice(0, 200));
   } },
 
   { id: 'S11', title: 'Scale and safety: privacy between users and job limits', skills: ['all skills'], write: true, needs: (s) => (s.workshopId ? undefined : 'S2 did not create a workshop'), async run(c, s) {
@@ -614,7 +614,7 @@ export const SCENARIOS: Scenario[] = [
         c.check('get_cowork_media brings the movie through the tools', !part.isError && typeof part.structured.data === 'string' && part.structured.total_bytes > 0, err(part));
       }
       const ask = await c.call('prepare_cowork_demo', { skill });
-      c.check('prepare_cowork_demo asks for the customer when the call leaves it out', !ask.isError && ['needs_input', 'cancelled', 'declined'].includes(ask.structured.status), err(ask));
+      c.check('prepare_cowork_demo asks for the organisation when the call leaves it out', !ask.isError && ['needs_input', 'cancelled', 'declined'].includes(ask.structured.status), err(ask));
       const plan = await c.call('prepare_cowork_demo', { skill, customer_name: c.o.account.customer_name, persona_role: 'Finance lead', look_in_microsoft_365: false });
       c.check('prepare_cowork_demo prepares the brief\'s inputs and the evidence file', !plan.isError && plan.structured.status === 'ready' && typeof plan.structured.evidence_file?.content === 'string', err(plan));
       return;
@@ -629,7 +629,7 @@ export const SCENARIOS: Scenario[] = [
       c.check('get_cowork_media brings the still through the tools', !part.isError && typeof part.structured.data === 'string' && part.structured.total_bytes > 0, err(part));
     }
     const ask = await c.call('prepare_cowork_demo', { scenario_id: id });
-    c.check('prepare_cowork_demo asks for the customer when the call leaves it out', !ask.isError && ['needs_input', 'cancelled', 'declined'].includes(ask.structured.status), err(ask));
+    c.check('prepare_cowork_demo asks for the organisation when the call leaves it out', !ask.isError && ['needs_input', 'cancelled', 'declined'].includes(ask.structured.status), err(ask));
     const plan = await c.call('prepare_cowork_demo', { scenario_id: id, customer_name: c.o.account.customer_name, persona_role: 'Finance lead', look_in_microsoft_365: false });
     c.check('prepare_cowork_demo prepares the brief\'s inputs and the evidence file', !plan.isError && plan.structured.status === 'ready' && typeof plan.structured.evidence_file?.content === 'string', err(plan));
   } },
@@ -652,13 +652,13 @@ export const SCENARIOS: Scenario[] = [
     const pp = await c.call('plan_pilot', { workshop_id: s.workshopId, weeks: 6, cohort_size: 20, user_type: 'Third-party risk analysts' });
     const pilot = pp.structured?.pilot;
     c.check('plan_pilot makes a dated plan with a check-in each week and the readout', !pp.isError && pilot?.weeks === 6 && (pilot.checkins ?? []).length === 5 && /^\d{4}-\d{2}-\d{2}$/.test(pilot.readout ?? '') && typeof pp.structured?.hypothesis === 'string', err(pp));
-    const dk = await c.job('create_presentation', { workshop_id: s.workshopId, style: 'pilot', variant: 'customer', audience: 'customer business sponsor and IT' });
+    const dk = await c.job('create_presentation', { workshop_id: s.workshopId, style: 'pilot', variant: 'customer', audience: 'the business sponsor and IT' });
     if (dk.start.structured?.job_id) s.jobIds.push(dk.start.structured.job_id);
-    c.check('the pilot plan deck is made for the customer', dk.job?.status === 'succeeded' && !!dk.job.result?.artifact?.artifact_id, dk.start.isError ? err(dk.start) : `Job ${dk.job?.status}: ${JSON.stringify(dk.job?.error ?? {})}`);
+    c.check('the pilot plan deck is made to share', dk.job?.status === 'succeeded' && !!dk.job.result?.artifact?.artifact_id, dk.start.isError ? err(dk.start) : `Job ${dk.job?.status}: ${JSON.stringify(dk.job?.error ?? {})}`);
 
     const jn = await c.call('get_journey', { workshop_id: s.workshopId });
     const cust = jn.structured?.customers?.[0];
-    c.check('get_journey says where the customer is, with the next step', !jn.isError && Array.isArray(cust?.workshops) && cust.workshops.length > 0 && cust.workshops.every((w: any) => typeof w.next?.say === 'string'), err(jn));
+    c.check('get_journey says where the organisation is, with the next step', !jn.isError && Array.isArray(cust?.workshops) && cust.workshops.length > 0 && cust.workshops.every((w: any) => typeof w.next?.say === 'string'), err(jn));
 
     // Contract 2.9.0, for a Studio that keeps account positions: a made-up account, kept on this workshop, and the account briefing.
     if (!(s.status?.capabilities ?? []).includes('account_position')) { c.skip('the account position', 'This Studio keeps none.'); return; }
@@ -671,12 +671,12 @@ export const SCENARIOS: Scenario[] = [
     c.check('a position whose figures changed on the way is refused', tampered.isError && tampered.code === 'VALIDATION_FAILED', `Answer: ${tampered.isError ? tampered.code : 'accepted'}.`);
     const br = await c.job('create_presentation', { workshop_id: s.workshopId, style: 'account_briefing', variant: 'customer' });
     if (br.start.structured?.job_id) s.jobIds.push(br.start.structured.job_id);
-    c.check('the account briefing is made, and is internal even when asked for the customer', br.job?.status === 'succeeded' && br.job.result?.artifact?.audience === 'internal', br.start.isError ? err(br.start) : `Job ${br.job?.status}: ${JSON.stringify(br.job?.error ?? {})}`);
+    c.check('the account briefing is made, and is internal even when asked for as a copy to share', br.job?.status === 'succeeded' && br.job.result?.artifact?.audience === 'internal', br.start.isError ? err(br.start) : `Job ${br.job?.status}: ${JSON.stringify(br.job?.error ?? {})}`);
     const placed = await c.call('get_journey', { workshop_id: s.workshopId });
     c.check('get_journey gives the account position in brief', !placed.isError && !!placed.structured?.customers?.[0]?.position, err(placed));
   } },
 
-  { id: 'S14', title: 'The guided steps, the goal, an app\'s package, the pipeline and Autopilot', skills: ['reimagination-studio-build-demo', 'reimagination-studio-customer-plugin', 'reimagination-studio-pipeline'], write: true, needs: (s) => (s.workshopId ? undefined : 'S2 did not create a workshop'), async run(c, s) {
+  { id: 'S14', title: 'The guided steps, the goal, an app\'s package, the pipeline and Autopilot', skills: ['reimagination-studio-build-demo', 'reimagination-studio-package-plugin', 'reimagination-studio-pipeline'], write: true, needs: (s) => (s.workshopId ? undefined : 'S2 did not create a workshop'), async run(c, s) {
     const caps: string[] = s.status?.capabilities ?? [];
     if (!caps.includes('goal')) { c.skip('the goal, the guided steps, the app package and the pipeline', 'The Studio does not offer them (contract 2.17.0).'); return; }
     // Contract 2.17.0: the goal of the session, shown to the user and agreed.

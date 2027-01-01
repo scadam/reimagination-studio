@@ -41,7 +41,7 @@ describe('Launchpad for Cowork, as released', () => {
 });
 
 describe('the public download', () => {
-  it('lets customers download the standalone plugin and returns 404 for retired clients without redirecting them to sign in', () => {
+  it('lets organisations download the standalone plugin and returns 404 for retired clients without redirecting them to sign in', () => {
     const go = (path: string, method = 'GET') => middleware(new NextRequest(`https://studio.test${path}`, { method }));
     const deployed = process.env.STUDIO_DEPLOYMENT;
     process.env.STUDIO_DEPLOYMENT = '1';

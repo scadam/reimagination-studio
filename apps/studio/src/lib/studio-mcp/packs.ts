@@ -22,13 +22,13 @@ import type { AccountLinks, Audience } from './types';
 export const PPTX = 'application/vnd.openxmlformats-officedocument.presentationml.presentation';
 /** The MIME type of a ZIP archive, such as a Cowork plugin. */
 export const ZIP = 'application/zip';
-/** What each deck style is called in its file's name, after the customer and the workshop's title. */
+/** What each deck style is called in its file's name, after the organisation and the workshop's title. */
 export const STYLE_LABEL: Record<DeckStyle, string> = {
-  executive: 'Customer deck', workshop: 'Workshop demonstration', customer_pre_read: 'Pre-read',
+  executive: 'Deck', workshop: 'Workshop demonstration', customer_pre_read: 'Pre-read',
   discovery: 'Workshop 1 discovery', build: 'Workshop 2 build', pilot: 'Pilot plan', readout: 'Pilot readout', account_plan: 'Sponsor prep', account_briefing: 'Account plan',
 };
 
-/** An account's identifiers (its number, CRM account and opportunities, engagement ID), which a file for the customer must not carry. */
+/** An account's identifiers (its number, CRM account and opportunities, engagement ID), which a file for the organisation must not carry. */
 export const identifiersOf = (links?: AccountLinks): Identifiers => ({
   tpid: links?.tpid, msxAccountId: links?.msx_account_id, opportunityNumbers: links?.msx_opportunity_numbers, engagementHubId: links?.engagement_hub_id,
 });
@@ -40,41 +40,41 @@ export function taggedName(base: string, tag: string, ext: string): string {
 }
 
 /**
- * A deck's name before its build tag: the customer, the workshop's title and the deck. The account plan deck (the account briefing) is the
- * account's, whichever of its workshops keeps the position: "<customer> - Account plan".
+ * A deck's name before its build tag: the organisation, the workshop's title and the deck. The account plan deck (the account briefing) is the
+ * account's, whichever of its workshops keeps the position: "<organisation> - Account plan".
  */
 export const deckBaseName = (customer: string, workshopTitle: string, style: DeckStyle) =>
   (style === 'account_briefing' ? `${customer} - ${STYLE_LABEL[style]}` : `${customer} - ${workshopTitle} - ${STYLE_LABEL[style]}`);
 
 type Where = {
-  /** The name shown on the file and in the deck: the customer's, or for the library a description such as "A banking organisation". */
+  /** The name shown on the file and in the deck: the organisation's, or for the library a description such as "A banking organisation". */
   displayCustomer: string;
-  /** The customer to record against the artifact (none in the library). */
+  /** The organisation to record against the artifact (none in the library). */
   customerName?: string;
   links?: AccountLinks;
-  /** Identifiers a customer file must not carry, when they are not the file's own account (a library copy of a customer's pack). */
+  /** Identifiers a file to share must not carry, when they are not the file's own account (a library copy of an organisation's pack). */
   scanLinks?: AccountLinks;
-  /** Names a customer file must not contain (the customer a library copy was made from). */
+  /** Names a file to share must not contain (the organisation a library copy was made from). */
   forbidNames?: string[];
   scenarioId?: string;
   locale: Locale;
 };
 
-/** The names (case-insensitive) that appear in a text, for refusing a library file that still names its source customer. */
+/** The names (case-insensitive) that appear in a text, for refusing a library file that still names its source organisation. */
 export function namesIn(text: string, names: string[] = []): string[] {
   const hay = text.toLowerCase();
   return names.filter((n) => n.trim().length >= 3 && hay.includes(n.trim().toLowerCase()));
 }
 
-/** Something a deck for the customer must not carry, and the slides it is on, with their headings. */
+/** Something a deck for the organisation must not carry, and the slides it is on, with their headings. */
 export type DeckFinding = { what: string; slides: { slide: number; title: string }[] };
 
 /**
- * What a deck for the customer still carries that must not reach the customer (the account's identifiers, the name of the customer a
+ * What a deck for the organisation still carries that must not reach the organisation (the account's identifiers, the name of the organisation a
  * library copy was made from, any contact detail left), each with the slides it is on and their headings, so that the person can find it.
  */
 export async function customerDeckFindings(bytes: Buffer, ids: Identifiers, forbidNames?: string[]): Promise<DeckFinding[]> {
-  const scan = (text: string) => [...scanInternalIdentifiers(text, ids), ...namesIn(text, forbidNames).map(() => 'the name of the customer it was made from')];
+  const scan = (text: string) => [...scanInternalIdentifiers(text, ids), ...namesIn(text, forbidNames).map(() => 'the name of the organisation it was made from')];
   // The slides and the file's properties each on their own, so that the end of one cannot run into the start of the next.
   const found = new Set([...scan(await deckText(bytes)), ...scan(await deckMetaText(bytes))]);
   if (!found.size) return [];
@@ -99,10 +99,10 @@ export async function zipText(bytes: Buffer): Promise<string> {
   return parts.join('\n');
 }
 
-/** What makeDeck is asked for: whose deck and in which language, its style, whether it is for the customer, and what it carries. */
+/** What makeDeck is asked for: whose deck and in which language, its style, whether it is for the organisation, and what it carries. */
 export type DeckRequest = Where & { style: DeckStyle; variant: Audience; audience?: string; media?: DeckMedia; pack?: PackData; journey?: CustomerJourney; personas?: Persona[] };
 
-/** Renders a deck for a workshop, gives it a build tag, checks a customer deck for internal identifiers, and stores it as an artifact. */
+/** Renders a deck for a workshop, gives it a build tag, checks a deck to share for internal identifiers, and stores it as an artifact. */
 export async function makeDeck(user: User, workshop: Workshop, o: DeckRequest): Promise<{ artifact: StoredArtifact; slots: StoredArtifact['slots']; contactsRemoved?: ContactsRemoved }> {
   const details = await serverDetails(workshop);
   const rendered = await renderDeckBuffer({
@@ -111,20 +111,20 @@ export async function makeDeck(user: User, workshop: Workshop, o: DeckRequest): 
   });
   const tag = await freshTag(user, user.partition === LIBRARY_USER.partition ? [] : [LIBRARY_USER]);
   const bytes = await tagDeck(rendered.bytes, tag, o.variant === 'internal' ? o.media?.film?.data : undefined);
-  // The workshop's title is part of the name of the file, which a customer sees and a tracking email repeats.
+  // The workshop's title is part of the name of the file, which an organisation sees and a tracking email repeats.
   const fileName = taggedName(deckBaseName(o.displayCustomer, workshop.name, o.style), tag, '.pptx');
   if (o.variant === 'customer') {
-    // Everything a customer can read: the slides, the document properties and pictures' descriptions, and the name of the file. A contact
+    // Everything an organisation can read: the slides, the document properties and pictures' descriptions, and the name of the file. A contact
     // detail never gets this far (renderDeckBuffer leaves it out); what is left is refused with the slides it is on.
     const ids = identifiersOf(o.scanLinks ?? o.links);
     const found = await customerDeckFindings(bytes, ids, o.forbidNames);
     if (found.length) {
-      throw new ToolError(CODES.VALIDATION_FAILED, `The customer deck contains ${findingsText(found)}.`,
+      throw new ToolError(CODES.VALIDATION_FAILED, `The deck to share contains ${findingsText(found)}.`,
         'Find it under the same heading in the internal copy, remove it from the workshop where it comes from (the analysis, the notes or the story) and create the deck again.');
     }
-    const inName = [...scanInternalIdentifiers(fileName, ids), ...namesIn(fileName, o.forbidNames).map(() => 'the name of the customer it was made from')];
+    const inName = [...scanInternalIdentifiers(fileName, ids), ...namesIn(fileName, o.forbidNames).map(() => 'the name of the organisation it was made from')];
     if (inName.length) {
-      throw new ToolError(CODES.VALIDATION_FAILED, `The customer deck's file name contains ${[...new Set(inName)].join(' and ')}.`, 'The workshop title is part of the file name: rename the workshop without account identifiers or contact details, then create the deck again.');
+      throw new ToolError(CODES.VALIDATION_FAILED, `The file name of the deck to share contains ${[...new Set(inName)].join(' and ')}.`, 'The workshop title is part of the file name: rename the workshop without account identifiers or contact details, then create the deck again.');
     }
   }
   const artifact = await addArtifact(user, {
@@ -150,7 +150,7 @@ export async function makePlugin(user: User, workshop: Workshop, o: PluginReques
     buildTag: tag, identifiers: identifiersOf(o.scanLinks ?? o.links), displayName: o.displayName, locale: o.locale,
   });
   if (o.audience === 'customer' && o.forbidNames?.length && namesIn(await zipText(built.zip), o.forbidNames).length) {
-    built.validation.errors.push('The customer package contains the name of the customer it was made from.');
+    built.validation.errors.push('The package to share contains the name of the organisation it was made from.');
     built.validation.passed = false;
     built.validation.customer_safe = false;
   }

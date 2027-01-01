@@ -203,19 +203,19 @@ describe('the protocol', () => {
       body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } }),
     }), deps);
     await send(token, 'get_studio_status', {});
-    await send(token, 'find_customer_processes', { customer_name: 'Secret Customer Ltd' });
+    await send(token, 'find_customer_processes', { customer_name: 'Secret Organisation Ltd' });
     await send(`${token.slice(0, -4)}AAAA`, 'get_studio_status', {});
     expect(audits.map((a) => [a.tool, a.outcome, a.cowork])).toEqual([['get_studio_status', 'ok', true], ['find_customer_processes', 'ok', true]]);
     expect(audits[0].p.tid).toBe('0a1b2c3d-1111-4222-8333-444455556666');
     const written = JSON.stringify([logs, audits.map(({ tool, outcome, cowork }) => ({ tool, outcome, cowork }))]);
     expect(written).not.toContain(token);
-    expect(written).not.toContain('Secret Customer');
+    expect(written).not.toContain('Secret Organisation');
     expect(logs).toEqual([expect.objectContaining({ event: 'auth_denied', status: 401 })]);
   });
 });
 
 describe('the whole automation sequence on demo-mode fixtures', () => {
-  it('runs from a process to a validated customer plugin, privately and idempotently', { timeout: 240_000 }, async () => {
+  it('runs from a process to a validated plugin to share, privately and idempotently', { timeout: 240_000 }, async () => {
     const t = seller();
     const status = await ok(t, 'get_studio_status');
     expect(status).toMatchObject({ contract_version: '2.20.0', github: { status: 'connected' }, roles: ['user'] });
@@ -288,7 +288,7 @@ describe('the whole automation sequence on demo-mode fixtures', () => {
     expect(Math.abs(Date.parse(server.expires_at) - (Date.now() + 30 * 86_400_000))).toBeLessThan(2 * 86_400_000);
     expect(server.tools).toEqual(expect.arrayContaining(['search_suppliers', 'get_screening_result']));
 
-    const deck = await job(t, 'create_presentation', { workshop_id: ws.workshop_id, style: 'customer_pre_read', variant: 'customer', audience: 'customer business sponsor' });
+    const deck = await job(t, 'create_presentation', { workshop_id: ws.workshop_id, style: 'customer_pre_read', variant: 'customer', audience: 'the business sponsor' });
     expect(deck.status, JSON.stringify(deck.error)).toBe('succeeded');
     const art = deck.result.artifact;
     expect(art).toMatchObject({ kind: 'presentation', audience: 'customer', version: 1 });

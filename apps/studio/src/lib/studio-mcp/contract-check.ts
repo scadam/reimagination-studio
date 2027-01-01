@@ -32,7 +32,8 @@ const hasRef = (value: unknown): boolean => (Array.isArray(value) ? value.some(h
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 /** The two hints Copilot Cowork asks for confirmation on; 2.4.0 sets them for every tool. */
 const SAFETY = ['readOnlyHint', 'destructiveHint'];
-const withoutSafety = (a?: Record<string, unknown>) => Object.fromEntries(Object.entries(a ?? {}).filter(([k]) => !SAFETY.includes(k)));
+/** The annotations a caller relies on: not the safety hints, and not the title, which is only words for people. */
+const reliedOn = (a?: Record<string, unknown>) => Object.fromEntries(Object.entries(a ?? {}).filter(([k]) => k !== 'title' && !SAFETY.includes(k)));
 
 /**
  * The contract's problems, each a sentence (none when it is sound): Cowork's limits on names, descriptions, hints and schemas, and
@@ -58,7 +59,7 @@ export function checkContract(current: ContractFile, previous: ContractFile): st
     if (depth(tool.inputSchema) > MAX_SCHEMA_DEPTH) problems.push(`${tool.name}: the input schema is nested deeper than ${MAX_SCHEMA_DEPTH} levels.`);
   }
 
-  // A 1.1.0 caller must keep working: the same tools, no new required inputs, enums only extended, annotations unchanged but for the safety hints.
+  // A 1.1.0 caller must keep working: the same tools, no new required inputs, enums only extended, annotations unchanged but for the safety hints and the title.
   const now = new Map(current.tools.map((t) => [t.name, t]));
   for (const old of previous.tools) {
     const next = now.get(old.name);
@@ -72,7 +73,7 @@ export function checkContract(current: ContractFile, previous: ContractFile): st
       const wider = newer.get(path)?.enum;
       if (!wider || !schema.enum.every((v) => wider.includes(v))) problems.push(`${old.name}${path}: a 1.1.0 value was removed from the enum.`);
     }
-    if (!same(withoutSafety(old.annotations), withoutSafety(next.annotations))) problems.push(`${old.name}: the annotations changed from 1.1.0.`);
+    if (!same(reliedOn(old.annotations), reliedOn(next.annotations))) problems.push(`${old.name}: the annotations changed from 1.1.0.`);
   }
   return problems;
 }

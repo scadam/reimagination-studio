@@ -3,7 +3,7 @@ import type { Evidence, WorkshopReview } from '../model';
 import { prepareEnvironment, userOf } from '../studio-mcp/testing';
 import type { CustomerAreas } from './load';
 
-// The home page: each of a customer's teams, processes and functions with how far it has got (/api/journey), and customers kept by account number.
+// The home page: each of an organisation's teams, processes and functions with how far it has got (/api/journey), and customers kept by account number.
 prepareEnvironment();
 
 type Person = Awaited<ReturnType<typeof userOf>>;
@@ -36,7 +36,7 @@ beforeAll(async () => {
   await updateWorkshop(owner, further, (w) => { w.evidence = [notes('workshop_1')]; w.reviews = [{ date: '2026-11-15', status: 'at_risk' }]; });
   newer = (await createWorkshop(owner, outage, 'Outage reporting - December')).id;
   await updateWorkshop(owner, newer, (w) => { w.reviews = [blocked]; });
-  // Cowork names the customer without its account number: the same customer, by its name.
+  // Cowork names the organisation without its account number: the same organisation, by its name.
   const second = await createCustomerProcess(owner, CUSTOMER, 'Meter reading exceptions');
   expect(second.process.customerId).toBe(customerId);
   meter = second.process.id;
@@ -49,7 +49,7 @@ const areas = async (customer?: string) =>
 const post = async (json: object) =>
   (await import('@/app/api/tree/route')).POST(new Request('http://localhost/api/tree', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(json) }), undefined as never);
 
-describe('how far each of a customer\'s teams has got', () => {
+describe('how far each of an organisation\'s teams has got', () => {
   it('gives each team the moment of its furthest workshop, its next step and its latest review; each workshop its moment', async () => {
     signedIn = owner;
     const res = await areas(customerId);
@@ -67,7 +67,7 @@ describe('how far each of a customer\'s teams has got', () => {
     expect(body.workshops.find((w) => w.workshop_id === newer)).toEqual({ workshop_id: newer, current: 'demo', done: 0, total: 4 });
   });
 
-  it('shows nothing of another person\'s customer or of the sample, and needs a customer', async () => {
+  it('shows nothing of another person\'s organisation or of the sample, and needs an organisation', async () => {
     signedIn = await userOf('home-other');
     expect(await (await areas(customerId)).json()).toEqual({ areas: [], workshops: [] });
     expect((await areas()).status).toBe(400);
@@ -78,20 +78,20 @@ describe('how far each of a customer\'s teams has got', () => {
   });
 });
 
-describe('one customer for each account, by its number', () => {
-  it('keeps the account number Cowork gave with the customer, and finds the customer by it whatever name Cowork uses', async () => {
+describe('one organisation for each account, by its number', () => {
+  it('keeps the account number Cowork gave with the organisation, and finds the organisation by it whatever name Cowork uses', async () => {
     signedIn = owner;
     const { createCustomerProcess, readTree } = await import('../data');
     expect((await readTree(owner)).customers.find((c) => c.id === customerId)?.tpid).toBe(7654321);
     const again = await createCustomerProcess(owner, 'Woodgrove Group plc', 'Field scheduling', { account: { tpid: 7654321 } });
     expect(again).toMatchObject({ newCustomer: false, customer: { id: customerId } });
-    // A customer of the same name with another number is another account.
+    // An organisation of the same name with another number is another account.
     const other = await createCustomerProcess(owner, CUSTOMER, 'Payroll', { account: { tpid: 1111111 } });
     expect(other.newCustomer).toBe(true);
     expect(other.customer.tpid).toBe(1111111);
   });
 
-  it('takes the account number as people type it, refuses one that is not a number or that another customer has, and edits it', async () => {
+  it('takes the account number as people type it, refuses one that is not a number or that another organisation has, and edits it', async () => {
     signedIn = owner;
     const made = await (await post({ action: 'create', kind: 'customer', name: 'Fabrikam (home test)', tpid: ' 2 345 678 ' })).json() as { created: { id: string; tpid?: number } };
     expect(made.created.tpid).toBe(2345678);
@@ -118,7 +118,7 @@ describe('one customer for each account, by its number', () => {
 });
 
 describe('a workshop with no journey', () => {
-  it('has no account position, and its one deck is still drawn (the sample customer\'s)', async () => {
+  it('has no account position, and its one deck is still drawn (the sample organisation\'s)', async () => {
     signedIn = owner;
     const { createCustomer, createProcess, createWorkshop } = await import('../data');
     const sample = await createCustomer(owner, 'Adventure Works (deck test)', true);
@@ -128,6 +128,6 @@ describe('a workshop with no journey', () => {
     const { GET } = await import('@/app/api/workshops/[id]/deck/route');
     const res = await GET(new Request(`http://localhost/api/workshops/${w.id}/deck?style=executive&variant=internal`), { params: Promise.resolve({ id: w.id }) } as never);
     expect(res.status).toBe(200);
-    expect(res.headers.get('content-disposition')).toContain('Customer deck');
+    expect(res.headers.get('content-disposition')).toContain(' - Deck.pptx');
   }, 120_000);
 });

@@ -38,7 +38,7 @@ export function Delta({ now, prev, days, bad }: { now: number; prev: number; day
   );
 }
 
-/** Whether a customer is real, demo, sample or still to decide, with why on hover; a model's medium-confidence verdict reads "likely". */
+/** Whether an organisation is real, demo, sample or still to decide, with why on hover; a model's medium-confidence verdict reads "likely". */
 export function KindBadge({ kind, by, reason, confidence }: { kind: Kind; by?: string; reason?: string; confidence?: string }) {
   const { t } = useT();
   const L = labels(t);

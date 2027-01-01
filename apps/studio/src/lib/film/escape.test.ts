@@ -30,7 +30,7 @@ describe.runIf(process.env.STUDIO_FILM_SMOKE === '1')('a film draws every word a
           const html = filmDocument({
             mode, customer: `Cust${PAY}`, sub: `Sub${PAY}`, fonts: [],
             kit: { title: `T${PAY}`, locale: 'en-GB', film: poison(films[id].spec) as never, narration: [{ beat: 'today', text: `N${PAY}` }, { beat: 'result', text: `R${PAY}` }] },
-            // The customer's name is drawn in their colours, in the head and on the end card.
+            // The organisation's name is drawn in their colours, in the head and on the end card.
             brand: filmBrandOf({ accent: '#6D2077', palette: ['#00A0AF'] }, undefined, `Cust${PAY}`),
           });
           const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });

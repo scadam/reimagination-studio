@@ -22,9 +22,9 @@ const OWN_DATA: Tab[] = ['grounding', 'library', 'endpoints'];
 type Checked = { checked: number; real: number; demo: number; unsure: number; remaining: number };
 
 /**
- * The admin page's tabs: impact, customers and activity from the usage report over 7, 30 or 90 days, and the grounding library, the
+ * The admin page's tabs: impact, organisations and activity from the usage report over 7, 30 or 90 days, and the grounding library, the
  * scenario library (promoting a workshop's skill into it) and the MCP endpoint tester, which read their own data. Anyone who is not a
- * service owner sees only that usage is for the owners. When the page opens with customers nobody has decided on, a model checks them at
+ * service owner sees only that usage is for the owners. When the page opens with organisations nobody has decided on, a model checks them at
  * once, with the owner's own GitHub Copilot.
  */
 export function AdminView() {
@@ -58,7 +58,7 @@ export function AdminView() {
     catch (e) { setNote((e as Error).message); }
   }, [load]);
 
-  /** Ask a model about the customers nobody has decided on, a batch at a time, using the owner's own GitHub Copilot. */
+  /** Ask a model about the organisations nobody has decided on, a batch at a time, using the owner's own GitHub Copilot. */
   const run = useCallback(async (again = false) => {
     if (connect) { askToConnect(); return; }
     setChecking(true); setNote('');
@@ -78,7 +78,7 @@ export function AdminView() {
     } finally { setChecking(false); }
   }, [connect, load, t]);
 
-  // The first time the owner looks, customers nobody has decided on are checked without being asked.
+  // The first time the owner looks, organisations nobody has decided on are checked without being asked.
   useEffect(() => {
     if (data && data.classifier.pending > 0 && !auto.current) { auto.current = true; void run(); }
   }, [data, run]);

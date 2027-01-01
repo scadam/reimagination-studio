@@ -11,7 +11,7 @@ the one thing it never does.
 
 ## When to use and when not to use
 ### When to use
-3–5 bullets: the real situations (with the customer's vocabulary), typical volumes or cadence, and variants that
+3–5 bullets: the real situations (with the organisation's vocabulary), typical volumes or cadence, and variants that
 are in scope.
 ### When not to use
 - The nearest out-of-scope jobs, each with where it belongs (a sibling skill, a person, another system).
@@ -28,7 +28,7 @@ and never block on an optional input: proceed with the default and record it in 
 | … | … | Yes / No / Default |
 
 Include scope, period, source files or extracts (with example file names), templates, thresholds, the output
-location and language. Thresholds come from the customer's evidence; otherwise state the default used.
+location and language. Thresholds come from the organisation's evidence; otherwise state the default used.
 
 ## Sources and connectors
 - Where each input lives (SharePoint library, OneDrive folder, Outlook thread, Teams channel, system export, MCP
@@ -68,7 +68,7 @@ they already work in, on a numbered copy. At most two files besides the explanat
 |---|---|---|
 Exact file-name patterns, a document's sections, a workbook's sheets and columns, a message's recipient (a role) and
 subject, the header every file carries ("Draft for review — not for submission"), the output folder, and the chat
-hand-back. Follow a bundled or customer template when one exists.
+hand-back. Follow a bundled template, or the organisation's own, when one exists.
 
 Everything a person reads leads with what matters, and the detail follows:
 - **Headline first**: the result in one sentence, then three to five short points, then what needs a decision and who

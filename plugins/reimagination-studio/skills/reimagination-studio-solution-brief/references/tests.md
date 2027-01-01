@@ -1,8 +1,8 @@
 # The nineteen tests
 
-Score every candidate on all nineteen tests, for the task as it recurs over a month or a quarter rather than a single instance. Record `pass`, `confirm` (to confirm) or `fail` with one sentence of evidence that names its source: a public document, the customer's own words with a date, or a file the user supplied. Mark evidence `"internal": true` when it comes from material the customer must not see; it then stays out of the comparison page and the customer copy.
+Score every candidate on all nineteen tests, for the task as it recurs over a month or a quarter rather than a single instance. Record `pass`, `confirm` (to confirm) or `fail` with one sentence of evidence that names its source: a public document, the team's own words with a date, or a file the user supplied. Mark evidence `"internal": true` when it comes from material the organisation must not see; it then stays out of the comparison page and the copy to share.
 
-Apply test 6 (beyond what the customer owns) and test 10 (approvable this quarter) first. Buyers ask them first, and they remove most weak candidates quickly.
+Apply test 6 (beyond what the organisation owns) and test 10 (approvable this quarter) first. Buyers ask them first, and they remove most weak candidates quickly.
 
 ## Choose the right route
 
@@ -12,8 +12,8 @@ outputs. One weekly extract can contain several exceptions to reconcile. Ten fil
 Where a scorecard uses the older “finished pack” heading for test 4, give this job-based evidence, not a file count.
 
 **Before a workshop:** use the selected scenario or the user's description as the source of the method, not proof of
-customer practice. Test the job against realistic synthetic inputs. Distinguish a missing answer from contrary
-evidence. Unverified customer details, including all three conversion terms, score `confirm` and become discovery
+what is done today. Test the job against realistic synthetic inputs. Distinguish a missing answer from contrary
+evidence. Unverified details, including all three conversion terms, score `confirm` and become discovery
 questions. Use “to confirm” in the value map and Appendix A rather than inventing names or dates. This does not
 excuse a failed job-fit test, an unreachable required live system or a job that cannot be checked.
 
@@ -33,7 +33,7 @@ excuse a failed job-fit test, an unreachable required live system or a job that 
 ## Selection rule
 
 1. Any Fail disqualifies a candidate in its current form. Narrow it only where the evidence supports a distinct job, then score it again. If none qualify, give the better route and next step; stop.
-2. Among candidates with no Fail and clear job fit, prefer the most Passes on the customer tests (2, 5, 6, 8, 9, 10, 14, 15, 16).
+2. Among candidates with no Fail and clear job fit, prefer the most Passes on the buyers' tests (2, 5, 6, 8, 9, 10, 14, 15, 16).
 3. Then the stronger conversion (14) and economics (15).
 4. Then the stronger demonstration (16 to 19).
 5. If still tied, the one approvable soonest (10).
@@ -49,7 +49,7 @@ Every To confirm on the selected process becomes a discovery question in section
 | 3. Beyond rules-based volume | The steps apply rules in context and reveal exceptions for a person | The rules or exceptions are unknown | Fixed automation or a managed channel service fits the actual need better |
 | 4. Evidence, steps and result | The job reconciles evidence or follows linked steps to give a result a reviewer uses | The work or result is unclear | No meaningful work beyond a simple prompt. Count neither inputs nor outputs |
 | 5. Checkable | Every point traces to a source, so checking costs far less than doing | Sources exist but are not cited today | A reviewer cannot check the output against its sources, however complex the work |
-| 6. Beyond what the customer owns | Nothing the customer owns or has approved does the whole task | A tool the customer owns may cover part | An incumbent tool, a system-of-record agent, an industry utility or an approved AI assistant already does it |
+| 6. Beyond what the organisation owns | Nothing the organisation owns or has approved does the whole task | A tool the organisation owns may cover part | An incumbent tool, a system-of-record agent, an industry utility or an approved AI assistant already does it |
 | 7. Reachable inputs | Inputs are in Microsoft 365 or can be exported there for a proof of concept | The access route is unknown | Inputs sit in systems that cannot be reached or exported this quarter |
 
 ## The buyer
@@ -80,13 +80,13 @@ Every To confirm on the selected process becomes a discovery question in section
 | Test | Pass when | To confirm when | Fail when |
 |---|---|---|---|
 | 16. Credible | Realistic inputs produce the finished work the persona needs, in the right form | The accepted output is not yet known | Generic prompts on toy data |
-| 17. Ten minutes, Cowork only | One prompt run beforehand, one follow-up run live, a result checked against its sources | Run time is unknown | It needs unattended operation, Code or a live customer system to work |
+| 17. Ten minutes, Cowork only | One prompt run beforehand, one follow-up run live, a result checked against its sources | Run time is unknown | It needs unattended operation, Code or a live system to work |
 | 18. Beyond a simple prompt | The reviewer can see the checks, exception and decision, with a credible path to production. A sourced reply may suffice | The path to production is unclear | The user could do the whole job with an ordinary Chat prompt |
-| 19. Earns the next step | It closes by asking for a Reimagination Studio working session, then a proof of concept with a decision rule | The ask is not yet agreed with the account team | There is no ask |
+| 19. Earns the next step | It closes by asking for a Reimagination Studio working session, then a proof of concept with a decision rule | The ask is not yet agreed with your own team | There is no ask |
 
 ## Evidence from how the work flows
 
-The nineteen tests stay as they are. Reading the process as a flow of work strengthens the evidence for several of them. Look for where work waits, is handed on, is searched for, copied or re-keyed, is done twice, is checked more than once, is sent back, or is done differently by different people. For each step, ask first why it exists at all: removing a step, or preventing the defect that makes it necessary, can be worth more than doing it faster. Grade every finding: seen in the evidence, the customer's own statement, worked out from figures, a reasoned hypothesis, or an assumption to confirm. A hypothesis or an assumption becomes a discovery question in section 11.
+The nineteen tests stay as they are. Reading the process as a flow of work strengthens the evidence for several of them. Look for where work waits, is handed on, is searched for, copied or re-keyed, is done twice, is checked more than once, is sent back, or is done differently by different people. For each step, ask first why it exists at all: removing a step, or preventing the defect that makes it necessary, can be worth more than doing it faster. Grade every finding: seen in the evidence, the team's own statement, worked out from figures, a reasoned hypothesis, or an assumption to confirm. A hypothesis or an assumption becomes a discovery question in section 11.
 
 | Test | What strengthens its evidence |
 |---|---|
@@ -103,7 +103,7 @@ The nineteen tests stay as they are. Reading the process as a flow of work stren
 
 Product fit, ownership, approval, demonstrability and the next step (tests 1, 2, 6, 9, 10, 11 and 17 to 19) are judged as they are. Write in plain words ("most of the delay is between these two steps", "this review loop causes most of the rework"); terms such as Lean, Six Sigma or DMAIC are not needed in the brief.
 
-## The eight tests customers ask
+## The eight tests buyers ask
 
 Section 7 of the brief presents these, built from brief.json by `{{scorecard}}`: beyond the licence (2), beyond what we already own (6), checkable (5), conversion (14), economics (15), a sponsor (8 and 9), approvable this quarter (10) and credible (16).
 

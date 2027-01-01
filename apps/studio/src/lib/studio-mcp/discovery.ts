@@ -8,14 +8,14 @@ import type { Scenario } from './types';
  * Cowork scenario library's skills (contract 2.16.0; before it, the Cowork industry scenarios, which the workshop pack still matches): by
  * the meaningful words asked that the scenario shares. Close when it shares most of them, related when it shares some or is in the
  * industry asked for, loose otherwise. When nothing fits closely the connector says so, and the plugin offers to build a new
- * customer-specific scenario rather than stretching the nearest one.
+ * scenario of their own rather than stretching the nearest one.
  */
 
 /** How closely a scenario fits what was asked. */
 export type Fit = 'close' | 'related' | 'loose';
 const RANK: Record<Fit, number> = { close: 2, related: 1, loose: 0 };
 
-/** Words that say nothing about the work: how people ask ("find a demo for my customer"), and fillers. */
+/** Words that say nothing about the work: how people ask ("find a demo for my organisation"), and fillers. */
 const STOP = new Set(['the', 'and', 'for', 'with', 'from', 'into', 'our', 'their', 'your', 'my', 'its', 'this', 'that', 'what', 'which', 'who',
   'how', 'can', 'want', 'need', 'needs', 'find', 'show', 'build', 'make', 'create', 'get', 'help', 'give', 'scenario', 'scenarios', 'demo', 'demos',
   'customer', 'customers', 'client', 'cowork', 'copilot', 'process', 'processes', 'work', 'team', 'something', 'about', 'like', 'some', 'any',
@@ -132,12 +132,12 @@ export function nextStep(best: BestFit | null): string {
   if (best?.fit === 'close') {
     const skill = best.skill ?? best.scenario_id;
     return `The Copilot Cowork scenario library's skill "${best.title}" fits closely: show it (browse_cowork_scenarios with skill ${skill}: its movie, sample files and `
-      + `what it makes) and, if it is right, call prepare_cowork_demo with skill ${skill} and the customer.`;
+      + `what it makes) and, if it is right, call prepare_cowork_demo with skill ${skill} and the organisation.`;
   }
   if (best) {
     return `Nothing fits closely; the nearest is "${best.title}" (${best.source === 'library' ? 'the Studio\'s scenario library' : 'the Copilot Cowork scenario library'}). Tell the user so and offer two ways on: `
-      + 'adapt that scenario, or build a new customer-specific scenario from the user’s description of a recurring task. Before discovery, use an illustrative brief and synthetic inputs, not invented customer facts.';
+      + 'adapt that scenario, or build a new scenario of their own from the user’s description of a recurring task. Before discovery, use an illustrative brief and synthetic inputs, not invented facts about the organisation.';
   }
-  return 'Nothing in the Studio\'s scenario library or the Copilot Cowork scenario library fits. Offer to build a new customer-specific scenario from a concrete description of the recurring task. '
+  return 'Nothing in the Studio\'s scenario library or the Copilot Cowork scenario library fits. Offer to build a new scenario of their own from a concrete description of the recurring task. '
     + 'Before discovery, use an illustrative brief with synthetic inputs. Ask for any missing task details, not pilot commitments.';
 }

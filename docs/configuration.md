@@ -58,7 +58,7 @@ Each person chooses their models under **Settings** in the Studio. The list is w
 
 ## Your own words
 
-The Studio talks about customers, accounts and a CRM. To use the words of your organisation:
+The Studio talks about organisations, accounts and a CRM. To use your own words:
 
 - **On the pages:** [apps/studio/src/lib/i18n/overrides.ts](../apps/studio/src/lib/i18n/overrides.ts) replaces any text, in any language. The keys are in [messages/en-GB.ts](../apps/studio/src/lib/i18n/messages/en-GB.ts).
 - **In what models are told,** and in decks: [apps/studio/src/lib/terms.ts](../apps/studio/src/lib/terms.ts), for example the name of your CRM.

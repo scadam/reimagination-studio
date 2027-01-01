@@ -160,7 +160,7 @@ describe('the concept movie in the deck', () => {
     expect(await hiddenSlides(zip)).toBe(0);
   });
 
-  it('leaves the movie out of a deck for the customer and out of the pre-read', async () => {
+  it('leaves the movie out of a deck to share and out of the pre-read', async () => {
     for (const style of ['executive', 'workshop', 'customer_pre_read'] as const) {
       const r = await render({ style, variant: 'customer', media: { film } });
       const zip = await JSZip.loadAsync(r.bytes);

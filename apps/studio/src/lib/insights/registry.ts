@@ -5,24 +5,24 @@ import { nameKey, nameSignal } from './names';
 import type { Confidence, Sector, Theme, Verdict } from './types';
 
 /**
- * What the owners and the model have said about customers: which are real and which are made up, a sector for each and a
- * kind of work for each process. One record for the whole studio, keyed by the customer's normalised name, so a decision
- * about "Larkfield" holds for everyone who has a customer by that name.
+ * What the owners and the model have said about organisations: which are real and which are made up, a sector for each and a
+ * kind of work for each process. One record for the whole studio, keyed by the organisation's normalised name, so a decision
+ * about "Larkfield" holds for everyone who has an organisation by that name.
  */
 export type Decision = { kind: 'real' | 'demo'; at: string; by: string };
-/** What a model said of a customer: real, demo or unsure, how sure and why, its usual name and sector when real, and which model when. */
+/** What a model said of an organisation: real, demo or unsure, how sure and why, its usual name and sector when real, and which model when. */
 export type ModelVerdict = { kind: 'real' | 'demo' | 'unsure'; confidence: Confidence; reason: string; name?: string; sector?: Sector; at: string; model: string };
 /**
- * The registry itself (analytics/registry.json): owners' decisions and models' verdicts by customer key, the kinds of work by process,
- * and when a model was last asked about each customer.
+ * The registry itself (analytics/registry.json): owners' decisions and models' verdicts by organisation key, the kinds of work by process,
+ * and when a model was last asked about each organisation.
  */
 export type Registry = {
   version: 1;
   decisions: Record<string, Decision>;
   verdicts: Record<string, ModelVerdict>;
-  /** By customer key and process key: `${nameKey(customer)}|${nameKey(process)}`. */
+  /** By organisation key and process key: `${nameKey(organisation)}|${nameKey(process)}`. */
   themes: Record<string, { theme: Theme; at: string }>;
-  /** When a model was last asked about a customer, so one it could not settle is not asked again at once. */
+  /** When a model was last asked about an organisation, so one it could not settle is not asked again at once. */
   asked: Record<string, string>;
   lastRunAt?: string;
 };
@@ -55,29 +55,29 @@ function change<T>(work: (r: Registry) => T): Promise<T> {
   });
 }
 
-/** The owner's decision about a customer; `null` takes it back so the checks decide again. */
+/** The owner's decision about an organisation; `null` takes it back so the checks decide again. */
 export const decide = (key: string, kind: 'real' | 'demo' | null, who: string) => change((r) => {
   if (kind === null) delete r.decisions[key];
   else r.decisions[key] = { kind, at: new Date().toISOString(), by: who };
 });
 
-/** Stores a check's verdicts, noting each customer as asked, and the kinds of work it gave their processes; writes go one at a time. */
+/** Stores a check's verdicts, noting each organisation as asked, and the kinds of work it gave their processes; writes go one at a time. */
 export const recordChecks = (checks: { key: string; verdict: ModelVerdict }[], themes: { key: string; theme: Theme }[], at: string) => change((r) => {
   for (const c of checks) { r.verdicts[c.key] = c.verdict; r.asked[c.key] = at; }
   for (const t of themes) r.themes[t.key] = { theme: t.theme, at };
   r.lastRunAt = at;
 });
 
-/** Note that a model was asked about these customers, even if it settled none of them. */
+/** Note that a model was asked about these organisations, even if it settled none of them. */
 export const noteAsked = (keys: string[], at: string) => change((r) => { for (const k of keys) r.asked[k] = at; r.lastRunAt = at; });
 
-/** The key a process's kind of work is kept under: the customer's and the process's normalised names, as "larkfield|supplier onboarding". */
+/** The key a process's kind of work is kept under: the organisation's and the process's normalised names, as "larkfield|supplier onboarding". */
 export const themeKey = (customer: string, process: string) => `${nameKey(customer)}|${nameKey(process)}`;
 
-/** A customer's verdict as the report uses it, with the sector a model gave and, when a model settled it, the usual full name. */
+/** An organisation's verdict as the report uses it, with the sector a model gave and, when a model settled it, the usual full name. */
 export type Resolved = Verdict & { sector?: Sector; canonical?: string };
 
-/** Whose work a customer is, by the strongest thing known about it: the owner's decision, the sample flag, its name, a model's check. */
+/** Whose work an organisation is, by the strongest thing known about it: the owner's decision, the sample flag, its name, a model's check. */
 export function resolve(name: string, sample: boolean, registry: Registry): Resolved {
   if (sample) return { kind: 'sample', by: 'sample' };
   const key = nameKey(name);

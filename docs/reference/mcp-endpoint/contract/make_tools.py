@@ -3,7 +3,7 @@
 It starts from the 1.1.0 contract (contract/tools.v1.json, sixteen tools) and makes additive changes only, so that a plugin made for an
 earlier version keeps working. What each version added:
 
-2.0   account links, task canvases, quick analysis, customer-safe exports with build tags, the scenario library, personalising for many
+2.0   account links, task canvases, quick analysis, exports that are safe to share with build tags, the scenario library, personalising for many
       accounts, job and hosting views, finding artifacts and recording outcomes
 2.1   web research, the outcome case, the process diagnosis, review_case and produce_demo
 2.2   reports for the service owners: get_usage_report, get_patterns, inspect_workshops
@@ -15,16 +15,16 @@ earlier version keeps working. What each version added:
 2.8   the workshop pack: set_engagement, get_question_bank, next_questions, plan_pilot, and packaged Cowork skills
 2.9   get_journey, and the account position for a Studio that keeps one (lib/position in the app; not offered otherwise)
 2.10  every part of a file as a ZIP archive, which Copilot Cowork keeps
-2.11  the teams' work an account plan suggests; contact details left out of a customer's deck
+2.11  the teams' work an account plan suggests; contact details left out of a deck to share
 2.12  adjust_case
 2.13  record_review: the monthly review of each piece of work
 2.14  a team's work in four moments, and one deck in sections
-2.15  import_skills, and one customer for each account number
+2.15  import_skills, and one organisation for each account number
 2.16  the Copilot Cowork scenario library (github.com/scadam/cowork-scenario-library), read live
 2.17  the goal, analysis in two steps, film styles and languages, app packages, the pipeline proposal and Autopilot pairing
 2.18  the goal as what success looks like
 2.19  evidence roles, and assets approved for each skill
-2.20  build_customer_demo: a demo from just a customer's name
+2.20  build_customer_demo: a demo from just an organisation's name
 
 terms.json holds the words an organisation uses for its CRM and its account records, and the form of an opportunity number. Change them
 there, not here.
@@ -100,6 +100,18 @@ def props(name):
     return T[name]["inputSchema"]["properties"]
 
 
+# ---- the words of the sixteen 1.1.0 tools: names keep "customer", for the plugins made for them; the words say organisation ----
+T["find_customer_processes"]["annotations"]["title"] = "Find processes"
+props("find_customer_processes")["customer_name"]["description"] = "The organisation's name as it appears in the Studio, for example 'Contoso Bank'. Partial matches are returned."
+T["create_customer_process"]["annotations"]["title"] = "Create a process"
+T["create_customer_process"]["description"] = (
+    "Create a process in Reimagination Studio: the organisation it belongs to (a company, a department or a business area), the business unit and "
+    "the business process to reimagine. Returns the process ID and its web link.")
+props("create_customer_process")["customer_name"]["description"] = "The organisation's name: a company, a department or a business area."
+T["create_workshop"]["description"] = T["create_workshop"]["description"].replace("under a customer process", "under a process")
+props("create_presentation")["audience"]["description"] = "Who will see the deck, for example 'business sponsor'."
+
+
 # ---- additive changes to the sixteen 1.1.0 tools ----
 T["get_studio_status"]["description"] = (
     "Check the signed-in user's Reimagination Studio access before any other call: who they are, their Studio roles, whether their "
@@ -107,7 +119,7 @@ T["get_studio_status"]["description"] = (
     "version and capabilities, the upload limits, the user's quotas and which features are switched on. Call this first in every session.")
 
 T["find_customer_processes"]["description"] = (
-    f"Find existing customer processes, and their workshops, by {W['find_by']} (give at least one), "
+    f"Find existing processes of an organisation, and their workshops, by {W['find_by']} (give at least one), "
     "so that a run can reuse a process rather than create a duplicate, and so that a call brief can show what has already been built for the account.")
 props("find_customer_processes")["tpid"] = TPID
 props("find_customer_processes")["msx_opportunity_number"] = OPP
@@ -115,11 +127,11 @@ T["find_customer_processes"]["inputSchema"]["required"] = []
 
 props("create_customer_process")["account"] = ACCOUNT
 T["create_customer_process"]["description"] += (f" Pass account to link the process to {W['link_account']}. "
-                                                f"Pass account.tpid whenever {W['the_number']} is known: the Studio keeps one customer for each {W['number']}, so the process goes "
-                                                f"under the customer with that {W['number']} whatever name is given (since 2.15.1).")
+                                                f"Pass account.tpid whenever {W['the_number']} is known: the Studio keeps one organisation for each {W['number']}, so the process goes "
+                                                f"under the organisation with that {W['number']} whatever name is given (since 2.15.1).")
 
 props("create_workshop")["stage"] = {"type": "string", "enum": ["pre_workshop", "post_workshop", "self_serve"],
-                                      "description": "pre_workshop: likely tasks before meeting the customer. post_workshop: tasks confirmed in the room. self_serve: tasks found by a customer through a task finder. Default pre_workshop."}
+                                      "description": "pre_workshop: likely tasks before meeting the team. post_workshop: tasks confirmed in the room. self_serve: tasks people found through a task finder. Default pre_workshop."}
 props("create_workshop")["task_canvases"] = {"type": "array", "maxItems": 12, "items": CANVAS,
                                               "description": f"Task canvases from {W['the_kit']}. The analysis treats them as the primary evidence."}
 props("create_workshop")["kit_version"] = KIT
@@ -128,7 +140,7 @@ T["create_workshop"]["description"] += (f" Task canvases from {W['the_kit']} can
 
 items = props("add_evidence")["items"]["items"]["properties"]
 items["kind"]["enum"] = items["kind"]["enum"] + ["task_canvas", "workshop_summary"]
-T["add_evidence"]["description"] += (" Task canvases and workshop summaries come from real customer meetings: they must name roles, never people, "
+T["add_evidence"]["description"] += (" Task canvases and workshop summaries come from real meetings: they must name roles, never people, "
                                      "and are rejected when they contain email addresses or telephone numbers. With analyse, the full analysis starts once "
                                      "the files are added and the call answers at once with its job: there is no need to wait for it.")
 props("add_evidence")["analyse"] = {"type": "boolean", "description": (
@@ -146,10 +158,10 @@ T["analyse_workshop"]["description"] = (
     "process maps, builds the outcome case, lists the evidence gaps and suggests the skills and MCP servers; the workshop deck and the "
     "Studio's Diagram and Case tabs are made from it. A quick analysis (depth quick, about two minutes) gives only the storyline and the "
     "top suggestions, for a meeting within 24 hours: it draws no process maps and builds no case, so run the full analysis after it and "
-    "before create_presentation. With web_research, the full analysis first reads the customer's published figures and benchmarks for "
+    "before create_presentation. With web_research, the full analysis first reads the organisation's published figures and benchmarks for "
     "the process, so the case is sized from evidence (about ten minutes). Returns a job ID to poll with get_job.")
 props("analyse_workshop")["web_research"] = {"type": "boolean",
-                                              "description": "Full analysis only: research the customer's published results and targets and the process's industry benchmarks on the web "
+                                              "description": "Full analysis only: research the organisation's published results and targets and the process's industry benchmarks on the web "
                                                              "before analysing, and size the case from them. Several minutes longer. Default false."}
 
 T["get_job"]["description"] = (
@@ -181,11 +193,11 @@ props("create_presentation")["variant"] = {"type": "string", "enum": ["customer"
 T["create_presentation"]["description"] += " Every deck carries a build tag in its file name and document properties so that a tracking email can be traced back to the account."
 
 props("export_cowork_plugin")["audience"] = {"type": "string", "enum": ["customer", "internal"],
-                                              "description": "customer: a scenario plugin a customer can install, with synthetic data only, installation notes for their administrator and no internal identifiers. Default internal."}
+                                              "description": "customer: a scenario plugin an organisation can install, with synthetic data only, installation notes for their administrator and no internal identifiers. Default internal."}
 props("export_cowork_plugin")["include_task_finder"] = {"type": "boolean", "description": "Add the guided task finder skill, the self-serve form of the workshop questions. Default false."}
 props("export_cowork_plugin")["task_finder_file"] = {"type": "string", "contentEncoding": "base64",
                                                       "description": "Optional SKILL.md of the task finder from the agentic sales skills repository, so the plugin carries the latest reviewed version. The Studio's own copy is used when omitted."}
-T["export_cowork_plugin"]["description"] += (" A customer export is checked for internal content (account identifiers, opportunity numbers, email addresses) and fails validation if any is found. "
+T["export_cowork_plugin"]["description"] += (" An export to share is checked for internal content (account identifiers, opportunity numbers, email addresses) and fails validation if any is found. "
                                               "The result carries the build tag.")
 
 T["list_artifacts"]["description"] = (
@@ -195,7 +207,7 @@ T["list_artifacts"]["description"] = (
 # ---- new tools ----
 tools += [
     {"name": "find_scenarios",
-     "description": ("Search the Studio's scenario library: reviewed demonstration packs (a customer pre-read deck, a scenario plugin with synthetic data, a task finder "
+     "description": ("Search the Studio's scenario library: reviewed demonstration packs (a pre-read deck, a scenario plugin with synthetic data, a task finder "
                      "and any demo-hosted MCP servers) that can be reused across accounts. Filter by words describing the task, industry, persona role or segment. "
                      "Returns each scenario with the status of the four tests and, unless include_stats is false, how it has performed: times used, accounts reached, "
                      "plugin downloads and accounts with Cowork use afterwards."),
@@ -208,8 +220,8 @@ tools += [
          "limit": {"type": "integer", "minimum": 1, "maximum": 25, "description": "Most results to return. Default 10."}}},
      "annotations": ro("Find library scenarios")},
     {"name": "personalise_scenario",
-     "description": ("Create personalised copies of a library scenario for up to 50 accounts in one call. For each account the Studio creates a customer process and "
-                     "workshop linked to the account, a customer pre-read deck with the customer's name and a scenario plugin with synthetic data, each with its own "
+     "description": ("Create personalised copies of a library scenario for up to 50 accounts in one call. For each account the Studio creates a process and "
+                     "workshop linked to the account, a pre-read deck with the organisation's name and a scenario plugin with synthetic data, each with its own "
                      "build tag. Nothing is sent or published. Returns a job ID to poll with get_job; the result lists each account's workshop and artifacts."),
      "inputSchema": {"type": "object", "additionalProperties": False, "required": ["scenario_id", "accounts"], "properties": {
          "scenario_id": {"type": "string", "description": "Scenario ID from find_scenarios."},
@@ -221,22 +233,22 @@ tools += [
                  "engagement_hub_id": {"type": "string", "maxLength": 100},
                  "segment": SEGMENT,
                  "persona_role": {"type": "string", "maxLength": 120},
-                 "hook": {"type": "string", "maxLength": 300, "description": "One or two sentences on why this scenario matters to this customer, from public sources."}}}},
+                 "hook": {"type": "string", "maxLength": 300, "description": "One or two sentences on why this scenario matters to this organisation, from public sources."}}}},
          "outputs": {"type": "array", "items": {"type": "string", "enum": ["customer_pre_read", "cowork_plugin"]}, "description": "Artifacts to create for each account. Default both."},
          "plugin_version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$", "description": "Plugin version, semver. Default 1.0.0."},
          "client_request_id": RID}},
      "outputSchema": JOB_OUT, "annotations": rw("Personalise library scenario")},
     {"name": "publish_scenario",
      "description": (f"Publish a de-identified copy of a workshop's reviewed demonstration pack to the scenario library so that {W['colleagues']} can reuse it. "
-                     "Only library curators can publish; other users receive FORBIDDEN. The workshop must have a customer pre-read deck and a customer plugin export that "
-                     "passed validation. The library copy replaces the customer's name with the industry, and task canvases, workshop summaries and account links are not copied."),
+                     "Only library curators can publish; other users receive FORBIDDEN. The workshop must have a pre-read deck and an exported plugin for the organisation that "
+                     "passed validation. The library copy replaces the organisation's name with the industry, and task canvases, workshop summaries and account links are not copied."),
      "inputSchema": {"type": "object", "additionalProperties": False, "required": ["workshop_id", "title", "industry"], "properties": {
          "workshop_id": {"type": "string", "description": "Workshop whose pack to publish."},
-         "title": {"type": "string", "maxLength": 120, "description": "Scenario title without a customer name, for example 'Supplier enhanced due diligence pack'."},
+         "title": {"type": "string", "maxLength": 120, "description": "Scenario title without an organisation's name, for example 'Supplier enhanced due diligence pack'."},
          "industry": {"type": "string", "maxLength": 80},
          "persona_role": {"type": "string", "maxLength": 120},
          "segment": SEGMENT,
-         "summary": {"type": "string", "maxLength": 1000, "description": "What the scenario shows and why it works, without customer names."},
+         "summary": {"type": "string", "maxLength": 1000, "description": "What the scenario shows and why it works, without names of organisations."},
          "client_request_id": RID}},
      "annotations": rw("Publish scenario to library")},
     {"name": "list_jobs",
@@ -251,8 +263,8 @@ tools += [
          "limit": {"type": "integer", "minimum": 1, "maximum": 100, "description": "Default 25."}}},
      "annotations": ro("List jobs")},
     {"name": "find_artifacts",
-     "description": (f"Find artifacts by build tag, by the file name shown in {W['tracking']}, or by account ({W['number']} or customer name). "
-                     f"Give at least one. Returns each artifact with its workshop, customer, {W['number']} and opportunity links and a short-lived download link, so that a "
+     "description": (f"Find artifacts by build tag, by the file name shown in {W['tracking']}, or by account ({W['number']} or the organisation's name). "
+                     f"Give at least one. Returns each artifact with its workshop, organisation, {W['number']} and opportunity links and a short-lived download link, so that a "
                      "signal can be traced to the account and the pack."),
      "inputSchema": {"type": "object", "additionalProperties": False, "properties": {
          "build_tag": TAG,
@@ -265,14 +277,14 @@ tools += [
     {"name": "get_demo_hosting",
      "description": ("List the signed-in user's demo-hosted MCP servers, optionally for one workshop or account or only those expiring soon, with their endpoint, status, "
                      "expiry, the build tags of the plugins that use them, when they were last called and how many calls they received in the last seven days. "
-                     "Calls are counted, never recorded, so this shows that a customer is trying a scenario plugin without showing what they did."),
+                     "Calls are counted, never recorded, so this shows that an organisation is trying a scenario plugin without showing what they did."),
      "inputSchema": {"type": "object", "additionalProperties": False, "properties": {
          "workshop_id": {"type": "string"},
          "tpid": TPID,
          "expiring_within_days": {"type": "integer", "minimum": 1, "maximum": 90, "description": "Only servers that expire within this many days."}}},
      "annotations": ro("Check demo hosting")},
     {"name": "set_demo_hosting",
-     "description": ("Extend or stop a demo-hosted MCP server. Stopping it breaks every scenario plugin that uses it, including copies a customer has installed, so call "
+     "description": ("Extend or stop a demo-hosted MCP server. Stopping it breaks every scenario plugin that uses it, including copies an organisation has installed, so call "
                      "this only with the user's explicit approval. Returns the server's new status and expiry."),
      "inputSchema": {"type": "object", "additionalProperties": False, "required": ["server_id", "action"], "properties": {
          "server_id": {"type": "string", "description": "Server ID from get_demo_hosting or a build_mcp_servers job result."},
@@ -282,7 +294,7 @@ tools += [
      "annotations": rw("Extend or stop demo hosting", destructive=True)},
     {"name": "record_outcome",
      "description": ("Record what happened after the Studio's work was used: a workshop held, task canvases confirmed, a demo shown, a pack published, a plugin downloaded, "
-                     "a pilot agreed or live, usage reported, or no go. Give a workshop or a library scenario. Figures and roles only, never names or customer content. "
+                     "a pilot agreed or live, usage reported, or no go. Give a workshop or a library scenario. Figures and roles only, never names or an organisation's content. "
                      "Outcomes feed the scenario library's statistics and the improvement of the workshop kit."),
      "inputSchema": {"type": "object", "additionalProperties": False, "required": ["event", "date"], "properties": {
          "workshop_id": {"type": "string"},
@@ -296,7 +308,7 @@ tools += [
              "tasks_per_month": {"type": "integer", "minimum": 0},
              "returning_users": {"type": "integer", "minimum": 0},
              "products": {"type": "array", "items": {"type": "string", "enum": ["cowork", "copilot_studio", "foundry", "fabric", "other"]}}}},
-         "note": {"type": "string", "maxLength": 500, "description": "One or two sentences, without names or customer content."},
+         "note": {"type": "string", "maxLength": 500, "description": "One or two sentences, without names or an organisation's content."},
          "client_request_id": RID}},
      "annotations": rw("Record outcome")},
 ]
@@ -307,13 +319,13 @@ tools += [
     {"name": "review_case",
      "description": ("Check an analysed workshop's outcome case and make it realistic. For each KPI the Studio finds the money behind it (its revenue, cost or "
                      "risk reason) and sizes how far it moves from the mechanism: the share of today's shortfall the redesign reaches and how much of that it "
-                     "removes, rather than a cautious guess. It works from the evidence and, unless web_research is false, from the customer's published figures "
+                     "removes, rather than a cautious guess. It works from the evidence and, unless web_research is false, from the organisation's published figures "
                      "and benchmarks for the process. Returns a job ID to poll with get_job; the result is the case in figures with every formula written out, the first-year cost "
                      "and return, a note on what changed and what is still open (KPIs with no money, figures that are assumptions, movements with no mechanism). "
                      "Run it after analyse_workshop (full) and before create_presentation or produce_demo."),
      "inputSchema": {"type": "object", "additionalProperties": False, "required": ["workshop_id"], "properties": {
          "workshop_id": {"type": "string"},
-         "web_research": {"type": "boolean", "description": "Research the customer's published figures and the process's benchmarks on the web. Default true."},
+         "web_research": {"type": "boolean", "description": "Research the organisation's published figures and the process's benchmarks on the web. Default true."},
          "client_request_id": RID}},
      "outputSchema": JOB_OUT,
      "annotations": {"title": "Review the outcome case", "readOnlyHint": False, "destructiveHint": False, "idempotentHint": False, "openWorldHint": True}},
@@ -343,11 +355,11 @@ OWNERS = "Service owners only (platform_admins in the Studio's access policy); a
 tools += [
     {"name": "get_usage_report",
      "description": (OWNERS + "The Studio's Impact and usage report for the last 7, 30 or 90 days, as the service owners' page shows it: people building for "
-                     "real customers, real customers and workshops worked on and how far each got, analyses, skills, demo servers and hand-offs against the "
+                     "real organisations, real organisations and workshops worked on and how far each got, analyses, skills, demo servers and hand-offs against the "
                      "period before, the modelled value of the cases a year after the risk adjustment by currency (never realised), sectors, kinds of work, "
                      "workshops gone quiet, insights in plain words and a summary to paste into an update. Add include for the lists behind it: customers "
-                     "(each once however typed, real or demo, with sector, stage and value), workshops (customer, process, owner, stage, value, return, hero "
-                     "KPI, kind of work), people (activity by colleague) and activity (daily use, run times, actions). Only customers marked real count in "
+                     "(each once however typed, real or demo, with sector, stage and value), workshops (organisation, process, owner, stage, value, return, hero "
+                     "KPI, kind of work), people (activity by colleague) and activity (daily use, run times, actions). Only organisations marked real count in "
                      "the headline numbers."),
      "inputSchema": {"type": "object", "additionalProperties": False, "properties": {
          "days": {"type": "integer", "enum": [7, 30, 90], "description": "The period. Default 30."},
@@ -356,18 +368,18 @@ tools += [
          "limit": {"type": "integer", "minimum": 1, "maximum": 1000, "description": "Most rows in each list, newest first. Default 200."}}},
      "annotations": ro("Read the usage report")},
     {"name": "get_patterns",
-     "description": (OWNERS + "The Studio's Patterns page: all real work so far grouped by kind of work, to see what recurs across customers and what to "
-                     "package for reuse. For each kind of work: how many real customers, sectors and colleagues it spans, how many workshops were analysed, "
+     "description": (OWNERS + "The Studio's Patterns page: all real work so far grouped by kind of work, to see what recurs across organisations and what to "
+                     "package for reuse. For each kind of work: how many real organisations, sectors and colleagues it spans, how many workshops were analysed, "
                      "built and handed on, the yearly value its cases claim in their commonest currency (typical is the median, best the highest case, and "
                      "the total), the commonest problems found in today's process, what the redesigns do, the systems reached, its readiness (package: built "
-                     "for two or more customers; emerging: seen with two or more) and its workshops with their IDs. Also the value cases and the Lean and Six "
+                     "for two or more organisations; emerging: seen with two or more) and its workshops with their IDs. Also the value cases and the Lean and Six "
                      "Sigma diagnoses across all real work, and Copilot's last commentary for scaling (named patterns, why they recur, what to package, "
                      "findings, gaps, next steps; the numbers are the Studio's own). Read the work behind a pattern with inspect_workshops."),
      "inputSchema": {"type": "object", "additionalProperties": False, "properties": {}},
-     "annotations": ro("Read the patterns across customers")},
+     "annotations": ro("Read the patterns across organisations")},
     {"name": "inspect_workshops",
      "description": (OWNERS + "Read up to 10 workshops by ID, whoever owns them (IDs from get_patterns or get_usage_report), to understand the work behind "
-                     "a pattern. For each: customer, process, owner, stage, kind of work and sector; the evidence summary (the files by name and kind, the "
+                     "a pattern. For each: organisation, process, owner, stage, kind of work and sector; the evidence summary (the files by name and kind, the "
                      "analysis summary, the questions and their answers, task canvases); the outcome case in figures; the diagnosis of today's process; the "
                      "skills, planned and forged (what each does, when it runs, its inputs, outputs and steps, the tools it uses, its SKILL.md description, "
                      "and with skill_text the SKILL.md itself); and the tools (the MCP servers built with each tool's purpose, and the systems the analysis "
@@ -410,7 +422,7 @@ tools += [
                      "comparable accounts (US dollars), its reusable skills and a concept movie with sound. Use it when the user says 'I need to build a "
                      "new Cowork demo', or asks what Cowork does in an industry, a function or a role. Give industry, function, query or scenario_id to "
                      "open it there. The user picks a scenario and chooses Build this demo; the app then sends the request (the scenario, the "
-                     "customer, the persona and what they know) as the user's next message. Wait for it, then call prepare_cowork_demo."),
+                     "organisation, the persona and what they know) as the user's next message. Wait for it, then call prepare_cowork_demo."),
      "inputSchema": {"type": "object", "additionalProperties": False, "properties": {
          "industry": {"type": "string", "enum": INDUSTRIES, "description": "Open the app at this industry."},
          "function": {"type": "string", "enum": FUNCTIONS, "description": "Open the app at this function."},
@@ -446,19 +458,19 @@ tools += [
      "annotations": ro("Read a Cowork scenario medium"),
      "_meta": APP_ONLY},
     {"name": "prepare_cowork_demo",
-     "description": ("Gather what building a new Cowork demo from a Cowork industry scenario needs, for one customer: the scenario in full with its "
+     "description": ("Gather what building a new Cowork demo from a Cowork industry scenario needs, for one organisation: the scenario in full with its "
                      "skills, the inputs for the solution brief (the process, persona, buyer, hero KPI and the value in comparable accounts), a "
                      "reference-scenario file to upload to the new workshop as evidence, and the steps to build everything. Call it when the user "
-                     "chooses Build this demo in browse_cowork_scenarios, or asks to build a demo from a scenario. When customer_name is left out, the "
+                     "chooses Build this for my organisation in browse_cowork_scenarios, or asks to build a demo from a scenario. When customer_name is left out, the "
                      "Studio asks the user in a form where the client supports one, and otherwise answers needs_input: ask the user, then call again. "
                      "Changes nothing in the Studio."),
      "inputSchema": {"type": "object", "additionalProperties": False, "required": ["scenario_id"], "properties": {
          "scenario_id": SCENARIO_ID,
-         "customer_name": {"type": "string", "maxLength": 120, "description": "The customer the demo is for."},
-         "persona_role": {"type": "string", "maxLength": 120, "description": "The role to target at the customer, if not the scenario's own persona. A role, never a person's name."},
-         "business_unit": {"type": "string", "maxLength": 120, "description": "The customer's business unit or function, when known."},
+         "customer_name": {"type": "string", "maxLength": 120, "description": "The organisation the demo is for."},
+         "persona_role": {"type": "string", "maxLength": 120, "description": "The role to start with, if not the scenario's own persona. A role, never a person's name."},
+         "business_unit": {"type": "string", "maxLength": 120, "description": "The organisation's business unit or function, when known."},
          "notes": {"type": "string", "maxLength": 4000, "description": "What the user knows: meetings, emails, documents, volumes, KPIs, the buyer, by role. No names or contact details."},
-         "stage": {"type": "string", "enum": ["pre_workshop", "post_workshop"], "description": "Before or after meeting the customer. Default pre_workshop."},
+         "stage": {"type": "string", "enum": ["pre_workshop", "post_workshop"], "description": "Before or after meeting the team. Default pre_workshop."},
          "look_in_microsoft_365": {"type": "boolean", "description": "Use the user's mail, meetings and files only when requested for this demo. Default false."}}},
      "annotations": ro("Prepare a Cowork demo from a scenario")},
 ]
@@ -467,8 +479,8 @@ tools += [
 WORKSPACE_TOOLS_24 = ["move_workshop", "get_demo_design"]
 tools += [
     {"name": "move_workshop",
-     "description": ("Move a workshop, with everything in it, under another customer process of the same workspace: for example to bring together the "
-                     "work of one customer entered twice. Give the workshop and the process to move it to (from find_customer_processes; create the "
+     "description": ("Move a workshop, with everything in it, under another process of the same workspace: for example to bring together the "
+                     "work of one organisation entered twice. Give the workshop and the process to move it to (from find_customer_processes; create the "
                      "process first when it does not exist). The workshop keeps its ID, evidence, analysis, skills, servers and files. Returns where it is now."),
      "inputSchema": {"type": "object", "additionalProperties": False, "required": ["workshop_id", "process_id"], "properties": {
          "workshop_id": {"type": "string"},
@@ -542,12 +554,12 @@ T = {t['name']: t for t in tools}
 # ---- contract 2.7.0: grounding, how closely a scenario fits, what a pack makes, and the start card ----
 START_APP = "ui://reimagination-studio/studio-start.html"
 T["find_scenarios"]["description"] = (
-    "Find a scenario to start a customer demo from: the Studio's scenario library (reviewed packs ready to personalise: a pre-read deck, a "
+    "Find a scenario to start from: the Studio's scenario library (reviewed packs ready to personalise: a pre-read deck, a "
     "plugin with synthetic data and any demo MCP servers) and, unless include_cowork is false, the Cowork industry scenarios (the work Cowork "
     "does across 13 industries, each with a concept movie and skills). Filter by words describing the task, industry, persona role or segment. "
     "Each result says how closely it fits (fit: close, related or loose, with the words it matched); best_fit names the closest and next_step "
     "says what to do: personalise a close library scenario, prepare a demo from a close Cowork scenario, or, when nothing fits closely, offer "
-    "the user a new customer-specific scenario built from their evidence. Library results carry the four tests and, unless include_stats is "
+    "the user a new scenario built from their own evidence. Library results carry the four tests and, unless include_stats is "
     "false, how they have performed.")
 props("find_scenarios")["include_cowork"] = {"type": "boolean", "description": "Also search the Cowork industry scenarios. Default true."}
 inc = props("get_workshop")["include"]["items"]
@@ -579,7 +591,7 @@ T["get_studio_status"]["description"] += (
 tools += [
     {"name": "show_studio_start",
      "description": ("Show what Reimagination Studio can do, as a card in Copilot Cowork (an MCP App): five ways to start (find an existing scenario "
-                     "for a customer, create a new customer-specific scenario, build a customer demo, make a video and presentation, retrieve an "
+                     "for an organisation, create a scenario of their own, build a demo, make a video and presentation, retrieve an "
                      "existing demo), each with an example the user sends with one click, and whether the user's GitHub Copilot connection, which "
                      "runs the Studio's models, is set up. Call it when the user asks what the Studio or its plugin can do, or seems unsure where to "
                      "start. Returns the same choices as data. Changes nothing."),
@@ -601,7 +613,7 @@ st["description"] = (
     "facilitator guide, objection handling, the question bank, the account context and the case), build (Workshop 2: the brief, the redesign "
     "to correct, agent charters, the build list, a test plan, controls, the FinOps checklist and the pilot plan), pilot (the dated pilot plan, "
     "measures, roles and the FinOps checklist), readout (results against the baseline, use, phase two and the decision) or account_plan (the "
-    "account team's page and the sponsor prep; always internal). Default executive.")
+    "internal page and the sponsor prep; always internal). Default executive.")
 T["create_presentation"]["description"] += (
     " Since 2.8.0 the workshop-pack styles: set the account plan first with set_engagement and the pilot with plan_pilot; the pilot, readout "
     "and account_plan decks run no model and need no GitHub Copilot connection.")
@@ -614,7 +626,7 @@ T["get_cowork_media"]["description"] = (
 T["get_cowork_scenario"]["description"] = (
     "One Cowork industry scenario in full: persona, function and industry, who decides, when the work happens, the problem, the steps today "
     "and with Cowork, inputs and outputs, the hero KPI and the other KPIs that move, its value in comparable accounts (US dollars), how many "
-    "accounts it was seen in, related scenarios and its reusable skills. Since 2.8.0 also run_in_cowork: the packaged Cowork skill customers "
+    "accounts it was seen in, related scenarios and its reusable skills. Since 2.8.0 also run_in_cowork: the packaged Cowork skill people "
     "download from 'Get started with Cowork' (its four tasks, what it gives back, what a good run finds) with its files: the skill zip, the "
     "sample files, a test run's output, the demo page and the 'What Cowork did' page, each fetched with get_artifact. Add include for "
     "skill_text, film or media.")
@@ -650,7 +662,7 @@ tools += [
                      f"approved, 2 fund from {W['commitment_play']}, 3 a new budget for one persona), the path that comes first (personal or "
                      f"process) and {W['path_questions']}, the Cowork scenario the persona was chosen from, the sponsor, attendees and "
                      "leads by role, the dates (sponsor call, Workshops 1 to 3, pilot start, readout), the pilot cohort, the budget owner and the "
-                     f"account team's figures (budget used, {W['commitment']}), which never reach a customer deck. Roles, never names. Only the "
+                     f"internal figures (budget used, {W['commitment']}), which never reach a deck to share. Roles, never names. Only the "
                      "fields given change. Returns the engagement and the path the five answers point to."),
      "inputSchema": {"type": "object", "additionalProperties": False, "required": ["workshop_id"], "properties": {
          "workshop_id": {"type": "string"},
@@ -667,7 +679,7 @@ tools += [
              "sponsor_call": DATE, "workshop_1": DATE, "workshop_2": DATE, "workshop_3": DATE, "pilot_start": DATE, "readout": DATE}},
          "cohort": {"type": "object", "additionalProperties": False, "properties": {
              "size": {"type": "integer", "minimum": 1, "maximum": 100000}, "user_type": ROLE}},
-         "account": {"type": "object", "additionalProperties": False, "description": "For the account team only: never on a customer deck.",
+         "account": {"type": "object", "additionalProperties": False, "description": "Internal only: never on a deck to share.",
                      "properties": {"budget_used_pct": {"type": "number", "minimum": 0, "maximum": 100},
                                     "macc_headroom": {"type": "number", "minimum": 0},
                                     "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
@@ -729,35 +741,35 @@ st["description"] += W["briefing_style"]
 T["create_presentation"]["description"] += W["briefing_first"]
 T["get_studio_status"]["description"] += " Since 2.9.0 its capabilities include account_position and journey."
 T["show_studio_start"]["description"] += (" Since 2.9.0 the card shows the ways to start in two groups (the journey, then demos and files) "
-                                          "and the person's three newest customers with each one's next step.")
+                                          "and the person's three newest organisations with each one's next step.")
 tools += [
     {"name": "set_account_position",
-     "description": ("Keep a customer's account position, for the account briefing and the journey: the compact form "
+     "description": ("Keep an organisation's account position, for the account briefing and the journey: the compact form "
                      f"(schema rs.account_position, version 1) that {W['position_source']}. Send the file's content unchanged: every figure is checked against "
-                     "its digest. Kept on workshop_id when given (the workshop the user is working in); otherwise with the customer the "
+                     "its digest. Kept on workshop_id when given (the workshop the user is working in); otherwise with the organisation the "
                      f"Studio knows by customer_name, {W['the_number']} or the account's name: on the workshop keeping its position, its account "
                      "workshop or its only workshop, else an account workshop made under 'Account plan'. A name only like one "
-                     "or more customers' is never guessed: the answer is status needs_input with the candidates and nothing is kept; ask "
+                     "or more organisations' is never guessed: the answer is status needs_input with the candidates and nothing is kept; ask "
                      "the user, then call again. Internal; no model runs. Returns where it is kept, the headline, the plays, who to target "
                      "and why, and the journey. Then create_presentation with style account_briefing."),
      "inputSchema": {"type": "object", "additionalProperties": False, "required": ["position"], "properties": {
          "position": {"type": "object", "description": W["position_file"]},
-         "workshop_id": {"type": "string", "description": "Keep it on this workshop: the one the user is working in. Default: with the customer, as described."},
-         "customer_name": {"type": "string", "maxLength": 120, "description": "The customer exactly as the Studio names it (from get_journey), when it differs from the position's account name."},
-         "new_customer": {"type": "boolean", "description": "Since 2.9.1. Keep it under a new customer named customer_name (or the account's name), even when the Studio has a customer with a similar name. Only when the user chose a new customer."},
+         "workshop_id": {"type": "string", "description": "Keep it on this workshop: the one the user is working in. Default: with the organisation, as described."},
+         "customer_name": {"type": "string", "maxLength": 120, "description": "The organisation exactly as the Studio names it (from get_journey), when it differs from the position's account name."},
+         "new_customer": {"type": "boolean", "description": "Since 2.9.1. Keep it under a new organisation named customer_name (or the account's name), even when the Studio has an organisation with a similar name. Only when the user chose a new organisation."},
          "client_request_id": RID}},
      "annotations": rw("Set the account position")},
     {"name": "get_journey",
-     "description": ("Where the person's customers are on the journey (plan the account, pitch to the sponsor, Workshop 1, "
-                     "Workshop 2, the pilot, the readout, the hand-over), newest first: for each customer its account position in brief, "
+     "description": ("Where the person's organisations are on the journey (plan the account, agree it with the sponsor, Workshop 1, "
+                     "Workshop 2, the pilot, the readout, the hand-over), newest first: for each organisation its account position in brief, "
                      "and for each workshop the moments done, the current one and the next step, with a message the user can send to take it "
-                     "and the plugin skill that does, and its web_url. From what the Studio holds; no model runs. Filter by customer name "
+                     "and the plugin skill that does, and its web_url. From what the Studio holds; no model runs. Filter by the organisation's name "
                      f"(the words typed or a similar name), {W['number']} or a workshop."),
      "inputSchema": {"type": "object", "additionalProperties": False, "properties": {
          "customer_name": {"type": "string", "maxLength": 120},
          "tpid": TPID,
-         "workshop_id": {"type": "string", "description": "That workshop's customer."},
-         "limit": {"type": "integer", "minimum": 1, "maximum": 20, "description": "Most customers to return. Default 10."}}},
+         "workshop_id": {"type": "string", "description": "That workshop's organisation."},
+         "limit": {"type": "integer", "minimum": 1, "maximum": 20, "description": "Most organisations to return. Default 10."}}},
      "annotations": ro("Read the journey")},
 ]
 T = {t['name']: t for t in tools}
@@ -801,15 +813,15 @@ T["get_artifact"]["description"] += " Since 2.11.1 a call from Copilot Cowork re
 props("get_artifact")["inline"]["description"] += (" Since 2.11.1, to Copilot Cowork every file comes in parts unless this is true: Cowork has not always kept a whole "
                                                    "file, while it keeps every ZIP part.")
 
-# ---- contract 2.11.2: a deck for the customer leaves out contact details rather than refusing them ----
-T["create_presentation"]["description"] += (" Since 2.11.2 a deck for the customer leaves out email addresses and telephone numbers, each replaced by what it is, "
+# ---- contract 2.11.2: a deck to share leaves out contact details rather than refusing them ----
+T["create_presentation"]["description"] += (" Since 2.11.2 a deck to share leaves out email addresses and telephone numbers, each replaced by what it is, "
                                             "and the job result's contacts_removed says how many, on which slides, with a sentence for the user; the account's "
                                             "identifiers are still refused, and the refusal names the slides they are on.")
 
 # ---- contract 2.12.0: the cost and benefit brought up to date from Copilot Cowork ----
 tools += [
     {"name": "adjust_case",
-     "description": ("Change a workshop's outcome case (its cost and benefit) in plain words, as the Case tab's Adjust does: the customer's own "
+     "description": ("Change a workshop's outcome case (its cost and benefit) in plain words, as the Case tab's Adjust does: the organisation's own "
                      "figures (\"the team is six advisers; cancellations are 12% today\") or results measured in the pilot (\"on-time recovery reached "
                      "83% in the pilot, measured by the operations lead\"). Only what the words change is changed; every other figure keeps its source. "
                      "The figures changed become the user's, and the earlier case is kept, so Undo on the Case tab brings it back. Roles and figures "
@@ -836,7 +848,7 @@ T["get_studio_status"]["description"] += " Since 2.12.0 its capabilities include
 REVIEW_TEXT = {"type": "string", "maxLength": 600}
 tools += [
     {"name": "record_review",
-     "description": ("Record the monthly review of one piece of a customer's work (a workshop), as its leaders said it: whether it is on track, at "
+     "description": ("Record the monthly review of one piece of an organisation's work (a workshop), as its leaders said it: whether it is on track, at "
                      "risk, blocked or done, what is in the way, the help needed and from whom, what was learned and the next steps agreed. Roles "
                      "and figures, never names: text with an email address or a telephone number is refused. Dated today; a second call on the "
                      "same day updates that day's review (only the fields given change), and the last twelve reviews are kept. get_journey "
@@ -863,11 +875,11 @@ T["get_studio_status"]["description"] += " Since 2.13.0 its capabilities include
 # ---- contract 2.14.0: a team's work is the demo, then more evidence; one deck, the plugin and the sample data ----
 props("add_evidence")["moment"] = {"type": "string", "enum": ["workshop_1", "workshop_2", "pilot"], "description": (
     "Since 2.14.0. Where on the team's journey every file in this call comes from: workshop_1 (what Workshop 1 heard), workshop_2 (the real "
-    "examples Workshop 2 brought) or pilot (what the customer's pilot found). get_journey counts that moment done. Leave it out for anything else.")}
+    "examples Workshop 2 brought) or pilot (what the pilot found). get_journey counts that moment done. Leave it out for anything else.")}
 T["add_evidence"]["description"] += " Since 2.14.0 moment says where on the journey the files come from."
 props("produce_demo")["plugin_audience"] = {"type": "string", "enum": ["internal", "customer"], "description": (
-    "Since 2.14.0. Who the pack's plugin is for: internal (the default: the account team's demo) or customer (from Workshop 2 on, the plugin "
-    "the customer tests on their own: synthetic data only, notes for their administrator and no account identifiers; check its validation).")}
+    "Since 2.14.0. Who the pack's plugin is for: internal (the default: your own demo) or customer (from Workshop 2 on, the plugin "
+    "the team tests on their own: synthetic data only, notes for their administrator and no account identifiers; check its validation).")}
 T["produce_demo"]["description"] += " Since 2.14.0 the deck is the one deck, and plugin_audience."
 props("create_presentation")["style"]["description"] += (
     " Since 2.14.0 executive is the one deck for a piece of work: the story, the case, the movie, the demo with every prompt, the process maps "
@@ -875,18 +887,18 @@ props("create_presentation")["style"]["description"] += (
     "agenda and what the room settles), the pilot plan and, once measured, the pilot's results. "
     "The other workshop-pack styles stay for older plugins.")
 T["show_studio_start"]["description"] = (
-    "Show where to start with Reimagination Studio, as a card in Copilot Cowork (an MCP App): the person's three newest customers, each with "
+    "Show where to start with Reimagination Studio, as a card in Copilot Cowork (an MCP App): the person's three newest organisations, each with "
     "its next step and a Continue button, and two ways to start something new, a new account (its plan, made once) and a new workshop (a "
     "team's work, from its demo), each with an example the user sends with one click; and whether the user's GitHub Copilot connection, which "
     "runs the Studio's models, is set up. Call it when the user asks what the Studio or its plugin can do, or seems unsure where to start. "
     "Returns the same choices as data. Changes nothing. Since 2.14.0 two ways to start, where 2.7.0 had five and 2.9.0 eight in two groups.")
 T["get_journey"]["description"] = (
-    "Where the person's customers are, newest first: for " + W["journey_position"] +
+    "Where the person's organisations are, newest first: for " + W["journey_position"] +
     "each workshop (one team's work) the moments done, the current one and the next step, with a message the user can send to take it and "
     "the plugin skill that does, and its web_url. Since 2.14.0 a team's work has four moments: demo (the first version: the plugin "
     "with its skills, or a demo with its deck and sample data), workshop_1 (Workshop 1's evidence), workshop_2 (Workshop 2's real examples, "
-    "after which the customer tests the plugin on their own) and pilot (the pilot's findings); each after the first is more evidence (add_evidence with its moment), which refines the case and "
-    f"the skills. {W['journey_plan']}From what the Studio holds; no model runs. Filter by customer name (the "
+    "after which the team tests the plugin on their own) and pilot (the pilot's findings); each after the first is more evidence (add_evidence with its moment), which refines the case and "
+    f"the skills. {W['journey_plan']}From what the Studio holds; no model runs. Filter by the organisation's name (the "
     f"words typed or a similar name), {W['number']} or a workshop. Since 2.13.0 each workshop's latest review (record_review).")
 T["get_studio_status"]["description"] += " Since 2.14.0 also evidence_moment."
 
@@ -895,7 +907,7 @@ props("create_presentation")["style"]["description"] += (
     " Since 2.14.1 each part of the one deck is a PowerPoint section that opens with a slide of its own (Workshop 1 and Workshop 2 with "
     f"their agendas, the pilot once measured, the appendix){W['team_pages']}.")
 
-# ---- contract 2.15.0: skills built with the customer in Cowork come back to the workshop ----
+# ---- contract 2.15.0: skills built with the team in Cowork come back to the workshop ----
 COUNT = {"type": "integer", "minimum": 0}
 SKILL_IMPORT_OUT = {"type": "object", "required": ["workshop_id", "imported", "skipped", "evidence_id", "web_url"], "properties": {
     "workshop_id": {"type": "string"},
@@ -919,7 +931,7 @@ SKILL_IMPORT_OUT = {"type": "object", "required": ["workshop_id", "imported", "s
     "web_url": {"type": "string", "description": "The workshop's Build tab in the Studio, where its skills are."}}}
 tools += [
     {"name": "import_skills",
-     "description": ("Import skills, or a whole plugin, built with the customer in Copilot Cowork into a workshop's skills, so that the workshop "
+     "description": ("Import skills, or a whole plugin, built with the team in Copilot Cowork into a workshop's skills, so that the workshop "
                      "keeps what the team built and the plugin the Studio exports carries it. Send a .zip (a Cowork plugin, one skill folder or "
                      "several: every folder with a SKILL.md is a skill) or one SKILL.md. Each skill becomes the current version of its skill: a "
                      "new version of the workshop's skill with the same name in its front matter, else a new skill (linked to the suggested skill "
@@ -958,7 +970,7 @@ T["browse_cowork_scenarios"]["description"] = (
     "page, read live from github.com/scadam/cowork-scenario-library (aka.ms/cowork-scenario-library). The user searches by task, role, prompt "
     "or output, watches a skill's movie, copies its prompt and downloads the skill to add to Cowork. Use it when the user says 'I need to build a "
     "new Cowork demo', 'show me the Cowork scenarios', or asks what Cowork does in an industry, a function or a role. Give industry, function, "
-    "query or skill to open it there. The user chooses Build this demo for my customer; the app then sends the request (the skill, the customer, "
+    "query or skill to open it there. The user chooses Build this for my organisation; the app then sends the request (the skill, the organisation, "
     "the persona and what they know) as the user's next message. Wait for it, then call prepare_cowork_demo.")
 T["browse_cowork_scenarios"]["inputSchema"] = {"type": "object", "additionalProperties": False, "properties": {
     "industry": {"type": "string", "enum": LIB_INDUSTRIES, "description": "Open the app at this industry."},
@@ -990,18 +1002,18 @@ mk["enum"] = ["library"] + [k for k in mk["enum"] if k != "library"]
 props("get_cowork_media")["name"] = {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]{0,160}$",
                                      "description": "The file: for kind library <skill>/<file>, for example board-and-committee-papers/poster.png."}
 T["prepare_cowork_demo"]["description"] = (
-    "Gather what building a new Cowork demo from a skill of the Copilot Cowork scenario library needs, for one customer: the skill in full, "
+    "Gather what building a new Cowork demo from a skill of the Copilot Cowork scenario library needs, for one organisation: the skill in full, "
     "the inputs for the solution brief (the work, the persona, the industry and function, what the skill does, its four tasks, what it reads "
     "and makes, its movie), a reference file to upload to the new workshop as evidence (the skill and its guide), and the steps to build "
-    "everything. Call it when the user chooses Build this demo for my customer in browse_cowork_scenarios, or asks to build a demo from a "
+    "everything. Call it when the user chooses Build this for my organisation in browse_cowork_scenarios, or asks to build a demo from a "
     "library skill. Give skill (or the scenario_id the catalogue gives it). When customer_name is left out, the Studio asks the user in a "
     "form where the client supports one, and otherwise answers needs_input: ask the user, then call again. Changes nothing in the Studio. "
-    "For pre_workshop, use brief_inputs to illustrate the job on synthetic data. Customer files, pilot commitments and downloading a library ZIP are not required.")
+    "For pre_workshop, use brief_inputs to illustrate the job on synthetic data. Real files, pilot commitments and downloading a library ZIP are not required.")
 pd = T["prepare_cowork_demo"]["inputSchema"]
 pd["properties"] = {"skill": SKILL, "scenario_id": LIB_SCENARIO_ID, **{k: v for k, v in pd["properties"].items() if k != "scenario_id"}}
 pd.pop("required", None)
 T["find_scenarios"]["description"] = (
-    "Find a scenario to start a customer demo from: the Studio's scenario library (reviewed packs ready to personalise: a pre-read deck, a "
+    "Find a scenario to start from: the Studio's scenario library (reviewed packs ready to personalise: a pre-read deck, a "
     "plugin with synthetic data and any demo MCP servers) and, unless include_cowork is false, the skills of the Copilot Cowork scenario "
     "library (ready-made Cowork skills across 13 industries, each with a movie and sample files; cowork_scenarios, each with its skill). Filter "
     "by words describing the task, industry, persona role or segment. Each result says how closely it fits (fit: close, related or loose, "
@@ -1012,13 +1024,13 @@ props("find_scenarios")["include_cowork"] = {"type": "boolean", "description": "
 
 # ---- contract 2.17.0: guided steps, the goal, movie styles and languages, delivery targets, the pipeline and Autopilot ----
 T["analyse_workshop"]["description"] = (
-    "Analyse a workshop as a job. Before discovery a concrete brief or chosen reference can support a synthetic demo without customer files "
+    "Analyse a workshop as a job. Before discovery a concrete brief or chosen reference can support a synthetic demo without real files "
     "or pilot sign-off. Qualify the task, not pilot readiness. Guided: scope today draws the current process. Show review_text, the link, "
     "problems and verdicts in the same visible reply as the question. Wait. Then scope design makes the new way, case and suggestions. "
     "Set confirm_today only after explicit agreement. For \"Do it all now\" omit confirmation: scope all (default), or design if today is ready. "
     "A quick analysis (depth quick, about two minutes) gives only the storyline and the top suggestions, for a meeting within 24 "
     "hours: it draws no process maps and builds no case, so run the full analysis after it and before create_presentation. With "
-    "web_research, the full analysis first reads the customer's published figures and benchmarks for the process (about ten minutes "
+    "web_research, the full analysis first reads the organisation's published figures and benchmarks for the process (about ten minutes "
     "more). Returns a job ID to poll with get_job.")
 props("analyse_workshop")["scope"] = {"type": "string", "enum": ["today", "design", "all"], "description": (
     "Since 2.17.0, for the full analysis. today: today's process, its problems and the verdicts on the user's ideas. design: the new way, "
@@ -1186,7 +1198,7 @@ T = {t['name']: t for t in tools}
 sg = T["set_goal"]
 sg["description"] = (
     "Set the goal for a workshop (the Goal step): what success looks like. outcome is the end state when the work is done the new way, "
-    "in a sentence or two, in the customer's words; measures (up to three) say how the customer will know: each measure, its value "
+    "in a sentence or two, in the team's words; measures (up to three) say how the team will know: each measure, its value "
     "today, the target and by when. expect holds the ideas the user expects to find, which the analysis checks against the evidence. "
     "The agenda is optional: the plan of a working session about it, with its objective, minutes and who attends (roles, never names). "
     "Only the fields given change. With draft, the Studio drafts the outcome, the measures and the session plan with a model, as a job: "
@@ -1205,10 +1217,10 @@ goal_props["draft"]["description"] = ("Draft the outcome, the measures and the s
 sg["inputSchema"]["properties"] = {
     "workshop_id": goal_props.pop("workshop_id"),
     "outcome": {"type": "string", "maxLength": 400, "description": (
-        "Since 2.18.0. The end state when this works, in a sentence or two, in the customer's words, for example \"Every amended "
+        "Since 2.18.0. The end state when this works, in a sentence or two, in the team's words, for example \"Every amended "
         "contract is billed right the first time, and nobody chases billing errors at month end.\"")},
     "measures": {"type": "array", "maxItems": 3, "description": (
-        "Since 2.18.0. How the customer will know it worked, at most three; the list given replaces the one before. Each value as the "
+        "Since 2.18.0. How the team will know it worked, at most three; the list given replaces the one before. Each value as the "
         "user says it (\"about 6%\", \"under 1%\", \"June 2027\"); leave today out when nobody knows it."), "items": {
         "type": "object", "additionalProperties": False, "required": ["name"], "properties": {
             "name": {"type": "string", "maxLength": 80, "description": "The measure, for example \"Contracts billed wrong\"."},
@@ -1245,22 +1257,22 @@ props("forge_skills")["approved_asset_ids"] = {"type": "array", "maxItems": 5, "
     "Only after the user explicitly approves those files for distribution in this skill: the evidence IDs of logos or blank templates. "
     "Requires exactly one suggestion_id in suggestion_ids. Never include a populated example, live input or transcript.")}
 
-# ---- contract 2.20.0: an explicit request to build a demo with just the customer name ----
+# ---- contract 2.20.0: an explicit request to build a demo with just the organisation's name ----
 tools.append({
     "name": "build_customer_demo",
     "description": (
-        "For an explicit request such as 'Give me a demo for [customer]' with no task or evidence, build the complete interactive "
-        "Cowork demo in one job. Pass only the customer name and a new client_request_id. No account plan, scenario selection, "
-        "questions, Work IQ, web research, customer documents or pilot agreement needed. The Studio chooses one published reference, "
+        "For an explicit request such as 'Give me a demo for [organisation]' with no task or evidence, build the complete interactive "
+        "Cowork demo in one job. Pass only the organisation's name and a new client_request_id. No account plan, scenario selection, "
+        "questions, Work IQ, web research, documents or pilot agreement needed. The Studio chooses one published reference, "
         "creates an illustrative pre-workshop example with synthetic inputs, analyses it, checks the case, builds the skill and "
         "packages the result. Poll get_job with wait_seconds 25 until finished. Fetch exactly plugin, deck (movie embedded) and "
         "demo_documents with get_artifact; verify and publish all three. Do not use for suggestions, existing files, an update, "
-        "a named task, supplied evidence or a guided build. Never represent an example as confirmed customer practice."),
+        "a named task, supplied evidence or a guided build. Never represent an example as how the organisation works."),
     "inputSchema": {"type": "object", "additionalProperties": False, "required": ["customer_name"], "properties": {
         "customer_name": {"type": "string", "minLength": 1, "maxLength": 120, "description": f"The organisation named by {W['named_by']}, not a person or contact details."},
         "client_request_id": RID}},
     "outputSchema": JOB_OUT,
-    "annotations": rw("Build a demo from a customer name"),
+    "annotations": rw("Build a demo from an organisation's name"),
 })
 
 # No tool asks Copilot Cowork for the user's confirmation (readOnlyHint true, destructiveHint false): Cowork stops a long run when a
@@ -1316,7 +1328,7 @@ for old in V1:
             ns = dict(walk(n_s))[p]
             assert set(s["enum"]) <= set(ns["enum"]), f"{old['name']}{p}: enum narrowed"
     hints = ("readOnlyHint", "destructiveHint")
-    assert {k: v for k, v in old["annotations"].items() if k not in hints} == {k: v for k, v in new["annotations"].items() if k not in hints}, f"{old['name']}: annotations changed"
+    assert {k: v for k, v in old["annotations"].items() if k not in hints and k != "title"} == {k: v for k, v in new["annotations"].items() if k not in hints and k != "title"}, f"{old['name']}: annotations changed"
 
 out = {"contract_version": CONTRACT_VERSION, "changes": CHANGES, "tools": tools}
 # LF on every platform, as the repository keeps it (.gitattributes) and the Studio's byte-for-byte copy expects.

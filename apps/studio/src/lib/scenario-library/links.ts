@@ -6,7 +6,7 @@ import { secret } from '../studio-mcp/links';
  * README), served by /api/scenarios/library/<skill>/<file> for the scenarios app in Copilot Cowork, whose sandboxed frame has no Studio
  * sign-in. A link names one skill, one file and an expiry, and is signed with a key derived from the deployment secret, the same scheme as
  * the industry scenarios' media links (lib/scenarios/links.ts); the files are the library's public files and hold nothing about a person
- * or a customer.
+ * or an organisation.
  */
 export const LIBRARY_HOURS = 12;
 

@@ -259,10 +259,10 @@ function Header({ confirmed, skip, aside }: { confirmed?: string; skip?: boolean
 }
 
 /**
- * The Goal tab, the first step: what success looks like. The outcome the customer wants (the end state when the work is done the new way),
+ * The Goal tab, the first step: what success looks like. The outcome the organisation wants (the end state when the work is done the new way),
  * up to three measures that show it (today, the target, by when) and, if the user wants, what they expect to find (the analysis checks
  * each idea against the evidence). The plan of a working session about it (objective, agenda, length, who attends) is there too, folded
- * away. The model can draft it all; the user confirms it with the customer, and the analysis, the skills and the value case build on it.
+ * away. The model can draft it all; the user confirms it with the organisation, and the analysis, the skills and the value case build on it.
  * Changes are saved as the person leaves each field.
  */
 export function GoalTab() {
@@ -332,7 +332,7 @@ export function GoalTab() {
   const columns = 'grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_2.25rem] items-center gap-2 sm:grid-cols-[minmax(0,1fr)_6.5rem_6.5rem_7rem_2.25rem]';
   return (
     <div className="mx-auto w-full max-w-5xl space-y-5 p-4 sm:p-6">
-      {/* The goal is for work with the customer: until one is confirmed, work that is only a demo for now goes straight on. */}
+      {/* The goal is for work with the organisation: until one is confirmed, work that is only a demo for now goes straight on. */}
       <Header skip={!brief?.signedOffAt} />
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_18rem]" onBlur={leave}>
         <section className="surface space-y-6 rounded-2xl p-4 sm:p-6">

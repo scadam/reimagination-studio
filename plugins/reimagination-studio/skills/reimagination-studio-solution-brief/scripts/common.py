@@ -16,7 +16,7 @@ TESTS = [
     dict(id=3, group="work", name="Beyond rules-based volume", cf=None),
     dict(id=4, group="work", name="Many sources in, a finished pack out", cf=None),
     dict(id=5, group="work", name="Checkable", cf="Can every output be traced, so that checking costs far less than doing?"),
-    dict(id=6, group="work", name="Beyond what the customer owns", cf="Does nothing we already own or have approved do this?"),
+    dict(id=6, group="work", name="Beyond what the organisation owns", cf="Does nothing we already own or have approved do this?"),
     dict(id=7, group="work", name="Reachable inputs", cf=None),
     dict(id=8, group="buyer", name="Owns a constraint", cf="Is there a sponsor who owns the queue, spend or deadline and will fund the credits?"),
     dict(id=9, group="buyer", name="Holds the budget", cf=None),
@@ -31,7 +31,7 @@ TESTS = [
     dict(id=18, group="demo", name="Beyond ambition and a chat answer", cf=None),
     dict(id=19, group="demo", name="Earns the next step", cf=None),
 ]
-# The eight tests customers ask, in the order section 7 presents them.
+# The eight tests buyers ask, in the order section 7 presents them.
 CUSTOMER_TESTS = [("Beyond the licence", [2]), ("Beyond what we already own", [6]), ("Checkable", [5]),
                   ("Conversion", [14]), ("Economics", [15]), ("A sponsor", [8, 9]),
                   ("Approvable this quarter", [10]), ("Credible", [16])]
@@ -41,7 +41,7 @@ TEST_BY_ID = {t["id"]: t for t in TESTS}
 # The value case uses the words of the Reimagination Studio case, so the brief and the studio never disagree.
 GOALS = {"revenue": "Increase Revenue", "cost": "Reduce Costs", "risk": "Manage Risks"}
 KPI_TYPES = {"lagging": "Lagging", "leading": "Leading"}
-RISK_ADJUSTMENT = 15  # percent taken off every gain, unless the customer gives its own
+RISK_ADJUSTMENT = 15  # percent taken off every gain, unless the organisation gives its own
 RAMP_MONTHS = 3       # months for the benefit to build to its full rate
 
 

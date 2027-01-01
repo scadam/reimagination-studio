@@ -4,12 +4,12 @@ description: >-
   Turns how a team works today into a working Cowork plugin. Takes transcripts, documents, spreadsheets, emails and notes, or a
   description in the user's own words. Maps today's process and what goes wrong in it, designs the new way with skills and tools,
   says where people still decide, writes the skills and brings back the plugin. Use when the user says "Reimagine our invoice
-  process", "Reimagine [process] for [customer]", "Update the plugin for [customer]", "Turn this transcript into a plugin", "Turn these documents into skills", "Make
+  process", "Reimagine [process] for [organisation]", "Update the plugin for [organisation]", "Turn this transcript into a plugin", "Turn these documents into skills", "Make
   this process agentic", "Here is how we do it today, build the agent for it" or "Reimagine a process". Do NOT use for a made-up
-  demo from a customer's name (reimagination-studio-build-demo), to add evidence to work that already has its skills
-  (reimagination-studio-log-work), or to package skills that are already made (reimagination-studio-customer-plugin).
+  demo from an organisation's name (reimagination-studio-build-demo), to add evidence to work that already has its skills
+  (reimagination-studio-log-work), or to package skills that are already made (reimagination-studio-package-plugin).
 metadata:
-  version: "2.18.0"
+  version: "2.19.0"
   author: "Reimagination Studio"
   plugin: "Reimagination Studio"
 ---
@@ -77,13 +77,13 @@ skills: when there is none, ask for one later, not now.
 
 ## Step 2. Find or start the work
 
-The Studio files work under a customer. That is whoever the process belongs to: the user's own organisation or department, or the
-customer they work for. Take it from the material or their words. Ask only when neither says.
+The Studio files work under an organisation. That is whoever the process belongs to: the user's own company or department, or
+the one they help. The tools' own names say `customer` for it; say "organisation" to the user. Take it from the material or their words. Ask only when neither says.
 
 `find_customer_processes` with that name. Reuse the process and a workshop that fit; otherwise `create_customer_process`, then
 `create_workshop` with the title "<process>, <Month YYYY>", `stage: "post_workshop"` when the material comes from the people who do the
 work and `self_serve` when it is only the user's own description (never `pre_workshop`: that stage is for made-up demos), and the
-objective in one sentence. Then say in one line: "**Working in:** <customer> › <process> › <workshop>", linked to its `web_url`.
+objective in one sentence. Then say in one line: "**Working in:** <organisation> › <process> › <workshop>", linked to its `web_url`.
 
 ## Step 3. Check 1: what better looks like
 
@@ -127,7 +127,7 @@ confirming?" Wait. `confirm: true` only after they agree; their own words go in 
    all (5 to 10 minutes). Never name an imported skill: that replaces the team's own work.
 3. **Check every one.** Account for each skill in `forged`, `kept`, `apps` or `failed`. Read `get_workshop` again with
    `include: ["suggestions"]` and compare each plan's `routing` with the actual `target` and its `package_check`. A failed or missing
-   check is not a ready skill: report it and leave it out. A plan that runs as an app needs reimagination-studio-customer-plugin.
+   check is not a ready skill: report it and leave it out. A plan that runs as an app needs reimagination-studio-package-plugin.
 
 ## Step 7. The plugin
 
@@ -137,7 +137,7 @@ confirming?" Wait. `confirm: true` only after they agree; their own words go in 
 which, and ask: take it out of the skill, or keep it for the user's own organisation (`audience: "internal"`). Never pass that one on to
 anyone else.
 
-Then bring the file into `output/` as "Bringing a file back" in reimagination-studio-customer-plugin says, with
+Then bring the file into `output/` as "Bringing a file back" in reimagination-studio-package-plugin says, with
 `working/rs-reimagine/<slug>/` in place of its folder. Confirm it with Glob before you say it is ready.
 
 ## Step 8. Reply
@@ -151,7 +151,7 @@ Lead with anything that failed or was left out. Then:
 - **The systems:** which connections are stand-ins with made-up data, and until when. The live system replaces a stand-in in the Studio,
   under Build, Connections; then make the plugin again.
 - **Before others use it:** run it on two or three finished cases and compare. A check of the package does not prove that the work is right.
-- **One next step,** in bold: "Add real examples for <customer>", with finished cases attached (reimagination-studio-log-work): they
+- **One next step,** in bold: "Add real examples for <organisation>", with finished cases attached (reimagination-studio-log-work): they
   refine the skills. After that, a pilot with a figure to beat (reimagination-studio-plan-pilot).
 
 ## Do it all now
@@ -161,7 +161,7 @@ on a Studio without `guided_analysis`; 10 to 15 minutes), then steps 5.2, 6, 7 a
 
 ## Update the plugin after new evidence
 
-For "Update the plugin for <customer> [w_…]", which reimagination-studio-log-work hands over once new evidence is in. Ask nothing: the user
+For "Update the plugin for <organisation> [w_…]", which reimagination-studio-log-work hands over once new evidence is in. Ask nothing: the user
 should not have to do anything twice.
 
 1. Work in the workshop in the brackets, and say so. `get_workshop` with `include: ["case"]` gives the figures before.

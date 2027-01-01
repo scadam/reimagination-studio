@@ -1,16 +1,16 @@
 import type { Customer, Tree } from '../model';
 
 /*
- * Which of the person's customers an account belongs to. Another system names the account ("Woodgrove", "WOODGROVE GROUP PLC") and the
- * Studio names the customer as the person typed it ("Woodgrove Insurance and Money Services", "Woodgrove"): the same account must not
- * become a second customer, and a near match must not be guessed. Pure: the adapter reads the tree and makes what is needed.
+ * Which of the person's organisations an account belongs to. Another system names the account ("Woodgrove", "WOODGROVE GROUP PLC") and the
+ * Studio names the organisation as the person typed it ("Woodgrove Insurance and Money Services", "Woodgrove"): the same account must not
+ * become a second organisation, and a near match must not be guessed. Pure: the adapter reads the tree and makes what is needed.
  */
 
-/** Where a customer's position is kept when it has no workshop of its own to keep it on. */
+/** Where an organisation's position is kept when it has no workshop of its own to keep it on. */
 export const ACCOUNT_PROCESS = 'Account plan';
-/** The name of the workshop, under the account plan process, that keeps a customer's position. */
+/** The name of the workshop, under the account plan process, that keeps an organisation's position. */
 export const ACCOUNT_WORKSHOP = 'Account briefing';
-/** Whether a process is the one that keeps a customer's account plan, rather than a piece of its work. */
+/** Whether a process is the one that keeps an organisation's account plan, rather than a piece of its work. */
 export const isAccountProcess = (name?: string) => (name ?? '').trim().toLowerCase() === ACCOUNT_PROCESS.toLowerCase();
 
 // Words that say what kind of company it is, not which one.
@@ -41,16 +41,16 @@ export function nameRelation(a: string, b: string): 'same' | 'similar' | 'differ
   return 'different';
 }
 
-/** Which customer a position goes to: one found (and by what), several to ask the person about, or none yet. */
+/** Which organisation a position goes to: one found (and by what), several to ask the person about, or none yet. */
 export type CustomerMatch =
   | { kind: 'found'; customer: Customer; by: 'customer_name' | 'tpid' | 'account_name' }
   | { kind: 'ask'; candidates: Customer[] }
   | { kind: 'none' };
 
 /**
- * The customer a position goes to. The name the Studio knows (customer_name) wins; without it the account's number, then its name. A name
- * that is only similar to one or more customers, or a number kept on several, is never guessed: the person is asked. new_customer makes a
- * customer of that name unless one has exactly that name already.
+ * The organisation a position goes to. The name the Studio knows (customer_name) wins; without it the account's number, then its name. A name
+ * that is only similar to one or more organisations, or a number kept on several, is never guessed: the person is asked. new_customer makes a
+ * organisation of that name unless one has exactly that name already.
  */
 export function matchCustomer(tree: Pick<Tree, 'customers' | 'processes'>, q: { customerName?: string; accountName: string; tpid?: number; newCustomer?: boolean }): CustomerMatch {
   const live = tree.customers.filter((c) => !c.sample);
@@ -77,5 +77,5 @@ export function matchCustomer(tree: Pick<Tree, 'customers' | 'processes'>, q: { 
   return pool.length ? { kind: 'ask', candidates: pool } : { kind: 'none' };
 }
 
-/** Whether a customer's name is what someone looking for `query` means: it contains the words typed, or is the same or a similar name. */
+/** Whether an organisation's name is what someone looking for `query` means: it contains the words typed, or is the same or a similar name. */
 export const nameFits = (name: string, query: string) => name.toLowerCase().includes(query.trim().toLowerCase()) || nameRelation(name, query) !== 'different';

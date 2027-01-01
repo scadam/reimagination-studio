@@ -10,7 +10,7 @@ import { cx } from './ui';
 export type WorkspaceRef = { partition: string; name: string; email: string };
 type Person = { partition: string; name: string; email: string; lastSeen: string | null; workshops: number; customers: number };
 
-/** Go to a workspace (null: the service owner's own) and start again from the home page, where its customers are. */
+/** Go to a workspace (null: the service owner's own) and start again from the home page, where its organisations are. */
 async function open(partition: string | null) {
   await api('/api/admin/workspace', { method: 'PUT', json: { partition } });
   window.location.assign('/');

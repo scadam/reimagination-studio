@@ -1,7 +1,7 @@
 /**
  * Writes config/scenario-library/promote/vocabulary.txt: the generic English words a promotion into the scenario library never puts on
- * its deny-list on their own (lib/scenario-library/denylist.ts), so that a customer's "Click-and-collect" workshop does not stop a generic
- * skill from saying "click" or "collect". The words come from text that names no customer: the library's own skills (SKILL.md, their
+ * its deny-list on their own (lib/scenario-library/denylist.ts), so that an organisation's "Click-and-collect" workshop does not stop a generic
+ * skill from saying "click" or "collect". The words come from text that names no organisation: the library's own skills (SKILL.md, their
  * references and READMEs, the catalogue and the library's README, from a clone of github.com/scadam/cowork-scenario-library), the
  * authoring guides, the Studio's documentation and its English interface. A word is kept when it appears in at least two files, so a
  * name that one file happens to mention stays out; a word never written in lower case is kept with its capital, as a name.
@@ -55,7 +55,7 @@ add(readFileSync(path.join(repo, 'apps', 'studio', 'src', 'lib', 'i18n', 'messag
 files++;
 
 // A word only ever written with a capital is a name (a made-up person's, a product's): it is written with its capital, so that a
-// promotion still denies a customer's colleague called Priya although the library's skills use the name too.
+// promotion still denies an organisation's colleague called Priya although the library's skills use the name too.
 const words = [...seen].filter(([, n]) => n >= 2).map(([w]) => (lower.has(w) ? w : w[0]!.toUpperCase() + w.slice(1))).sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
 const out = path.join(repo, 'config', 'scenario-library', 'promote', 'vocabulary.txt');
 mkdirSync(path.dirname(out), { recursive: true });

@@ -79,8 +79,8 @@ export function useInstallSteps(info: PluginInfo | null | undefined): { show: ()
 }
 
 /**
- * Where a person gets the Reimagination Studio plugin for Cowork: the plugin that builds a demo for a customer meeting, logs work in
- * the studio and fetches a customer's files, which they install themselves (the studio installs nothing). One slim line on the home
+ * Where a person gets the Reimagination Studio plugin for Cowork: the plugin that builds a demo for a meeting, logs work in
+ * the studio and fetches an organisation's files, which they install themselves (the studio installs nothing). One slim line on the home
  * page, and on the Evidence tab a card while the workshop has no evidence and a single row after. The Downloads tab lists it too.
  */
 export function PluginCard({ variant }: { variant: 'banner' | 'card' | 'row' }) {
@@ -91,7 +91,7 @@ export function PluginCard({ variant }: { variant: 'banner' | 'card' | 'row' }) 
   const get = () => getPlugin(info);
 
   if (variant === 'banner') {
-    // One slim line on the home page, so the customers, teams and workshops below keep the room: the description is its tooltip.
+    // One slim line on the home page, so the organisations, teams and workshops below keep the room: the description is its tooltip.
     return (
       <section aria-label={t('plugin.homeTitle')} className="flex flex-wrap items-center gap-x-2 gap-y-1 px-1 text-[12.5px] text-muted">
         <span className="flex min-w-0 items-center gap-2" title={t('plugin.homeBody')}>

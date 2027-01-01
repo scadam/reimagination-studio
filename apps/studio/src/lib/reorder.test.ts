@@ -29,14 +29,14 @@ describe('putting the home page lists in the person’s own order', () => {
     expect(ids(list)).toEqual(['a', 'x', 'b', 'y', 'c']);
   });
 
-  it('puts the customers in the order given', async () => {
+  it('puts the organisations in the order given', async () => {
     const ann = person('tenant:ann');
     const a = await createCustomer(ann, 'Contoso'), b = await createCustomer(ann, 'Fabrikam'), c = await createCustomer(ann, 'Northwind');
     await reorder(ann, 'customer', undefined, [c.id, a.id, b.id]);
     expect(ids((await readTree(ann)).customers)).toEqual([c.id, a.id, b.id]);
   });
 
-  it('puts one customer’s processes in order and leaves every other customer’s where they were', async () => {
+  it('puts one organisation’s processes in order and leaves every other organisation’s where they were', async () => {
     const bo = person('tenant:bo');
     const x = await createCustomer(bo, 'Contoso'), y = await createCustomer(bo, 'Fabrikam');
     const x1 = await createProcess(bo, x.id, 'Claims handling');
@@ -86,12 +86,12 @@ describe('putting the home page lists in the person’s own order', () => {
     const other = await createWorkshop(di, p2.id, 'Billing workshop');
     const before = await readTree(di);
     const refused: [string, () => Promise<void>][] = [
-      ['a customer left out', () => reorder(di, 'customer', undefined, [d.id])],
-      ['an unknown customer', () => reorder(di, 'customer', undefined, [d.id, c.id, 'c_unknown123'])],
-      ['a customer twice', () => reorder(di, 'customer', undefined, [d.id, d.id])],
+      ['an organisation left out', () => reorder(di, 'customer', undefined, [d.id])],
+      ['an unknown organisation', () => reorder(di, 'customer', undefined, [d.id, c.id, 'c_unknown123'])],
+      ['an organisation twice', () => reorder(di, 'customer', undefined, [d.id, d.id])],
       ['a process left out', () => reorder(di, 'process', c.id, [p2.id])],
-      ['another customer’s process', () => reorder(di, 'process', c.id, [p2.id, p.id, elsewhere.id])],
-      ['another customer’s process in place of one', () => reorder(di, 'process', c.id, [p2.id, elsewhere.id])],
+      ['another organisation’s process', () => reorder(di, 'process', c.id, [p2.id, p.id, elsewhere.id])],
+      ['another organisation’s process in place of one', () => reorder(di, 'process', c.id, [p2.id, elsewhere.id])],
       ['a workshop left out', () => reorder(di, 'workshop', p.id, [w2.id])],
       ['another process’s workshop', () => reorder(di, 'workshop', p.id, [w2.id, w1.id, other.id])],
       ['a workshop twice', () => reorder(di, 'workshop', p.id, [w2.id, w1.id, w1.id])],
@@ -142,8 +142,8 @@ describe('putting the home page lists in the person’s own order', () => {
   });
 });
 
-describe('moving a team, process or function to another customer', () => {
-  it('takes every workshop with it, and each workshop names its new customer', async () => {
+describe('moving a team, process or function to another organisation', () => {
+  it('takes every workshop with it, and each workshop names its new organisation', async () => {
     const gil = person('tenant:gil');
     const from = await createCustomer(gil, 'Contosso'), to = await createCustomer(gil, 'Contoso');
     const p = await createProcess(gil, from.id, 'Claims handling');
@@ -154,13 +154,13 @@ describe('moving a team, process or function to another customer', () => {
     for (const w of [w1, w2]) expect(await getWorkshop(gil, w.id)).toMatchObject({ customerId: to.id, context: { customer: 'Contoso', process: 'Claims handling' } });
   });
 
-  it('never moves work into the sample customer', async () => {
+  it('never moves work into the sample organisation', async () => {
     const hal = person('tenant:hal');
     const real = await createCustomer(hal, 'Contoso');
     const p = await createProcess(hal, real.id, 'Billing');
     const sample = await createCustomer(hal, 'Adventure Works');
     await updateTree(hal, (t) => { t.customers.find((c) => c.id === sample.id)!.sample = true; });
-    await expect(moveProcess(hal, p.id, sample.id)).rejects.toThrow('Work cannot be moved into the sample customer.');
+    await expect(moveProcess(hal, p.id, sample.id)).rejects.toThrow('Work cannot be moved into the sample organisation.');
     await expect(moveProcess(hal, 'p_none', real.id)).rejects.toBeInstanceOf(NotFound);
   });
 });

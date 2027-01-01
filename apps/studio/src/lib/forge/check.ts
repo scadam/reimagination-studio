@@ -222,7 +222,7 @@ export const SAMPLE_FILES = 'assets/sample-files.json';
 /** Where a skill package keeps the model of a run on its sample files, which the output kit checks. */
 export const PACK_MODEL = 'examples/pack-model.json';
 const SAMPLE_KINDS = new Set(['xlsx', 'csv', 'docx', 'md', 'eml']);
-/** An email address: a customer package names roles, never people (lib/export/scenario.ts refuses one at export). */
+/** An email address: a package to share names roles, never people (lib/export/scenario.ts refuses one at export). */
 const EMAIL = /[A-Za-z0-9._%+-]@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/;
 
 /** What is wrong with a skill's made-up sample files (assets/sample-files.json, as scripts/sample_files.py reads it); empty when nothing is. */

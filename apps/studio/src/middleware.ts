@@ -21,7 +21,7 @@ function deployed(): boolean {
 export function middleware(request: NextRequest): NextResponse {
   const { pathname } = request.nextUrl;
   if (pathname === '/api/health' || pathname === '/denied' || MCP_PATH.test(pathname) || SELF_PROVEN.test(pathname)) return NextResponse.next();
-  // Launchpad is a standalone download. Unknown links must not take customers to the Studio sign-in page.
+  // Launchpad is a standalone download. Unknown links must not take organisations to the Studio sign-in page.
   if (pathname === '/launchpad/plugin') return NextResponse.next();
   if (pathname === '/launchpad' || pathname.startsWith('/launchpad/')) return new NextResponse(null, { status: 404 });
 

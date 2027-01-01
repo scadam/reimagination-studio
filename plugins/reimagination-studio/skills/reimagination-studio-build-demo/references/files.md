@@ -2,7 +2,7 @@
 
 Read this at step 10. The user expects in `output/` the files of their size and nothing else: the deck, and the sample data (the
 demonstration documents) and the plugin when the size made them. The movie plays in the deck, so the video stays in the Studio unless the user asked
-for it ("get me the video for [customer]"). Bringing them back is part of the run, never a step to hand over to the user, and no file
+for it ("get me the video for [organisation]"). Bringing them back is part of the run, never a step to hand over to the user, and no file
 is too large for Cowork: a large one comes in parts. Cowork cannot reach the Studio's download links, so each file comes back inside
 the connector's answers. Cowork keeps only the kinds of file it knows (a ZIP, an Office file, a PDF), so every part comes as a small
 ZIP holding it, and Cowork saves each as a file of its own; `scripts/fetch_artifact.py` finds those files where Cowork keeps them,
@@ -46,7 +46,7 @@ give the signed-in `downloads_url` from the job as recovery, not a signed file U
 | `SAVED <path> ...` | Publish the file as its `NEXT:` line says (below) |
 | `PARTS MISSING: <n>,<n> of <total>`, attempt 1 or 2 of 3 | Ask `get_artifact` for exactly those parts again, one at a time, then run the same command again |
 | `DOWNLOAD BLOCKED`, attempt 1 or 2 of 3 | Call `get_artifact` again for the first answer and then every part, one at a time, and run the command again with the new answer's figures |
-| `This was attempt 3 of 3: stop here.` | Stop trying this file. In the reply, say in one line that it could not be brought into Cowork, with the script's reason, and that "get me the deck for [customer]" tries again in Cowork |
+| `This was attempt 3 of 3: stop here.` | Stop trying this file. In the reply, say in one line that it could not be brought into Cowork, with the script's reason, and that "get me the deck for [organisation]" tries again in Cowork |
 
 Every file gets three attempts, and the script, not the file's size, decides when a file has failed. Never tell the user a file is
 too large to bring into Cowork. Never try another way to fetch it (a download link, the user's PC): the parts are the way into Cowork.

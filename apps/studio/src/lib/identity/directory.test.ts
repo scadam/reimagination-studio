@@ -52,7 +52,7 @@ describe('who is a service owner', () => {
 });
 
 describe('the service owners\' directory and workspace switch', () => {
-  it('knows everyone who visited, with their workshops for real customers, and finds them by email, sign-in name or partition', async () => {
+  it('knows everyone who visited, with their workshops for real organisations, and finds them by email, sign-in name or partition', async () => {
     for (const u of [owner, colleague, other]) await notePerson(u);
     const { process } = await createCustomerProcess(colleague, 'Heron Mutual', 'Claims triage');
     await createWorkshop(colleague, process.id, 'Discovery');

@@ -1,5 +1,12 @@
 # Change log
 
+## 2.19.0, 1 January 2027
+
+- Work belongs to an organisation: a company, a department or a business area. The plugin no longer calls it a customer.
+- The skill that makes the plugin for others to run is now `reimagination-studio-package-plugin`. Ask for it as before: "Make the
+  plugin for [organisation]".
+- The tools and their fields keep their names, such as `customer_name`, so an older Studio works with this plugin.
+
 ## 2.18.0, 31 December 2026
 
 - Reimagine a process: "Turn this transcript into a plugin" takes transcripts, documents or your own description all the way to a

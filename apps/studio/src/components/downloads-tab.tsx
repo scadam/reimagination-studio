@@ -20,7 +20,7 @@ import { Badge, Button } from './ui';
 import { useWorkshop, WorkshopContext } from './workshop-state';
 
 // Everything a piece of work gives to take away, in one place, under where it goes (lib/destination.ts): for you, for your demo tenant,
-// for the customer and for the customer's tenant. Each says in a line what it is and when to use it; how to use it is there on demand.
+// for the organisation and for the organisation's tenant. Each says in a line what it is and when to use it; how to use it is there on demand.
 
 /**
  * The one deck: its story and the demo design (the demo slide's prompts, and the film) are made on the Studio the first time and again when
@@ -122,9 +122,9 @@ function Needs({ text, tab }: { text: string; tab: 'skills' | 'demo' }) {
 /**
  * The workshop's Downloads tab: everything a person takes away, under the place it goes. For you: the one deck (its story and demo design
  * made again first when out of date), the account briefing, the Studio's own plugin and the workshop to share. For your demo tenant: the
- * Cowork plugin of the skills and the sample data. For the customer: the film in each of its languages. For the customer's tenant:
+ * Cowork plugin of the skills and the sample data. For the organisation: the film in each of its languages. For the organisation's tenant:
  * Launchpad for Cowork and each app's package. The files Cowork made go where their kind and audience say. While names are hidden, what
- * is for you only does not show, and the customer's name is hidden in file names.
+ * is for you only does not show, and the organisation's name is hidden in file names.
  */
 export function DownloadsTab() {
   const ctx = useWorkshop();

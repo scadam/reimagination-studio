@@ -1,6 +1,6 @@
 # brief.json and brief.md
 
-Work in `working/rs-brief/<customer-slug>/`. Write `brief.json` (data) and `brief.md` (prose). Paths inside brief.json are relative to brief.json. The scripts read both, so a table built from data is never typed twice. Check JSON with `check_spec.py`, which reports the line and column of any syntax error.
+Work in `working/rs-brief/<organisation-slug>/`. Write `brief.json` (data) and `brief.md` (prose). Paths inside brief.json are relative to brief.json. The scripts read both, so a table built from data is never typed twice. Check JSON with `check_spec.py`, which reports the line and column of any syntax error.
 
 ## brief.json
 
@@ -13,8 +13,8 @@ Work in `working/rs-brief/<customer-slug>/`. Write `brief.json` (data) and `brie
 | `selection_rationale` | Two to five `{"text": "...", "tests": [6, 10]}` |
 | `weakest_test` | `{"test": 6, "note": "how the working session resolves it"}` |
 | `next_step` | Optional sentence for the comparison page |
-| `value` | `route` ("capacity", "external_spend" or "both"), `credit_price` (0.01), `price_basis` ("the list price"), `currency_symbol` ("US$"), `credits_points` (`lower`, `middle`, `upper`), `volumes` (three numbers), `unit_name` ("pack"), `unit_plural` ("packs"), `volume_period` ("a year"), `symbols` (`symbol`, `meaning`, `source`), `formulas` (`quantity`, `formula`), `map` (next row); optional `risk_adjustment_pct` (15 unless the customer gives its own), `ramp_months` (3), `one_off` (`label`, `amount`: only a cost the evidence names, paid once), `illustrative_note` |
-| `value.map` | Three to six KPIs, one object each: `kpi`, `measure`, `goal` ("revenue", "cost" or "risk"), `strategy` (a few words), `tactic` ("<tactic> by <enabler>", at most 200 characters), `skill` (kebab-case, as in Appendix A), `type` ("lagging" or "leading"), `owner`, `baseline_source`, `worth`, and `"hero": true` on exactly one. `worth` is the route from the KPI to money, in one or two sentences of at most 400 characters: what one item is worth, how many there are a year, and where the figures come from (the customer, or a published benchmark with its source and year); "counted once, under [KPI]" where the money is already counted on another KPI; or "No money is claimed: ..." with the reason where no believable route exists. A brief without `worth` still builds, with a warning |
+| `value` | `route` ("capacity", "external_spend" or "both"), `credit_price` (0.01), `price_basis` ("the list price"), `currency_symbol` ("US$"), `credits_points` (`lower`, `middle`, `upper`), `volumes` (three numbers), `unit_name` ("pack"), `unit_plural` ("packs"), `volume_period` ("a year"), `symbols` (`symbol`, `meaning`, `source`), `formulas` (`quantity`, `formula`), `map` (next row); optional `risk_adjustment_pct` (15 unless the organisation gives its own), `ramp_months` (3), `one_off` (`label`, `amount`: only a cost the evidence names, paid once), `illustrative_note` |
+| `value.map` | Three to six KPIs, one object each: `kpi`, `measure`, `goal` ("revenue", "cost" or "risk"), `strategy` (a few words), `tactic` ("<tactic> by <enabler>", at most 200 characters), `skill` (kebab-case, as in Appendix A), `type` ("lagging" or "leading"), `owner`, `baseline_source`, `worth`, and `"hero": true` on exactly one. `worth` is the route from the KPI to money, in one or two sentences of at most 400 characters: what one item is worth, how many there are a year, and where the figures come from (the organisation, or a published benchmark with its source and year); "counted once, under [KPI]" where the money is already counted on another KPI; or "No money is claimed: ..." with the reason where no believable route exists. A brief without `worth` still builds, with a warning |
 | `data_sources` | `{"input", "lives_in", "approach": "file" or "mcp" or "both", "reason"}` per input |
 | `mcp_servers` | Omit, or `[]`, when files suffice; otherwise see data-and-mcp.md. Optional per server: `demo_hosting`, `prod_hosting` |
 | `demo` | `org_name` (the organisation on the files), optional `synthetic_notice`, `plugin_route` (which plugin to install, or that the prompts work alone), `prompts`, `routine_items` (the expected completed work), `files`; optional `flaw` only for an exception that changes the decision |
@@ -44,7 +44,7 @@ Restricted Markdown:
 - `#`, `##`, `###` headings; paragraphs; `- ` bullets (indent two spaces for a second level); `1. ` numbered lists.
 - Pipe tables with a header row and a separator row; `<br>` breaks a line inside a cell; a cell starting `- ` becomes a bullet.
 - `**bold**`, `*italic*`, `` `code` `` and `[links](https://...)`.
-- Placeholders such as "[Customer to confirm: ...]", "[to confirm]", "[record in rehearsal: ...]", [x], [y] and [z] are highlighted in Word.
+- Placeholders such as "[To confirm: ...]", "[to confirm]", "[record in rehearsal: ...]", [x], [y] and [z] are highlighted in Word.
 - Callouts: a line `> [!NOTE] Title` followed by `> text` lines (also TIP, IMPORTANT, WARNING, PROMPT).
 
 Tokens, each alone on its line:
@@ -52,7 +52,7 @@ Tokens, each alone on its line:
 | Token | Prints |
 |---|---|
 | `{{candidates_table}}` | Every candidate with its verdict and counts |
-| `{{scorecard}}` | The eight tests customers ask, for the selected process |
+| `{{scorecard}}` | The eight tests buyers ask, for the selected process |
 | `{{full_scorecard}}` | All nineteen tests with evidence (Appendix B) |
 | `{{data_sources}}` | Where each input lives and how the demonstration gets it |
 | `{{value_map}}` | The value map: goal, strategy, tactic by enabler, KPI and type, owner and baseline source; then what each KPI is worth, from `worth` |

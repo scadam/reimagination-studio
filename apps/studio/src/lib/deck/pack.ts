@@ -206,7 +206,7 @@ function momentDate(x: Ctx, p: PackData): string | undefined {
   }
 }
 
-const CONSENT = 'Consent, before recording: "We would like to record this session so our notes are accurate. We write up roles, not names, and rounded figures, and we keep no customer content in our tools. Is everyone comfortable with that? If not, we take notes instead."';
+const CONSENT = 'Consent, before recording: "We would like to record this session so our notes are accurate. We write up roles, not names, and rounded figures, and we keep none of your content in our tools. Is everyone comfortable with that? If not, we take notes instead."';
 
 async function cover(k: Kit, x: Ctx, p: PackData) {
   const s = k.addSlide(x);
@@ -638,7 +638,7 @@ function accountContext(k: Kit, x: Ctx, p: PackData) {
   if (!play && !a && !e.path) return;
   const money = (n?: number) => (n === undefined ? undefined : `${a?.currency ?? ''} ${new Intl.NumberFormat('en-GB', { maximumFractionDigits: 0 }).format(n)}`.trim());
   blockSlides(k, x, 'Account context (internal)', 'The play, the path and the budget', [
-    { title: 'Account team only', items: [
+    { title: 'Internal only', items: [
       ...(play ? [{ text: `Play ${e.play}: ${play}` }] : []),
       ...(e.path ? [{ text: `Path first: ${e.path === 'personal' ? 'personal (people\'s own work drives use)' : 'process (a funded persona makes the case)'}` }] : []),
       ...(a?.budget_used_pct !== undefined ? [{ text: `Budget used: ${a.budget_used_pct}%` }] : []),
@@ -1005,7 +1005,7 @@ async function decision(k: Kit, x: Ctx, p: PackData) {
   const a = p.engagement.account;
   k.talk(x, s, join([
     `The decision: who funds phase two, and from which budget. ${TERMS.commitmentHelp}`,
-    a?.macc_headroom !== undefined ? `${TERMS.commitment} (account team only): ${a.currency ?? ''} ${a.macc_headroom}${a.macc_state ? ` (${a.macc_state})` : ''}.` : a?.macc_state ? `${TERMS.commitment} (account team only): ${a.macc_state}.` : undefined,
+    a?.macc_headroom !== undefined ? `${TERMS.commitment} (internal only): ${a.currency ?? ''} ${a.macc_headroom}${a.macc_state ? ` (${a.macc_state})` : ''}.` : a?.macc_state ? `${TERMS.commitment} (internal only): ${a.macc_state}.` : undefined,
     p.engagement.play ? `Play ${p.engagement.play}: ${TERMS.plays[p.engagement.play]}.` : undefined,
   ], '\n\n'));
 }
@@ -1039,7 +1039,7 @@ function pathCheck(k: Kit, x: Ctx, p: PackData) {
   const suggestion = suggestedPath(a);
   tableSlides(k, x, {
     eyebrow: 'Account plan (internal)', title: `Which path first: ${TERMS.fiveQuestions.charAt(0).toLowerCase()}${TERMS.fiveQuestions.slice(1)}`,
-    sub: suggestion ? `The answers point to the ${suggestion} path first${p.engagement.path && p.engagement.path !== suggestion ? `; the account team chose ${p.engagement.path}` : ''}.` : 'The answers do not settle it yet: the account team decides.',
+    sub: suggestion ? `The answers point to the ${suggestion} path first${p.engagement.path && p.engagement.path !== suggestion ? `; your team chose ${p.engagement.path}` : ''}.` : 'The answers do not settle it yet: your team decides.',
     cols: [{ label: 'Question', w: 6.6, bold: true }, { label: 'Answer', w: 1.8 }, { label: 'Points to', w: k.CW - 8.4 }],
     rows: PATH_QUESTIONS.map((q) => [q.text, answer(a[q.key]), a[q.key] === true ? `${q.points} path` : '—']),
     pages: 1, grow: 13,

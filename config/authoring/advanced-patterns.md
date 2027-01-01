@@ -1,6 +1,6 @@
 # Advanced patterns (use when the job needs them)
 
-These patterns come from customer skills that were iterated through live use in Cowork.
+These patterns come from real skills that were iterated through live use in Cowork.
 
 ## Modes
 When the same job starts in different ways, name the modes near the top: **Create** (new output from direction and
@@ -23,10 +23,10 @@ summary.
 A short "Shared semantics" section fixes units, currency, percentages versus basis points, date formats
 (`YYYY-MM-DD`), file naming (`<short-name>_v<N>.docx`, N one above the highest) and how conflicting values are kept
 (both values with sources, never averaged). A short "Gotchas" list holds the non-obvious corrections an agent gets
-wrong in this customer's environment.
+wrong in this organisation's environment.
 
-## Customer templates
-When the evidence includes the customer's own template (Word, PowerPoint, Excel or a structured outline), the skill
+## Templates of your own
+When the evidence includes the organisation's own template (Word, PowerPoint, Excel or a structured outline), the skill
 follows it exactly: copy the template, never edit the original, fill the named sections or slots, keep fixed labels,
 classification markers and layout; never shrink text or resize boxes to fit. Describe each slot in a reference
 (`references/template-slots.md`) with what goes in it and its rule. If the template file itself is supplied as a
@@ -52,7 +52,7 @@ counting markers, validating a manifest against a schema, rendering a view. Rule
 ## Workbooks
 A workbook in the evidence opens with its structure: its sheets and whether each is hidden, every distinct formula with
 the cells it fills, defined names, tables, validation lists, links to other workbooks, what-if data tables, pivot tables,
-queries and macros. Read it as the customer's engine: which cells people type into and from where, which cells
+queries and macros. Read it as the organisation's engine: which cells people type into and from where, which cells
 calculate, which sheets hold lookup data, and where each figure on the output comes from. A skill that fills, checks,
 cleans or corrects a workbook (an assessment, a reconciliation, a register, a model) follows these rules:
 - **Map it in a reference.** `references/workbook-map.md` lists each sheet (and whether it is hidden), the input cells

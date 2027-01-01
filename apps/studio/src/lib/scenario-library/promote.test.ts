@@ -2,8 +2,8 @@
  * Tests for lib/scenario-library/promote and its routes: a workshop's skill promoted with a scripted model (the deny-list, the generic
  * skill, the kit's build, both gates, the movie and the package), a leak that fails the promotion for good, what gate 2 blocks on
  * (safety and running) and what it leaves to the maintainer (quality), "Improve and review again" with the version it keeps, the movie
- * that publishing waits for, a group of skills promoted as one (its members, one deny-list for every customer, the others in the
- * author's brief, every customer before the reviewer), the groups the route refuses, and the service-owner guard on every route. The
+ * that publishing waits for, a group of skills promoted as one (its members, one deny-list for every organisation, the others in the
+ * author's brief, every organisation before the reviewer), the groups the route refuses, and the service-owner guard on every route. The
  * kit's build needs Python 3 with openpyxl, python-docx and python-pptx; without them the promotions themselves are skipped.
  */
 import { execFile } from 'node:child_process';
@@ -116,7 +116,7 @@ metadata:
 - The run record lists the sources read and every check.
 `;
 
-/** The generic package a scripted author writes, with the customer's name left in a reference note when it leaks. */
+/** The generic package a scripted author writes, with the organisation's name left in a reference note when it leaks. */
 const write = (leak: boolean): Script => async ({ folder, call }) => {
   folder!.files.set('SKILL.md', SKILL);
   folder!.files.set('references/rules.md', leak ? 'Kestrelmoor\'s own materiality rule: lines above 250.\n' : 'Lines above 250 and 5% of budget are material.\n');
@@ -144,7 +144,7 @@ type Said = {
 };
 const says = (o: Said): Script => async ({ call }) => {
   await call('verdict', {
-    identifiable: { answer: o.identifiable ?? 'no', why: o.identifiable === 'yes' ? 'The sample still reads like the customer.' : 'Nothing names it.' },
+    identifiable: { answer: o.identifiable ?? 'no', why: o.identifiable === 'yes' ? 'The sample still reads like the organisation.' : 'Nothing names it.' },
     runs_on_samples: { answer: o.runs ?? 'yes', why: '' },
     as_good: { answer: o.asGood ?? 'yes', why: o.asGood === 'no' ? 'Its checks are thinner than the library skill\'s.' : '' },
     findings: (o.findings ?? []).map((f) => ({ file: 'SKILL.md', fix: 'Fix it.', ...f })),
@@ -153,7 +153,7 @@ const says = (o: Said): Script => async ({ call }) => {
 const verdict = (pass: boolean): Script => says(pass
   ? { findings: [{ severity: 'should', area: 'quality', issue: 'A shorter overview would read better.', fix: 'Trim it.' }] }
   : { identifiable: 'yes' });
-/** A round of fixes that writes the customer's name back into a reference note. */
+/** A round of fixes that writes the organisation's name back into a reference note. */
 const leakFix: Script = async ({ folder }) => { folder!.files.set('references/rules.md', 'Kestrelmoor\'s own materiality rule: lines above 250.\n'); };
 
 let owner: Person;
@@ -200,7 +200,7 @@ beforeAll(async () => {
     new Map([['SKILL.md', '---\nname: kestrelmoor-invoice-checks\ndescription: Kestrelmoor invoice checks. Use when asked to check invoices.\n---\n# Kestrelmoor invoice checks\nAsk Jane Doe at https://ap.kestrelmoor.co.uk.\n']]), 'Forged');
   // What the scripted model finds in each workshop: the group's second workshop has people and a system of its own.
   scripts.names = async ({ run, call }) => {
-    await call('names', run.prompt.includes('Customer: Tarnwick Retail') ? { people: ['Ola Brennan'], systems: ['Brindlewick'] } : { people: ['Jane Doe'], systems: ['Quillstone AP'] });
+    await call('names', run.prompt.includes('Organisation: Tarnwick Retail') ? { people: ['Ola Brennan'], systems: ['Brindlewick'] } : { people: ['Jane Doe'], systems: ['Quillstone AP'] });
   };
   scripts.fix = async () => undefined;
 }, 120_000);
@@ -215,7 +215,7 @@ const promote = async () => {
 describe.skipIf(!ready)('promoting a workshop\'s skill into the library', () => {
   let readyId = '';
 
-  it('lists the workshop\'s Cowork skill for the service owners, with its customer', async () => {
+  it('lists the workshop\'s Cowork skill for the service owners, with its organisation', async () => {
     const { harvest } = await import('./harvest');
     const all = (await harvest(admin)).groups.flatMap((g) => [g, ...g.similar]);
     expect(all.find((c) => c.workshopId === workshopId)).toMatchObject({ skill: 'kestrelmoor-invoice-checks', customer: 'Kestrelmoor Freight Ltd', process: 'Invoice exceptions', sample: false, owner: owner.partition });
@@ -261,10 +261,10 @@ describe.skipIf(!ready)('promoting a workshop\'s skill into the library', () => 
     expect(readme).toContain('<tr><td><b>Who it is for</b></td><td>FP&amp;A analyst</td></tr>\n<tr><td><b>Problem</b></td><td>Variance commentary takes three days, and the drivers are still guessed.</td></tr>\n<tr><td><b>Who decides</b></td><td>Finance Director</td></tr>\n<tr><td><b>KPI</b></td><td>Days to close</td></tr>');
     expect(readme).toContain('Problem: Variance commentary takes three days, and the drivers are still guessed.\nWho decides: Finance Director.\nKPI: Days to close.');
     for (const text of [readme, JSON.stringify(p.entry)]) expect(text).not.toMatch(/kestrelmoor|jane doe|1234567/i);
-    // A skill promoted on its own: the author's brief has no other skills, and the reviewer reads its one customer.
+    // A skill promoted on its own: the author's brief has no other skills, and the reviewer reads its one organisation.
     expect(asked.filter((a) => a.kind === 'write').at(-1)!.prompt).not.toMatch(/variant-|One skill from|other skills of the same kind/);
-    expect(asked.filter((a) => a.kind === 'review').at(-1)!.prompt).toContain('Customer: Kestrelmoor Freight Ltd\nTeam or process: Invoice exceptions\nWorkshop: Kestrelmoor invoice review\n');
-    // The usage log has who, the workshop, how many skills and the new name, never the customer.
+    expect(asked.filter((a) => a.kind === 'review').at(-1)!.prompt).toContain('Organisation: Kestrelmoor Freight Ltd\nTeam or process: Invoice exceptions\nWorkshop: Kestrelmoor invoice review\n');
+    // The usage log has who, the workshop, how many skills and the new name, never the organisation.
     expect(tracked).toEqual(expect.arrayContaining([{ action: 'library.promote', extra: { w: workshopId, k: 1 } }, { action: 'library.promoted', extra: { w: workshopId, d: NAME, ok: true } }]));
     expect(JSON.stringify(tracked)).not.toMatch(/kestrelmoor/i);
     // Publishing now waits only for the token.
@@ -272,7 +272,7 @@ describe.skipIf(!ready)('promoting a workshop\'s skill into the library', () => 
     expect(publishBlocker(p)).toBe('token');
   }, 300_000);
 
-  it('fails a promotion whose package still names the customer after three rounds of fixes, and it can never be published', async () => {
+  it('fails a promotion whose package still names the organisation after three rounds of fixes, and it can never be published', async () => {
     scripts.write = write(true);
     scripts.review = verdict(true);
     const p = await promote();
@@ -319,7 +319,7 @@ describe.skipIf(!ready)('promoting a workshop\'s skill into the library', () => 
     expect(publishBlocker(advised)).toBe('review');
     expect(improveBlocker(advised)).toBeNull();
     // A must about safety stops it, whatever the three answers say.
-    scripts.review = says({ findings: [{ severity: 'must', area: 'safety', issue: 'The cut-off times are the customer\'s own.' }] });
+    scripts.review = says({ findings: [{ severity: 'must', area: 'safety', issue: 'The cut-off times are the organisation\'s own.' }] });
     const unsafe = await promote();
     expect(unsafe.gates.review).toMatchObject({ passed: false, identifiable: { answer: 'no' } });
     expect(publishBlocker(unsafe)).toBe('review');
@@ -360,7 +360,7 @@ describe.skipIf(!ready)('promoting a workshop\'s skill into the library', () => 
     expect(p.reviews!.at(-1)).toMatchObject({ after: 'improve', improvement: 2, kept: false, reason: 'review', safe: false });
     expect(movie).toHaveBeenCalledTimes(1);
 
-    // 3. A version in which the scan still finds the customer after its rounds of fixes is not kept either.
+    // 3. A version in which the scan still finds the organisation after its rounds of fixes is not kept either.
     scripts.review = verdict(true);
     scripts.fix = leakFix;
     p = await improve(p.id);
@@ -370,7 +370,7 @@ describe.skipIf(!ready)('promoting a workshop\'s skill into the library', () => 
     expect(p.gates.scan!.passed).toBe(true);
     expect(p.status).toBe('ready');
 
-    // Three is the most; the usage log has each, with the skill's name and never the customer.
+    // Three is the most; the usage log has each, with the skill's name and never the organisation.
     expect(improveBlocker(p)).toBe('used');
     await expect(startImprove(admin, p.id)).rejects.toThrow(/already run 3 times/);
     expect(promotionView(p)).toMatchObject({ canImprove: false, improvementsLeft: 0 });
@@ -378,13 +378,13 @@ describe.skipIf(!ready)('promoting a workshop\'s skill into the library', () => 
     expect(JSON.stringify(tracked)).not.toMatch(/kestrelmoor/i);
   }, 600_000);
 
-  it('promotes a group as one skill: its members kept, every customer on one deny-list, the others in the brief and every customer before the reviewer', async () => {
+  it('promotes a group as one skill: its members kept, every organisation on one deny-list, the others in the brief and every organisation before the reviewer', async () => {
     const { createCustomerProcess, createWorkshop } = await import('../data');
     const { addEvidence } = await import('../evidence');
     const { saveVersion } = await import('../forge');
     const { startPromotion } = await import('./promote');
     const { getPromotionFile } = await import('./promotions');
-    // A second customer's skill of the same kind, forged in another workshop with its own people, system and identifiers.
+    // A second organisation's skill of the same kind, forged in another workshop with its own people, system and identifiers.
     const made = await createCustomerProcess(owner, 'Tarnwick Retail', 'Supplier invoice checks', { account: { tpid: 9081726 } });
     const tarnwick = (await createWorkshop(owner, made.process.id, 'Tarnwick AP review')).id;
     await addEvidence(owner, tarnwick, 'notes.md', Buffer.from('Ola Brennan <ola.brennan@tarnwick.co.uk> clears the queue in Brindlewick every morning.'));
@@ -409,8 +409,8 @@ describe.skipIf(!ready)('promoting a workshop\'s skill into the library', () => 
     expect(p.members).toEqual(promotion.members);
     expect(p.steps.find((s) => s.id === 'read')!.note).toMatch(/^2 skills · /);
 
-    // Names were looked for in each skill's own workshop, and one deny-list holds both customers, their people, systems and identifiers.
-    expect(asked.filter((a) => a.kind === 'names').map((a) => /^Customer: (.+)$/m.exec(a.prompt)?.[1]).sort()).toEqual(['Kestrelmoor Freight Ltd', 'Tarnwick Retail']);
+    // Names were looked for in each skill's own workshop, and one deny-list holds both organisations, their people, systems and identifiers.
+    expect(asked.filter((a) => a.kind === 'names').map((a) => /^Organisation: (.+)$/m.exec(a.prompt)?.[1]).sort()).toEqual(['Kestrelmoor Freight Ltd', 'Tarnwick Retail']);
     const deny = JSON.parse((await getPromotionFile(p.id, 'deny.json'))!.toString('utf8')) as DenyList;
     expect(deny.terms.map((t) => t.term.toLowerCase())).toEqual(expect.arrayContaining([
       'kestrelmoor freight ltd', 'kestrelmoor', 'jane doe', 'quillstone ap', 'ap.kestrelmoor.co.uk',
@@ -419,17 +419,17 @@ describe.skipIf(!ready)('promoting a workshop\'s skill into the library', () => 
     expect(deny.digits).toEqual(['1234567', '9081726']);
     expect(p.gates.scan).toMatchObject({ passed: true, terms: deny.terms.length + deny.digits.length + deny.colours.length });
 
-    // The author writes from the lead with the other skill after it; the reviewer reads every customer, process and workshop.
+    // The author writes from the lead with the other skill after it; the reviewer reads every organisation, process and workshop.
     const brief = asked.find((a) => a.kind === 'write')!.prompt;
     expect(brief).toContain('## One skill from 2 skills');
     expect(brief).toContain('<file path="variant-1/SKILL.md">');
     expect(brief).toContain('<file path="variant-1/references/rules.md">\nHold an invoice whose total differs from its order by more than 2%.\n');
     expect(brief.indexOf('<file path="variant-1/SKILL.md">')).toBeGreaterThan(brief.indexOf('<file path="workshop/SKILL.md">'));
     const review = asked.find((a) => a.kind === 'review')!;
-    expect(review.prompt).toContain('It comes from 2 workshops.\nCustomers: Kestrelmoor Freight Ltd; Tarnwick Retail\nTeams or processes: Invoice exceptions; Supplier invoice checks\nWorkshops: Kestrelmoor invoice review; Tarnwick AP review\n');
-    expect(review.system).toContain('someone who knows any of these customers');
+    expect(review.prompt).toContain('It comes from 2 workshops.\nOrganisations: Kestrelmoor Freight Ltd; Tarnwick Retail\nTeams or processes: Invoice exceptions; Supplier invoice checks\nWorkshops: Kestrelmoor invoice review; Tarnwick AP review\n');
+    expect(review.system).toContain('someone who knows any of these organisations');
 
-    // The usage log counts the skills, and never names a customer.
+    // The usage log counts the skills, and never names an organisation.
     expect(tracked).toEqual(expect.arrayContaining([{ action: 'library.promote', extra: { w: workshopId, k: 2 } }]));
     expect(JSON.stringify(tracked)).not.toMatch(/kestrelmoor|tarnwick/i);
   }, 300_000);
@@ -456,7 +456,7 @@ describe.skipIf(!ready)('promoting a workshop\'s skill into the library', () => 
     const p = await settled(promotion.id);
     expect(p.error).toBeUndefined();
     const terms = (JSON.parse((await getPromotionFile(p.id, 'deny.json'))!.toString('utf8')) as DenyList).terms.map((t) => t.term.toLowerCase());
-    // Both customers stay denied, and so does the member's own process word; the lead's job, which the generic skill is written from, does not.
+    // Both organisations stay denied, and so does the member's own process word; the lead's job, which the generic skill is written from, does not.
     expect(terms).toEqual(expect.arrayContaining(['harrowgate shipping', 'harrowgate', 'fenwick ports', 'fenwick', 'detention']));
     expect(terms).not.toContain('demurrage');
   }, 300_000);

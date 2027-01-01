@@ -2,7 +2,7 @@ import type { WorkshopFile } from './model';
 
 /**
  * Where a download goes, in the order the Downloads tab shows them: into Cowork, to try (demo); to you, to prepare and present; to the
- * customer, to read or watch; or to the customer's tenant, to install. It is not who may see a file: that is the file's audience.
+ * organisation, to read or watch; or to the organisation's tenant, to install. It is not who may see a file: that is the file's audience.
  */
 export const DESTINATIONS = ['demo', 'you', 'customer', 'customer-tenant'] as const;
 export type Destination = (typeof DESTINATIONS)[number];
@@ -27,9 +27,9 @@ const STUDIO: Record<Extract<Output, string>, Destination> = {
 const INTO_TENANT: ReadonlySet<WorkshopFile['kind']> = new Set(['cowork_plugin', 'cowork_skill', 'mcp_package', 'studio_package', 'demo_documents']);
 
 /**
- * Where a download goes. A file Cowork made goes by its kind and audience: what goes into a tenant to the customer's tenant when it is the
- * customer's copy, else into Cowork to try; a deck, film or report to the customer when it is the customer's copy, else to you. A file
- * without an audience is never taken for the customer's.
+ * Where a download goes. A file Cowork made goes by its kind and audience: what goes into a tenant to the organisation's tenant when it is the
+ * organisation's copy, else into Cowork to try; a deck, film or report to the organisation when it is the organisation's copy, else to you. A file
+ * without an audience is never taken for the organisation's.
  */
 export function destination(output: Output): Destination {
   if (typeof output === 'string') return STUDIO[output];

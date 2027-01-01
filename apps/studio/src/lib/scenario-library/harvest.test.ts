@@ -1,4 +1,4 @@
-/** Tests for lib/scenario-library/harvest: every forged Cowork skill weighed for the library, real customer evidence first, grouped by kind. */
+/** Tests for lib/scenario-library/harvest: every forged Cowork skill weighed for the library, real evidence first, grouped by kind. */
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { repoPath } from '../env';
@@ -42,7 +42,7 @@ function made(o: Made): CandidateSource {
   };
   return { c: { owner: f.owner, workshopId: id, skill: name, title: o.title, customer: o.customer, process: f.process, sample: f.sample, passed: true, updatedAt: at }, f, s };
 }
-/** The owners' decisions: these customers are real. */
+/** The owners' decisions: these organisations are real. */
 function real(...names: string[]): Registry {
   const r = emptyRegistry();
   for (const name of names) r.decisions[nameKey(name)] = { kind: 'real', at: '2026-11-01T00:00:00.000Z', by: 'test' };
@@ -87,7 +87,7 @@ describe('likeness, measured on the packaged skills whose rewrites are today\'s 
 });
 
 describe('the harvest', () => {
-  it('puts first a kind of skill built on real customer evidence and asked for again, with who made it and the copies under it', () => {
+  it('puts first a kind of skill built on real evidence and asked for again, with who made it and the copies under it', () => {
     const demurrage = (customer: string, more: Partial<Made> = {}) => made({
       customer, title: `${customer.split(' ')[0]} demurrage claim checks`, process: 'Demurrage claims',
       summary: 'Checks vessel demurrage claims against the laytime statements and charter party terms, and drafts the dispute letters.', ...more,
@@ -99,7 +99,7 @@ describe('the harvest', () => {
     const single = made({ customer: 'Northvale County Council', title: 'Plan school transport routes', summary: 'Plans school bus routes from pupil addresses and timetables.', process: 'School transport' });
     const promoted = made({ customer: 'Harbourline Logistics', title: 'Reconcile supplier invoice exceptions', summary: 'Clears the supplier invoice exception queue with the evidence for each.', process: 'Accounts payable' });
     const sample = made({ customer: 'Adventure Works', title: 'Recover routine at-risk orders', sample: true, process: 'Click-and-collect order promise recovery' });
-    // A model's verdict gives two customers their sector: the public sector and transport have few library skills.
+    // A model's verdict gives two organisations their sector: the public sector and transport have few library skills.
     const registry = real('Kestrelmoor Freight', 'Brightwater Shipping', 'Harbourline Logistics');
     for (const [name, sector] of [['Northvale County Council', 'Public sector & defence'], ['Fairmont Haulage', 'Transport & logistics']] as const) {
       registry.verdicts[nameKey(name)] = { kind: 'real', confidence: 'high', reason: 'test', sector, at: '2026-11-01T00:00:00.000Z', model: 'test' };
@@ -112,7 +112,7 @@ describe('the harvest', () => {
     const { groups, skills } = assess({ sources: [single, covered, ...kind, promoted, sample], events: [], library: catalogue, promotions: [promotion('p_harvesttest01', 'ready', promoted)], registry, people });
 
     expect(skills).toBe(8);
-    // The customers' own names are left out, so the four demurrage skills are one kind; the demo customer's does not count as demand.
+    // The organisations' own names are left out, so the four demurrage skills are one kind; the demo organisation's does not count as demand.
     const [top] = groups;
     expect(top.workshopId).toBe(lead.c.workshopId);
     expect(top.person).toEqual({ name: 'Bea Okafor', email: 'bea.okafor@contoso.com' });
@@ -120,14 +120,14 @@ describe('the harvest', () => {
     expect(top.similar[0].person).toEqual({ name: '', email: '' });
     expect(top).toMatchObject({ customers: 3, people: 2, fit: 'promote', realness: 'real', downloads: 1, imported: true, evidence: { files: 4, notes: true, shaped: true, grounded: 0.7, firm: 3 } });
     expect(top.nearest!.alike).toBeLessThan(CLOSE);
-    // Every point of its evidence; used with the customer; new to the library, from the customer and made its own; three customers by two people.
+    // Every point of its evidence; used with the organisation; new to the library, from the organisation and made its own; three organisations by two people.
     expect(top.parts).toEqual({ evidence: 40, use: 12, original: 20, demand: 8, ready: 3 });
     expect(top.score).toBe(83);
-    // The demo customer's copy was built and used too, but a made-up customer's evidence and use count for nothing.
+    // The demo organisation's copy was built and used too, but a made-up organisation's evidence and use count for nothing.
     const demo = top.similar.find((s) => s.customer === 'Contoso Freight')!;
     expect(demo).toMatchObject({ kind: 'demo', realness: 'none', parts: { evidence: 0, use: 0 } });
     expect(top.similar.at(-1)).toBe(demo);
-    // On the customer's own evidence alone, for one customer: worth a look, after the kind asked for again; its industry is thin.
+    // On the organisation's own evidence alone, for one organisation: worth a look, after the kind asked for again; its industry is thin.
     expect(groups[1].workshopId).toBe(single.c.workshopId);
     expect(groups[1]).toMatchObject({ fit: 'consider', realness: 'real', parts: { evidence: 26, use: 0, demand: 0, ready: 5 } });
     expect(groups[1].industry).toEqual({ name: 'Public sector', skills: publicSector.length });
@@ -139,13 +139,13 @@ describe('the harvest', () => {
     expect(groups[3].parts.ready).toBe(3);
   });
 
-  it('lets the skill on the customer\'s own evidence lead one lightly customised from a library scenario, and sinks one for a demo customer', () => {
+  it('lets the skill on the organisation\'s own evidence lead one lightly customised from a library scenario, and sinks one for a demo organisation', () => {
     const claims = (customer: string, more: Partial<Made>) => made({
       customer, title: `${customer.split(' ')[0]} warranty claim triage`, process: 'Warranty claims',
       summary: 'Triages incoming warranty claims against the product register and the warranty terms, and drafts the replies.', ...more,
     });
     const own = claims('Ashcombe Motors', { files: 3, at: '2026-12-01T10:00:00.000Z' });
-    // Personalised from a library scenario, whose reference file is its only evidence; built with the customer and downloaded, and newer.
+    // Personalised from a library scenario, whose reference file is its only evidence; built with the team and downloaded, and newer.
     const customised = claims('Brackenfield Appliances', { scenario: 'warranty-claims', files: 1, reference: 1, notes: false, grounded: 0.8, imported: true, plugin: true, at: '2026-12-09T10:00:00.000Z' });
     const demo = claims('Fabrikam Appliances', { files: 6, grounded: 0.9, firm: 4, imported: true, plugin: true, benefit: 400_000, at: '2026-12-10T10:00:00.000Z' });
 
@@ -153,7 +153,7 @@ describe('the harvest', () => {
 
     expect(groups).toHaveLength(1);
     const [g] = groups;
-    // The two real ones score the same; the one with more of the customer's own evidence leads, though the other is newer.
+    // The two real ones score the same; the one with more of the organisation's own evidence leads, though the other is newer.
     expect(g.workshopId).toBe(own.c.workshopId);
     expect(g).toMatchObject({ realness: 'real', fromLibrary: false, parts: { evidence: 26, use: 0, original: 16 } });
     const [second, third] = g.similar;
@@ -164,14 +164,14 @@ describe('the harvest', () => {
     expect(third.score).toBeLessThan(CONSIDER);
   });
 
-  it('counts the evidence of a customer not decided yet at half in the score, says what evidence there is, and tells it from none', () => {
+  it('counts the evidence of an organisation not decided yet at half in the score, says what evidence there is, and tells it from none', () => {
     const undecided = made({ customer: 'Pellworth Marine', title: 'Plan hull inspection visits', summary: 'Plans the hull inspection visits for the fleet from the class survey dates.', plugin: true });
     const bare = made({ customer: 'Quenby Dairies', title: 'Schedule milk collection rounds', summary: 'Schedules the milk collection rounds from the farm volumes.', files: 0, notes: false, refined: false });
 
     const { groups } = assess({ sources: [undecided, bare], events: [], library, promotions: [], registry: real('Quenby Dairies') });
 
     const byCustomer = new Map(groups.map((g) => [g.customer, g]));
-    // Its own evidence earns 26 points, which the score halves until the customer is marked real; what it is built on does not change.
+    // Its own evidence earns 26 points, which the score halves until the organisation is marked real; what it is built on does not change.
     expect(byCustomer.get('Pellworth Marine')).toMatchObject({ kind: 'review', realness: 'real', parts: { evidence: 13, use: 2 } });
     expect(byCustomer.get('Quenby Dairies')).toMatchObject({ kind: 'real', realness: 'none', parts: { evidence: 0 } });
   });

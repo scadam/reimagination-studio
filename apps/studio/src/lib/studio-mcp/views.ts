@@ -119,7 +119,7 @@ export function groundingView(w: Workshop): GroundingView | null {
   };
 }
 
-/** A process as find_customer_processes lists it: its customer's name, and its workshops, each analysed or new, with its page. */
+/** A process as find_customer_processes lists it: its organisation's name, and its workshops, each analysed or new, with its page. */
 export const processSummary = (
   process: Process, customerName: string, workshops: { id: string; name: string; analysed?: boolean; stage?: string }[],
 ): ProcessSummary => ({
@@ -258,7 +258,7 @@ export function goalResult(id: string, goal: GoalView | null): GoalResult {
       `[Review the goal](${web_url})`,
       'Use this goal, change it, or do it all now without confirming?',
     ].join('\n'),
-    next_step: SHOW_REVIEW + 'Call set_goal with confirm true only on explicit agreement. “Do it all now” skips confirmation. The user’s review is not customer sign-off.',
+    next_step: SHOW_REVIEW + 'Call set_goal with confirm true only on explicit agreement. “Do it all now” skips confirmation. The user’s review is not the team\'s sign-off.',
   };
 }
 
@@ -308,7 +308,7 @@ export function workshopView(w: Workshop, process: Process | undefined, customer
   const inc = (k: string) => !include || include.includes(k);
   const analysed = Boolean(w.analysedAt);
   const qualification = currentQualification(w);
-  // contract 2.8.0: the account plan and the pilot, when set (the owner's own records; never on a customer deck).
+  // contract 2.8.0: the account plan and the pilot, when set (the owner's own records; never in a deck to share).
   const { stage: _s, kit_version: _k, objective: _o, buyer: _b, persona: _p, planned_date: _d, ...plan } = w.engagement ?? {};
   const today = todayTime(w);
   return {

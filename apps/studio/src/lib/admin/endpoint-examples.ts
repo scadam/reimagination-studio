@@ -9,7 +9,7 @@ import { EXAMPLE_POSITION } from '../position';
  * Each example's label is a message key with its values, so the tester shows it in the owner's language; the arguments
  * are what Cowork would send. The Studio's examples that read point at the owner's latest analysed workshop, so they show real data;
  * those that change something or run a model point only at the tester's own test process and workshop (which its create examples
- * make), never at a customer's work: the owner picks one deliberately if they want to.
+ * make), never at an organisation's work: the owner picks one deliberately if they want to.
  */
 export type Example = { key: string; params?: Record<string, string>; args: Record<string, unknown> };
 /** A list to pick an argument's value from in the tester: the property, the tools it is for (every tool when left out) and the options. */
@@ -17,7 +17,7 @@ export type Picker = { prop: string; tools?: string[]; options: { value: string;
 type Schema = { type?: string; enum?: unknown[]; properties?: Record<string, Schema>; required?: string[]; items?: Schema; default?: unknown; minimum?: number };
 /** What the examples fill in: a workshop to read, the tester's own test workshop and process, a library skill, today, a language. */
 export type ExampleContext = {
-  /** For reading: the owner's latest analysed workshop (else their latest), with its process and customer. */
+  /** For reading: the owner's latest analysed workshop (else their latest), with its process and organisation. */
   workshop: string; workshopName: string; process: string; customer: string;
   /** For changing things and running models: the tester's own test workshop and process, or what to do to make them. */
   testWorkshop: string; testProcess: string;
@@ -27,7 +27,7 @@ export type ExampleContext = {
 
 /** What the tester's create examples make, and how it knows them again: a process with this summary, and a workshop of this name in it. */
 export const TEST = { customer: 'Contoso', process: 'Supplier invoice exceptions', summary: 'Created by the endpoint tester.', workshop: 'Endpoint tester' } as const;
-/** Stands in for the test workshop's ID until the owner makes it with create_workshop, so no example points at a customer's work. */
+/** Stands in for the test workshop's ID until the owner makes it with create_workshop, so no example points at an organisation's work. */
 export const NO_TEST_WORKSHOP = '<workshop_id: make your test workshop with create_workshop first>';
 /** Stands in for the test process's ID until the owner makes it with create_customer_process. */
 export const NO_TEST_PROCESS = '<process_id: make your test process with create_customer_process first>';
@@ -49,7 +49,7 @@ const PIXEL = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAA
 function sample(name: string, s: Schema, c: ExampleContext): unknown {
   if (s.enum?.length) return s.enum[0];
   if (s.default !== undefined) return s.default;
-  // A tool added to the contract later may change things: it gets the test workshop, never a customer's.
+  // A tool added to the contract later may change things: it gets the test workshop, never an organisation's.
   const known: Record<string, unknown> = {
     workshop_id: c.testWorkshop, process_id: c.testProcess, scenario_id: c.scenario, skill: c.skill, customer_name: TEST.customer, date: c.today,
     title: TEST.workshop, process_name: TEST.process, industry: 'manufacturing', kit_version: 'workshop-kit@0.2.0',
@@ -152,7 +152,7 @@ export function studioExamples(tools: { name: string; inputSchema: Record<string
     get_question_bank: [onRead({ workshop_id: w }), ex('admin.ep.ex.single', { workshop_id: w, sets: ['sponsor'] })],
     next_questions: [onRead({ workshop_id: w, notes: 'The operations lead said intake takes two days; the analyst re-keys each order by hand.', limit: 3 })],
     plan_pilot: [onTest({ workshop_id: t, weeks: 6, cohort_size: 20, user_type: 'Operations analysts', scope: 'Order intake, end to end' })],
-    // A made-up account, kept on the tester's own workshop so that no customer is created (in a Studio that keeps positions).
+    // A made-up account, kept on the tester's own workshop so that no organisation is created (in a Studio that keeps positions).
     ...(EXAMPLE_POSITION ? { set_account_position: [onTest({ workshop_id: t, position: EXAMPLE_POSITION })] } : {}),
     get_journey: [ex('admin.ep.ex.simple', {}), ex('admin.ep.ex.single', { customer_name: c.customer })],
     record_review: [onTest({ workshop_id: t, status: 'on_track', learnings: 'Recorded by the endpoint tester.' })],

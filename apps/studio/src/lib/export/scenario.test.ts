@@ -99,7 +99,7 @@ it('checks a web selection against the current package and hosted connector with
   expect((await getWorkshop(user, workshop.id)).plugin).toBeUndefined();
 });
 
-describe('a customer scenario plugin', () => {
+describe('a scenario plugin to share', () => {
   it('carries the task finder, the installation notes and a build record of four fields', async () => {
     const s = await setup();
     const out = await buildScenarioPlugin(request(s, { version: '2.1.0', buildTag: 'RS-K3Q7MZ', displayName: 'A banking organisation: claims triage' }));
@@ -186,7 +186,7 @@ describe('a customer scenario plugin', () => {
     expect((await (await open(out.zip)).json('manifest.json')).agentConnectors[0].description).toBe(tFor('fr-FR')('export.demoConnector', { system: 'ClaimsHub' }));
   });
 
-  it('names the plugin after the customer and the process unless told otherwise', async () => {
+  it('names the plugin after the organisation and the process unless told otherwise', async () => {
     const s = await setup();
     const out = await buildScenarioPlugin(request(s));
     expect(out.fileName).toBe('contoso-bank-claims-triage-1.0.0 (RS-ABC234).zip');
@@ -235,21 +235,21 @@ describe('an internal scenario plugin', () => {
   });
 });
 
-describe('internal identifiers in a customer package', () => {
+describe('internal identifiers in a package to share', () => {
   const cases: [string, string, Identifiers, string][] = [
     ['an opportunity number', 'Quote 7-ABCDEFGHIJ in the pack.', {}, FOUND.opportunity],
-    ['the account number', 'Account 4242421 is the customer.', { tpid: 4242421 }, FOUND.tpid],
+    ['the account number', 'Account 4242421 is the organisation.', { tpid: 4242421 }, FOUND.tpid],
     ['the CRM account ID (in either case)', 'CRM account 3f2504e0-4f89-41d3-9a0c-0305e82c3301.', { msxAccountId: '3F2504E0-4F89-41D3-9A0C-0305E82C3301' }, FOUND.account],
     ['the engagement ID', 'Hub record EH-884213.', { engagementHubId: 'EH-884213' }, FOUND.hub],
     ['an email address', 'Ask jo.bloggs@contoso.com for the pack.', {}, FOUND.email],
     ['a telephone number', 'Call +44 20 7946 0000 to confirm.', {}, FOUND.phone],
   ];
 
-  it.each(cases)('%s hidden in a skill fails a customer export, and not an internal one', async (_what, sentence, identifiers, finding) => {
+  it.each(cases)('%s hidden in a skill fails an export to share, and not an internal one', async (_what, sentence, identifiers, finding) => {
     const s = await setup();
     const skills = [pack('triage-claims', `Call search_claims. ${sentence}`)];
     const customer = await buildScenarioPlugin(request(s, { skills, identifiers }));
-    expect(customer.validation).toEqual({ passed: false, customer_safe: false, errors: [`The customer package contains ${finding}.`], warnings: [] });
+    expect(customer.validation).toEqual({ passed: false, customer_safe: false, errors: [`The package to share contains ${finding}.`], warnings: [] });
 
     const internal = await buildScenarioPlugin(request(s, { skills, identifiers, audience: 'internal', includeTaskFinder: false }));
     expect(internal.validation).toEqual({ passed: true, errors: [], warnings: [] });
@@ -261,7 +261,7 @@ describe('internal identifiers in a customer package', () => {
     const skills = [pack('triage-claims', 'Call search_claims. Mail a@contoso.com, b@contoso.com or c@contoso.com about 7-ABCDEFGHIJ and 7-KLMNOPQRST, account 4242421.')];
     const out = await buildScenarioPlugin(request(s, { skills, identifiers: { tpid: 4242421 } }));
     expect(out.validation.errors).toEqual([
-      `The customer package contains ${FOUND.opportunity}.`, `The customer package contains ${FOUND.tpid}.`, 'The customer package contains an email address.',
+      `The package to share contains ${FOUND.opportunity}.`, `The package to share contains ${FOUND.tpid}.`, 'The package to share contains an email address.',
     ]);
   });
 
@@ -269,7 +269,7 @@ describe('internal identifiers in a customer package', () => {
     const s = await setup();
     const skills = [pack('triage-claims', `Call search_claims, then open [it](${file}).`, [{ path: file, body: 'owner,jo.bloggs@contoso.com' }])];
     const out = await buildScenarioPlugin(request(s, { skills }));
-    expect(out.validation.errors).toEqual(['The customer package contains an email address.']);
+    expect(out.validation.errors).toEqual(['The package to share contains an email address.']);
   });
 
   it('looks at file names too, binary assets included', async () => {
@@ -277,7 +277,7 @@ describe('internal identifiers in a customer package', () => {
     const asset = `data:image/png;base64,${Buffer.from('logo').toString('base64')}`;
     const skills = [pack('triage-claims', 'Call search_claims, then use the logo.', [{ path: 'assets/logo 7-ABCDEFGHIJ.png', body: asset }, { path: 'references/notes for jo@contoso.com.md', body: '# Notes' }])];
     const out = await buildScenarioPlugin(request(s, { skills }));
-    expect(out.validation.errors).toEqual([`The customer package contains ${FOUND.opportunity}.`, 'The customer package contains an email address.']);
+    expect(out.validation.errors).toEqual([`The package to share contains ${FOUND.opportunity}.`, 'The package to share contains an email address.']);
   });
 
   it('does not read binary assets as text', async () => {
@@ -294,13 +294,13 @@ describe('internal identifiers in a customer package', () => {
     const link = pack('triage-claims', 'Call search_claims. Contact page: https://example.com/contact/jo@contoso.com and https://example.com/call/0207946000.');
     expect((await buildScenarioPlugin(request(s, { skills: [link] }))).validation).toMatchObject({ passed: true, customer_safe: true });
     const deep = pack('triage-claims', 'Call search_claims. Open https://crm.example.com/opportunity/7-ABCDEFGHIJ for the record.');
-    expect((await buildScenarioPlugin(request(s, { skills: [deep] }))).validation.errors).toEqual([`The customer package contains ${FOUND.opportunity}.`]);
+    expect((await buildScenarioPlugin(request(s, { skills: [deep] }))).validation.errors).toEqual([`The package to share contains ${FOUND.opportunity}.`]);
   });
 
   it('scans the task finder like any other skill', async () => {
     const s = await setup();
     const out = await buildScenarioPlugin(request(s, { taskFinder: finderText('my-finder', 'Ask about 7-ABCDEFGHIJ.') }));
-    expect(out.validation.errors).toEqual([`The customer package contains ${FOUND.opportunity}.`]);
+    expect(out.validation.errors).toEqual([`The package to share contains ${FOUND.opportunity}.`]);
   });
 });
 
@@ -576,7 +576,7 @@ describe('asking for an export', () => {
     expect((await getWorkshop(s.user, s.workshop.id)).plugin).toBeUndefined();
   });
 
-  it('may come from a workshop that is not stored when it is for a customer, such as a library entry', async () => {
+  it('may come from a workshop that is not stored when it is to share, such as a library entry', async () => {
     const s = await setup();
     const library = { ...s.workshop, id: 'w_libraryentry1' };
     const out = await buildScenarioPlugin(request(s, { workshop: library, displayName: 'A banking organisation' }));
@@ -672,7 +672,7 @@ describe('contactDetails', () => {
 describe('withoutContacts', () => {
   const say = { email: '[email address]', phone: '[telephone number]' };
 
-  it('replaces exactly what the customer check finds, so that what is left passes it', () => {
+  it('replaces exactly what the check finds, so that what is left passes it', () => {
     const text = 'Mail jo.bloggs+ap@sub.contoso.co.uk, then ring +44 20 7946 0000 or (425) 555-0100; jo@contoso.com is copied. Account 4242421.';
     const r = withoutContacts(text, say);
     expect(r.text).toBe('Mail [email address], then ring [telephone number] or [telephone number]; [email address] is copied. Account 4242421.');

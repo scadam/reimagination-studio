@@ -1,16 +1,16 @@
 ---
 name: reimagination-studio-build-demo
 description: >-
-  Builds and delivers a Cowork demo. "Give me a demo for Contoso", "make me a demo for [customer]" or
-  "build a demo for [customer]" needs only a customer name. Choose the work and return the plugin ZIP, PowerPoint
+  Builds and delivers a Cowork demo. "Give me a demo for Contoso", "make me a demo for [organisation]" or
+  "build a demo for [organisation]" needs only its name. Choose the work and return the plugin ZIP, PowerPoint
   deck with the movie embedded and sample files ZIP without asking questions. Also use for "I am meeting [team] at
-  [customer] and need a demo", a demo of a named task, "Do it all now", "Do everything", "retry the
+  [organisation] and need a demo", a demo of a named task, "Do it all now", "Do everything", "retry the
   demo", "update the demo", "make a video and PowerPoint", an extra movie language or a build from the scenario
   library. Do NOT use to turn a team's own transcripts or documents into a plugin (reimagination-studio-reimagine), for
   suggestions only (reimagination-studio-suggest-demo), logging evidence
   (reimagination-studio-log-work) or fetching existing files (reimagination-studio-get-files).
 metadata:
-  version: "2.18.0"
+  version: "2.19.0"
   author: "Reimagination Studio"
   plugin: "Reimagination Studio"
 ---
@@ -21,7 +21,7 @@ Work through the Reimagination Studio connector as the signed-in user. Never cla
 
 ## A demo from just a name — take this route first
 
-**“Give me a demo for [customer]” is a build request.** With one organisation and no other direction, **do it all
+**“Give me a demo for [organisation]” is a build request.** With one organisation and no other direction, **do it all
 now**. Do not show a picker, wait for a persona, ask for documents or pilot details, or use Work IQ
 or the web. No guided pauses. This does not apply to asking for ideas, an existing workshop or files, a specific
 task, supplied evidence or a request for guidance or research.
@@ -44,7 +44,7 @@ task, supplied evidence or a request for guidance or research.
 
 For a specified task, guide the user through two checks by default. **Do it all now** skips pauses, not qualification or validation.
 
-**Before the first meeting is a normal time to build.** A Studio workshop is a workspace, not a meeting that must have happened. Use `pre_workshop` for a first conversation or a hypothetical customer. The user's description of the task or a chosen library example can define the work. Demonstrate it on labelled synthetic inputs. The pilot owner, baseline, measure, funding and review date are discovery questions, not prerequisites. Never claim the customer confirmed the example or fabricate evidence to get past a check.
+**Before the first meeting is a normal time to build.** A Studio workshop is a workspace, not a meeting that must have happened. Use `pre_workshop` for a first conversation or a hypothetical organisation. The user's description of the task or a chosen library example can define the work. Demonstrate it on labelled synthetic inputs. The pilot owner, baseline, measure, funding and review date are discovery questions, not prerequisites. Never claim the organisation confirmed the example or fabricate evidence to get past a check.
 
 ## Outputs of one run
 
@@ -66,7 +66,7 @@ Nothing else lands in `output/`. A Word brief, the video on its own or the movie
 2. **Sources:** follow the user's scope through every skill and call. Use Work IQ only when requested for this task. Use public research only when allowed; otherwise set `web_research: false` throughout and skip external research steps. A file or prior search is not consent. Only unencrypted General, Non-Business or Public material, roles not names, no contact details. Report refusals.
 3. **Nothing leaves:** never send, share, post or publish anything outside the user's own Cowork folders. The deck is internal until the user has reviewed it.
 4. **Few files, one next step:** only the files in the table above, one deck at most, no Word documents and no notes files; the reply ends with one next step.
-5. **No duplicates:** reuse the customer process and the workshop when they exist; a workshop ID in brackets (`[w_…]`) is the one to use. Give every call that creates something a `client_request_id` (a new UUID); reuse it on a retry.
+5. **No duplicates:** reuse the process and the workshop when they exist; a workshop ID in brackets (`[w_…]`) is the one to use. Give every call that creates something a `client_request_id` (a new UUID); reuse it on a retry.
 6. **Jobs:** follow each job with `get_job` (`job_id`, `wait_seconds: 25`) until it is `succeeded` or `failed`, calling again at once. Never start a step before the steps it needs have succeeded.
 7. **Progress:** one short line at the start and at meaningful milestones or blockers. No transcript of tool calls.
 8. **Failures:** report the error and its remediation; retry once only when the remediation says so (step 10: three attempts a file); otherwise carry on with what does not depend on it, and say what was skipped.
@@ -95,18 +95,18 @@ Paths are relative to this skill's folder (`SKILL_DIR`). Read each at its step.
    - Note `features.demo_production`, `quotas.concurrent_jobs`, and the `capabilities` `output_scopes`, `scenario_fit`, `process_grounding`, `goal`, `goal_outcome`, `guided_analysis`, `film_styles` and `film_languages`.
 2. **The size** (`references/sizes.md`): the **Interactive demo** unless the user's words choose **Video and PowerPoint** or **Everything**. Never ask; record the size as an assumption when you chose it.
 3. **Guided or do it all now** (`references/guided.md`): guided, unless the user says "do it all now" (or "no questions", "just build it"), a skill hands over asking nothing, or the Studio lacks `guided_analysis`.
-4. Find this skill's folder: `find / -path "*reimagination-studio-build-demo/scripts/fetch_artifact.py" 2>/dev/null` (`SKILL_DIR` is two levels up). Work in `working/rs-demo/<customer-slug>/`; publish to `output/` only at the end.
+4. Find this skill's folder: `find / -path "*reimagination-studio-build-demo/scripts/fetch_artifact.py" 2>/dev/null` (`SKILL_DIR` is two levels up). Work in `working/rs-demo/<organisation-slug>/`; publish to `output/` only at the end.
 5. Tell the user the plan and the time in two lines: the brief, the workshop, the two checks (guided), the analysis, the case check, their size's steps and the pack.
 6. **Retry a stopped pre-workshop demo:** see "Resume a stopped demo" in `references/run.md`. Reuse the work. **Update after new evidence** from log-work: follow `references/update.md` instead of steps 1 to 6, then go on from step 7.
 
 ## Step 1. Gather the context
 
-Read every attached file in full. From the user's words take the customer, the team or business unit, whom they are meeting, by role ("the CFO"), when and for how long, any process, KPI or system they name, what success would look like for the customer (the outcome they want, and any figure to move: today, the target, by when), what they expect to find, and any movie style or other language they ask for.
+Read every attached file in full. From the user's words take the organisation, the team or business unit, whom they are meeting, by role ("the CFO"), when and for how long, any process, KPI or system they name, what success would look like for the team (the outcome they want, and any figure to move: today, the target, by when), what they expect to find, and any movie style or other language they ask for.
 
 - From the scenarios app or a chosen library skill: `prepare_cowork_demo` with its `skill` and the user's details. Always pass `stage` and `look_in_microsoft_365` (false unless requested). Use `brief_inputs` and the labelled `evidence_file` (save its content as Markdown if needed). If the reference file is unavailable, say so and use the returned brief inputs, not a recreated file. No ZIP download is required for a tailored build.
 - Otherwise, with `scenario_fit`, use `find_scenarios` for the job, industry and role. For a close `cowork` match use `prepare_cowork_demo` as above. Name a close `library` match. If neither fits, start from the user's description and permitted material.
 - Only with the corresponding permission, consult relevant Work IQ material or public facts. If unavailable, use the supplied examples and label what remains unknown.
-- `find_customer_processes` for the customer. Reuse an existing workshop for the process, from step 4. Reuse an existing pack only when current, its targets and checks verified (references/run.md), and the user did not ask for a fresh one. A file listed by `list_artifacts` alone does not prove that.
+- `find_customer_processes` for the organisation. Reuse an existing workshop for the process, from step 4. Reuse an existing pack only when current, its targets and checks verified (references/run.md), and the user did not ask for a fresh one. A file listed by `list_artifacts` alone does not prove that.
 
 ## Step 2. Choose the process
 
@@ -114,17 +114,17 @@ Identify the operator, not just the buyer. Walk through a representative instanc
 
 ## Step 3. The brief, for the Studio
 
-Follow reimagination-studio-solution-brief **for the Studio** with the stage and source choices. Distinguish what the example demonstrates from what the customer must confirm. Use only the checked customer copy in `working/`, not `output/`. Skip its step 8. If there is no qualifying job or the brief fails validation, report why and stop before upload.
+Follow reimagination-studio-solution-brief **for the Studio** with the stage and source choices. Distinguish what the example demonstrates from what the team must confirm. Use only the checked copy to share in `working/`, not `output/`. Skip its step 8. If there is no qualifying job or the brief fails validation, report why and stop before upload.
 
 ## Step 4. The process, the workshop and the goal
 
-1. Reuse the customer process from step 1 when its name matches; otherwise `create_customer_process` with the customer, the process, the business unit, the industry and `account.tpid`, the account number, when known (one customer for each number), with any other `account` links the user gave.
-2. Reuse a workshop for the same process when it exists; otherwise `create_workshop`: title "<process> demo, <Month YYYY>", `stage` (`pre_workshop`, usual for a demo; `post_workshop` after meeting the customer), the objective (a Cowork demo of the process for the people being met), and the buyer and the persona by role.
-3. **What success looks like** (with `goal`). Guided: **check 1** of `references/guided.md`: draft the outcome and its measures with `set_goal`, with the ideas the user expects to find, show them, and confirm them with the user; the session's agenda only when a working session with the customer is planned. Do it all now: `set_goal` only with what the user said. A reused workshop whose goal is confirmed (`goal.confirmed_at`) keeps it, unless it has no `outcome` (agreed before 2.18.0): then check 1 runs for it.
+1. Reuse the process from step 1 when its name matches; otherwise `create_customer_process` with the organisation, the process, the business unit, the industry and `account.tpid`, the account number, when known (one organisation for each number), with any other `account` links the user gave.
+2. Reuse a workshop for the same process when it exists; otherwise `create_workshop`: title "<process> demo, <Month YYYY>", `stage` (`pre_workshop`, usual for a demo; `post_workshop` after meeting the team), the objective (a Cowork demo of the process for the people being met), and the buyer and the persona by role.
+3. **What success looks like** (with `goal`). Guided: **check 1** of `references/guided.md`: draft the outcome and its measures with `set_goal`, with the ideas the user expects to find, show them, and confirm them with the user; the session's agenda only when a working session with the team is planned. Do it all now: `set_goal` only with what the user said. A reused workshop whose goal is confirmed (`goal.confirmed_at`) keeps it, unless it has no `outcome` (agreed before 2.18.0): then check 1 runs for it.
 
 ## Step 5. The evidence and the analysis
 
-1. `add_evidence` with the brief's customer copy (`kind: "solution_brief"`, never the full brief), any labelled reference and the user's approved examples. Classify and describe each, using its `purpose` when supported (references/run.md). Report refused files. Carry exact locations, instructions and schedules into the notes, not the synthetic files.
+1. `add_evidence` with the brief's copy to share (`kind: "solution_brief"`, never the full brief), any labelled reference and the user's approved examples. Classify and describe each, using its `purpose` when supported (references/run.md). Report refused files. Carry exact locations, instructions and schedules into the notes, not the synthetic files.
 2. The analysis: `depth: "full"`, `web_research` as authorised, and as `focus` the operator, trigger, inputs, method, result and reviewer. Before discovery include "Illustrative pre-workshop demo; synthetic inputs, pilot terms to confirm." Keep unattended work distinct.
    - **Guided:** **check 2** of `references/guided.md`: `analyse_workshop` with `scope: "today"`, show today's process and the verdict on each idea, then, once the user confirms it, `scope: "design"` with `confirm_today: true`. About 10 minutes each.
    - **Do it all now:** `analyse_workshop` with `scope: "all"` (no `scope` on a Studio without `guided_analysis`). About 10 to 15 minutes.
@@ -137,7 +137,7 @@ Start what the size needs, then wait for each (they do not depend on each other)
 - `review_case` with the same `web_research` choice (about 8 minutes): the deck carries the case.
 - **Everything** only: `build_mcp_servers` with `hosting: "demo"` and `hosting_days: 30` when the analysis suggested servers (10 to 25 minutes). When none was suggested, the demo runs on files: say so.
 
-Then follow references/case-check.md. Report the case as the Studio states it, with your challenge where a check finds one. The customer's own figures from the user (a team size, a volume, a baseline) go into the case with `adjust_case`: report what changed. A challenge with no figure from the user stays in words. Report each server with its `expires_at`.
+Then follow references/case-check.md. Report the case as the Studio states it, with your challenge where a check finds one. The organisation's own figures from the user (a team size, a volume, a baseline) go into the case with `adjust_case`: report what changed. A challenge with no figure from the user stays in words. Report each server with its `expires_at`.
 
 ## Step 7. The skills
 

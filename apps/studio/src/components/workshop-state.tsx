@@ -14,7 +14,7 @@ export type WorkshopTab = Stage | 'case' | 'diagram' | 'tools' | 'skills';
 
 type Ctx = {
   workshop: Workshop;
-  /** Display text only: never save the presenter's customer alias back into the workshop. */
+  /** Display text only: never save the presenter's organisation alias back into the workshop. */
   hide: (text: string) => string;
   reload: () => Promise<void>;
   save: (patch: Record<string, unknown>) => Promise<void>;

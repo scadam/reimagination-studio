@@ -73,7 +73,7 @@ describe('serving a designed view', () => {
     expect(bad).toContain('"blocks":[{"kind":"table"');
   });
 
-  it('keeps the customer header, logo, tagline and colours in both authored and standard views', () => {
+  it('keeps the organisation header, logo, tagline and colours in both authored and standard views', () => {
     const brand = { name: 'Adventure Works', primary: '#1F4E79', accent: '#F2A900', logoText: 'AW', logo: 'data:image/png;base64,AAAA', header: 'solid', tagline: 'Service desk', font: 'serif' } as const;
     for (const page of [renderView({ ...server, brand }, view), renderApp({ ...server, brand }, view, { js: ok })]) {
       expect(page).toMatch(/<header class="(?:bar|strip) hdr-solid">/);

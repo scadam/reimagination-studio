@@ -11,7 +11,7 @@ import { useT } from '../i18n';
 import { Button } from '../ui';
 import { Delta, Funnel, Metric, Section } from './parts';
 
-/** The model's check of undecided customers, as the Impact and Customers tabs show and start it (`again` asks about unsure ones again). */
+/** The model's check of undecided organisations, as the Impact and Organisations tabs show and start it (`again` asks about unsure ones again). */
 export type CheckState = { running: boolean; note: string; connect: boolean; run: (again?: boolean) => void };
 type Props = {
   data: Report;
@@ -46,12 +46,12 @@ function useScenarios(fresh: number): Scenarios {
 }
 
 /**
- * A colleague's part in the scenarios: their real customers and Cowork skills from the report, and from the scenario library's list how
- * many of their skills rest on the customer's own evidence, are ready to promote, or are promoted.
+ * A colleague's part in the scenarios: their real organisations and Cowork skills from the report, and from the scenario library's list how
+ * many of their skills rest on the organisation's own evidence, are ready to promote, or are promoted.
  */
 type Part = Contributor & { evidence: number; ready: number; promoted: number };
 
-/** Up to eight colleagues who add most: most skills with real customer evidence first, then ready to promote, promoted, skills and customers. */
+/** Up to eight colleagues who add most: most skills with real evidence first, then ready to promote, promoted, skills and organisations. */
 function partsOf(contributors: Contributor[], harvest: Harvest | null): Part[] {
   const parts = new Map<string, Part>(contributors.map((c) => [c.owner, { ...c, evidence: 0, ready: 0, promoted: 0 }]));
   for (const item of harvest?.groups.flatMap((g) => [g, ...g.similar]) ?? []) {
@@ -95,7 +95,7 @@ const SERIES = [
   { key: 'customers', colour: '#1A7F37' },
 ] as const;
 
-/** People using the Studio, people using it through Cowork and real customers worked on: three bars a step, day by day or week by week. */
+/** People using the Studio, people using it through Cowork and real organisations worked on: three bars a step, day by day or week by week. */
 function Trend({ trend }: { trend: Report['impact']['trend'] }) {
   const { t, locale } = useT();
   const steps = trend.steps;
@@ -167,7 +167,7 @@ function WhoAddsMost({ parts, scenarios }: { parts: Part[]; scenarios: Scenarios
   );
 }
 
-/** The products real customers were shown, a bar each, with what counts for it on hover. */
+/** The products real organisations were shown, a bar each, with what counts for it on hover. */
 function Products({ rows }: { rows: { label: string; value: number; hint: string }[] }) {
   const { locale } = useT();
   const max = Math.max(1, ...rows.map((r) => r.value));
@@ -186,7 +186,7 @@ function Products({ rows }: { rows: { label: string; value: number; hint: string
   );
 }
 
-/** The customers nobody has decided on yet: they are not counted as real until someone does, so the page says so and offers the check. */
+/** The organisations nobody has decided on yet: they are not counted as real until someone does, so the page says so and offers the check. */
 function ToDecide({ data, check, openCustomers }: Pick<Props, 'data' | 'check' | 'openCustomers'>) {
   const { t } = useT();
   const { review } = data.attention;
@@ -208,7 +208,7 @@ function ToDecide({ data, check, openCustomers }: Pick<Props, 'data' | 'check' |
 
 /**
  * The admin Impact tab, around three questions: what the Studio and its plugin bring Microsoft, what colleagues add to the scenarios
- * and the scenario library, and what customers discover and see. Four figures and a picture or two each; the Customers and Activity
+ * and the scenario library, and what organisations discover and see. Four figures and a picture or two each; the Organisations and Activity
  * tabs keep the detail.
  */
 export function Impact({ data, check, openCustomers, fresh }: Props) {

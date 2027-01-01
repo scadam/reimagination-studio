@@ -85,7 +85,7 @@ export type DemoServer = {
   seed: Dataset;
   data: Dataset;
   calls: number;
-  /** Customer branding for the MCP App views. */
+  /** Organisation branding for the MCP App views. */
   brand?: Brand;
   /** MCP App views (ui:// resources) bound to tools. */
   views?: AppView[];

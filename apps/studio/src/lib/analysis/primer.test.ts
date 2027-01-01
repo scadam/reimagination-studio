@@ -58,7 +58,7 @@ const workshop = (customer: string, process: string, name = process): Workshop =
 describe('the process primer', () => {
   beforeEach(() => { runs.length = 0; answer = PRIMER; });
 
-  it('is asked about the kind of process only, with the customer\'s name taken out', () => {
+  it('is asked about the kind of process only, with the organisation\'s name taken out', () => {
     expect(customerNames('Harwell Teaching Hospitals NHS Trust (HTHT)')).toEqual(['Harwell Teaching Hospitals NHS Trust (HTHT)', 'Harwell Teaching Hospitals NHS Trust', 'Harwell Teaching', 'Harwell', 'HTHT']);
     expect(customerNames('Royal Free London')).toEqual(['Royal Free London', 'Royal Free']);
     expect(withoutNames('Harwellville and Harwell\'s MDT', customerNames('Harwell Teaching Hospitals NHS Trust'))).toBe('Harwellville and MDT');
@@ -117,7 +117,7 @@ describe('the process primer', () => {
     expect((await listPrimers())[0].uses).toBe(2);
   });
 
-  it('keeps a primer that names the customer to its own workshop', async () => {
+  it('keeps a primer that names the organisation to its own workshop', async () => {
     answer = { ...PRIMER, summary: 'How Fabrikam Health runs its pathology reporting.' };
     const g = await groundWorkshop(ann, workshop('Fabrikam Health', 'Pathology reporting'), 'test-model', 'en-GB', say, { web: true });
     expect(g?.primer.summary).toContain('Fabrikam Health');
@@ -170,7 +170,7 @@ describe('the golden primers', () => {
     { file: 'm365-licence-usage-review.json', customer: 'Stanmere plc', authorities: ['vendor'] },
   ];
 
-  it('keep the primer\'s shape: stages in order, real data with cited sources, and no customer named', () => {
+  it('keep the primer\'s shape: stages in order, real data with cited sources, and no organisation named', () => {
     for (const c of cases) {
       const p = golden(c.file);
       expect(PrimerArgs.safeParse(p).success, c.file).toBe(true);

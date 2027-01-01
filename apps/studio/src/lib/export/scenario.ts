@@ -14,13 +14,13 @@ import {
   type PackSkill, type PluginFile, type PluginIdentity, type PluginManifest,
 } from './plugin';
 
-/** Who a scenario plugin is for: a customer (no eval cases, install notes added, scanned for internal identifiers) or internal use. */
+/** Who a scenario plugin is for: an organisation (no eval cases, install notes added, scanned for internal identifiers) or internal use. */
 export type Audience = 'customer' | 'internal';
 /** What the caller got wrong (a version that is not x.y.z, a task finder that cannot ship), as opposed to a fault in the Studio. */
 export class PluginInputError extends Error {}
-/** The internal identifiers a customer package must never carry. */
+/** The internal identifiers a package to share must never carry. */
 export type Identifiers = { tpid?: number; msxAccountId?: string; opportunityNumbers?: string[]; engagementHubId?: string };
-/** A plugin checked against the Cowork upload rules: whether it passed, whether a customer package is clean, its errors and warnings. */
+/** A plugin checked against the Cowork upload rules: whether it passed, whether a package to share is clean, its errors and warnings. */
 export type PluginValidation = { passed: boolean; customer_safe?: boolean; errors: string[]; warnings: string[] };
 /** What a scenario plugin is built from: the workshop and its skills, the version, audience and build tag, and what to include. */
 export type ScenarioPluginInput = {
@@ -38,7 +38,7 @@ export type ScenarioPluginInput = {
   buildTag: string;
   /** For the customer-safety scan, and for rs-build.json in internal packages. */
   identifiers?: Identifiers;
-  /** The plugin's name; defaults to the customer and the process. */
+  /** The plugin's name; defaults to the organisation and the process. */
   displayName?: string;
   locale?: Locale;
 };
@@ -63,7 +63,7 @@ export { contactDetails, withoutPhones } from './contacts';
 const withoutNoise = (text: string) => withoutGuids(withoutUrls(text));
 
 const OPPORTUNITY = /\b7-[A-Z0-9]{10}\b/;
-/** What the scan of a customer file names each internal identifier and contact detail it finds. */
+/** What the scan of a file to share names each internal identifier and contact detail it finds. */
 export const FOUND = {
   opportunity: TERMS.anOpportunityNumber,
   tpid: `the ${TERMS.accountNumber}`,
@@ -74,7 +74,7 @@ export const FOUND = {
 };
 const FINDINGS: string[] = Object.values(FOUND);
 
-/** What in the text must not reach a customer, in words: opportunity numbers, the identifiers given, email addresses and telephone numbers. */
+/** What in the text must not reach an organisation, in words: opportunity numbers, the identifiers given, email addresses and telephone numbers. */
 export function scanInternalIdentifiers(text: string, ids: Identifiers = {}): string[] {
   const found: string[] = [];
   const lower = text.toLowerCase();
@@ -170,7 +170,7 @@ export function selectionIssues(workshop: Workshop, skills: PackSkill[]) {
   ];
 }
 
-/** The Cowork upload rules, the demo servers' state, and for a customer package the scan for internal content. */
+/** The Cowork upload rules, the demo servers' state, and for a package to share the scan for internal content. */
 function validate(review: Review): PluginValidation {
   const { files, manifest } = review;
   const errors: string[] = [];
@@ -231,13 +231,13 @@ function validate(review: Review): PluginValidation {
   let customerSafe: boolean | undefined;
   if (review.audience === 'customer') {
     const found = new Set<string>();
-    // File names are visible to the customer too, so every path is scanned, and the text of every text file.
+    // File names are visible to the organisation too, so every path is scanned, and the text of every text file.
     for (const f of files) {
       for (const finding of scanInternalIdentifiers(f.path, review.identifiers)) found.add(finding);
       if (TEXT_FILE.test(f.path)) for (const finding of scanInternalIdentifiers(textOf(f), review.identifiers)) found.add(finding);
     }
     const findings = FINDINGS.filter((finding) => found.has(finding));
-    for (const finding of findings) errors.push(`The customer package contains ${finding}.`);
+    for (const finding of findings) errors.push(`The package to share contains ${finding}.`);
     customerSafe = findings.length === 0;
   }
   return { passed: errors.length === 0, ...(customerSafe === undefined ? {} : { customer_safe: customerSafe }), errors, warnings };
@@ -245,7 +245,7 @@ function validate(review: Review): PluginValidation {
 
 const plural = (n: number, singular: string, many: string) => (n === 1 ? singular : many);
 
-/** Notes for the customer's Microsoft 365 administrator. */
+/** Notes for the organisation's Microsoft 365 administrator. */
 function installNotes(name: string, buildTag: string, version: string, servers: ServerRef[]): string {
   const demo = servers.filter((s) => s.kind === 'demo' && s.token).length;
   const other = servers.length - demo;
@@ -282,7 +282,7 @@ function installNotes(name: string, buildTag: string, version: string, servers: 
   ].join('\n');
 }
 
-/** The build record. A customer package carries only the tag, the version, the synthetic-data statement and the date. */
+/** The build record. A package to share carries only the tag, the version, the synthetic-data statement and the date. */
 function buildRecord(input: ScenarioPluginInput) {
   const ids = input.identifiers ?? {};
   return {
@@ -298,7 +298,7 @@ function buildRecord(input: ScenarioPluginInput) {
   };
 }
 
-/** Records the version and name on the workshop. A customer package can come from a workshop that is not stored (a library entry): then there is nothing to record. */
+/** Records the version and name on the workshop. A package to share can come from a workshop that is not stored (a library entry): then there is nothing to record. */
 async function recordIdentity(input: ScenarioPluginInput, name: string | undefined): Promise<PluginIdentity> {
   const { user, workshop } = input;
   try {
@@ -310,8 +310,8 @@ async function recordIdentity(input: ScenarioPluginInput, name: string | undefin
 }
 
 /**
- * A scenario plugin for a customer or for internal use: the workshop's forged skills and demo connectors, a build record
- * with the build tag, the optional task finder, and a validation report against the Cowork upload rules. A customer
+ * A scenario plugin for an organisation or for internal use: the workshop's forged skills and demo connectors, a build record
+ * with the build tag, the optional task finder, and a validation report against the Cowork upload rules. An organisation
  * package is also scanned for internal identifiers. A package that fails validation is still returned, with its report.
  */
 export async function buildScenarioPlugin(input: ScenarioPluginInput): Promise<ScenarioPlugin> {

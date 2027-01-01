@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { csvCell } from './format';
 
-describe('a cell of the customers CSV', () => {
+describe('a cell of the organisations CSV', () => {
   it('quotes the text and doubles the quotation marks in it', () => {
     expect(csvCell('Alderbank Group')).toBe('"Alderbank Group"');
     expect(csvCell('The "big" bank, plc')).toBe('"The ""big"" bank, plc"');

@@ -89,6 +89,8 @@ The tools work in the workspace of the person who asks. Nothing takes another pe
 | Propose to a CRM | `get_pipeline_proposal`, `approve_pipeline_proposal`, `record_pipeline_result`. The person's own CRM connector writes it, after they approve |
 | See how it's used | `get_usage_report`, `get_patterns`, `inspect_workshops`. Administrators only |
 
+Some names say `customer`. That is the organisation the work belongs to. The names stay as they were, so that plugins people have already installed keep working.
+
 Long work runs as a job: the tool answers at once, and Cowork asks how far it is.
 
 **Cowork doesn't stop to ask before each step.** The tools say that they only read, because what they change is the person's own work in the Studio, and one process from start to finish takes dozens of steps. If you want Cowork to ask, set `confirm_changes: true` in [config/mcp.yaml](../config/mcp.yaml) and run `./scripts/deploy.ps1`.

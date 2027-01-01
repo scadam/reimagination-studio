@@ -15,7 +15,7 @@ const SESSION_GAP = 45 * 60_000;
 /** A workshop that was analysed but has not been touched for this long, and not for more than STALLED_UNTIL, has gone quiet. */
 const STALLED_AFTER = 14 * DAY;
 const STALLED_UNTIL = 120 * DAY;
-/** How long a model's "could not tell" holds before it is asked about the same customer again. */
+/** How long a model's "could not tell" holds before it is asked about the same organisation again. */
 const ASK_AGAIN = 12 * 3_600_000;
 
 type Row = WorkshopRow & {
@@ -129,7 +129,7 @@ function customerRow(g: Group): CustomerRow {
   };
 }
 
-/** What the report is worked out from: the usage log, every workshop's digest, what is known of customers, the time and the days to cover. */
+/** What the report is worked out from: the usage log, every workshop's digest, what is known of organisations, the time and the days to cover. */
 export type Inputs = {
   /** Oldest first, covering at least the period and the one before it. */
   events: UsageEvent[];
@@ -143,7 +143,7 @@ export type Inputs = {
   commentary?: StoredCommentary | null;
 };
 
-/** The headline numbers for a period of `span` days: what was worked on, and what was done, for real customers. */
+/** The headline numbers for a period of `span` days: what was worked on, and what was done, for real organisations. */
 function windowStats(rows: Row[], events: UsageEvent[], rowById: Map<string, Row>, now: number, span: number): WindowStats {
   const since = new Date(now - span * DAY).toISOString();
   const touched = rows.filter((r) => r.kind === 'real' && r.lastActive >= since);
@@ -196,7 +196,7 @@ type ImpactInput = {
 };
 
 /**
- * The Impact page's three questions (Impact in types.ts), from real customers' work and the field's own use only. A film counts as
+ * The Impact page's three questions (Impact in types.ts), from real organisations' work and the field's own use only. A film counts as
  * handed over when its MP4 is saved from the Studio, or the one Cowork made is downloaded from it; a deck when one is made or saved
  * (export.deck, which a demo pack made in Cowork logs too). Copilot Studio and Code count the exports the log holds for the period;
  * Cowork and Autopilot what the workshops worked on in the period hold.
@@ -259,7 +259,7 @@ function impactOf({ events, rows, rowById, touched, names, activity, now, days, 
     pipeline.records += p.records; pipeline.written += p.written; pipeline.revenue += p.revenue; pipeline.writtenRevenue += p.writtenRevenue;
   }
 
-  // Each colleague's real customers, and the Cowork skills made for them.
+  // Each colleague's real organisations, and the Cowork skills made for them.
   const byOwner = new Map<string, { customers: Set<string>; skills: number }>();
   for (const r of real) {
     const mine = byOwner.get(r.owner) ?? { customers: new Set<string>(), skills: 0 };
@@ -302,7 +302,7 @@ function impactOf({ events, rows, rowById, touched, names, activity, now, days, 
 
 /**
  * The Usage view's report: the last `days` days beside the days before them, from the usage log, every workshop's digest and what is known
- * about which customers are real. Sample workshops count as demonstration work; only real customers' work counts as real.
+ * about which organisations are real. Sample workshops count as demonstration work; only real organisations' work counts as real.
  */
 export function buildReport({ events, facts, registry, now, days, unreadable, commentary }: Inputs): Report {
   const sinceMs = now - days * DAY, prevMs = now - 2 * days * DAY;
@@ -319,7 +319,7 @@ export function buildReport({ events, facts, registry, now, days, unreadable, co
   const rows = facts.filter((f) => !f.sample).map((f) => rowOf(f, registry, byWorkshop.get(f.id) ?? [], names.get(f.owner)?.name ?? ''));
   const rowById = new Map(rows.map((r) => [r.id, r]));
   const samples = new Map(facts.filter((f) => f.sample).map((f) => [f.id, f]));
-  // Work on the built-in sample is demonstration work, not work for a customer nobody has decided on.
+  // Work on the built-in sample is demonstration work, not work for an organisation nobody has decided on.
   const bucketFor = (w: string | undefined): keyof Split => (w && samples.has(w) ? 'demo' : bucketOf(w ? rowById.get(w) : undefined));
   const sampleCustomers = new Set(facts.filter((f) => f.sample).map((f) => `${f.owner}/${f.customerId}`)).size;
   const groups = groupCustomers(rows, registry, now);
@@ -372,7 +372,7 @@ export function buildReport({ events, facts, registry, now, days, unreadable, co
   const activeHere = new Set(peopleNow);
   const quietPeople = new Set(rows.filter((r) => !activeHere.has(r.owner)).map((r) => r.owner));
 
-  // ---- customers
+  // ---- organisations
   const kindCount = (k: Kind) => groups.filter((g) => g.kind === k).length;
   const realGroups = groups.filter((g) => g.kind === 'real');
   const firstSeen = (g: Group) => g.rows.reduce((a, r) => (r.facts.customerCreatedAt < a ? r.facts.customerCreatedAt : a), '9999');

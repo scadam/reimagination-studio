@@ -37,7 +37,7 @@ export type DeckI18n = { t: T; locale: Locale };
  * set_account_position; always internal.
  */
 export type DeckStyle = 'executive' | 'workshop' | 'customer_pre_read' | 'discovery' | 'build' | 'pilot' | 'readout' | 'account_plan' | 'account_briefing';
-/** internal: speaker notes and the case behind the numbers; customer: no notes and nothing that prices the work. */
+/** internal: speaker notes and the case behind the numbers; customer (a copy to share): no notes and nothing that prices the work. */
 export type DeckVariant = 'customer' | 'internal';
 export type { ImageSlot };
 /** Every deck style; the server refuses a deck asked for in any other (render.ts). */
@@ -87,7 +87,7 @@ type Ctx = {
   media?: DeckMedia;
   /** The workshop pack's data, for its styles. */
   pack?: PackData;
-  /** The customer's journey in the Studio, for the account briefing. */
+  /** The organisation's journey in the Studio, for the account briefing. */
   journey?: CustomerJourney;
   /** The personas for new cohorts (lib/position personasFor, on the server), for the account briefing. */
   personas?: Persona[];
@@ -100,7 +100,7 @@ const INDICATOR_TINT: Record<Indicator, { fill: string; color: string }> = {
   lagging: TONE.plain, leading: TONE.info,
 };
 const basisColor: Record<Basis, string> = { evidence: C.navy, research: C.link, assumption: C.warn, input: C.muted };
-/** Keep a customer's colours, falling back to Studio blue when PowerPoint cannot read one. */
+/** Keep an organisation's colours, falling back to Studio blue when PowerPoint cannot read one. */
 const strip = (c: string) => { const h = c.replace('#', '').slice(0, 6); return /^[0-9a-f]{6}$/i.test(h) ? h.toUpperCase() : C.action; };
 /** Japanese and Chinese decks use a face with full glyph coverage so PowerPoint does not substitute. */
 const fontFor = (locale: Locale) => (locale === 'ja-JP' ? 'Yu Gothic UI' : locale === 'ko-KR' ? 'Malgun Gothic' : locale === 'zh-CN' ? 'Microsoft YaHei UI' : 'Segoe UI');
@@ -762,7 +762,7 @@ async function sectionSlide(x: Ctx, o: { title: string; purpose?: string; when?:
   const s = addSlide(x);
   s.background = { data: await x.raster.artwork('cover') };
   const lw = o.list ? 5.35 : 8;
-  // The customer's name above the part's (the cover says whose studio); its letter spacing counted, so that it stays on one line.
+  // The organisation's name above the part's (the cover says whose studio); its letter spacing counted, so that it stays on one line.
   const eyebrow = x.w.context.customer.toLocaleUpperCase(x.locale);
   txt(s, eyebrow, { x: 0.6, y: 1.42, w: lw, h: 0.3, size: 11, bold: true, color: C.eyebrow, charSpacing: 4, fitW: Math.max(1.5, lw - eyebrow.length * 4 / 72) });
   // "Workshop 1 · Discovery" as two lines; the size at which every line fits in three lines or fewer.
@@ -2345,7 +2345,7 @@ const PLAN: Record<DeckStyle, Part[]> = {
   account_briefing: [...BRIEFING_PARTS],
 };
 /**
- * What a deck for the customer leaves out: the film's slide, every slide that prices the work or shows the case behind the price, and the
+ * What a deck for the organisation leaves out: the film's slide, every slide that prices the work or shows the case behind the price, and the
  * account team's own pages (the account context, the check-in questions, the account plan, the hand-over and the account briefing).
  */
 const INTERNAL: Part[] = ['video', 'invest', 'path', 'outcomes', 'cost', 'appendixBreak', 'appendix', 'hook', 'account', 'checkins', 'accountPlan', 'pathCheck', 'sponsorPrep', 'sponsorQuestions', 'handover', ...BRIEFING_PARTS];
@@ -2376,11 +2376,11 @@ export type BuildInput = {
   audience?: string;
   /** Whether the cover and the next steps carry a placeholder for a picture. Default true. */
   imageSlots?: boolean;
-  /** The film for the video slide; without it the slide carries a placeholder. A deck for the customer has no video slide. */
+  /** The film for the video slide; without it the slide carries a placeholder. A deck for the organisation has no video slide. */
   media?: DeckMedia;
   /** The workshop pack's data (lib/pack packData), which its styles need; made on the server. */
   pack?: PackData;
-  /** The customer's journey in the Studio (lib/position/load), which the account briefing shows. */
+  /** The organisation's journey in the Studio (lib/position/load), which the account briefing shows. */
   journey?: CustomerJourney;
   /** The personas for new cohorts (lib/position personasFor), which the account briefing shows. */
   personas?: Persona[];
@@ -2397,7 +2397,7 @@ export async function buildDeck(input: BuildInput, raster: Raster): Promise<Buil
   const { workshop: w, details, i18n, style, variant } = input;
   if (PACK_STYLES.includes(style) && !input.pack) throw new Error(`The ${style} deck needs the workshop pack's data.`);
   if (style === 'account_briefing' && !w.position) throw new Error('The account briefing needs the account position (set_account_position).');
-  // The account plan and the account briefing are the account team's own pages: never a customer deck.
+  // The account plan and the account briefing are internal pages: never in a deck to share.
   const shown: DeckVariant = INTERNAL_STYLES.includes(style) ? 'internal' : variant;
   const x = await context(w, details, i18n, raster, { style, variant: shown, imageSlots: input.imageSlots ?? true, audience: input.audience, media: input.media, pack: input.pack, journey: input.journey, personas: input.personas });
   const { t } = x;

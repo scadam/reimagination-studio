@@ -180,7 +180,7 @@ describe('what the owners have decided', () => {
   });
 });
 
-describe('the customers a model is asked about', () => {
+describe('the organisations a model is asked about', () => {
   const f = (id: string, customer: string, over: Record<string, unknown> = {}) => ({ ...factsOf('p', { id, customerId: `c_${id}`, processId: 'p', name: id, createdAt: '2026-10-01T00:00:00.000Z', updatedAt: '2026-10-20T00:00:00.000Z', context: { customer, process: 'Board papers' } } as never, undefined, undefined), ...over });
   const now = Date.parse('2026-10-24T12:00:00.000Z');
 
@@ -196,7 +196,7 @@ describe('the customers a model is asked about', () => {
     expect(list[0].processes[0].id).toMatch(/^c1p\d$/);
   });
 
-  it('does not ask again at once about a customer it could not settle, unless told to', () => {
+  it('does not ask again at once about an organisation it could not settle, unless told to', () => {
     const asked = { ...emptyRegistry(), asked: { brightwave: new Date(now - 3_600_000).toISOString() } };
     expect(candidatesOf([f('1', 'Brightwave')], asked, { now })).toEqual([]);
     expect(candidatesOf([f('1', 'Brightwave')], { ...asked, asked: { brightwave: new Date(now - 13 * 3_600_000).toISOString() } }, { now })).toHaveLength(1);
@@ -206,7 +206,7 @@ describe('the customers a model is asked about', () => {
   });
 
   it('gives a batch at a time, the most recent first', () => {
-    const many = Array.from({ length: 40 }, (_, i) => f(String(i), `Customer ${String.fromCharCode(97 + (i % 26))}${i} Holdings Ltd`, { updatedAt: new Date(now - i * 3_600_000).toISOString() }));
+    const many = Array.from({ length: 40 }, (_, i) => f(String(i), `Organisation ${String.fromCharCode(97 + (i % 26))}${i} Holdings Ltd`, { updatedAt: new Date(now - i * 3_600_000).toISOString() }));
     const batch = candidatesOf(many, emptyRegistry(), { now });
     expect(batch).toHaveLength(12);
     expect(batch[0].name).toContain('a0');

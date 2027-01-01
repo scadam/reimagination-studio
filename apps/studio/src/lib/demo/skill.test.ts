@@ -60,7 +60,7 @@ describe('the package a scripted forge writes', () => {
     expect(skill).toContain('`search_suppliers`');
     expect(skill).toContain('`get_screening_result`');
     expect(skill).toMatch(/Never send, submit, approve, share or file anything/);
-    // Nothing of the workshop leaks into what a customer's team reads.
+    // Nothing of the workshop leaks into what an organisation's team reads.
     expect(skill).not.toMatch(/facilitator|ask the room|canvas node|workshop evidence|demo/i);
   });
 

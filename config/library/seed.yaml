@@ -1,7 +1,7 @@
 # The scenario library's starting scenarios: reviewed packs built from the fictional Adventure Works sample (fixtures/adventure-works).
 #
 # Read by apps/studio/src/lib/studio-mcp/library.ts the first time the library is used. Each scenario becomes a library workshop (its skills,
-# demo servers and plan), with a customer pre-read deck and a scenario plugin that carry their own build tags. Curators add more with the
+# demo servers and plan), with a pre-read deck and a scenario plugin that carry their own build tags. Curators add more with the
 # connector's publish_scenario tool. Change `version` when this file or a fixture changes: the studio then rebuilds the starting scenarios
 # (scenarios curators published are kept).
 

@@ -18,7 +18,7 @@ afterAll(() => vi.unstubAllGlobals());
 const CUSTOMER = 'Kestrel Bank (insights test)';
 const PROCESS = 'Supplier onboarding and enhanced due diligence';
 
-/** A colleague's real customer: a workshop with evidence, the full analysis and forged skills, the customer marked real by a service owner. */
+/** A colleague's real organisation: a workshop with evidence, the full analysis and forged skills, the organisation marked real by a service owner. */
 async function colleaguesWork(): Promise<string> {
   const t = person('insights-colleague');
   const proc = await ok(t, 'create_customer_process', { customer_name: CUSTOMER, process_name: PROCESS });
@@ -74,7 +74,7 @@ describe('contract 2.2.0: the service owners\' view', () => {
     expect(full).toHaveProperty('runs');
   });
 
-  it('reads the patterns: each kind of work with its customers, value and workshops, and the commentary once written', { timeout: 60_000 }, async () => {
+  it('reads the patterns: each kind of work with its organisations, value and workshops, and the commentary once written', { timeout: 60_000 }, async () => {
     const p = await ok(person('insights-owner'), 'get_patterns', {});
     expect(p.scope.real_workshops).toBeGreaterThanOrEqual(1);
     const kind = p.kinds_of_work.find((k: { workshops: { workshop_id: string }[] }) => k.workshops.some((w) => w.workshop_id === workshopId));
@@ -137,7 +137,7 @@ describe('contract 2.2.0: the service owners\' view', () => {
     expect(lib.entry.skills.length).toBeGreaterThan(0);
     for (const s of lib.entry.skills) for (const step of s.steps) expect(['person', 'cowork']).toContain(step.by);
     for (const o of lib.entry.outputs) expect(['doc', 'sheet', 'slides', 'mail']).toContain(o.type);
-    // A customer's name left in the draft is pointed out, for the service owner to anonymise.
+    // An organisation's name left in the draft is pointed out, for the service owner to anonymise.
     if (JSON.stringify(lib.entry).includes('Kestrel')) expect(lib.to_check.join(' ')).toMatch(/anonymise/);
     // Without asking, neither part comes back.
     const plain = await ok(owner, 'inspect_workshops', { workshop_ids: [workshopId] });
@@ -146,7 +146,7 @@ describe('contract 2.2.0: the service owners\' view', () => {
   });
 
   it('shows a stored commentary of Copilot\'s with the Studio\'s own numbers, the best case among them', { timeout: 60_000 }, async () => {
-    // A second real customer of the same kind, so the commentary has a pattern to name.
+    // A second real organisation of the same kind, so the commentary has a pattern to name.
     const t = person('insights-second');
     const proc = await ok(t, 'create_customer_process', { customer_name: 'Halden Mutual (insights test)', process_name: 'Third-party due diligence' });
     const ws = await ok(t, 'create_workshop', { process_id: proc.process_id, title: 'Discovery session' });

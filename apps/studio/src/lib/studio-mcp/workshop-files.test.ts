@@ -33,7 +33,7 @@ beforeAll(async () => {
   workshopId = (await createWorkshop(owner, process.id, 'Working session')).id;
   const second = (await createWorkshop(owner, process.id, 'Another session')).id;
   const { addArtifact } = await import('./artifacts');
-  const deck = { workshopId, kind: 'presentation' as const, fileName: 'Fabrikam - Working session - Customer pre-read (RS-AAAAAA).pptx', mime: PPTX, buildTag: 'RS-AAAAAA', audience: 'customer' as const };
+  const deck = { workshopId, kind: 'presentation' as const, fileName: 'Fabrikam - Working session - Pre-read (RS-AAAAAA).pptx', mime: PPTX, buildTag: 'RS-AAAAAA', audience: 'customer' as const };
   deck1 = await addArtifact(owner, { ...deck, bytes: Buffer.from('deck version 1') });
   deck2 = await addArtifact(owner, { ...deck, bytes: Buffer.from('deck version 2'), version: 2, supersedes: deck1.artifact_id });
   plugin = await addArtifact(owner, { workshopId, kind: 'cowork_plugin', fileName: 'fabrikam-claims-1.0.0 (RS-BBBBBB).zip', mime: 'application/zip', bytes: Buffer.from('plugin'), buildTag: 'RS-BBBBBB', audience: 'customer' });
@@ -86,7 +86,7 @@ describe('the files Cowork made for a workshop', () => {
   });
 });
 
-describe('a deck for the customer from the Downloads tab', () => {
+describe('a deck for the organisation from the Downloads tab', () => {
   const deck = async () => (await import('@/app/api/workshops/[id]/deck/route'))
     .GET(new Request(`http://localhost/api/workshops/${workshopId}/deck?style=customer_pre_read&variant=customer`), { params: Promise.resolve({ id: workshopId }) });
   /** The analysed sample, with the first quote of its story as a model may have kept it. */
@@ -132,6 +132,6 @@ describe('a deck for the customer from the Downloads tab', () => {
     const res = await deck();
     expect(res.status).toBe(400);
     expect((await res.json() as { error: string }).error)
-      .toMatch(new RegExp(`^The customer deck contains ${FOUND.opportunity} \\(slide \\d+, "WHAT WE HEARD"\\)\\. Find it under the same heading in the facilitator's copy or the executive deck, `));
+      .toMatch(new RegExp(`^The deck to share contains ${FOUND.opportunity} \\(slide \\d+, "WHAT WE HEARD"\\)\\. Find it under the same heading in the facilitator's copy or the executive deck, `));
   });
 });

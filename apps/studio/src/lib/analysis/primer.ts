@@ -13,8 +13,8 @@ import { readPageTool, Seen, type PageRead } from './web';
 /*
  * The process primer: how one kind of process works, from authoritative public sources (regulators, government, standards and
  * professional bodies, Microsoft Learn for Microsoft's products and data), written about the process in general and never about a
- * customer. The analysis, the demo's design, its film and the skills read it, so that what the Studio makes uses the terms, stages,
- * rules and real document formats that the people who do the work know. It is made from the kind of process alone (the customer's
+ * organisation. The analysis, the demo's design, its film and the skills read it, so that what the Studio makes uses the terms, stages,
+ * rules and real document formats that the people who do the work know. It is made from the kind of process alone (the organisation's
  * name is taken out of everything the run is given), so the Studio keeps it in a library shared by every workshop of the same kind
  * of process, where service owners can approve it (lib/admin) and an approved primer serves processes of another name too.
  */
@@ -75,7 +75,7 @@ const GENERIC = new Set(['the', 'royal', 'national', 'general', 'united', 'briti
   'university', 'council', 'department', 'ministry', 'office', 'agency', 'company', 'services', 'solutions', 'systems', 'financial', 'capital',
   'mutual', 'nhs', 'saint', 'great', 'greater', 'standard', 'public', 'private', 'federal', 'regional', 'metropolitan']);
 /**
- * The ways a customer's name is likely written: as given, without a legal ending or a bracketed note, the bracketed abbreviation, its first
+ * The ways an organisation's name is likely written: as given, without a legal ending or a bracketed note, the bracketed abbreviation, its first
  * two words, and its first word when that word names the organisation on its own ("Harwell" for Harwell Teaching Hospitals NHS Trust).
  */
 export function customerNames(name: string): string[] {
@@ -89,7 +89,7 @@ export function customerNames(name: string): string[] {
     first.length >= 4 && !GENERIC.has(first.toLowerCase()) ? first : '',
   ].filter((n) => n.length >= 3))].sort((a, b) => b.length - a.length);
 }
-/** The text with the customer's names taken out (whole words only), and what their removal leaves tidied. */
+/** The text with the organisation's names taken out (whole words only), and what their removal leaves tidied. */
 export function withoutNames(text: string, names: string[]): string {
   let out = text;
   for (const n of names) out = out.replace(new RegExp(`(?<![\\p{L}\\p{N}])${escapeRe(n)}(['’]s)?(?![\\p{L}\\p{N}])`, 'giu'), ' ');
@@ -100,10 +100,10 @@ const mentions = (value: unknown, names: string[]) => {
   return names.some((n) => new RegExp(`(^|[^\\p{L}\\p{N}])${escapeRe(n)}($|[^\\p{L}\\p{N}])`, 'iu').test(text));
 };
 
-/** What the primer run is given: the kind of process, never the customer. */
+/** What the primer run is given: the kind of process, never the organisation. */
 export type PrimerInput = { process: string; workshop: string; summary: string; industry: string; region: string };
 
-/** The kind of process a workshop is about, with the customer's name taken out of everything; undefined when nothing generic is left. */
+/** The kind of process a workshop is about, with the organisation's name taken out of everything; undefined when nothing generic is left. */
 export function primerInput(w: Workshop, proc?: Pick<Process, 'industry' | 'region' | 'summary'>): PrimerInput | undefined {
   const names = customerNames(w.context.customer);
   const clean = (s?: string) => withoutNames(s ?? '', names);
@@ -205,7 +205,7 @@ const groundingOf = (r: PrimerRecord, reused: boolean): Grounding => ({ primer: 
 
 const SYSTEM = `You write a primer on how one kind of business process works, for a consultant who will redesign it with AI
 agents and build a demonstration of it that the people who do this work every day must find credible. You are given the
-kind of process, its industry and region: never a customer. Write about the process in general, never about one
+kind of process, its industry and region: never an organisation. Write about the process in general, never about one
 organisation: name no company, hospital, trust, council or person.
 
 Find out, from authoritative public sources:
@@ -310,7 +310,7 @@ export async function writePrimer(user: User, input: PrimerInput, model: string,
 
 /**
  * The grounding for a workshop's analysis. A primer from the library serves when one fits (see pickPrimer); otherwise, with web research
- * asked for, one is written and, unless it names the customer, kept in the library for the next workshop of the same kind. Without the web
+ * asked for, one is written and, unless it names the organisation, kept in the library for the next workshop of the same kind. Without the web
  * only the library and the workshop's own earlier grounding serve. Best effort: a failure keeps what the workshop had.
  */
 export async function groundWorkshop(user: User, w: Workshop, model: string, locale: Locale, say: Progress, options: { web: boolean; process?: Pick<Process, 'industry' | 'region' | 'summary'> }): Promise<Grounding | undefined> {
@@ -339,7 +339,7 @@ export async function groundWorkshop(user: User, w: Workshop, model: string, loc
       ...(written.searches.length ? { searches: written.searches } : {}), ...(written.learned.length ? { learned: written.learned } : {}),
       ...(written.pages.length ? { pages: written.pages.slice(0, 12) } : {}),
     };
-    // A primer that names the customer stays with this workshop alone.
+    // A primer that names the organisation stays with this workshop alone.
     if (!mentions(written.primer, customerNames(w.context.customer))) await savePrimer(r);
     return groundingOf(r, false);
   } catch (error) {

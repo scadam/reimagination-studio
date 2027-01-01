@@ -8,23 +8,23 @@ import { shared } from '../shared';
 import { getJson, store } from '../store';
 
 /*
- * The customer's brand in a workshop's film: their colours (the theme of their own Office files in the evidence, lib/brand.ts) in place of
+ * The organisation's brand in a workshop's film: their colours (the theme of their own Office files in the evidence, lib/brand.ts) in place of
  * the style's accent colours, and their logo where the Studio holds one, else their name set in their colours. It is applied when the film
  * page is built (lib/film/page.ts), never kept in the design; its key goes with the film's media, so that a film is drawn again, once, when
- * its customer's brand changes. The style keeps its music, backdrop and pace. A customer with no brand gets the film as it always was, and
+ * its organisation's brand changes. The style keeps its music, backdrop and pace. An organisation with no brand gets the film as it always was, and
  * the scenario library's films never have one.
  */
 
-/** The customer's brand as a film draws it. */
+/** The organisation's brand as a film draws it. */
 export type FilmBrand = {
   /**
    * The engine's three accents: the strong colour (fills behind white text, and words on the light backdrop), the gradients' second
    * colour, and the light tint of the backdrop and the figures' cards.
    */
   colours?: [string, string, string];
-  /** The customer's logo, as a data URL (PNG, JPEG, WebP, GIF or SVG). */
+  /** The organisation's logo, as a data URL (PNG, JPEG, WebP, GIF or SVG). */
   logo?: string;
-  /** The customer's name, set in their colours where there is no logo. */
+  /** The organisation's name, set in their colours where there is no logo. */
   name: string;
   /** A short fingerprint of how the brand is drawn: kept with the film's media (FilmMedia.brand). */
   key: string;
@@ -69,7 +69,7 @@ function fromHsl(h: number, s: number, l: number): string {
 const hueGap = (a: number, b: number) => { const d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; };
 
 /**
- * The film's three accents in the customer's colours. The strong colour is their accent (the darker brand colour lib/brand.ts picks for
+ * The film's three accents in the organisation's colours. The strong colour is their accent (the darker brand colour lib/brand.ts picks for
  * fills behind white words), darkened only as far as white words and the backdrop need. The second is the brand colour nearest it in hue,
  * so the gradients stay in their family (else a lighter shade of the first), no lighter than white words need. The tint is the accent's
  * hue at the lightness of the styles' own tints.
@@ -92,7 +92,7 @@ const MAX_LOGO = 400_000;
 const usable = (logo: unknown): logo is string => typeof logo === 'string' && logo.length <= MAX_LOGO && PICTURE.test(logo);
 const sha = (s: string) => createHash('sha256').update(s).digest('base64url');
 
-/** The brand a film is drawn in from the customer's theme colours and logo (either may be missing); none when there is neither. */
+/** The brand a film is drawn in from the organisation's theme colours and logo (either may be missing); none when there is neither. */
 export function filmBrandOf(theme: Pick<CustomerBrand, 'accent' | 'palette'> | null | undefined, logo: string | null | undefined, name: string): FilmBrand | null {
   const colours = theme ? brandColours(theme) : undefined;
   const mark = usable(logo) ? logo : undefined;
@@ -103,13 +103,13 @@ export function filmBrandOf(theme: Pick<CustomerBrand, 'accent' | 'palette'> | n
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-// Where the Studio holds the customer's brand
+// Where the Studio holds the organisation's brand
 
-/** A file named as a logo, and one named for Microsoft (never the customer's). */
+/** A file named as a logo, and one named for Microsoft (never the organisation's). */
 const LOGO_NAME = /logo|wordmark|brand[\s_-]?mark/i;
 const MICROSOFT = /(^|[^a-z])(microsoft|msft|copilot|cowork|azure)([^a-z]|$)/i;
 const theirLogo = (name: string) => LOGO_NAME.test(name) && !MICROSOFT.test(name);
-/** Whether an evidence file may change the customer's brand: an Office file (its theme), or a picture named as a logo. */
+/** Whether an evidence file may change the organisation's brand: an Office file (its theme), or a picture named as a logo. */
 export const mayCarryBrand = (name: string, type = '') => /\.(pptx|docx|xlsx)$/i.test(name) || (/^image\//.test(type) && theirLogo(name));
 
 /** What was read once for a workshop (its theme colours, a skill version's logo, an evidence file's logo), kept while it is unchanged. */
@@ -134,8 +134,8 @@ export function skillLogo(files: SkillFile[]): string | undefined {
 }
 
 /**
- * The customer's logo where the Studio holds one: uploaded for the demo servers' views (the Tools tab's "Add logo", which says it is the
- * customer's), added to one of the skills (the newest first), or put in the evidence as a picture named as a logo.
+ * The organisation's logo where the Studio holds one: uploaded for the demo servers' views (the Tools tab's "Add logo", which says it is the
+ * organisation's), added to one of the skills (the newest first), or put in the evidence as a picture named as a logo.
  */
 export async function customerLogo(user: User, w: Pick<Workshop, 'id' | 'servers' | 'skills' | 'evidence'>): Promise<string | undefined> {
   for (const s of w.servers) {
@@ -163,7 +163,7 @@ export async function customerLogo(user: User, w: Pick<Workshop, 'id' | 'servers
 }
 
 /**
- * The customer's brand for a workshop's film, or null when they have neither colours of their own in the evidence nor a logo the Studio
+ * The organisation's brand for a workshop's film, or null when they have neither colours of their own in the evidence nor a logo the Studio
  * holds. The theme is read once for each state of the evidence, so building the film page again reads no Office file again.
  */
 export async function filmBrand(user: User, w: Pick<Workshop, 'id' | 'evidence' | 'servers' | 'skills'>, name: string): Promise<FilmBrand | null> {

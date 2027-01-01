@@ -12,14 +12,14 @@ const typeOf = (key: string) => (key.endsWith('.json') ? 'application/json' : ke
 /** What makes a workshop itself rather than its content: the copy gets its own. */
 const OWN = ['id', 'customerId', 'processId', 'name', 'createdAt', 'updatedAt', 'context', 'sample', 'plugin', 'deck', 'servers', 'rehearsal'] as const;
 
-/** The copy made: its ID and name, the customer and process it went under, and whether it went outside the sample (a sample's copy). */
+/** The copy made: its ID and name, the organisation and process it went under, and whether it went outside the sample (a sample's copy). */
 export type Duplicated = { id: string; name: string; customerId: string; processId: string; outsideSample: boolean };
 
 /**
  * A copy of a workshop to change freely while the original stays exactly as it was. Evidence, analysis, case,
  * diagrams, suggestions and every skill version are copied; each demo server gets its own token with the same tools,
  * data and views, and the plugin its own identity, so nothing the copy does reaches the original. A copy of a sample
- * workshop goes beside the sample, under a customer and process of the same names, because the sample is replaced
+ * workshop goes beside the sample, under an organisation and process of the same names, because the sample is replaced
  * when it updates. Anything made is removed again if a step fails.
  */
 export async function duplicateWorkshop(user: User, id: string, name: string): Promise<Duplicated> {

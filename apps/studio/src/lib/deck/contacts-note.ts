@@ -1,12 +1,12 @@
 import type { T } from '@/lib/i18n/translate';
 
-// What a deck for the customer left out, as the deck route tells the Downloads tab: the route writes it in a header, the tab says it in
+// What a deck for the organisation left out, as the deck route tells the Downloads tab: the route writes it in a header, the tab says it in
 // the person's language. Browser-safe.
 
-/** The contact details a deck for the customer left out: how many email addresses and telephone numbers, and the slides they were on (0 for the file's properties). */
+/** The contact details a deck for the organisation left out: how many email addresses and telephone numbers, and the slides they were on (0 for the file's properties). */
 export type ContactsRemoved = { emails: number; phones: number; slides: number[] };
 
-/** The response header in which the deck route says what a deck for the customer left out (a ContactsRemoved, as JSON). */
+/** The response header in which the deck route says what a deck for the organisation left out (a ContactsRemoved, as JSON). */
 export const CONTACTS_REMOVED_HEADER = 'x-contacts-removed';
 
 const count = (v: unknown) => (typeof v === 'number' && Number.isInteger(v) && v >= 0 ? v : 0);
@@ -23,7 +23,7 @@ export function readContactsRemoved(value: string | null): ContactsRemoved | und
   }
 }
 
-/** "The customer copy leaves out 2 contact details on slides 4 and 6: …", in the person's language. */
+/** "The copy to share leaves out 2 contact details on slides 4 and 6: …", in the person's language. */
 export function contactsRemovedNote(r: ContactsRemoved, t: T, locale: string): string {
   const slides = [...new Set(r.slides.filter((n) => n > 0))].sort((a, b) => a - b);
   const where = slides.length

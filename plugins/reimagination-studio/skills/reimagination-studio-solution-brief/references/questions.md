@@ -5,7 +5,7 @@ Use `AskUserQuestion`. One call can carry several questions; ask related questio
 ## Rules
 
 - Use only permitted sources. Ask only what changes the output and cannot be found.
-- Before discovery, ask for a representative example only if the job itself is unclear. Keep missing customer
+- Before discovery, ask for a representative example only if the job itself is unclear. Keep missing
   details (including the sponsor, baseline and review date) for Workshop 1. Never ask the user to sign off on them.
 - Put the recommended option first and end its description with "(recommended)".
 - Ground every option in evidence: real roles, inputs, outputs and systems. Label hypotheses.
@@ -19,9 +19,9 @@ Use `AskUserQuestion`. One call can carry several questions; ask related questio
 
 | Header | Question | Options |
 |---|---|---|
-| Customer | Which customer and business unit is this for? | Open question (empty options) |
-| Audience | Who will the brief and the demonstration be for? | **Functional leader**: owns the work and the budget; industry demonstration (recommended). **Executive offsite**: several leaders; summary first, then one demonstration. **IT or AI team**: generic route; IT brokers the meeting with the leader. **Account team only**: internal planning before any customer session |
-| Start point | Where is the customer starting from? | **No process chosen**: research and shortlist candidates. **Process chosen**: test it, reshape if needed, then design. **Pilots stalled**: find the one worth saving. **Second opinion**: test a partner's or the customer's design |
+| Organisation | Which organisation and business unit is this for? | Open question (empty options) |
+| Audience | Who will the brief and the demonstration be for? | **Functional leader**: owns the work and the budget; industry demonstration (recommended). **Executive offsite**: several leaders; summary first, then one demonstration. **IT or AI team**: generic route; IT brokers the meeting with the leader. **Internal only**: planning before any session with the team |
+| Start point | Where is the organisation starting from? | **No process chosen**: research and shortlist candidates. **Process chosen**: test it, reshape if needed, then design. **Pilots stalled**: find the one worth saving. **Second opinion**: test a partner's or the organisation's design |
 | Session | When and where is the session, if known? | Open question (empty options) |
 
 ## Round 2. Target (after research and scoring)
@@ -39,7 +39,7 @@ Use `AskUserQuestion`. One call can carry several questions; ask related questio
 |---|---|---|
 | Result | What would be ready to use after a good run? | Ask only when the evidence leaves this unclear. Offer the actual formats the team uses, or request a redacted example |
 | Data | How should the demonstration get its data? | **Files only**: documents in the Cowork task. **Files and MCP**: documents plus the system records through a demo MCP server. **MCP first**: system records through MCP; files only for documents. Recommend by the rule in data-and-mcp.md. Reimagination Studio makes the documents and hosts the demo servers |
-| Length | How long should the brief be? | Ask only if the audience does not settle it. **Full brief**: fifteen to twenty-five pages with appendices. **Short overview**: four to six pages for the customer |
+| Length | How long should the brief be? | Ask only if the audience does not settle it. **Full brief**: fifteen to twenty-five pages with appendices. **Short overview**: four to six pages to share |
 
 ## Round 4. After the build
 

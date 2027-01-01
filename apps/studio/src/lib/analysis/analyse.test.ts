@@ -312,12 +312,12 @@ describe('analysing in stages: today first, then the new way', () => {
     await analyseWorkshop(ann, w.id, say, { scope: 'today' });
     expect(seen.agents[0].tools).toEqual(['save_summary', 'save_as_is', 'save_diagnosis', 'save_verdicts']);
     expect(seen.agents[0].prompt).toContain([
-      '# What the customer wants to achieve (agreed with the customer)',
+      '# What the team wants to achieve (agreed with the team)',
       'The outcome (the end state when this works): Every paper reaches the Board on time.',
       'How success is measured:', '- Papers issued a week ahead: today about 60%, target all',
       '## The working session', 'Objective: Agree how Board papers are made today',
     ].join('\n'));
-    // The analysis aims at what moves the customer's measures, and says so when the evidence points elsewhere.
+    // The analysis aims at what moves the organisation's measures, and says so when the evidence points elsewhere.
     expect(seen.agents[0].prompt).toContain('that move this outcome and its measures most.\nIf the evidence shows that another outcome or measure matters more, say so plainly');
     expect(seen.agents[0].prompt).toContain('# What the user expects to find (ideas to test, never evidence)');
     expect(seen.agents[0].prompt).toContain('- The Chair reads papers on paper');
@@ -373,7 +373,7 @@ describe('analysing in stages: today first, then the new way', () => {
     seen.agents = [];
     await analyseWorkshop(ann, w.id, say, { scope: 'design' });
     expect(seen.agents[0].tools).toEqual(['save_diagnosis', 'save_to_be', 'save_case', 'save_skills', 'save_tools']);
-    expect(seen.agents[0].prompt).toContain('# Today\'s process (confirmed by the user with the customer; authoritative)');
+    expect(seen.agents[0].prompt).toContain('# Today\'s process (confirmed by the user with the team; authoritative)');
     expect(seen.agents[0].prompt).toContain('- p1 [waiting; statement]: Papers wait for missing appendices');
     expect(seen.agents[0].prompt).toContain('# Capability guide');
     const saved = await getWorkshop(ann, w.id);
@@ -427,7 +427,7 @@ describe('qualifying the work before proposing skills', () => {
     skills = SKILLS; qualification = undefined; story = undefined; toBe = undefined; outcomes = KPI_ONLY; diagnosis = undefined; answer = undefined;
   });
 
-  it('reconsiders a pilot-only refusal on a pre-workshop design without inventing customer sign-off', async () => {
+  it('reconsiders a pilot-only refusal on a pre-workshop design without inventing the team\'s sign-off', async () => {
     const w = await workshop();
     await updateWorkshop(ann, w.id, (x) => {
       x.engagement = { stage: 'pre_workshop', persona: 'Board secretary' };
@@ -437,7 +437,7 @@ describe('qualifying the work before proposing skills', () => {
     diagnosis = DIAGNOSIS;
     await analyseWorkshop(ann, w.id, say, { scope: 'today' });
     const today = await getWorkshop(ann, w.id);
-    qualification = { route: 'clarify', reason: 'The customer has not agreed an owner, measure or review date.', next: 'Get agreement in Workshop 1.' };
+    qualification = { route: 'clarify', reason: 'The organisation has not agreed an owner, measure or review date.', next: 'Get agreement in Workshop 1.' };
     toBe = {}; outcomes = [];
     answer = async (call, asked) => {
       if (!asked.includes('save_skills')) return;
@@ -449,7 +449,7 @@ describe('qualifying the work before proposing skills', () => {
     await analyseWorkshop(ann, w.id, say, { scope: 'design' });
     const saved = await getWorkshop(ann, w.id);
     expect(seen.asked).toHaveLength(1);
-    expect(seen.agents[1].prompt).not.toMatch(/Plan a skill only when all three|agreed with the customer|process above is settled/);
+    expect(seen.agents[1].prompt).not.toMatch(/Plan a skill only when all three|agreed with the team|process above is settled/);
     expect(saved.qualification).toBeUndefined();
     expect(saved.suggestions.map((s) => s.name)).toEqual(['board-papers']);
     expect(saved.suggestions[0].conversion).toBeUndefined();

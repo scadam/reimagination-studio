@@ -5,7 +5,7 @@ import { MEDIA_KINDS, type MediaKind } from './catalog';
 /**
  * Signed links to the scenarios' media (sound tracks, stills, the films' fonts and the skills' SKILL.md files), for the scenarios app in
  * Copilot Cowork, whose sandboxed frame has no Studio sign-in. A link names one file and an expiry and is signed with a key derived from
- * the deployment secret; the media hold nothing about a person or a customer.
+ * the deployment secret; the media hold nothing about a person or an organisation.
  */
 export const MEDIA_HOURS = 12;
 

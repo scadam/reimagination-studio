@@ -716,7 +716,7 @@ function DescribeOwn({ onStarted }: { onStarted: (target?: string) => void }) {
   );
 }
 
-/** Skills or a plugin built with the customer in Cowork, brought back: each becomes its skill's current version, kept when the demo is updated. */
+/** Skills or a plugin built with the team in Cowork, brought back: each becomes its skill's current version, kept when the demo is updated. */
 function ImportFromCowork() {
   const { workshop, reload, notify } = useWorkshop();
   const { t } = useT();

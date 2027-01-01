@@ -208,7 +208,7 @@ describe('contract 2.3.0, since 2.16.0 the Copilot Cowork scenario library', () 
     expect(movie).not.toHaveProperty('if_not_saved');
   });
 
-  it('prepares a demo for a customer from a skill: the brief\'s inputs and the evidence file, attached', async () => {
+  it('prepares a demo for an organisation from a skill: the brief\'s inputs and the evidence file, attached', async () => {
     const r = await call(t(), 'prepare_cowork_demo', {
       skill: 'prepare-monthly-pnl-variance', customer_name: 'Contoso Bank', persona_role: 'Group FP&A lead',
       notes: 'Close takes nine days; forty cost centres.', look_in_microsoft_365: false,
@@ -227,7 +227,7 @@ describe('contract 2.3.0, since 2.16.0 the Copilot Cowork scenario library', () 
     expect(await code(t(), 'prepare_cowork_demo', { customer_name: 'Contoso' })).toBe('VALIDATION_FAILED');
   });
 
-  it('asks for the customer in a form, by input request, from a client that sends its capabilities with the call', async () => {
+  it('asks for the organisation in a form, by input request, from a client that sends its capabilities with the call', async () => {
     const caps = { _meta: { 'io.modelcontextprotocol/clientCapabilities': { elicitation: { form: {} } } } };
     const plain = await ok(t(), 'prepare_cowork_demo', { scenario_id: 'client-call-preparation-and-follow-up' });
     expect(plain).toMatchObject({ status: 'needs_input', missing: ['customer_name'], scenario: { skill: 'client-call-preparation-and-follow-up' } });
@@ -247,7 +247,7 @@ describe('contract 2.3.0, since 2.16.0 the Copilot Cowork scenario library', () 
     const declined = await rpc('tools/call', { name: 'prepare_cowork_demo', arguments: { skill: 'client-call-preparation-and-follow-up' }, ...caps, inputResponses: { demo: { action: 'decline' } } }, t());
     expect(declined.body.result.structuredContent).toMatchObject({ status: 'declined', changed: false });
   });
-  it('asks for the customer in a form on an event stream, for a client that declared forms at initialize', { timeout: 30_000 }, async () => {
+  it('asks for the organisation in a form on an event stream, for a client that declared forms at initialize', { timeout: 30_000 }, async () => {
     const init = await rpc('initialize', { protocolVersion: '2025-06-18', capabilities: { elicitation: {} }, clientInfo: { name: 'cowork-like', version: '1' } }, t());
     const session = init.headers.get('mcp-session-id')!;
     expect(session).toMatch(/^e\./);

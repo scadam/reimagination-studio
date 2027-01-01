@@ -290,7 +290,7 @@ describe('when a design is out of date', () => {
     expect(filmReady({ ...workshop, demoKit: { ...kit, media } }, true)).toBe(false);
     expect(filmReady({ ...workshop, demoKit: { ...kit, media: { ...media, video: { bytes: 10, at: media.at } } } }, true)).toBe(true);
     expect(filmReady({ ...workshop, demoKit: { ...kit, version: 3, media } })).toBe(false);
-    // An MP4 drawn before films carried the customer's brand goes in no deck until the Studio has checked it against the brand once.
+    // An MP4 drawn before films carried the organisation's brand goes in no deck until the Studio has checked it against the brand once.
     expect(filmReady({ ...workshop, demoKit: { ...kit, media: { ...media, brand: undefined, video: { bytes: 10, at: media.at } } } }, true)).toBe(false);
     expect(filmReady({ ...workshop, demoKit: { ...kit, media: { ...media, brand: undefined } } })).toBe(true);
   });

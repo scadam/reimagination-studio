@@ -62,11 +62,11 @@ export const POST = api<Params<{ id: string }>>(async (user, request, { params }
     return { expiresAt };
   }
   if (a.action === 'logo') {
-    // The customer's real logo for the MCP App views; an empty value removes it.
+    // The organisation's real logo for the MCP App views; an empty value removes it.
     const logo = String(a.logo ?? '');
     if (logo && (!LOGO_PATTERN.test(logo) || logo.length > 300_000)) throw new BadRequest('Use a PNG, JPEG, WebP or SVG logo under 200 KB.');
     await updateDemoServer(server.token, (s) => { s.brand = { ...defaultBrand(s), ...(s.brand ?? {}), logo: logo || undefined }; if (!logo) delete s.brand.logo; });
-    // The logo is the customer's: the film shows it, so a film drawn without it is drawn again.
+    // The logo is the organisation's: the film shows it, so a film drawn without it is drawn again.
     await checkFilmBrand(user, id).catch(() => undefined);
     return { ok: true };
   }

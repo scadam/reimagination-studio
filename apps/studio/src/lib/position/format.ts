@@ -3,7 +3,7 @@ import type { ExistingRecord } from '../pipeline/types';
 import type { AccountPosition } from './index';
 
 /*
- * What the journey, the pipeline and the decks share: figures as people say them, and the moments of a customer's journey. The deck is
+ * What the journey, the pipeline and the decks share: figures as people say them, and the moments of an organisation's journey. The deck is
  * drawn in the browser too (deck/slides.ts), so this file imports types only. The last part is what an account's position would add to
  * them (see index.ts): this Studio has none.
  */
@@ -45,7 +45,7 @@ export type Persona = {
 
 /**
  * The account can be planned once (plan); each team's work then has four moments (contract 2.14.0): the first version (demo: the plugin,
- * or a demo with its deck), then more evidence three times, each refining the case and the skills: what Workshop 1 heard, the real examples Workshop 2 brought (after which the customer
+ * or a demo with its deck), then more evidence three times, each refining the case and the skills: what Workshop 1 heard, the real examples Workshop 2 brought (after which the organisation
  * tests the plugin on their own), and what the pilot found.
  */
 export const STAGES = ['plan', 'demo', 'workshop_1', 'workshop_2', 'pilot'] as const;

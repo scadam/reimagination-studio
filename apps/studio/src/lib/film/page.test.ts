@@ -30,7 +30,7 @@ describe('the movie document', () => {
     expect(() => patchEngine(engine.replace('window.POSTER_T = tO[0] + 2.4;', ''))).toThrow(/movie engine has changed/);
   });
 
-  it('reads a customer\'s brand only in a workshop\'s movie: the scenario library\'s movies keep the Microsoft look', () => {
+  it('reads an organisation\'s brand only in a workshop\'s movie: the scenario library\'s movies keep the Microsoft look', () => {
     for (const { code } of LOCALES) expect(filmEngine(code), code).toContain('const P = (SPEC.brand && SPEC.brand.colours) ||');
     expect(filmEngine('en-GB')).toContain('<img class="blogo"');
     expect(patchEngine(readFileSync(scenariosDir('app', 'film-engine.js'), 'utf8'))).not.toContain('SPEC.brand');
@@ -70,7 +70,7 @@ describe('the movie document', () => {
     expect(filmDocument({ mode: 'player', kit, customer: 'Fabrikam', sub: 's', fonts })).not.toContain('word-break: keep-all');
   });
 
-  it('draws a movie in the customer\'s brand: their colours, their logo, and their name in their colours', () => {
+  it('draws a movie in the organisation\'s brand: their colours, their logo, and their name in their colours', () => {
     const brand = filmBrandOf(THEME, PNG, 'Fabrikam')!;
     const html = filmDocument({ mode: 'render', kit, customer: 'Fabrikam', sub: 'Fabrikam · Supplier review', fonts, brand });
     const [a1, a2] = brand.colours!;
@@ -106,7 +106,7 @@ describe('the movie document', () => {
 });
 
 /** Drawn for real in headless Chromium, so opt-in, as the film's other drawn tests are: STUDIO_FILM_SMOKE=1. */
-describe.runIf(process.env.STUDIO_FILM_SMOKE === '1')('the movie drawn in the customer\'s brand', () => {
+describe.runIf(process.env.STUDIO_FILM_SMOKE === '1')('the movie drawn in the organisation\'s brand', () => {
   it('draws their colours, their logo in the head and on the end card, and the style\'s colours without a brand', { timeout: 180_000 }, async () => {
     const { chromium } = await import('playwright-core');
     const films = JSON.parse(readFileSync(scenariosDir('films.json'), 'utf8')) as Record<string, { spec: Record<string, unknown> }>;

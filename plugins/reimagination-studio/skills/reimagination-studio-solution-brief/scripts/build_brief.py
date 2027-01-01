@@ -234,7 +234,7 @@ class Builder:
             bottom.set(qn(k), v)
         bdr.append(bottom); pPr.append(bdr)
         if self.cc:
-            self.para("Customer copy: internal notes are not included.", size=9.5, color=GREY, after=18)
+            self.para("Copy to share: internal notes are not included.", size=9.5, color=GREY, after=18)
         else:
             self.para(" ", after=18)
 
@@ -242,7 +242,7 @@ class Builder:
         m = self.meta
         cls = m.get("classification", "Confidential. Appendix B is internal and is removed before sharing.")
         if self.cc:
-            cls = m.get("customer_classification", "Confidential. Prepared by Microsoft for discussion.")
+            cls = m.get("customer_classification", "Confidential. For discussion.")
         rows = [["Version", f"{m.get('version', '1')}.0" if str(m.get('version', '1')).isdigit() else str(m.get('version'))],
                 ["Date", m.get("date", "")], ["Author", m.get("author", "")], ["Prepared for", m.get("prepared_for", "")],
                 ["Session", m.get("session", "[to confirm]")], ["Status", m.get("status", "Draft for discussion")],
@@ -274,7 +274,7 @@ class Builder:
     # ------------------------------------------------------------ tokens
     def token(self, name, arg):
         s, m = self.spec, self.meta
-        cust = m.get("customer", "the customer")
+        cust = m.get("customer", "the organisation")
         sel = selected(s)
         if name == "page_break":
             self.page_break()
@@ -438,11 +438,11 @@ class Builder:
             self._mark_break(self.doc.add_paragraph(f"{sv.get('title') or sv.get('name', '')}", style="Heading 3"))
             if sv.get("purpose"):
                 self.para(sv["purpose"])
-            props = [["System of record", sv.get("system", "[Customer to confirm: system]")],
+            props = [["System of record", sv.get("system", "[To confirm: system]")],
                      ["Access", sv.get("access", "Read-only. No tool changes a record.")],
                      ["Authentication", sv.get("auth", "Microsoft Entra ID, on behalf of the signed-in user")],
                      ["Demonstration", sv.get("demo_hosting", "Demo MCP server hosted by Reimagination Studio, with synthetic records")],
-                     ["Production", sv.get("prod_hosting", "[Customer to confirm: hosting, for example behind the customer's API management]")]]
+                     ["Production", sv.get("prod_hosting", "[To confirm: hosting, for example behind the organisation's API management]")]]
             self.table(["Item", "Detail"], props, widths=[3.6, CONTENT_W - 3.6], first_bold=True, zebra=False)
             rows = []
             for t in sv.get("tools", []):

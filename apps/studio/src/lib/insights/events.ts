@@ -27,7 +27,7 @@ export type UsageEvent = {
  */
 const CATEGORY: Array<[RegExp, string]> = [
   [/^visit$/, 'Visits'],
-  // Customers, processes and workshops made, changed or started from the library; the goal and plans of the engagement; the plugin a
+  // Organisations, processes and workshops made, changed or started from the library; the goal and plans of the engagement; the plugin a
   // person sets up in their own Cowork.
   [/^(customer|process|workshop|tree|sample|import|plugin|pack)\.|^library\.personalise$|^run\.(import|brief|personalise)$/, 'Setup'],
   [/^evidence\.|^run\.media$/, 'Evidence'],

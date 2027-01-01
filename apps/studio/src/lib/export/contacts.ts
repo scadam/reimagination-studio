@@ -1,4 +1,4 @@
-// Contact details in text, found the same way everywhere: what a customer deck, a customer package or a recorded note must never carry.
+// Contact details in text, found the same way everywhere: what a deck or a package to share, or a recorded note, must never carry.
 // No Node modules: the browser uses it too.
 
 const PHONES = [
@@ -63,11 +63,11 @@ function between(text: string, skip: RegExp, change: (part: string) => string): 
   return out + change(text.slice(last));
 }
 
-/** The kinds of contact detail the customer scan finds: email addresses and telephone numbers. */
+/** The kinds of contact detail the organisation scan finds: email addresses and telephone numbers. */
 export type ContactKind = 'email' | 'phone';
 
 /**
- * The text with each email address and telephone number replaced by the words given, and how many of each: exactly what the customer
+ * The text with each email address and telephone number replaced by the words given, and how many of each: exactly what the organisation
  * scan (`scanInternalIdentifiers`) finds, so that what is left passes it. Links and GUIDs are kept, as the scan passes them.
  */
 export function withoutContacts(text: string, say: Record<ContactKind, string>): { text: string; removed: Record<ContactKind, number> } {

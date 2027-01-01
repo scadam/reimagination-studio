@@ -29,7 +29,7 @@ const whole = (v: unknown, max: number) => {
   const n = Math.round(Number(v));
   return Number.isFinite(n) ? Math.min(Math.max(n, 0), max) : 0;
 };
-/** The words the customer agrees to: the outcome, the measures, and the session's objective and agenda that say something. */
+/** The words the organisation agrees to: the outcome, the measures, and the session's objective and agenda that say something. */
 const agreed = (b: Pick<WorkshopBrief, 'outcome' | 'measures' | 'objective' | 'agenda'> | undefined) =>
   JSON.stringify([
     b?.outcome ?? '', (b?.measures ?? []).filter((m) => m.name).map((m) => [m.name, m.today ?? '', m.target ?? '', m.by ?? '']),
@@ -50,7 +50,7 @@ function measuresOf(v: unknown): GoalMeasure[] {
 /**
  * A change to the goal, as the Goal tab (or a draft) sends it: the fields given replace the saved ones, within the limits; the server keeps
  * the time and the sign-off. `signOff: true` confirms the goal and needs the outcome (or, as before the outcome led, an objective). A later
- * change keeps the sign-off unless it changes what the customer agreed to: the outcome, the measures, or the session's objective or agenda;
+ * change keeps the sign-off unless it changes what the organisation agreed to: the outcome, the measures, or the session's objective or agenda;
  * who attends, the length and the ideas to test can change without it.
  */
 export function applyBrief(w: Workshop, input: unknown, at = now()): WorkshopBrief {
@@ -97,7 +97,7 @@ export function applyBrief(w: Workshop, input: unknown, at = now()): WorkshopBri
   return next;
 }
 
-/** The user confirms today's process with the customer (the Today tab): the new way is then made from it. */
+/** The user confirms today's process with the organisation (the Today tab): the new way is then made from it. */
 export function applyConfirmToday(w: Workshop, at = now()): void {
   if (!hasToday(w)) throw new BadRequest(TODAY_FIRST);
   w.todayConfirmedAt = at;
@@ -120,8 +120,8 @@ export function measureText(m: GoalMeasure): string {
 }
 
 /**
- * The goal as a model reads it (the analysis and the deck): the outcome the customer wants and how success is measured, then the working
- * session's plan when there is one. A pre-workshop review is not customer sign-off.
+ * The goal as a model reads it (the analysis and the deck): the outcome the organisation wants and how success is measured, then the working
+ * session's plan when there is one. A pre-workshop review is not the team's sign-off.
  */
 export function briefText(b: WorkshopBrief | undefined, preWorkshop = false): string {
   const rows = (b?.agenda ?? []).filter((r) => r.item);
@@ -130,8 +130,8 @@ export function briefText(b: WorkshopBrief | undefined, preWorkshop = false): st
   const session = b.objective || rows.length || b.minutes || b.attendees;
   return [
     preWorkshop
-      ? `# Proposed demo outcome (${b.signedOffAt ? 'reviewed by the user' : 'draft'}; not customer sign-off)`
-      : `# What the customer wants to achieve (${b.signedOffAt ? 'agreed with the customer' : 'a draft the customer has not agreed yet'})`,
+      ? `# Proposed demo outcome (${b.signedOffAt ? 'reviewed by the user' : 'draft'}; not the team's sign-off)`
+      : `# What the team wants to achieve (${b.signedOffAt ? 'agreed with the team' : 'a draft the team has not agreed yet'})`,
     b.outcome ? `The outcome (the end state when this works): ${b.outcome}` : '',
     measures.length ? `How success is measured:\n${measures.map((m) => `- ${measureText(m)}`).join('\n')}` : '',
     session ? '## The working session' : '',
@@ -147,15 +147,15 @@ const listOf = (v: unknown) => (v === undefined || v === null ? [] : Array.isArr
 
 /** The goal as the model drafts it (save_goal): the outcome and how it is measured first, then the plan of a working session about it. */
 export const GoalArgs = z.object({
-  outcome: text(BRIEF_LIMITS.outcome).describe('The end state when the work is done the new way: one or two short sentences, in the customer\'s words, saying what is true then. E.g. "Every amended contract is billed right the first time, and nobody chases billing errors at month end."'),
+  outcome: text(BRIEF_LIMITS.outcome).describe('The end state when the work is done the new way: one or two short sentences, in the team\'s words, saying what is true then. E.g. "Every amended contract is billed right the first time, and nobody chases billing errors at month end."'),
   measures: z.preprocess(listOf, z.array(z.object({
     name: text(BRIEF_LIMITS.measureName).describe('What is counted, in a few words, e.g. "Billing errors on amended contracts".'),
     today: text(BRIEF_LIMITS.measureValue).describe('Its value today, only as the inputs state it (a task canvas baseline, the notes), e.g. "about 6%". Leave it empty otherwise: never invent it.'),
-    target: text(BRIEF_LIMITS.measureValue).describe('The target, only as the inputs state it, e.g. "under 1%". Leave it empty otherwise: the customer sets it.'),
+    target: text(BRIEF_LIMITS.measureValue).describe('The target, only as the inputs state it, e.g. "under 1%". Leave it empty otherwise: the team sets it.'),
     by: text(BRIEF_LIMITS.measureValue).describe('By when, only as the inputs state it, e.g. "June 2027". Leave it empty otherwise.'),
   }))).transform((a) => a.filter((m) => m.name).slice(0, BRIEF_LIMITS.measures))
     .describe('1-3 measures that show the outcome is reached, the most important first.'),
-  objective: text(BRIEF_LIMITS.objective).describe('One sentence of 15 words or fewer: what the working session must achieve with the customer.'),
+  objective: text(BRIEF_LIMITS.objective).describe('One sentence of 15 words or fewer: what the working session must achieve with the team.'),
   agenda: z.preprocess(listOf, z.array(z.object({
     minutes: numberArg.describe('Minutes for this item.'),
     item: text(120).describe('The item in 8 words or fewer, e.g. "Walk through today\'s process".'),
@@ -164,7 +164,7 @@ export const GoalArgs = z.object({
 });
 
 const SYSTEM = `You help somebody agree with a team what success looks like for one piece of their work. Draft, in order:
-1. The outcome: the end state when the work is done the new way, in one or two short sentences, in the customer's words.
+1. The outcome: the end state when the work is done the new way, in one or two short sentences, in the team's words.
 2. One to three measures that show the outcome is reached: what is counted, its value today, the target and by when. Take figures
    only from the inputs (the user's own measures, the task canvases, the notes). Never invent a figure for today: leave it empty
    unless the inputs state it.
@@ -191,7 +191,7 @@ function promptFor(w: Workshop): string {
     return `- ${c.title} (${c.persona_role}): ${(c.steps ?? []).join('; ')}${measure ? `\n  Measure: ${measure}` : ''}`;
   }).join('\n');
   return [
-    `Customer: ${w.context.customer}`,
+    `Organisation: ${w.context.customer}`,
     `Process: ${w.context.process}`,
     `Piece of work: ${w.name}`,
     engagementText(w),
@@ -208,7 +208,7 @@ function promptFor(w: Workshop): string {
 }
 
 /**
- * A first goal without a model (demo mode): a plain outcome and two measures with no figures (only the customer can give them), then a
+ * A first goal without a model (demo mode): a plain outcome and two measures with no figures (only the organisation can give them), then a
  * session that agrees them and today first, and the new way after, in the minutes the session has.
  */
 export function draftFor(w: Workshop): z.input<typeof GoalArgs> {
@@ -234,7 +234,7 @@ export function draftFor(w: Workshop): z.input<typeof GoalArgs> {
 
 /**
  * Drafts the goal (the Goal tab's "Draft it for me"): the outcome and one to three measures first, then the objective and agenda of a
- * working session about it, from the customer, the process, the engagement, what the user wrote so far, the notes, the names of the
+ * working session about it, from the organisation, the process, the engagement, what the user wrote so far, the notes, the names of the
  * evidence files and the task canvases with their measures, in the person's language. The draft replaces the outcome, the measures, the
  * objective and the agenda, so a goal confirmed before is confirmed again; the length, the people and the ideas stay as they are.
  */

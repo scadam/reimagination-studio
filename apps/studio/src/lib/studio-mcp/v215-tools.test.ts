@@ -15,7 +15,7 @@ beforeAll(async () => {
 afterAll(() => vi.unstubAllGlobals());
 
 const skillMd = (name: string, title: string) =>
-  `---\nname: ${name}\ndescription: Prepares the supplier pack as the team agreed with the customer. Use when asked "prepare the supplier pack".\n---\n\n# ${title}\n\nRead [the rules](references/rules.md) first.\n`;
+  `---\nname: ${name}\ndescription: Prepares the supplier pack as agreed with the team. Use when asked "prepare the supplier pack".\n---\n\n# ${title}\n\nRead [the rules](references/rules.md) first.\n`;
 async function zipOf(files: Record<string, string>): Promise<string> {
   const zip = new JSZip();
   for (const [path, body] of Object.entries(files)) zip.file(path, body);
@@ -26,7 +26,7 @@ const skillsOf = async (workshopId: string) => {
   return (await getWorkshop(await userOf('cowork-importer'), workshopId)).skills;
 };
 
-describe('contract 2.15.0: skills built with the customer in Cowork', () => {
+describe('contract 2.15.0: skills built with the team in Cowork', () => {
   let workshopId = '';
   let forged = { skill_id: '', name: '', version: 0, suggestion_id: '' };
 
@@ -46,7 +46,7 @@ describe('contract 2.15.0: skills built with the customer in Cowork', () => {
       file: await zipOf({
         'manifest.json': JSON.stringify({ manifestVersion: '1.29', agentSkills: [] }),
         '.mcp.json': JSON.stringify({ mcpServers: { crm: { url: 'https://crm.example.com/mcp' } } }),
-        [`skills/${forged.name}/SKILL.md`]: skillMd(forged.name, 'Supplier pack, as built with the customer'),
+        [`skills/${forged.name}/SKILL.md`]: skillMd(forged.name, 'Supplier pack, as built with the team'),
         [`skills/${forged.name}/references/rules.md`]: '# Rules\r\n\r\nEvery supplier has an owner.\r\n',
         [`skills/${forged.name}/scripts/app.js`]: 'console.log("not allowed");',
         'skills/supplier-call-notes/SKILL.md': skillMd('supplier-call-notes', 'Supplier call notes'),
@@ -54,7 +54,7 @@ describe('contract 2.15.0: skills built with the customer in Cowork', () => {
       }),
     });
     const again = r.imported.find((i: { name: string }) => i.name === forged.name);
-    expect(again).toMatchObject({ skill_id: forged.skill_id, title: 'Supplier pack, as built with the customer', version: forged.version + 1, created: false, files: expect.any(Number) });
+    expect(again).toMatchObject({ skill_id: forged.skill_id, title: 'Supplier pack, as built with the team', version: forged.version + 1, created: false, files: expect.any(Number) });
     expect(r.imported.find((i: { name: string }) => i.name === 'supplier-call-notes')).toMatchObject({ created: true, version: 1, title: 'Supplier call notes', check: { errors: expect.any(Number), warnings: expect.any(Number) } });
     expect(r.skipped).toEqual(expect.arrayContaining([
       { path: '.mcp.json', reason: expect.stringContaining('connectors are not imported') },

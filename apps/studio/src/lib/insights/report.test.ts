@@ -43,7 +43,7 @@ describe('the stages a workshop has reached', () => {
   });
 });
 
-describe('whose work a customer is', () => {
+describe('whose work an organisation is', () => {
   it('goes by the owner, then the sample flag, then the name, then a model', () => {
     const r = registry({ decisions: { acmedental: { kind: 'real', at: ago(1), by: 'me' } } });
     expect(resolve('Anything', true, r).kind).toBe('sample');
@@ -56,7 +56,7 @@ describe('whose work a customer is', () => {
     expect(resolve('Larkfield', false, decided)).toMatchObject({ kind: 'demo', by: 'manual' });
   });
 
-  it('leaves a customer for a person when the model is unsure or only weakly sure', () => {
+  it('leaves an organisation for a person when the model is unsure or only weakly sure', () => {
     const unsure: ModelVerdict = { kind: 'unsure', confidence: 'low', reason: 'Not a name I know', at: ago(1), model: 'm' };
     expect(resolve('Brightwave', false, registry({ verdicts: { brightwave: unsure } }))).toMatchObject({ kind: 'review', reason: 'Not a name I know' });
     expect(resolve('Brightwave', false, registry({ verdicts: { brightwave: { ...real(), confidence: 'low' } } })).kind).toBe('review');
@@ -64,8 +64,8 @@ describe('whose work a customer is', () => {
   });
 });
 
-describe('customers and workshops', () => {
-  it('counts the customers by kind and leaves the sample out of the work', () => {
+describe('organisations and workshops', () => {
+  it('counts the organisations by kind and leaves the sample out of the work', () => {
     const r = report({ facts: [
       facts('w1'), facts('w2', { customer: 'Contoso', owner: 'p2' }), facts('w3', { customer: 'Brightwave Logistics', owner: 'p2' }),
       facts('w4', { customer: 'Adventure Works', sample: true }), facts('w5', { customer: 'Adventure Works', sample: true, customerId: 'c_w4' }),
@@ -77,7 +77,7 @@ describe('customers and workshops', () => {
     expect(r.workshopRows.map((w) => w.id).sort()).toEqual(['w1', 'w2', 'w3']);
   });
 
-  it('merges the spellings of one customer, across people, into one', () => {
+  it('merges the spellings of one organisation, across people, into one', () => {
     const verdicts = { 'lfb larkfield': real('Larkfield Group'), larkfield: real('Larkfield Group') };
     const r = report({ registry: registry({ verdicts }), facts: [facts('a', { customer: 'Larkfield' }), facts('b', { customer: 'LFB Larkfield', owner: 'p2' }), facts('c', { customer: 'Oakhurst', owner: 'p2' })] });
     const nat = r.customerRows.find((c) => c.name === 'Larkfield Group')!;
@@ -89,7 +89,7 @@ describe('customers and workshops', () => {
     expect(r.customerRows.find((c) => c.name === 'Oakhurst')!.kind).toBe('review');
   });
 
-  it('counts a customer as new in the period it was first created, wherever it was created', () => {
+  it('counts an organisation as new in the period it was first created, wherever it was created', () => {
     const r = report({ facts: [
       facts('a', { customerCreatedAt: ago(5) }), facts('b', { customer: 'Larkfield', customerCreatedAt: ago(50), owner: 'p2' }),
       facts('c', { customer: 'Netherby', customerCreatedAt: ago(5), owner: 'p3' }), facts('d', { customer: 'Oakhurst', customerCreatedAt: ago(100), owner: 'p3' }),
@@ -138,7 +138,7 @@ describe('what was done, and for whom', () => {
     expect(r.people.active.now).toBe(0);
   });
 
-  it('counts people who did something, and those who worked on real customers, apart from visitors', () => {
+  it('counts people who did something, and those who worked on real organisations, apart from visitors', () => {
     const r = report({ facts: people, events: [
       ev('visit', 1), ev('visit', 2, { u: 'p3', e: 'cy@contoso.com', n: 'Cy' }), ev('run.analyse', 2, { w: 'w1', ok: true }), ev('run.analyse', 3, { w: 'w2', ok: true, u: 'p2', e: 'bo@contoso.com', n: 'Bo' }),
       ev('run.analyse', 45, { w: 'w1', ok: true }), ev('evidence.upload', 46, { w: 'w2', u: 'p2', e: 'bo@contoso.com', n: 'Bo' }),
@@ -148,7 +148,7 @@ describe('what was done, and for whom', () => {
     expect(r.people.total).toBe(3);
   });
 
-  it('counts people as new when their first activity, and their first customer, falls in the period', () => {
+  it('counts people as new when their first activity, and their first organisation, falls in the period', () => {
     const r = report({ facts: [facts('a', { customerCreatedAt: ago(100) }), facts('b', { owner: 'p2', customerCreatedAt: ago(5) }), facts('c', { owner: 'p3', customerCreatedAt: ago(40) })], events: [
       ev('visit', 70), ev('visit', 1), ev('visit', 4, { u: 'p2', e: 'bo@contoso.com', n: 'Bo' }),
     ] });
@@ -190,7 +190,7 @@ describe('the journey, the cases and what is being built', () => {
     expect(r.value.grounded).toBeCloseTo(0.5);
   });
 
-  it('sorts customers into sectors and processes into kinds of work, by a model first and by words after', () => {
+  it('sorts organisations into sectors and processes into kinds of work, by a model first and by words after', () => {
     expect(r.build.sectors).toEqual([{ name: 'Retail & consumer', customers: 2 }, { name: 'Financial services', customers: 1 }, { name: 'Telecoms & media', customers: 1 }]);
     expect(r.build.themes).toEqual(expect.arrayContaining([
       { name: 'Bids, tenders & proposals', processes: 2 }, { name: 'Procurement & supply chain', processes: 1 }, { name: 'Customer service & operations', processes: 1 },
@@ -200,7 +200,7 @@ describe('the journey, the cases and what is being built', () => {
     expect(odd.build.unsorted).toEqual({ customers: 1, processes: 1 });
   });
 
-  it('counts the skills and tools built for real customers', () => {
+  it('counts the skills and tools built for real organisations', () => {
     expect(r.build.skills).toMatchObject({ total: 3, cowork: 2, studio: 1, planned: 6, workiq: 4, mcp: 3 });
     expect(r.build.skills.clean).toBeCloseTo(0.5);
     expect(r.build.skills.perWorkshop).toBeCloseTo(1);
@@ -217,7 +217,7 @@ describe('the journey, the cases and what is being built', () => {
 });
 
 describe('what needs a person', () => {
-  it('lists the customers nobody has decided on, and which of them no model has looked at', () => {
+  it('lists the organisations nobody has decided on, and which of them no model has looked at', () => {
     const r = report({ facts: [facts('a', { customer: 'Brightwave', updatedAt: ago(1) }), facts('b', { customer: 'Kestrel Foods', updatedAt: ago(5) }), facts('c', { customer: 'Mystery Co', updatedAt: ago(3) })], registry: registry({
       verdicts: { mystery: { kind: 'unsure', confidence: 'low', reason: 'Not known', at: ago(1), model: 'm' } }, asked: { 'kestrel foods': new Date(NOW - 3_600_000).toISOString() },
     }) });
@@ -256,7 +256,7 @@ describe('what needs a person', () => {
 });
 
 describe('the log by day, by run and by person', () => {
-  it('sets 7, 30 and 90 days side by side, for real customers only', () => {
+  it('sets 7, 30 and 90 days side by side, for real organisations only', () => {
     const r = report({ days: 30, facts: [facts('w1', { updatedAt: ago(2) }), facts('w2', { customer: 'Contoso', owner: 'p2' }), facts('w3', { customer: 'Oakhurst', owner: 'p3', updatedAt: ago(20) }), facts('w4', { customer: 'Netherby', owner: 'p3', updatedAt: ago(70) })],
       registry: registry({ verdicts: { larkfield: real('Larkfield Group'), oakhurst: real('Oakhurst'), netherby: real('Netherby') } }),
       events: [
@@ -271,7 +271,7 @@ describe('the log by day, by run and by person', () => {
     expect(report({ days: 90, facts: [facts('w1')], events: [ev('run.analyse', 3, { w: 'w1', ok: true })] }).windows.map((w) => w.days)).toEqual([7, 30, 90]);
   });
 
-  it('counts the real customers each person worked on in the period', () => {
+  it('counts the real organisations each person worked on in the period', () => {
     const r = report({ facts: [facts('a', { updatedAt: ago(1) }), facts('b', { customer: 'Oakhurst', updatedAt: ago(2) }), facts('c', { customer: 'Netherby', updatedAt: ago(60) })],
       registry: registry({ verdicts: { larkfield: real('Larkfield Group'), oakhurst: real('Oakhurst'), netherby: real('Netherby') } }), events: [ev('run.analyse', 1, { w: 'a', ok: true })] });
     expect(r.peopleRows[0]).toMatchObject({ real: 3, touched: 2 });

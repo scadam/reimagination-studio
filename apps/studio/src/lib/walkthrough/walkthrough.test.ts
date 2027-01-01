@@ -83,11 +83,11 @@ describe('the walkthrough put together without a model', () => {
       expect(s.items.length, s.kind).toBeLessThanOrEqual(6);
     }
     const [person, goal, ask, reads, does, gets] = scenes;
-    // Today: the problems that hurt most, firm evidence first (the customer's words count), each with how firm it is.
+    // Today: the problems that hurt most, firm evidence first (the organisation's words count), each with how firm it is.
     expect(person.title).toBe('Customer Hub adviser at Adventure Works');
     expect(person.items.map((i) => i.kind)).toEqual(['problem', 'problem', 'problem']);
-    expect(person.items.map((i) => i.tag)).toEqual(['The customer’s words', 'The customer’s words', 'Seen in the evidence']);
-    // Success in the customer's words, with the goal's own measures.
+    expect(person.items.map((i) => i.tag)).toEqual(['The team’s words', 'The team’s words', 'Seen in the evidence']);
+    // Success in the team's words, with the goal's own measures.
     expect(goal.lead).toBe(w.brief!.outcome);
     expect(goal.items.map((i) => [i.title, i.text])).toEqual([['At-risk orders recovered on time', 'Today: 61% · Target: 85% · By June 2027'], ['Adviser minutes per at-risk order', 'Today: 22 min · Target: under 6 min']]);
     // The ask exactly as the presenter types it, with its files and the skill it starts.
@@ -155,14 +155,14 @@ describe('the walkthrough put together without a model', () => {
     expect(readExampleRun({ outputs: {} })).toBeUndefined();
   });
 
-  it('hides the customer\'s name in every word the screen and the talk track show when names are hidden', () => {
+  it('hides the organisation\'s name in every word the screen and the talk track show when names are hidden', () => {
     const scenes = fallbackScenes(factsFor(sample(), new Map(), 'en-GB', t)!, t);
     expect(JSON.stringify(scenes)).toMatch(/Adventure Works/);
-    const hidden = hideScenes(scenes, 'Adventure Works', 'Customer');
+    const hidden = hideScenes(scenes, 'Adventure Works', 'Organisation');
     expect(JSON.stringify(hidden)).not.toMatch(/adventure works/i);
-    expect(hidden[0].title).toBe('Customer Hub adviser at Customer');
+    expect(hidden[0].title).toBe('Customer Hub adviser at Organisation');
     expect(hidden.map((s) => s.kind)).toEqual(scenes.map((s) => s.kind));
-    expect(hideScenes(scenes, '', 'Customer')).toBe(scenes);
+    expect(hideScenes(scenes, '', 'Organisation')).toBe(scenes);
   });
 });
 

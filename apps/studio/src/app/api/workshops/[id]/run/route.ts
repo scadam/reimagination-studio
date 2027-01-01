@@ -109,7 +109,7 @@ export const POST = api<Params<{ id: string }>>(async (user, request, { params }
     }
     case 'refine': { const instruction = text(r.instruction); job = startJob(user, 'refine', id, (say) => refineSkill(user, id, r.skillId, instruction, say), r.skillId); break; }
     // Everything the deck the page draws is made from: the slide copy, the demo design and the film (the page then downloads the film).
-    // The customer pre-read has no film, so it asks for none.
+    // The pre-read has no film, so it asks for none.
     case 'deck': { const film = r.film !== false; job = startJob(user, 'deck', id, async (say) => {
       const made = await prepareDeck(user, id, { film }, { report: (_percent, step) => say(step), say });
       return { film: made.film?.status ?? 'skipped', ...(made.film?.reason ? { reason: made.film.reason } : {}) };

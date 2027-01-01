@@ -13,7 +13,7 @@ import { CODES, ToolError } from './errors';
 import type { JobContext, Principal } from './types';
 import { workshopUrl } from './views';
 
-/** The model chooses a published job, not facts, files or commitments on behalf of a customer. */
+/** The model chooses a published job, not facts, files or commitments on behalf of an organisation. */
 async function chooseReference(p: Principal, customer: string, ctx: JobContext): Promise<LibrarySkill> {
   const { catalog } = await discoveryCatalog();
   const choices = catalog.skills.filter((s) => (s.platform ?? 'cowork') === 'cowork' && s.persona && s.inputs.length && s.outputs.length && s.tasks.length);
@@ -33,7 +33,7 @@ async function chooseReference(p: Principal, customer: string, ctx: JobContext):
 Use general knowledge of the organisation's industry only to rank examples. Prefer a distinctive operational role
 and recurring decision over generic office work. For a manufacturer, consider materials, supplier quality or spares.
 If the name is ambiguous, choose transferable work such as reconciling a monthly variance report. Never claim a match
-is evidence of customer practice. Choose work a person requests, with linked checks across files, a concrete finished
+is evidence of how the organisation works. Choose work a person requests, with linked checks across files, a concrete finished
 result and a human decision. It must work with synthetic files alone, without live systems, messaging or scheduling.
 Respond only by calling choose_reference. Do not ask a question.`,
     prompt: JSON.stringify({ organisation: customer, catalogue: choices.map(({ skill, industry, persona, summary, outputs }) => ({ skill, industry, persona, summary, outputs })) }),
@@ -65,7 +65,7 @@ export async function buildCustomerDemo(studio: StudioAdapter, p: Principal, cus
   ctx.setWorkshop?.(workshop_id);
   const [reference] = await studio.addEvidence(p, workshop_id, [{
     file_name: skillFileName(skill), file: Buffer.from(skillEvidence(skill, { customer_name: customer }, null)),
-    kind: 'document', classification: 'general', description: 'Illustrative reference from the Copilot Cowork scenario library, not customer evidence.',
+    kind: 'document', classification: 'general', description: 'Illustrative reference from the Copilot Cowork scenario library, not evidence.',
   }]);
   if (reference?.status !== 'accepted') throw new ToolError(CODES.FILE_REJECTED, reference?.reason || 'The scenario reference was not saved.');
 

@@ -18,7 +18,7 @@ const FIELD = ['#2464B4', '#123D70', '#DDEFFB'] as const;
 
 /**
  * What the Studio changes in the engine before a workshop's film: it reports when each scene of the task starts (for the narration),
- * and its end card names the customer rather than the scenarios the library's films came from. Each change must find its place once.
+ * and its end card names the organisation rather than the scenarios the library's films came from. Each change must find its place once.
  */
 const PATCHES: [string, string][] = [
   ['window.POSTER_T = tO[0] + 2.4;', 'window.POSTER_T = tO[0] + 2.4; window.BEATS = { type: tType, sent: tSw, run: tRun, done: tDone, open1: tO[0], open2: tO[1], decide: tDec, end: tEnd };'],
@@ -29,7 +29,7 @@ const PATCHES: [string, string][] = [
 ];
 
 /**
- * What the Studio adds to the engine for a workshop's film only: the customer's brand (the spec's `brand`, see filmSpec) in place of the
+ * What the Studio adds to the engine for a workshop's film only: the organisation's brand (the spec's `brand`, see filmSpec) in place of the
  * Studio's default and on the end card their name and logo. The shared library engine is left alone.
  */
 const BRAND_PATCHES: [string, string][] = [
@@ -56,7 +56,7 @@ export const patchEngine = (source: string): string => patched(source, PATCHES);
 
 const read = (file: string) => readFileSync(file, 'utf8');
 const engines = new Map<Locale, string>();
-/** The engine for a workshop's film in one language, patched (with the customer's brand, when the spec has one) and localised (kept once made). */
+/** The engine for a workshop's film in one language, patched (with the organisation's brand, when the spec has one) and localised (kept once made). */
 export function filmEngine(locale: Locale): string {
   let e = engines.get(locale);
   if (!e) {
@@ -165,11 +165,11 @@ export function filmStrings(locale: Locale) {
 
 /** Languages that write a decimal comma (3,5) and group thousands with a point or a space. */
 const DECIMAL_COMMA = new Set<Locale>(['de-DE', 'es-ES', 'fr-CA', 'fr-FR', 'it-IT', 'nl-NL']);
-/** Where the customer's name goes in the end card's line, to find the words around it. */
+/** Where the organisation's name goes in the end card's line, to find the words around it. */
 const NAME_SLOT = '\uE000';
 
 /**
- * The spec the engine reads: the design's, with the end card's line and how the language writes numbers; for a customer with a brand, the
+ * The spec the engine reads: the design's, with the end card's line and how the language writes numbers; for an organisation with a brand, the
  * brand as the engine and the player draw it (its colours, its logo, the name, and the end card's line around the name to set it in their
  * colours). The brand is added here, when the page is built: the design never keeps it.
  */
@@ -186,7 +186,7 @@ export function filmSpec(kit: Pick<DemoKit, 'film' | 'locale'>, customer: string
 }
 
 /**
- * What a film in the customer's brand adds to the engine's style sheet: the end card's name in their colours and their logo under it.
+ * What a film in the organisation's brand adds to the engine's style sheet: the end card's name in their colours and their logo under it.
  * With their colours, the documents the film opens wear them too, as the documents their skills make do.
  */
 const BRAND_CSS = `
@@ -211,12 +211,12 @@ export function inlineScript(source: string): string {
 }
 const attr = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
-/** What a film page is made from: player (the tab) or render (the server), the design, the customer, and where its media are read. */
+/** What a film page is made from: player (the tab) or render (the server), the design, the organisation, and where its media are read. */
 export type FilmDocument = {
   mode: 'player' | 'render';
   kit: Pick<DemoKit, 'film' | 'narration' | 'locale' | 'title'>;
   customer: string;
-  /** Shown above the film in full screen and in the MP4: the customer and process. */
+  /** Shown above the film in full screen and in the MP4: the organisation and process. */
   sub: string;
   /** Where the player reads the sound track and the poster (absolute URLs in the tab; none on the server). */
   sound?: string;
@@ -224,7 +224,7 @@ export type FilmDocument = {
   /** Font URLs: same-origin routes in the tab, data URLs on the server. */
   fonts: { family: string; weight: string; style: string; url: string }[];
   seconds?: number;
-  /** The customer's brand (lib/film/brand.ts), when they have one: their colours and logo in place of the style's colours. */
+  /** The organisation's brand (lib/film/brand.ts), when they have one: their colours and logo in place of the style's colours. */
   brand?: FilmBrand | null;
 };
 

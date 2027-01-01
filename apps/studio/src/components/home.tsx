@@ -20,7 +20,7 @@ import { Badge, Button, cx, Input, Modal, Toast } from './ui';
 import { WorkspaceSwitch } from './workspace';
 
 type Kind = 'customer' | 'process' | 'workshop';
-/** A piece of work, not the account plan that Cowork keeps under its own process for a customer (plan-account): that one is read-only. */
+/** A piece of work, not the account plan that Cowork keeps under its own process for an organisation (plan-account): that one is read-only. */
 const isWork = (p: { name: string }) => !isAccountProcess(p.name);
 type Created = { id: string; name?: string; customerId?: string; processId?: string; outsideSample?: boolean };
 /** What a row being dragged carries: only the studio's own rows can be dropped in a list, and only in their own. */
@@ -43,7 +43,7 @@ function arrange(tree: Tree, kind: Kind, parentId: string | undefined, ids: stri
   return { ...tree, workshops: inOrder(tree.workshops, ids), processes: tree.processes.map((p) => (p.id === parentId ? { ...p, workshopsOrdered: true } : p)) };
 }
 
-/** Open a workshop pack someone shared: it lands under its customer and process, ready to carry on. */
+/** Open a workshop pack someone shared: it lands under its organisation and process, ready to carry on. */
 function ImportButton({ onImported, onError }: { onImported: (workshopId: string) => void; onError: (message: string) => void }) {
   const { t } = useT();
   const input = useRef<HTMLInputElement>(null);
@@ -138,7 +138,7 @@ function AreaLine({ status, count, sample }: { status?: AreaStatus; count: numbe
   );
 }
 
-/** The account plan Cowork keeps for the customer: read-only, with the date of its figures. */
+/** The account plan Cowork keeps for the organisation: read-only, with the date of its figures. */
 function AccountLink({ account }: { account: { workshop_id: string; as_at?: string } }) {
   const { t, f } = useT();
   return (
@@ -150,7 +150,7 @@ function AccountLink({ account }: { account: { workshop_id: string; as_at?: stri
 
 /**
  * The selected team's next step, as the words to say in Cowork. The copy names the workshop too ([w_…], as the start card's Continue
- * does), so that Cowork goes straight to this team's workshop when the customer has many.
+ * does), so that Cowork goes straight to this team's workshop when the organisation has many.
  */
 function NextStep({ say, workshopId, onCopied }: { say: string; workshopId: string; onCopied: (message: string) => void }) {
   const { t } = useT();
@@ -195,7 +195,7 @@ function useSubmit<V>(save: (value: V) => Promise<void>) {
   return { busy, submit };
 }
 
-/** A customer: its name and, so that Cowork finds the same customer, its account number. */
+/** An organisation: its name and, so that Cowork finds the same organisation, its account number. */
 function CustomerForm({ initial, label, onCancel, onSave }: { initial?: CustomerDraft; label: string; onCancel: () => void; onSave: (value: CustomerDraft) => Promise<void> }) {
   const { t } = useT();
   const [v, setV] = useState<CustomerDraft>(initial ?? { name: '', tpid: '' });
@@ -255,7 +255,7 @@ function WorkshopForm({ latest, initial = '', onCancel, onSave }: { latest?: { i
   );
 }
 
-/** A customer's name and account number, or a team's name and part of the business. */
+/** An organisation's name and account number, or a team's name and part of the business. */
 function EditDialog({ editing, onClose, onSave }: { editing: Editing; onClose: () => void; onSave: (value: CustomerDraft | AreaDraft) => Promise<void> }) {
   const { t } = useT();
   return (
@@ -269,7 +269,7 @@ function EditDialog({ editing, onClose, onSave }: { editing: Editing; onClose: (
   );
 }
 
-/** One of the three steps: a customer, then a team, process or function at it, then a workshop for that. */
+/** One of the three steps: an organisation, then a team, process or function at it, then a workshop for that. */
 function Column({ step, title, hint, next, items, selected, onSelect, href, adder, lead, footer, onReorder, empty, find }: {
   step: number;
   title: string;
@@ -425,8 +425,8 @@ function Column({ step, title, hint, next, items, selected, onSelect, href, adde
 }
 
 /**
- * Where a workshop can go: every team, process or function of every customer in this workspace, grouped by customer and searchable.
- * Moving brings together the work of a customer entered twice; the workshop takes everything in it along.
+ * Where a workshop can go: every team, process or function of every organisation in this workspace, grouped by organisation and searchable.
+ * Moving brings together the work of an organisation entered twice; the workshop takes everything in it along.
  */
 function MoveDialog({ tree, workshop, onMove, onClose }: { tree: Tree; workshop: { id: string; name: string }; onMove: (processId: string) => Promise<void>; onClose: () => void }) {
   const { t, dir } = useT();
@@ -475,7 +475,7 @@ function MoveDialog({ tree, workshop, onMove, onClose }: { tree: Tree; workshop:
 }
 
 /**
- * Where a team, process or function can go: another customer in this workspace (not the sample), searchable. All its workshops go with it.
+ * Where a team, process or function can go: another organisation in this workspace (not the sample), searchable. All its workshops go with it.
  */
 function MoveProcessDialog({ tree, process, onMove, onClose }: { tree: Tree; process: { id: string; name: string }; onMove: (customerId: string) => Promise<void>; onClose: () => void }) {
   const { t, dir } = useT();
@@ -512,9 +512,9 @@ function MoveProcessDialog({ tree, process, onMove, onClose }: { tree: Tree; pro
 }
 
 /**
- * The home page: customers (one for each account, by its number), the teams, processes and functions worked in at the chosen customer, each
+ * The home page: organisations (one for each account, by its number), the teams, processes and functions worked in at the chosen organisation, each
  * with how far it has got, and the workshops of the chosen one, with its next step to say in Cowork. With names hidden, only the chosen
- * customer shows, as "Customer", without its account number, account plan, recent work or menus.
+ * organisation shows, as "Organisation", without its account number, account plan, recent work or menus.
  */
 export function Home() {
   const { t, f, error, dir } = useT();
@@ -561,10 +561,10 @@ export function Home() {
 
   const customers = tree?.customers ?? [];
   const chosen = customers.find((c) => c.id === customer);
-  // With names hidden, the chosen customer is "Customer", and its name is hidden wherever another name repeats it.
+  // With names hidden, the chosen organisation is "Organisation", and its name is hidden wherever another name repeats it.
   const alias = t('presenter.customer');
   const hide = (text: string) => (presenting ? hideName(text, chosen?.name, alias) : text);
-  // How far each of the chosen customer's teams has got, read again whenever the tree changes. The sample customer has none.
+  // How far each of the chosen organisation's teams has got, read again whenever the tree changes. The sample organisation has none.
   useEffect(() => {
     if (!customer || !chosen || chosen.sample) { setStatus(undefined); return; }
     let live = true;
@@ -618,7 +618,7 @@ export function Home() {
   const workshopStatus = useMemo(() => new Map((current?.workshops ?? []).map((w) => [w.workshop_id, w])), [current]);
   const chosenArea = process ? areaStatus.get(process) : undefined;
   const programme = chosen && !chosen.sample && current?.areas.length ? `Programme update for ${chosen.name}` : undefined;
-  // A new person has only the sample: their own first customer is the step to take; then a team at it, then its first workshop.
+  // A new person has only the sample: their own first organisation is the step to take; then a team at it, then its first workshop.
   const next = !customers.some((c) => !c.sample) ? 1 : customer && !processes.length ? 2 : process && !workshops.length ? 3 : 0;
 
   const duplicate = async (id: string, name: string) => {
@@ -659,7 +659,7 @@ export function Home() {
     setEditing(undefined);
   };
 
-  /** After a move the columns follow the workshop; an emptied customer is pointed out, since merging duplicates is the usual reason. */
+  /** After a move the columns follow the workshop; an emptied organisation is pointed out, since merging duplicates is the usual reason. */
   const moveWorkshop = async (id: string, name: string, processId: string) => {
     const from = tree?.workshops.find((w) => w.id === id)?.processId;
     const fromCustomer = tree?.processes.find((p) => p.id === from)?.customerId;
@@ -675,7 +675,7 @@ export function Home() {
     setToast({ message: [t('home.moved', { name, customer: r.moved.customer, process: r.moved.process }), emptied ? t('home.movedEmpty', { customer: emptied }) : ''].filter(Boolean).join(' ') });
   };
 
-  /** A team, process or function moves to another customer with all its workshops; the columns follow it. */
+  /** A team, process or function moves to another organisation with all its workshops; the columns follow it. */
   const moveProcess = async (id: string, name: string, customerId: string) => {
     const r = await act({ action: 'move', kind: 'process', id, parentId: customerId }).catch(() => null) as { moved?: { customerId: string; processId: string; customer: string } } | null;
     if (!r?.moved) return;

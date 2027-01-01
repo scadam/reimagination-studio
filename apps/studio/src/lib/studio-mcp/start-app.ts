@@ -21,7 +21,7 @@ export const START_URI = 'ui://reimagination-studio/studio-start.html';
 /** The MIME type that marks the card's HTML as an MCP App. */
 export const START_MIME = 'text/html;profile=mcp-app';
 
-/** The ways to start, in the order the card shows them: the account plan (once for each customer), then a team's work, from its first version. */
+/** The ways to start, in the order the card shows them: the account plan (once for each organisation), then a team's work, from its first version. */
 export const START_CHOICES = ['account', 'workshop'] as const;
 /** The ways this Studio offers: planning an account needs the organisation's own account-position module (lib/position). */
 export const offeredChoices = () => START_CHOICES.filter((c) => ACCOUNT_POSITION || c !== 'account');
@@ -52,7 +52,7 @@ export function startMessages(): Record<string, Record<string, string>> {
   }));
 }
 
-/** Where the person left off: the newest workshop of each of their three newest customers, with its next step. */
+/** Where the person left off: the newest workshop of each of their three newest organisations, with its next step. */
 function resume(customers: CustomerJourney[] = []) {
   return customers.flatMap((c) => c.workshops.slice(0, 1).map((w) => ({
     customer: c.customer_name, work: w.kind === 'account' ? null : w.process, workshop_id: w.workshop_id, stage: w.current, next: w.next.say,
@@ -77,7 +77,7 @@ export function startState(p: Principal, s: Pick<StudioStatus, 'github' | 'setup
 export function startSentence(state: ReturnType<typeof startState>): string {
   const resume = state.resume.length
     ? `It first offers to pick up where they left off: ${state.resume.map((r) => `${r.customer}${r.work ? ` (${r.work})` : ''}, next "${r.next}"`).join('; ')}. `
-      + 'Its Continue button sends "Continue the work for <customer> (<work>): <step>. [<workshop ID>]": work in that workshop. '
+      + 'Its Continue button sends "Continue the work for <organisation> (<work>): <step>. [<workshop ID>]": work in that workshop. '
     : '';
   return `The Reimagination Studio start card is open in the conversation. ` + resume
     + 'They can reimagine a process they know, or ask for help to choose one: their transcripts and documents become a working plugin (the plugin skill reimagination-studio-reimagine). '

@@ -46,7 +46,7 @@ describe('personalising when a pack cannot be built', () => {
     expect(done.result.accounts.map((a: { customer_name: string }) => a.customer_name)).toEqual(['Good One Retail (rollback test)', 'Good Two Retail (rollback test)']);
     expect(done.result.failed).toEqual([{ customer_name: bad, error: expect.stringContaining('did not pass validation') }]);
 
-    // Nothing of the failed account is left: no customer, no process, no file, no running server.
+    // Nothing of the failed account is left: no organisation, no process, no file, no running server.
     expect((await ok(t, 'find_customer_processes', { customer_name: 'Bad Retail' })).processes).toEqual([]);
     expect((await ok(t, 'find_customer_processes', { tpid: 99300002 })).processes).toEqual([]);
     expect((await ok(t, 'find_artifacts', { customer_name: 'Bad Retail' })).artifacts).toEqual([]);

@@ -132,7 +132,7 @@ describe('contract 2.18.0: the goal leads with what success looks like', () => {
     const agreed = await ok(t, 'set_goal', { workshop_id: id, confirm: true });
     expect(agreed.goal).toMatchObject({ outcome, measures: [errors], confirmed_at: expect.any(String) });
     expect(agreed).not.toHaveProperty('next_step');
-    // The ideas and who attends change without a new agreement; the measures are part of what the customer agreed.
+    // The ideas and who attends change without a new agreement; the measures are part of what the organisation agreed.
     expect((await ok(t, 'set_goal', { workshop_id: id, expect: ['Amendments wait for a credit note'], attendees: 'Billing lead' })).goal.confirmed_at).toBe(agreed.goal.confirmed_at);
     const changed = await ok(t, 'set_goal', { workshop_id: id, measures: [{ ...errors, target: 'under 2%' }] });
     expect(changed.goal).not.toHaveProperty('confirmed_at');

@@ -79,7 +79,7 @@ export const DiagramArgs = z.object({
 const Fig = (what: string) => z.preprocess((v) => (typeof v === 'number' || typeof v === 'string' ? { value: v } : v ?? {}), z.object({
   value: number.optional().describe('The number, or null when unknown.'),
   basis: z.enum(['evidence', 'research', 'assumption']).catch('assumption')
-    .describe('evidence: stated in the customer\'s evidence (give the document and an exact quote). research: a published source or well-established industry knowledge (name the source and year, or the page read). assumption: your reasoned estimate (say why).'),
+    .describe('evidence: stated in the organisation\'s evidence (give the document and an exact quote). research: a published source or well-established industry knowledge (name the source and year, or the page read). assumption: your reasoned estimate (say why).'),
   source: text(400).optional().describe('The document and section, the published source, or the reasoning behind the assumption.'),
   quote: text(400).optional().describe('Exact words from the evidence, when the basis is evidence.'),
 })).describe(what);
@@ -110,7 +110,7 @@ const OutcomeArgs = z.object({
   kind: z.enum(['cash', 'value', 'kpi']).catch('kpi')
     .describe('Make every KPI cashable unless the route to money is too far-fetched to believe. value: money the work earns, keeps or protects, modelled as change × a year × money for each (margin on orders recovered or extra work done, customers kept, penalties, fines and losses avoided). cash: external spend that stops (agency, contractor or outsourced fees, bought-in overtime), naming the budget line. kpi: only when no believable route to money exists, and then say why in noMoney. Never price people\'s time.'),
   scale: Lab('How many times a year the change counts: the items a year for a % (e.g. 17,400 at-risk orders a year), 12 for a monthly count, and 1 (labelled "a year") when the KPI is already a yearly total.').optional(),
-  worth: Lab('For cash and value outcomes that are not already money: the money for each unit counted, e.g. 179 "margin kept per order" or 450 "expected fee lost per late bid" (the chance of the loss × the amount). Prefer margin to revenue, the customer\'s own figure to a benchmark, a published benchmark (source and year) to an assumption.').optional(),
+  worth: Lab('For cash and value outcomes that are not already money: the money for each unit counted, e.g. 179 "margin kept per order" or 450 "expected fee lost per late bid" (the chance of the loss × the amount). Prefer margin to revenue, the organisation\'s own figure to a benchmark, a published benchmark (source and year) to an assumption.').optional(),
   atStake: Stake.optional(),
   noMoney: text(240).optional().describe('Only for kind kpi: one short clause on why no believable route from this KPI to money was found, written to read after "No money is claimed:", e.g. "the only route to money runs through win rates, which many other factors decide". Name another outcome by its name, never by its id. Leave out for cash and value.'),
   why: text(420).optional().describe('Why this KPI moves, as one chain a sceptic can follow (at most 400 characters): the process problem behind today\'s figure (from save_diagnosis), what the redesigned work does about it, and how that changes the KPI. E.g. "Six in ten send-backs are for missing appendices; the pack check makes every pack complete before review, so those send-backs stop."'),
@@ -130,13 +130,13 @@ const OutcomeArgs = z.object({
 /** The outcome case (save_case, and changes to it): the team, the work, the outcomes and their KPIs, and what the skills cost to run. */
 export const CaseArgs = z.object({
   headline: text(400).optional().describe('One sentence: why the headline outcome matters to the business — never time saved. E.g. "Every DDQ submitted on time, with fewer clarification rounds, so no mandate is put at risk by a late answer."'),
-  challenge: text(400).optional().describe('The business challenge, in one or two sentences: the pain today and what it causes, in the customer\'s words, e.g. "High manual effort chasing stock by phone causes late customer updates and 14% cancellations." Pain points, inefficiencies, risks or gaps; not the solution.'),
+  challenge: text(400).optional().describe('The business challenge, in one or two sentences: the pain today and what it causes, in the team\'s words, e.g. "High manual effort chasing stock by phone causes late customer updates and 14% cancellations." Pain points, inefficiencies, risks or gaps; not the solution.'),
   solution: text(400).optional().describe('The solution overview, in one or two sentences: what the solution does and how the workflow changes, e.g. "An agent works the morning list: it checks stock, reserves the bike and drafts the customer message for review." No KPIs, no architecture, no implementation steps.'),
   complexity: z.object({
     level: z.enum(['low', 'medium', 'high']).catch('medium'),
     reason: text(300).describe('One sentence on the delivery effort, not the value: what makes it hard or easy to put in place, such as the systems to connect, how much the way of working changes, the state of the data, governance and the timeline.'),
   }).optional(),
-  riskAdjustment: Fig('The allowance for uncertainty taken off the money outcomes, as a percentage: 15 means 15%. Use 15, a planning convention, unless the evidence gives the customer\'s own.').optional(),
+  riskAdjustment: Fig('The allowance for uncertainty taken off the money outcomes, as a percentage: 15 means 15%. Use 15, a planning convention, unless the evidence gives the organisation\'s own.').optional(),
   rampMonths: Fig('Months for the benefit to build to its full rate as the team adopts the skill (about 3).').optional(),
   currency: text(3).transform((s) => s.toUpperCase() || 'GBP'),
   team: z.object({
@@ -202,10 +202,10 @@ export const ResearchArgs = z.object({
   })).default([]).describe('5-8 outcomes, most important first.'),
   avoid: list(6, 300).describe('Claims a sceptical finance director would not believe for this role, each with its reason. Not the claims that are merely indirect: those get a cautious share in "cash".'),
   company: z.array(z.object({
-    fact: text(300).describe('One published fact about this customer that sizes the case, with its figure and year: revenue or margin, the volumes this process handles (orders, claims, cases, tenders), customers, people in the function, a stated target or programme.'),
+    fact: text(300).describe('One published fact about this organisation that sizes the case, with its figure and year: revenue or margin, the volumes this process handles (orders, claims, cases, tenders), customers, people in the function, a stated target or programme.'),
     source: text(200).optional().describe('The named source (annual report, results announcement, regulator filing).'),
     url: text(500).optional().describe('The page you read it on.'),
-  })).default([]).describe('3-8 facts from the customer\'s own published figures, most useful for sizing first. Leave out what you cannot source.'),
+  })).default([]).describe('3-8 facts from the organisation\'s own published figures, most useful for sizing first. Leave out what you cannot source.'),
   benchmarks: z.array(z.object({
     kpi: text(160).describe('A KPI of this process, e.g. "first-time-right rate of supplier invoices", "days to close the month".'),
     typical: text(160).optional().describe('How the process typically performs, with the figure.'),
@@ -273,22 +273,22 @@ const PROBLEM_KINDS = ['waiting', 'handoff', 'searching', 'rekeying', 'duplicati
  * How everything the analysis writes for people is worded, so a reader whose first language is not English sees at once who does what
  * and what goes wrong. The analysis's instructions and the diagnosis schema both carry this one text, so they always say the same.
  */
-export const PLAIN_WORDS = `Write it as the customer would say it to a colleague, in plain global English (plain words in any other language):
-- Sentences of 15 words or fewer, in the active voice, with everyday words a non-native speaker knows. Use the customer's own names for roles, documents and systems.
-- No idioms, and no abbreviation without its meaning the first time, unless the customer always uses it.
+export const PLAIN_WORDS = `Write it as somebody in the team would say it to a colleague, in plain global English (plain words in any other language):
+- Sentences of 15 words or fewer, in the active voice, with everyday words a non-native speaker knows. Use the organisation's own names for roles, documents and systems.
+- No idioms, and no abbreviation without its meaning the first time, unless the organisation always uses it.
 - Say who does what and what goes wrong: "The analyst fills in page one last, so the paper goes back to her", never "Late-stage rework arises from sequencing gaps".
 - A problem's title says the problem as a person in the team would: "Papers go back and forth because page one is filled in late".
 - A change says who does what and what the person still decides. Name Cowork only where it helps: "Cowork fills in page one from the figures. The analyst checks it and signs the paper off".
 - No consultant or AI words: leverage, streamline, orchestrate, seamless, robust, holistic, synergy, friction, pain point, bottleneck (say who or what the work waits for), value stream, the names of waste types (muda, overproduction, overprocessing, motion, transportation, inventory), DMAIC, lean, six sigma, optimise, empower, unlock, enhance, facilitate, utilise, end-to-end, cutting-edge, game-changer.`;
 
-const outcomeArg = text(300).describe('The outcome that matters, in one plain sentence in the customer\'s terms.');
+const outcomeArg = text(300).describe('The outcome that matters, in one plain sentence in the team\'s terms.');
 /** What a problem in today's process is, as the evidence shows it: its kind, title, steps, evidence and likely cause. */
 const problemFacts = {
   kind: z.enum(PROBLEM_KINDS).catch('waiting').describe('The kind of problem, a category for the studio and never a word for the text: waiting (delay between steps), handoff (unnecessary changes of hands), searching (looking for the same information again), rekeying (copying or re-typing information), duplication (the same work done twice), overprocessing (review stages or detail nobody needs), unused (output nobody uses), backlog (too much work in progress), rework (work that comes back or is redone), bottleneck (the step that limits how much gets done), timing (work done too early or too late), variation (people do it differently, or times and decisions vary widely), late-defect (quality problems found late), incomplete (inputs arrive incomplete), unnecessary (a step that need not exist).'),
   title: text(160).describe('The problem as a person in the team would say it: what goes wrong and why, in one short sentence, e.g. "Papers go back and forth because page one is filled in late", "Orders wait a day because stock is checked by phone".'),
   steps: list(6, 140).describe('The labels of the steps in save_as_is that it concerns.'),
   evidence: z.object({
-    class: z.enum(EVIDENCE_CLASSES).catch('hypothesis').describe('observed (seen in the evidence: logs, data, documents), statement (what the customer said), calculated (worked out from figures in the evidence), hypothesis (a reasoned explanation), assumption (to confirm).'),
+    class: z.enum(EVIDENCE_CLASSES).catch('hypothesis').describe('observed (seen in the evidence: logs, data, documents), statement (what the team said), calculated (worked out from figures in the evidence), hypothesis (a reasoned explanation), assumption (to confirm).'),
     text: text(400).describe('What supports it, in one or two short sentences. Never more precise than the evidence allows: "two review rounds appear in most of the sample packs", not "38% of the time is wasted" unless the evidence gives the numbers.'),
     source: text(200).optional().describe('The document, or the reasoning.'),
     quote: text(300).optional().describe('Exact words from the evidence, when there are some.'),
@@ -338,7 +338,7 @@ export const ChangesArgs = z.object({
   controls: controlsArg,
 }).describe(`What changes for each problem in today's process. ${PLAIN_WORDS}`);
 
-/** Today's process found out as a process engineer would, and said as the customer would say it, with how firmly each finding stands. */
+/** Today's process found out as a process engineer would, and said as the team would say it, with how firmly each finding stands. */
 export const DiagnosisArgs = z.object({
   outcome: outcomeArg,
   problems: z.array(z.object({ ...problemFacts, ...problemChange, question: questionArg })).default([]).describe('3-8 problems, the most consequential first.'),
@@ -394,7 +394,7 @@ export const SkillArgs = z.object({
     stop: text(200).optional().describe('The end date, duration or stop rule for this run and its follow-up.'),
   }).optional().describe('Only for a scheduled or event-driven job supported by evidence. This is a proposal, not a configured automation.'),
   outputs: list(10, 300).describe('What the person gets, each in the form they would use it and who uses it next: an answer in the chat, a draft email or Teams message, a Word document, a deck only when they present it, a workbook only when the work is a calculation or a list they keep working in, or an update to a file they already work in. At most two files; often one, sometimes none.'),
-  steps: z.array(StepArgs).default([]).describe('What the skill does, in order, under the work\'s own steps (as the person would name them), specific to this job: the skill is built from them. Each says what it does with the customer\'s own documents and systems, tagged with what does it and the tool where there is one.'),
+  steps: z.array(StepArgs).default([]).describe('What the skill does, in order, under the work\'s own steps (as the person would name them), specific to this job: the skill is built from them. Each says what it does with the organisation\'s own documents and systems, tagged with what does it and the tool where there is one.'),
   conversion: z.object({ owner: text(200), measure: text(300), period: text(100) }).optional()
     .describe('Pilot owner, measure and review period. Before discovery, mark proposals to confirm or omit if unknown. Not a prerequisite for an illustrative demo.'),
   builtins: list(20, 80),

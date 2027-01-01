@@ -6,7 +6,7 @@ import type { Workshop } from '../model';
 const STORY_VERSION = 5;
 
 /**
- * What the deck's words depend on: the analysis, the goal (the outcome the customer wants, its measures, and the session's objective and
+ * What the deck's words depend on: the analysis, the goal (the outcome the organisation wants, its measures, and the session's objective and
  * agenda), the case's headline outcome, the skills and the demo servers with their views, in one language. When any of it changes the story
  * is written again; figures are read live, so editing the case does not. Shared by the server (when the story is saved) and the browser
  * (when a deck is made).

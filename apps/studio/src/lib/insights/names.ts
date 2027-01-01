@@ -1,11 +1,11 @@
 import type { Sector, Theme } from './types';
 
 /**
- * Customer names: one key for an organisation however it was typed, and the signs of a made-up one. A sign that is certain
+ * Organisation names: one key for an organisation however it was typed, and the signs of a made-up one. A sign that is certain
  * decides; one that only suggests is left for a model (or the owner) to settle.
  */
 
-/** Legal and group words dropped from the end of a name, so "Larkfield Group plc" and "Larkfield" are one customer. */
+/** Legal and group words dropped from the end of a name, so "Larkfield Group plc" and "Larkfield" are one organisation. */
 const TRAILING = new Set(['ltd', 'limited', 'plc', 'inc', 'incorporated', 'llc', 'llp', 'lp', 'gmbh', 'ag', 'sa', 'sas', 'sarl', 'nv', 'bv', 'spa', 'srl', 'oy', 'corp', 'corporation', 'co', 'company', 'group', 'holding', 'holdings', 'international', 'intl']);
 
 /** The words of a name in lower case, without accents or punctuation. */
@@ -44,7 +44,7 @@ const CORE = new Set([
 /** Words that make a longer name suspect (but not decided): "Test Valley Borough Council" may be real. */
 const HINT = new Set(['test', 'testing', 'tester', 'demo', 'demos', 'sample', 'samples', 'example', 'dummy', 'fake', 'fictional', 'fictitious', 'placeholder', 'lorem', 'ipsum', 'asdf', 'qwerty', 'foobar', 'untitled', 'tbd']);
 
-/** What a name alone says of a customer: made up for certain (a fictional company or a placeholder), a hint (a test word), or nothing. */
+/** What a name alone says of an organisation: made up for certain (a fictional company or a placeholder), a hint (a test word), or nothing. */
 export type NameSignal =
   | { kind: 'demo'; reason: 'fictional' | 'placeholder' }
   | { kind: 'hint'; word: string }
@@ -110,7 +110,7 @@ export function themeOf(...texts: (string | undefined)[]): Theme | undefined {
 
 /**
  * Whether the "usual full name" a model gave is plausibly the same organisation as the name that was typed: one contains the
- * other, as "Larkfield Group" contains "Larkfield". A wrong guess ("No-Li Brewhouse" for "Northern Lights Brewery") cannot rename a customer.
+ * other, as "Larkfield Group" contains "Larkfield". A wrong guess ("No-Li Brewhouse" for "Northern Lights Brewery") cannot rename an organisation.
  */
 export function sameOrganisation(typed: string, usual: string): boolean {
   const a = nameKey(typed), b = nameKey(usual);

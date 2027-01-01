@@ -4,8 +4,8 @@ import { repoPath } from './env';
 
 /**
  * The Reimagination Studio plugin for Cowork, where it is packaged with the studio as a zip: in config/cowork-plugin, named
- * reimagination-studio-<version>.zip. It is the plugin that builds a demo for a customer meeting, logs work in the studio and fetches a
- * customer's files in Cowork (it is not the plugin the Skills tab exports from a workshop). The studio offers the newest it finds, with
+ * reimagination-studio-<version>.zip. It is the plugin that builds a demo for a meeting, logs work in the studio and fetches a
+ * organisation's files in Cowork (it is not the plugin the Skills tab exports from a workshop). The studio offers the newest it finds, with
  * the version taken from the file name; without one it packs the plugin's source for itself (lib/plugin-offer.ts).
  */
 export type PluginAsset = { file: string; version: string; bytes: number; path: string };

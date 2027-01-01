@@ -68,7 +68,7 @@ describe('the workshop pack decks', () => {
     expect(d.notes).toMatch(/Consent, before recording/);
   });
 
-  it('leaves the account team\'s pages and the notes out of every customer deck', () => {
+  it('leaves the internal pages and the notes out of every deck to share', () => {
     for (const style of ['discovery', 'build', 'pilot', 'readout'] as const) {
       const c = made[`${style}/customer`], i = made[`${style}/internal`];
       expect(c.count, style).toBeLessThanOrEqual(i.count);
@@ -85,7 +85,7 @@ describe('the workshop pack decks', () => {
     expect(all).toContain('11 Jan');
   });
 
-  it('keeps the account plan internal even when a customer deck is asked for', () => {
+  it('keeps the account plan internal even when a deck to share is asked for', () => {
     const asked = made['account_plan/customer'], internal = made['account_plan/internal'];
     expect(asked.count).toBe(internal.count);
     const all = asked.text.join('\n');
@@ -199,7 +199,7 @@ describe('the one deck (contract 2.14.0)', () => {
     expect((await sections(done.bytes)).map(([name]) => name)).toEqual(['The demo', 'Workshop 1 · Discovery', 'Workshop 2 · Build', 'The pilot', 'Appendix']);
   }, 180_000);
 
-  it('leaves the notes, the prices and the account team\'s pages out of the customer\'s copy', async () => {
+  it('leaves the notes, the prices and the internal pages out of the copy to share', async () => {
     const r = await render(engaged, 'executive', 'customer');
     const c = await slides(r.bytes);
     const all = c.text.join('\n');

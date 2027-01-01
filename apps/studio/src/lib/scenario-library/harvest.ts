@@ -12,17 +12,17 @@ import type { LibrarySkill } from './types';
 
 /**
  * What to promote next. Hundreds of Cowork skills are forged in the Studio. The strongest for the Copilot Cowork scenario library are
- * those built on a real customer's own evidence; the weakest were drafted by AI for a made-up customer, or lightly customised from a
+ * those built on a real organisation's own evidence; the weakest were drafted by AI for a made-up organisation, or lightly customised from a
  * library scenario. Each skill is weighed out of 100, without a model, on what the Studio already knows:
- * - real customer evidence (40): the customer's own evidence files (the library's reference scenarios are not theirs), meeting notes, a
+ * - real evidence (40): the organisation's own evidence files (the library's reference scenarios are not theirs), meeting notes, a
  *   person who shaped the analysis, case figures that come from evidence, and problems backed by firm evidence;
- * - built and used with the customer (25): the skill brought back from Cowork as the team built it with the customer, the workshop's
+ * - built and used with the team (25): the skill brought back from Cowork as it was built with the team, the workshop's
  *   plugin downloaded, its demo servers answering in demonstrations, a case with money, and a CRM pipeline proposal approved;
  * - original, not a copy (20): how alike it is to the closest library skill, by the words they share, each weighted by how rare it is;
- *   whether the work started from the customer rather than from a library scenario; and whether a person made the skill their own;
- * - asked for again (10): how many customers (not demo or sample ones) have a skill alike, and how many people built them;
+ *   whether the work started from the organisation rather than from a library scenario; and whether a person made the skill their own;
+ * - asked for again (10): how many organisations (not demo or sample ones) have a skill alike, and how many people built them;
  * - ready (5): its checks passed, and the library has few skills for its industry.
- * Evidence and use count in full for a real customer, half for one not decided yet and not at all for a demo customer or the sample.
+ * Evidence and use count in full for a real organisation, half for one not decided yet and not at all for a demo organisation or the sample.
  * Skills alike are grouped under the best of them, the most real leading, so that the list is of kinds of skill rather than copies and a
  * group can be promoted as one. Every number behind a score is returned with it, so that the page can say why.
  */
@@ -47,15 +47,15 @@ const LOG_DAYS = 365;
 
 /** How a skill stands for the library: one to promote, worth a look, early, already promoted, already in the library, or the sample's. */
 export type HarvestFit = 'promote' | 'consider' | 'early' | 'promoted' | 'covered' | 'sample';
-/** The points behind a score: real customer evidence (40), built and used with the customer (25), original (20), asked for again (10) and ready (5). */
+/** The points behind a score: real evidence (40), built and used with the team (25), original (20), asked for again (10) and ready (5). */
 export type HarvestParts = { evidence: number; use: number; original: number; demand: number; ready: number };
 /**
- * How real a skill looks: built on the customer's own evidence (real), on some of it (some), started from a library scenario (library),
- * or with little or no customer evidence behind it, as when AI drafted it (none).
+ * How real a skill looks: built on the organisation's own evidence (real), on some of it (some), started from a library scenario (library),
+ * or with little or no organisation evidence behind it, as when AI drafted it (none).
  */
 export type Realness = 'real' | 'some' | 'library' | 'none';
 /**
- * The customer evidence behind a skill's workshop: the customer's own evidence files, meeting notes, a person who shaped the analysis
+ * The organisation evidence behind a skill's workshop: the organisation's own evidence files, meeting notes, a person who shaped the analysis
  * (answered its questions, described a skill or changed the case), the share of the case's figures that come from evidence (0 to 1),
  * and the problems of today's process backed by firm evidence.
  */
@@ -63,7 +63,7 @@ export type EvidenceFacts = { files: number; notes: boolean; shaped: boolean; gr
 
 /** One forged Cowork skill as the harvest weighs it. */
 export type HarvestItem = Candidate & {
-  /** Out of 100: how much promoting it would add to the library, real customer evidence first. */
+  /** Out of 100: how much promoting it would add to the library, real evidence first. */
   score: number;
   parts: HarvestParts;
   fit: HarvestFit;
@@ -74,10 +74,10 @@ export type HarvestItem = Candidate & {
    * already covered by it; null when it was not compared, as it is not written in English.
    */
   nearest: { skill: string; title: string; alike: number; level: 'new' | 'close' | 'covered' } | null;
-  /** Customers (not demo or sample ones) with a skill of this kind, this one's included, and the people who built them. */
+  /** Organisations (not demo or sample ones) with a skill of this kind, this one's included, and the people who built them. */
   customers: number;
   people: number;
-  /** Whose work the customer is: real, demo, sample, or not decided yet (review). */
+  /** Whose work the organisation is: real, demo, sample, or not decided yet (review). */
   kind: Kind;
   /** The Microsoft employee who forged it: the owner of the workspace it was forged in, by name and email; empty when not known. */
   person: { name: string; email: string };
@@ -89,7 +89,7 @@ export type HarvestItem = Candidate & {
   described: boolean;
   /** How many times the workshop's plugin was downloaded. */
   downloads: number;
-  /** The skill came back from Cowork, as the team built it with the customer. */
+  /** The skill came back from Cowork, as the team built it with the team. */
   imported: boolean;
   /** Demonstrations in which the workshop's demo servers answered. */
   demos: number;
@@ -98,7 +98,7 @@ export type HarvestItem = Candidate & {
   /** The seller approved a CRM pipeline proposal for the workshop. */
   pipeline: boolean;
   versions: number;
-  /** The customer's industry as the gallery names it, and how many library skills it has; undefined when not known. */
+  /** The organisation's industry as the gallery names it, and how many library skills it has; undefined when not known. */
   industry?: { name: string; skills: number };
   /** A promotion of this skill, as its lead or one of its group's other skills: its ID and where it is. */
   promotion?: { id: string; status: PromotionStatus };
@@ -118,10 +118,10 @@ const STOP = new Set((
 ).split(' '));
 /** A word without its plural ending, so that "invoices" and "invoice" are one word. */
 const stem = (w: string) => (w.length > 4 && w.endsWith('ies') ? `${w.slice(0, -3)}y` : w.length > 3 && /[^s]s$/.test(w) && !/(us|is)$/.test(w) ? w.slice(0, -1) : w);
-/** The words of a name, as termsOf finds them, for leaving a customer's own name out of what its skills are compared by. */
+/** The words of a name, as termsOf finds them, for leaving an organisation's own name out of what its skills are compared by. */
 export const nameTerms = (name: string) => new Set(termsOf(name));
 
-/** The distinct words of a text that carry meaning, lightly stemmed, without those in `drop` (a customer's own name). */
+/** The distinct words of a text that carry meaning, lightly stemmed, without those in `drop` (an organisation's own name). */
 export function termsOf(text: string, drop: ReadonlySet<string> = new Set()): string[] {
   const words = text.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
     .replace(/\b([a-z]{1,2})&([a-z]{1,2})\b/g, '$1$2').replace(/&/g, ' ')
@@ -190,10 +190,10 @@ export type Weighable = Pick<HarvestItem, 'kind' | 'evidence' | 'fromLibrary' | 
   industrySkills: number | null;
 };
 
-/** How much a customer's evidence and use count: in full for a real customer, half for one not decided yet, nothing for a demo or the sample. */
+/** How much an organisation's evidence and use count: in full for a real organisation, half for one not decided yet, nothing for a demo or the sample. */
 const KIND_FACTOR: Record<Kind, number> = { real: 1, review: 0.5, demo: 0, sample: 0 };
 
-/** The points a skill's customer evidence earns before its customer's kind is applied, out of 40. */
+/** The points a skill's organisation evidence earns before its organisation's kind is applied, out of 40. */
 export function evidencePoints(e: EvidenceFacts): number {
   const grounded = e.grounded ?? 0;
   return Math.min(40, (e.files >= 3 ? 16 : e.files === 2 ? 12 : e.files === 1 ? 8 : 0) + (e.notes ? 4 : 0) + (e.shaped ? 6 : 0)
@@ -217,8 +217,8 @@ export function weigh(x: Weighable): { score: number; parts: HarvestParts } {
 }
 
 /**
- * How real a skill looks, from the points its own evidence earns (before its customer's kind, which the score applies; a demo
- * customer's or the sample's evidence earns none) and where its workshop started: real from 20 points, else from the library when it
+ * How real a skill looks, from the points its own evidence earns (before its organisation's kind, which the score applies; a demo
+ * organisation's or the sample's evidence earns none) and where its workshop started: real from 20 points, else from the library when it
  * started from a library scenario, else some from 8 points, else none.
  */
 export const realnessOf = (evidence: number, fromLibrary: boolean): Realness => (evidence >= 20 ? 'real' : fromLibrary ? 'library' : evidence >= 8 ? 'some' : 'none');
@@ -299,7 +299,7 @@ export function assess({ sources, events, registry, library, promotions, people:
     const industryName = sector ? INDUSTRY[sector] : undefined;
     const mark = promoted.get(`${c.owner}/${c.workshopId}/${c.skill}`);
     const who = persons.get(c.owner);
-    // The library's reference scenarios are evidence files too, but not the customer's own.
+    // The library's reference scenarios are evidence files too, but not the organisation's own.
     const evidence: EvidenceFacts = {
       files: Math.max(0, f.files - (f.reference ?? 0)), notes: f.notes, shaped: f.refined, firm: f.diagnosis?.firm ?? 0,
       ...(typeof f.grounded === 'number' && Number.isFinite(f.grounded) ? { grounded: f.grounded } : {}),
@@ -316,7 +316,7 @@ export function assess({ sources, events, registry, library, promotions, people:
       ...(industryName ? { industry: { name: industryName, skills: perIndustry.get(industryName) ?? 0 } } : {}),
       ...(mark ? { promotion: { id: mark.p.id, status: mark.p.status } } : {}),
     };
-    // A first weighing without the group's customers decides which skill leads a kind when the kinds are made.
+    // A first weighing without the group's organisations decides which skill leads a kind when the kinds are made.
     const first = weigh({ ...draft, customers: 1, people: 1, value: Boolean(draft.value), industrySkills: draft.industry?.skills ?? null });
     return { ...draft, first: { score: first.score, evidence: first.parts.evidence } };
   });

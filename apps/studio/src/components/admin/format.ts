@@ -3,11 +3,11 @@ import type { Kind, Stage } from '@/lib/insights/types';
 
 /** One colour for each stage, so the funnel, the dots and the chips read as the same thing. */
 export const STAGE_COLOUR: Record<Stage, string> = { started: '#A6BED2', evidence: '#73869D', analysed: '#2464B4', refined: '#1356A0', built: '#154885', shared: '#447FA2' };
-/** The badge colour of each kind of customer: real, demo, sample, or still to decide. */
+/** The badge colour of each kind of organisation: real, demo, sample, or still to decide. */
 export const KIND_TONE = { real: 'green', demo: 'peach', sample: 'gray', review: 'amber' } as const satisfies Record<Kind, string>;
 
 /**
- * One cell of a CSV file. People type customer and person names, so a text that a spreadsheet would read as a formula
+ * One cell of a CSV file. People type organisation and person names, so a text that a spreadsheet would read as a formula
  * ("=HYPERLINK(…)", "+1", "-1", "@SUM(…)", or one that starts with a tab or a line break) is made plain text with a leading
  * apostrophe, and the file can be opened without anything in it running.
  */
@@ -45,7 +45,7 @@ export function labels(t: T) {
       if (s < 86_400) return t('admin.hAgo', { n: Math.round(s / 3600) });
       return t('admin.dAgo', { n: Math.round(s / 86_400) });
     },
-    /** Why a customer is counted as it is: a reason the studio knows by its code, or the model's own words. */
+    /** Why an organisation is counted as it is: a reason the studio knows by its code, or the model's own words. */
     why: (by: string, reason?: string) => {
       if (by === 'manual') return t('admin.why.manual');
       if (by === 'sample') return t('admin.why.sample');

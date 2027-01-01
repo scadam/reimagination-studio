@@ -11,8 +11,8 @@ import { skillEvidence, skillFileName } from '@/lib/scenario-library/views';
 export const dynamic = 'force-dynamic';
 
 /**
- * GET /api/tree: the workspace's customers, processes and workshops, first bringing its stored names up to date and adding the current
- * sample customer when the workspace lacks it. Any signed-in, admitted person (api()), in the workspace they work in.
+ * GET /api/tree: the workspace's organisations, processes and workshops, first bringing its stored names up to date and adding the current
+ * sample organisation when the workspace lacks it. Any signed-in, admitted person (api()), in the workspace they work in.
  */
 export const GET = api(async (user) => {
   await ensureSample(user).catch((error) => console.error('[sample]', (error as Error).message));
@@ -26,21 +26,21 @@ type Action =
   | { action: 'create'; kind: 'process'; parentId: string; name: string; businessUnit?: string }
   | { action: 'create'; kind: 'workshop'; parentId: string; name: string; reference?: string }
   | { action: 'rename'; kind: 'customer' | 'process' | 'workshop'; id: string; name: string }
-  /** A customer's name and account number, or a process's name and part of the business; a blank number or part of the business clears it. */
+  /** An organisation's name and account number, or a process's name and part of the business; a blank number or part of the business clears it. */
   | { action: 'edit'; kind: 'customer' | 'process'; id: string; name?: string; tpid?: number | string | null; businessUnit?: string | null }
   | { action: 'delete'; kind: 'customer' | 'process' | 'workshop'; id: string }
   | { action: 'duplicate'; kind: 'workshop'; id: string; name: string }
-  /** The customers, the processes of a customer or the workshops of a process (`parentId`) in a new order: `ids` names each of them once. */
+  /** The organisations, the processes of an organisation or the workshops of a process (`parentId`) in a new order: `ids` names each of them once. */
   | { action: 'reorder'; kind: 'customer' | 'process' | 'workshop'; parentId?: string; ids: string[] }
-  /** A workshop, with everything in it, under another process (`parentId`), of the same customer or another. */
+  /** A workshop, with everything in it, under another process (`parentId`), of the same organisation or another. */
   | { action: 'move'; kind: 'workshop'; id: string; parentId: string }
-  /** A team, process or function, with all its workshops, under another customer (`parentId`). */
+  /** A team, process or function, with all its workshops, under another organisation (`parentId`). */
   | { action: 'move'; kind: 'process'; id: string; parentId: string }
   | { action: 'reset-sample' };
 
 /**
  * POST /api/tree: one change to the tree (see Action): create, rename, edit, delete, duplicate, reorder or move, or reset the sample.
- * Deleting a customer or a process deletes every workshop under it, with its data. Any signed-in, admitted person (api()), in the
+ * Deleting an organisation or a process deletes every workshop under it, with its data. Any signed-in, admitted person (api()), in the
  * workspace they work in.
  */
 export const POST = api(async (user, request) => {
@@ -55,7 +55,7 @@ export const POST = api(async (user, request) => {
         if (!skill) throw new NotFound('Scenario not found.');
         const tree = await readTree(user);
         const process = tree.processes.find((p) => p.id === a.parentId && !isAccountProcess(p.name));
-        if (!process || !tree.customers.some((c) => c.id === process.customerId && !c.sample)) throw new BadRequest('Choose a customer process.');
+        if (!process || !tree.customers.some((c) => c.id === process.customerId && !c.sample)) throw new BadRequest('Choose a process.');
         const w = await createWorkshop(user, process.id, a.name, { engagement: { persona: skill.persona, stage: 'pre_workshop' } });
         const reference = skillEvidence(skill, { customer_name: w.context.customer, business_unit: process.businessUnit }, null);
         try {

@@ -9,21 +9,21 @@ import type { ComplexityLevel, ProblemKind, Redesign } from '../model';
 export const STAGES = ['started', 'evidence', 'analysed', 'refined', 'built', 'shared'] as const;
 export type Stage = (typeof STAGES)[number];
 
-/** Whose work it is. Only `real` is counted as real work; `review` is a customer nobody has decided on yet. */
+/** Whose work it is. Only `real` is counted as real work; `review` is an organisation nobody has decided on yet. */
 export type Kind = 'real' | 'demo' | 'sample' | 'review';
 /** What the verdict rests on: the owner's decision, the built-in sample, a sign in the name, or a model's check. */
 export type VerdictBy = 'manual' | 'sample' | 'name' | 'model' | 'none';
-/** How sure a model was of its verdict on a customer: high, medium, or low (a guess, which leaves the customer for an owner to review). */
+/** How sure a model was of its verdict on an organisation: high, medium, or low (a guess, which leaves the organisation for an owner to review). */
 export type Confidence = 'high' | 'medium' | 'low';
-/** Whose work a customer is taken to be and what that rests on, with the reason and the model's confidence where there are any. */
+/** Whose work an organisation is taken to be and what that rests on, with the reason and the model's confidence where there are any. */
 export type Verdict = { kind: Kind; by: VerdictBy; reason?: string; confidence?: Confidence };
 
-/** The sectors the Usage view sorts customers into; Other where none fits. */
+/** The sectors the Usage view sorts organisations into; Other where none fits. */
 export const SECTORS = [
   'Financial services', 'Insurance', 'Retail & consumer', 'Healthcare & life sciences', 'Public sector & defence', 'Manufacturing & industrial',
   'Energy & utilities', 'Telecoms & media', 'Technology & software', 'Professional services', 'Transport & logistics', 'Education & research', 'Other',
 ] as const;
-/** A customer's sector, as a model or the words of the industry its case names give it. */
+/** An organisation's sector, as a model or the words of the industry its case names give it. */
 export type Sector = (typeof SECTORS)[number];
 
 /** What kind of work the process is, so that the report can say where the studio is used rather than list every process. */
@@ -37,7 +37,7 @@ export type Theme = (typeof THEMES)[number];
 
 /** A count in this period and in the one before it. */
 export type Pair = { now: number; prev: number };
-/** Work for real customers, for demo and sample ones, and for work not yet decided on or no longer in the studio. */
+/** Work for real organisations, for demo and sample ones, and for work not yet decided on or no longer in the studio. */
 export type Split = { real: number; demo: number; open: number };
 /** A split count in this period and in the one before it. */
 export type SplitPair = { now: Split; prev: Split };
@@ -48,7 +48,7 @@ export type SplitPair = { now: Split; prev: Split };
  */
 export type ActivityId = 'analyses' | 'adjustments' | 'uploads' | 'skills' | 'servers' | 'decks' | 'handoffs' | 'calls' | 'sessions' | 'failures';
 
-/** One workshop as the Usage view lists it: whose it is, its customer and whose work that is, how far it got, what was built, its case. */
+/** One workshop as the Usage view lists it: whose it is, its organisation and whose work that is, how far it got, what was built, its case. */
 export type WorkshopRow = {
   id: string;
   owner: string;
@@ -79,11 +79,11 @@ export type WorkshopRow = {
   sector?: string;
 };
 
-/** One customer as the Usage view lists it, however many ways it was typed: whose work it is and why, its people, workshops and value. */
+/** One organisation as the Usage view lists it, however many ways it was typed: whose work it is and why, its people, workshops and value. */
 export type CustomerRow = {
-  /** Groups the spellings of one customer. */
+  /** Groups the spellings of one organisation. */
   key: string;
-  /** The key a decision is made on, for every way the customer was typed: the names as typed, normalised. */
+  /** The key a decision is made on, for every way the organisation was typed: the names as typed, normalised. */
   nameKeys: string[];
   name: string;
   aliases: string[];
@@ -115,9 +115,9 @@ export type PersonRow = {
   activeDays: number;
   counts: Record<string, number>;
   failures: number;
-  /** Real customers, the workshops in the studio, and the furthest a real workshop has been taken. */
+  /** Real organisations, the workshops in the studio, and the furthest a real workshop has been taken. */
   real: number;
-  /** Real customers worked on in the period. */
+  /** Real organisations worked on in the period. */
   touched: number;
   workshops: number;
   stage: Stage | null;
@@ -140,19 +140,19 @@ export type DayRow = { day: string; real: number; demo: number; open: number; ca
 export type RunRow = { kind: string; runs: number; ok: number; medianMs: number | null; p90Ms: number | null };
 /** How many times an action was recorded in the period, and the category it is counted under. */
 export type ActionRow = { action: string; count: number; category: string };
-/** One of the latest actions: when, who, what, whether it worked and how long it took, and the customer and whose work it is. */
+/** One of the latest actions: when, who, what, whether it worked and how long it took, and the organisation and whose work it is. */
 export type RecentRow = { t: string; who: string; email: string; action: string; detail?: string; ok?: boolean; ms?: number; customer?: string; kind?: Kind };
 
 /** What one currency's cases claim: money a year after the risk adjustment, a year's cost at the high end, how many, the median return. */
 export type CurrencyValue = { currency: string; benefit: number; cost: number; cases: number; roiMedian: number | null };
 
 /**
- * How ready a kind of work is to be packaged for reuse: built for two or more real customers (package), seen with two or more but
- * not yet built twice (emerging), or seen with one customer so far (single).
+ * How ready a kind of work is to be packaged for reuse: built for two or more real organisations (package), seen with two or more but
+ * not yet built twice (emerging), or seen with one organisation so far (single).
  */
 export type Readiness = 'package' | 'emerging' | 'single';
 
-/** One kind of work across real customers: how often it recurs, how far it got, what it is worth, what is wrong today and what is built. */
+/** One kind of work across real organisations: how often it recurs, how far it got, what it is worth, what is wrong today and what is built. */
 export type PatternRow = {
   /** A kind of work (THEMES), or '' for processes not sorted yet. */
   theme: string;
@@ -199,7 +199,7 @@ export type Patterns = {
     problems: number;
     kinds: { kind: ProblemKind; workshops: number; problems: number }[];
     redesign: { move: Redesign; count: number }[];
-    /** Problems on firm evidence (observed, said by the customer, or worked out from figures), and those with a question still open. */
+    /** Problems on firm evidence (observed, said by the team, or worked out from figures), and those with a question still open. */
     firm: number;
     open: number;
     /** Workshops whose redesign says how the improvement is proven and kept, and the judgements kept with people. */
@@ -228,22 +228,22 @@ export type CommentaryPattern = {
   workshopIds: string[];
 };
 
-/** One step of the Impact page's trend, a day or a week: its first and last day, the people active, those who used the Studio through Cowork, and the real customers someone worked on. */
+/** One step of the Impact page's trend, a day or a week: its first and last day, the people active, those who used the Studio through Cowork, and the real organisations someone worked on. */
 export type TrendStep = { from: string; to: string; active: number; cowork: number; customers: number };
 
-/** One colleague's part in the scenarios, in all: their workspace (storage partition), name and email, their real customers and the Cowork skills made for them. */
+/** One colleague's part in the scenarios, in all: their workspace (storage partition), name and email, their real organisations and the Cowork skills made for them. */
 export type Contributor = { owner: string; name: string; email: string; customers: number; skills: number };
 
 /**
- * The Impact page's three questions; only real customers' work counts. What the Studio brings Microsoft: the people using it and those
- * using it through Cowork, the CRM pipeline (in all) and the trend. What colleagues add to the scenarios, in all: the Cowork skills made for real customers,
- * the workshops started from the library and each colleague's part. What customers discover and see in the real workshops worked on in the
- * period: the analyses and the problems they found, the demonstrations, the products shown and how far each real customer got.
+ * The Impact page's three questions; only real organisations' work counts. What the Studio brings Microsoft: the people using it and those
+ * using it through Cowork, the CRM pipeline (in all) and the trend. What colleagues add to the scenarios, in all: the Cowork skills made for real organisations,
+ * the workshops started from the library and each colleague's part. What organisations discover and see in the real workshops worked on in the
+ * period: the analyses and the problems they found, the demonstrations, the products shown and how far each real organisation got.
  */
 export type Impact = {
   /**
    * The field's own use: people who did something in the Studio or through its Cowork plugin, in this period and the one before, and those
-   * who did it for a real customer in this period. Never a visit, a demo server answering, Cowork's polling or the service owners' own work.
+   * who did it for a real organisation in this period. Never a visit, a demo server answering, Cowork's polling or the service owners' own work.
    */
   people: { active: Pair; building: number };
   /** People who used the Studio through its Cowork plugin (a connector call that is the field's own use), in this period and the one before. */
@@ -255,21 +255,21 @@ export type Impact = {
   pipeline: { workshops: number; records: number; written: number; revenue: number; writtenRevenue: number };
   /** By day for a period of two weeks or less, else by week, ending today. */
   trend: { step: 'day' | 'week'; steps: TrendStep[] };
-  /** Cowork skills made for real customers, and the people who made them. */
+  /** Cowork skills made for real organisations, and the people who made them. */
   skills: { total: number; people: number };
   /** Real workshops personalised from a library scenario or given a library reference scenario as evidence, of all real workshops. */
   library: { started: number; workshops: number };
-  /** Everyone with a real customer, most Cowork skills first. */
+  /** Everyone with a real organisation, most Cowork skills first. */
   contributors: Contributor[];
-  /** Of the real workshops worked on in the period: those analysed, those with the customer's own evidence, their problems and the firm ones. */
+  /** Of the real workshops worked on in the period: those analysed, those with the organisation's own evidence, their problems and the firm ones. */
   discovery: { analysed: number; own: number; problems: number; firm: number };
-  /** Demonstrations with real customers in the period, and the films and decks handed over for them. */
+  /** Demonstrations with real organisations in the period, and the films and decks handed over for them. */
   demos: { sessions: number; films: number; decks: number };
-  /** Of the real customers worked on in the period, those shown each product. */
+  /** Of the real organisations worked on in the period, those shown each product. */
   products: { cowork: number; studio: number; autopilot: number; code: number };
   /** Distinct real workshops with a demo a person confirmed in the period, and their subsequent pilot evidence. */
   proof: { rehearsed: number; shown: number; agreed: number; measured: number };
-  /** The real customers worked on in the period, and how many reached each stage in at least one of those workshops. */
+  /** The real organisations worked on in the period, and how many reached each stage in at least one of those workshops. */
   journey: { base: number; stages: { stage: Stage; count: number }[] };
 };
 
@@ -288,7 +288,7 @@ export type Commentary = {
 };
 
 /**
- * The Usage view for service owners: a period beside the one before it, with the people, customers, activity, value and what was built,
+ * The Usage view for service owners: a period beside the one before it, with the people, organisations, activity, value and what was built,
  * what needs attention, the insights, the Impact page's three questions, the patterns of real work and Copilot's commentary.
  */
 export type Report = {
@@ -297,7 +297,7 @@ export type Report = {
   since: string;
   prevSince: string;
   people: { active: Pair; building: Pair; newcomers: Pair; total: number; quiet: { people: number; workshops: number } };
-  /** `real` customers ever, `touched` in the period, the new ones, and the rest by kind. */
+  /** `real` organisations ever, `touched` in the period, the new ones, and the rest by kind. */
   customers: { real: number; touched: number; new: Pair; demo: number; sample: number; review: number };
   workshops: { touched: number; new: Pair };
   /** The same few numbers for the last 7, 30 and 90 days, whatever period the page is showing. */
@@ -312,7 +312,7 @@ export type Report = {
     complexity: Record<ComplexityLevel, number>;
     constraint: { capacity: number; budget: number; none: number };
     goals: { revenue: number; cost: number; risk: number };
-    /** The share of the case figures that come from evidence, research or the customer, rather than assumption. */
+    /** The share of the case figures that come from evidence, research or the organisation, rather than assumption. */
     grounded: number | null;
   };
   build: {
@@ -336,7 +336,7 @@ export type Report = {
   actions: ActionRow[];
   recent: RecentRow[];
   classifier: { pending: number; unsure: number; lastRunAt?: string };
-  /** What the Studio brings Microsoft, what colleagues add to the scenarios, and what customers discover and see. */
+  /** What the Studio brings Microsoft, what colleagues add to the scenarios, and what organisations discover and see. */
   impact: Impact;
   /** Real work by kind of work, its value cases and its diagnoses: what can be packaged for reuse (the connector's get_patterns). */
   patterns: Patterns;

@@ -17,7 +17,7 @@ import { Badge, Button } from './ui';
 /** One team's confirmed rollout: its workshop, its work, how its case writes numbers, and the rollout worked out. */
 type TeamRollout = { id: string; process: string; f: Fmt; result: RolloutResult };
 
-/** The rollouts the customer's teams confirmed on their Case tabs, read from their newest twelve workshops; null while they load. */
+/** The rollouts the organisation's teams confirmed on their Case tabs, read from their newest twelve workshops; null while they load. */
 function useTeamRollouts(w: Workshop, t: T, locale: string, wanted: boolean): TeamRollout[] | null {
   const [teams, setTeams] = useState<TeamRollout[] | null>(null);
   useEffect(() => {
@@ -55,7 +55,7 @@ function together(teams: TeamRollout[], p: AccountPosition): TargetFit | undefin
 }
 
 /**
- * The account plan that Cowork keeps for a customer (plan-account, under its own process): the account's figures, its deck drawn fresh from
+ * The account plan that Cowork keeps for an organisation (plan-account, under its own process): the account's figures, its deck drawn fresh from
  * them, the milestones of the rollouts its teams confirmed against the account's target, and the files made in Cowork, read-only. It is not
  * a piece of work, so it has no tabs, no next step and nothing to edit; planning the account again in Cowork brings it up to date.
  */

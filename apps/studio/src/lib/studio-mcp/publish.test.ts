@@ -36,7 +36,7 @@ describe('who may publish, and what must be ready', () => {
     expect((await ok(personToken(keys, 'curator-10'), 'get_studio_status')).roles).not.toContain('curator');
   });
 
-  it('refuses text that names the customer or carries contact details', async () => {
+  it('refuses text that names the organisation or carries contact details', async () => {
     const t = curator();
     expect(await code(t, 'publish_scenario', publish(mine.workshopId, { title: 'Contoso Meridian Bank supplier pack' }))).toBe('VALIDATION_FAILED');
     expect(await code(t, 'publish_scenario', publish(mine.workshopId, { summary: 'Built for Contoso Meridian Bank.' }))).toBe('VALIDATION_FAILED');
@@ -46,17 +46,17 @@ describe('who may publish, and what must be ready', () => {
     expect((await ok(curator(), 'find_scenarios', { industry: 'Banking' })).scenarios).toEqual([]);
   });
 
-  it('wants a customer pre-read and a customer plugin that passed validation', async () => {
+  it('wants a pre-read and a plugin for the organisation\'s tenant that passed validation', async () => {
     const t = curator();
     const proc = await ok(t, 'create_customer_process', { customer_name: 'Fabrikam', process_name: 'Board packs' });
     const bare = await ok(t, 'create_workshop', { process_id: proc.process_id, title: 'Board packs' });
     const e = (await call(t, 'publish_scenario', publish(bare.workshop_id))).structuredContent.error;
     expect(e.code).toBe('NOT_READY');
-    expect(e.message).toMatch(/customer pre-read deck and a customer plugin/);
+    expect(e.message).toMatch(/pre-read deck and a plugin for the organisation's tenant/);
     expect(await code(t, 'publish_scenario', publish('w_doesnotexist'))).toBe('NOT_FOUND');
   });
 
-  it('refuses a pack whose only customer plugin failed validation', async () => {
+  it('refuses a pack whose only plugin to share failed validation', async () => {
     const t = curator();
     const unsafe = await buildPack(t, {
       customer: 'Alpine Bank (publish test)', tpid: 99100003, opportunity: '7-PUBTEST003',
@@ -67,7 +67,7 @@ describe('who may publish, and what must be ready', () => {
     expect(e.code).toBe('NOT_READY');
   });
 
-  it('refuses a skill that carries a logo or a template, which could identify the customer', async () => {
+  it('refuses a skill that carries a logo or a template, which could identify the organisation', async () => {
     const t = curator();
     const branded = await buildPack(t, { customer: 'Birch Bank (publish test)', tpid: 99100004, opportunity: '7-PUBTEST004' });
     await editFirstSkill('curator-1', branded.workshopId, (files) => [...files, { path: 'assets/logo.png', body: 'data:image/png;base64,iVBORw0KGgo=' }]);
@@ -79,7 +79,7 @@ describe('who may publish, and what must be ready', () => {
   it('leaves nothing behind when the copy still carries contact details, so a retry starts clean', async () => {
     const t = curator();
     const risky = await buildPack(t, { customer: 'Cedar Bank (publish test)', tpid: 99100005, opportunity: '7-PUBTEST005' });
-    // Added after the customer plugin passed: the library copy is built again from the skills as they are now, and checked.
+    // Added after the plugin for the organisation's tenant passed: the library copy is built again from the skills as they are now, and checked.
     await editFirstSkill('curator-1', risky.workshopId, (files) => files.map((f) => (f.path.endsWith('SKILL.md') ? { ...f, body: `${f.body}\nRing 020 7946 0958 for the thresholds.\n` } : f)));
     const { readTree } = await import('../data');
     const { LIBRARY_USER } = await import('../identity/library');
@@ -96,7 +96,7 @@ describe('a published pack', () => {
   let scenarioId = '';
   let v1: { artifacts: { artifact_id: string; file_name: string; kind: string }[]; demo_servers: { endpoint_url: string; name: string }[] };
 
-  it('is a de-identified copy: the library names the industry, never the customer, its account or its servers', async () => {
+  it('is a de-identified copy: the library names the industry, never the organisation, its account or its servers', async () => {
     source = await buildPack(curator(), { customer: 'Delta Meridian Bank (publish test)', tpid: 99100010, opportunity: '7-PUBTEST010' });
     const out = await ok(curator(), 'publish_scenario', publish(source.workshopId));
     expect(out).toMatchObject({ scenario_id: expect.stringMatching(/^scn_[0-9a-f]{12}$/), library_version: 1 });
@@ -159,7 +159,7 @@ describe('a colleague\'s pack', () => {
   let theirs: Pack;
   beforeAll(async () => { theirs = await buildPack(seller(), { customer: 'Elm Meridian Bank (publish test)', tpid: 99100030, opportunity: '7-PUBTEST030' }); }, 300_000);
 
-  it('is reached by a curator only by its id, only because a customer pack was made for it, and its owner is told', async () => {
+  it('is reached by a curator only by its id, only because a pack to share was made for it, and its owner is told', async () => {
     // No other way in.
     expect(await code(curator(), 'get_workshop', { workshop_id: theirs.workshopId })).toBe('NOT_FOUND');
     expect(await code(curator(), 'list_artifacts', { workshop_id: theirs.workshopId })).toBe('NOT_FOUND');
@@ -181,7 +181,7 @@ describe('a colleague\'s pack', () => {
     }
   });
 
-  it('is not reachable when no customer pack was made for it', async () => {
+  it('is not reachable when no pack to share was made for it', async () => {
     const proc = await ok(seller(), 'create_customer_process', { customer_name: 'Fir Bank (publish test)', process_name: 'Payments review' });
     const bare = await ok(seller(), 'create_workshop', { process_id: proc.process_id, title: 'Payments review' });
     expect(await code(curator(), 'publish_scenario', publish(bare.workshop_id, { title: 'Payments review pack' }))).toBe('NOT_FOUND');

@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/teams/vDevPreview/MicrosoftTeams.schema.json",
   "manifestVersion": "devPreview",
-  "version": "2.18.0",
+  "version": "2.19.0",
   "id": "{{PLUGIN_ID}}",
   "developer": {
     "name": "{{ORGANISATION}}",
@@ -60,7 +60,7 @@
       "folder": "skills/reimagination-studio-readout"
     },
     {
-      "folder": "skills/reimagination-studio-customer-plugin"
+      "folder": "skills/reimagination-studio-package-plugin"
     },
     {
       "folder": "skills/reimagination-studio-pipeline"
@@ -73,7 +73,7 @@
     {
       "id": "reimagination-studio",
       "displayName": "Reimagination Studio",
-      "description": "Turns how a team works today into skills and tools: it takes evidence (transcripts, documents, notes), maps today's process and its problems, designs the new way, writes the skills, connects them to systems and packages them as a Cowork plugin. Shows a start card with what Reimagination Studio can do. Creates and updates the signed-in person's Reimagination Studio customer processes and workshops, uploads evidence and starts the analysis (grounded in how the process works, from authoritative sources and Microsoft Learn), checks the case, forges skills, builds demo MCP servers, designs the demo and makes the pack at the size asked for (the concept movie as an MP4 with a spoken narration, the deck with the movie embedded, the demonstration documents and the Cowork plugin), moves a workshop under another process, brings back any file it made, says how closely each scenario fits and reuses scenarios from the library, opens the Copilot Cowork scenario library as an app and brings back its skills and sample files, records the engagement and the pilot plan, gives the workshop questions and makes the workshop-pack decks, and opens a setup card where a new user connects GitHub Copilot and chooses their models. For the Studio's service owners only, it also reads the usage report, the patterns across customers and any workshop in full, and works in any colleague's workspace. It says where each customer is on its journey and the next step, and keeps each piece of work's monthly review; since 2.14.0 it makes one deck for each team's work, records which moment each piece of evidence comes from, and can make the demo pack's plugin the customer's. Since 2.17.0 it guides the work in steps (the session's goal, today's process, then the new way), makes the movie in a chosen style and in more languages, writes skills for Autopilot and app packages for Copilot Managed Runtime, says who each file is for, and shows a pipeline proposal for the CRM: it keeps what Cowork writes there, only after the user approves, and makes an Excel sheet for anything not written. Since 2.18.0 the goal leads with what success looks like: the outcome the customer wants and up to three measures, with a session's agenda only as an option.",
+      "description": "Turns how a team works today into skills and tools: it takes evidence (transcripts, documents, notes), maps today's process and its problems, designs the new way, writes the skills, connects them to systems and packages them as a Cowork plugin. Shows a start card with what Reimagination Studio can do. Creates and updates the signed-in person's Reimagination Studio organisation processes and workshops, uploads evidence and starts the analysis (grounded in how the process works, from authoritative sources and Microsoft Learn), checks the case, forges skills, builds demo MCP servers, designs the demo and makes the pack at the size asked for (the concept movie as an MP4 with a spoken narration, the deck with the movie embedded, the demonstration documents and the Cowork plugin), moves a workshop under another process, brings back any file it made, says how closely each scenario fits and reuses scenarios from the library, opens the Copilot Cowork scenario library as an app and brings back its skills and sample files, records the engagement and the pilot plan, gives the workshop questions and makes the workshop-pack decks, and opens a setup card where a new user connects GitHub Copilot and chooses their models. For the Studio's service owners only, it also reads the usage report, the patterns across organisations and any workshop in full, and works in any colleague's workspace. It says where each organisation is on its journey and the next step, and keeps each piece of work's monthly review; since 2.14.0 it makes one deck for each team's work, records which moment each piece of evidence comes from, and can make the demo pack's plugin the organisation's. Since 2.17.0 it guides the work in steps (the session's goal, today's process, then the new way), makes the movie in a chosen style and in more languages, writes skills for Autopilot and app packages for Copilot Managed Runtime, says who each file is for, and shows a pipeline proposal for the CRM: it keeps what Cowork writes there, only after the user approves, and makes an Excel sheet for anything not written. Since 2.18.0 the goal leads with what success looks like: the outcome the team wants and up to three measures, with a session's agenda only as an option.",
       "toolSource": {
         "remoteMcpServer": {
           "mcpServerUrl": "https://{{STUDIO_HOST}}/api/mcp",

@@ -8,7 +8,7 @@ import type { LibrarySkill } from './types';
 
 /**
  * How the Copilot Cowork scenario library reads through the connector: the library for the scenarios app (each skill as a short card,
- * small enough for Cowork to pass to the app), one skill in full with signed links to its files, and what building a customer demo from
+ * small enough for Cowork to pass to the app), one skill in full with signed links to its files, and what building an organisation demo from
  * a skill needs (the brief's inputs and a reference file to upload as evidence). Everything is read from the live library
  * (lib/scenario-library/catalog.ts), so a skill added to the library shows here without a release of the Studio.
  */
@@ -172,7 +172,7 @@ export async function skillView(s: LibrarySkill, lib: LoadedLibrary, origin: str
 }
 
 /**
- * What a demo is built for: the customer, the persona and business unit, notes, the stage, and whether to look in the person's own mail,
+ * What a demo is built for: the organisation, the persona and business unit, notes, the stage, and whether to look in the person's own mail,
  * meetings and files (Work IQ).
  */
 export type DemoDetails = {
@@ -234,7 +234,7 @@ export function skillEvidence(s: LibrarySkill, d: DemoDetails, readme: string | 
     '',
     `- Persona to target: ${d.persona_role || s.persona}`,
     ...(d.business_unit ? [`- Business unit: ${d.business_unit}`] : []),
-    ...(d.notes ? ['- What the account team knows:', '', ...d.notes.split(/\r?\n/).map((l) => (l.trim() ? `  ${l.trim()}` : ''))] : []),
+    ...(d.notes ? ['- What your team knows:', '', ...d.notes.split(/\r?\n/).map((l) => (l.trim() ? `  ${l.trim()}` : ''))] : []),
     '',
     `Every figure is to be confirmed with ${d.customer_name}; the demonstration runs on synthetic data.`,
     '',
@@ -243,7 +243,7 @@ export function skillEvidence(s: LibrarySkill, d: DemoDetails, readme: string | 
   return `${lines.join('\n').replace(/\n{3,}/g, '\n\n').trim()}\n`;
 }
 
-/** What building a demo from a skill needs, for one customer: the skill, the brief's inputs, the evidence file and the steps. */
+/** What building a demo from a skill needs, for one organisation: the skill, the brief's inputs, the evidence file and the steps. */
 export async function skillDemoPlan(s: LibrarySkill, lib: LoadedLibrary, d: DemoDetails, origin: string) {
   const [view, readme] = await Promise.all([skillView(s, lib, origin), readmeOf(s)]);
   const industry = industryOf(s.industry).name;
@@ -267,12 +267,12 @@ export async function skillDemoPlan(s: LibrarySkill, lib: LoadedLibrary, d: Demo
       content: evidence, bytes: Buffer.byteLength(evidence, 'utf8'),
     },
     next_steps: [
-      `Use only permitted sources for ${d.customer_name}. Customer files are optional. Do not search Work IQ or the web without permission.`,
+      `Use only permitted sources for ${d.customer_name}. Files from the organisation are optional. Do not search Work IQ or the web without permission.`,
       ...(d.stage === 'post_workshop' ? [] : [
-        'For this pre_workshop demo, brief_inputs describes the example job, not verified customer practice. Use synthetic data. Record unconfirmed pilot ownership, measures and dates as discovery questions, not prerequisites. No library ZIP is needed to design the demo.',
+        'For this pre_workshop demo, brief_inputs describes the example job, not verified practice. Use synthetic data. Record unconfirmed pilot ownership, measures and dates as discovery questions, not prerequisites. No library ZIP is needed to design the demo.',
       ]),
       `Write the solution brief for "${process}", for ${d.persona_role || s.persona} at ${d.customer_name}, using brief_inputs as the chosen process (skip the shortlist): reimagination-studio-build-demo does this in its step 3.`,
-      'Create the customer process and the workshop, then add_evidence with the brief\'s customer copy and evidence_file (it is also attached to this result as a file; otherwise save evidence_file.content as a Markdown file and upload that).',
+      'Create the process and the workshop, then add_evidence with the brief\'s copy to share and evidence_file (it is also attached to this result as a file; otherwise save evidence_file.content as a Markdown file and upload that).',
       'Then follow reimagination-studio-build-demo from step 5: analyse in full with web_research only if allowed. Check the route, then review the case and build only the requested, qualifying outputs.',
     ],
   };

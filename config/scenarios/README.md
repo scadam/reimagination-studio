@@ -4,7 +4,7 @@ Two things share this folder.
 
 ## The scenarios app
 
-`app/` holds the app that opens in Copilot Cowork when someone looks for something to show. It shows the [Copilot Cowork scenario library](https://github.com/scadam/cowork-scenario-library), read live from GitHub: see [config/scenario-library](../scenario-library/README.md). People search the skills, watch a movie, copy a prompt, download the files, or choose **Build this demo for my customer**.
+`app/` holds the app that opens in Copilot Cowork when someone looks for something to show. It shows the [Copilot Cowork scenario library](https://github.com/scadam/cowork-scenario-library), read live from GitHub: see [config/scenario-library](../scenario-library/README.md). People search the skills, watch a movie, copy a prompt, download the files, or choose **Build this for my organisation**.
 
 | File | What it is |
 | --- | --- |
@@ -25,4 +25,4 @@ It loads only from the Studio, through links that are signed for 12 hours, becau
 | `films.json` | The words and timing of a movie for each. The Studio's tests draw them |
 | `packaged.json`, `library/` | A finished skill for each scenario, with sample files and an example of its output. They are early versions of skills in the public library |
 
-They were written from experience with real work. They name no customer, and they hold no figures about anyone. Where the Studio shows a benefit, it comes from the workshop's own evidence. The file names, counts and amounts in the movies are made up.
+They were written from experience with real work. They name no organisation, and they hold no figures about anyone. Where the Studio shows a benefit, it comes from the workshop's own evidence. The file names, counts and amounts in the movies are made up.

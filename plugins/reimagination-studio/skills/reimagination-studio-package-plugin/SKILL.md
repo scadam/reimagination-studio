@@ -1,30 +1,30 @@
 ---
-name: reimagination-studio-customer-plugin
+name: reimagination-studio-package-plugin
 description: >-
-  Makes what the customer runs from a workshop, each piece of work where it fits: a Cowork plugin with the skills (and Autopilot
+  Makes what the team runs from a workshop, each piece of work where it fits: a Cowork plugin with the skills (and Autopilot
   routines, written to run on their own) and connectors to the systems they use, and an app package for work many people share in
-  a web app on Copilot Managed Runtime. Keeps the cost and benefit up to date: the customer's own figures, or what the pilot
-  measured, go into the case in Reimagination Studio. Use when the user says "Make the plugin for [customer]", "[customer]'s
-  plugin", "Make the app package for [customer]", "Make [work] an Autopilot routine", "Update [customer]'s cost and benefit: ..."
-  or "The pilot measured ... for [customer]", and when reimagination-studio-log-work hands over the pilot's findings. Do NOT use
+  a web app on Copilot Managed Runtime. Keeps the cost and benefit up to date: the organisation's own figures, or what the pilot
+  measured, go into the case in Reimagination Studio. Use when the user says "Make the plugin for [organisation]", "[organisation]'s
+  plugin", "Make the app package for [organisation]", "Make [work] an Autopilot routine", "Update [organisation]'s cost and benefit: ..."
+  or "The pilot measured ... for [organisation]", and when reimagination-studio-log-work hands over the pilot's findings. Do NOT use
   for a first plugin from transcripts or documents (reimagination-studio-reimagine), a demo (reimagination-studio-build-demo) or
   new evidence (reimagination-studio-log-work).
 metadata:
-  version: "2.18.0"
+  version: "2.19.0"
   author: "Reimagination Studio"
   plugin: "Reimagination Studio"
 ---
 
-# Reimagination Studio: what the customer runs, and its cost and benefit
+# Reimagination Studio: what the team runs, and its cost and benefit
 
-At the right stage two things matter most: what the customer can run, each piece of work in the place that fits it, and a cost and
-benefit that stay true. After Workshop 2 the customer tests the plugin on their own; the pilot's findings then come back here to
+At the right stage two things matter most: what the team can run, each piece of work in the place that fits it, and a cost and
+benefit that stay true. After Workshop 2 the team tests the plugin on their own; the pilot's findings then come back here to
 update the case. This skill does both. Asked only to update the cost and benefit, it makes no file at all.
 
 ## Where each piece of work runs
 
 `get_workshop` gives the planned `routing` and, when built, the actual `target`. A supervised demo can differ from
-the intended customer version. The user changes the plan on the Studio's Build tab; forging is not a change of plan.
+the version to hand over. The user changes the plan on the Studio's Build tab; forging is not a change of plan.
 
 | Where it runs | `routing` | Fits when | What this skill makes |
 |---|---|---|---|
@@ -43,7 +43,7 @@ Copilot Studio is a separate process design, not a plan to forge into a plugin.
 2. **Figures from the user, their files or the pilot's measured results**, each with where it comes from. Never invent or round a
    figure; quote the case exactly as the Studio states it.
 3. **Roles, never names**, and no contact details (the Studio refuses them).
-4. **For the customer:** the plugin is made for the customer (`audience: "customer"`): synthetic data only, installation notes for
+4. **To hand over:** the plugin is made for others to run (`audience: "customer"`): synthetic data only, installation notes for
    their administrator, and no account identifiers. The Studio checks it.
 5. **No duplicates:** reuse the workshop; give every call that creates something a `client_request_id` and reuse it on a retry.
 6. **Style:** plain global English (or the user's language): short sentences, common words; a short reply.
@@ -55,9 +55,9 @@ Copilot Studio is a separate process design, not a plan to forge into a plugin.
    Steps 1 and 2 run on the user's GitHub Copilot: when
    `setup.needed`, call `set_up_studio` and wait for the card's message.
 2. **The workshop:** a workshop ID in brackets (`[w_…]`, from the start card or the skill that handed over) names it (`get_journey` with
-   that `workshop_id`). Otherwise `get_journey` with the customer; with several workshops, one `AskUserQuestion`, "Which work?", the
+   that `workshop_id`). Otherwise `get_journey` with the organisation; with several workshops, one `AskUserQuestion`, "Which work?", the
    ones with skills first, the newest recommended.
-3. Say in one line where you are working: "**Working in:** <customer> › <work> › <workshop>", linked to its `web_url`.
+3. Say in one line where you are working: "**Working in:** <organisation> › <work> › <workshop>", linked to its `web_url`.
 4. Wait for any current analysis with `get_job` and `wait_seconds: 25`, then `get_workshop` with `include: ["analysis",
    "suggestions", "case"]`. A `qualification` is an answer: give its evidence-based `reason` and `next` and stop.
    `chat` means use ordinary Copilot; `clarify` means ask for the missing fact; `person` means keep judgement or fix the
@@ -105,7 +105,7 @@ and no requested, verified imports, do not forge or export. Explain `analysis.ne
    `security_scan` failures and `package_check` errors and warnings. Re-read `get_workshop` with `include: ["suggestions"]`
    and check the actual build against the intended route. A missing ID, wrong target, absent check or failed check is not a
    ready skill. Do not fall back to a previous build for a failed ID. Report `independent_review` separately: a review
-   or a package check does not prove that the customer has run and accepted the skill.
+   or a package check does not prove that the team has run and accepted the skill.
 
 ## Step 3. The plugin
 
@@ -133,18 +133,18 @@ Cowork cannot reach the Studio's links, and keeps a ZIP as it is, so every file 
 `artifact_id` and `inline: false` (note `file_name`, `sha256`, `bytes`, `parts_arg`); `get_artifact` with `part: 1`, `part: 2` and so
 on, one at a time; then reimagination-studio-get-files' `scripts/fetch_artifact.py` (find it with `find / -path
 "*reimagination-studio-get-files/scripts/fetch_artifact.py" 2>/dev/null`) with `--artifact-id`, `--sha256`, `--bytes`, `--parts` and
-`--out "working/rs-plugin/<customer-slug>/<file_name>"`, plus `--look-in "<path>"` for any place Cowork said it saved a part. Do what
+`--out "working/rs-plugin/<organisation-slug>/<file_name>"`, plus `--look-in "<path>"` for any place Cowork said it saved a part. Do what
 its last lines say (`PARTS MISSING`: those parts again; `DOWNLOAD BLOCKED`: everything again), three attempts in all. Publish it with
-`CopyArtifact(surface="output", source="working/rs-plugin/<customer-slug>/<file_name>", destination="<file_name>")` and confirm it
+`CopyArtifact(surface="output", source="working/rs-plugin/<organisation-slug>/<file_name>", destination="<file_name>")` and confirm it
 with Glob in `output/`. Never tell the user to download it from the Studio or a link.
 
 ## Step 5. Reply
 
 - **Working in:** the line from step 0.
 - **The plugin** (only when verified and published): `output/<file>`, its version, and in one line each: the skills (what each does, and which are Autopilot
-  routines), and what it connects to. Connectors point to the Studio's demo servers with synthetic data until the customer connects
+  routines), and what it connects to. Connectors point to the Studio's demo servers with synthetic data until the organisation connects
   its own system; a plugin with no connector runs on Microsoft 365 alone. To install: Customize, Plugins, Upload, after removing an
-  older version; the customer's administrator may need to allow it. An Autopilot routine is set up from its `autopilot.md`: when it
+  older version; the organisation's administrator may need to allow it. An Autopilot routine is set up from its `autopilot.md`: when it
   runs, its approvals, and the identity and permissions it needs.
 - **Each app package** (when made): `output/<file>`, and in one line: build it with Cowork's app builder or Copilot Code from
   prompt.md, then publish it on Copilot Managed Runtime, where people sign in with their work account.
@@ -152,9 +152,9 @@ with Glob in `output/`. Never tell the user to download it from the Studio or a 
   failed or different from plan, give the intended and actual route, why, and the remedy.
 - **The case in four lines**, when available, exactly as the Studio states it: the hero KPI from its baseline to its target; the money a year after the
   risk adjustment; the first-year cost; the return and the payback. Then what changed in step 1 (`changed`), and what is still open.
-- **For the team that runs it**, when the customer scales it: each KPI with its baseline, result and owner (role); who starts each
+- **For the team that runs it**, when the organisation scales it: each KPI with its baseline, result and owner (role); who starts each
   skill and how often; the approvals; the open risks; the workshop's `web_url` for the evidence and the case.
-- **One next step**, in bold: the workshop's `next.say` from `get_journey` (after the pilot's findings, more of them as the customer
-  reports them), or "Update <customer>'s cost and benefit: ..." when the customer has figures to give. When the customer scales the
-  work, "Add the pipeline for <customer> to my CRM" (reimagination-studio-pipeline) puts its opportunity and milestones in the CRM. After the
+- **One next step**, in bold: the workshop's `next.say` from `get_journey` (after the pilot's findings, more of them as the team
+  reports them), or "Update <organisation>'s cost and benefit: ..." when the team has figures to give. When the organisation scales the
+  work, "Add the pipeline for <organisation> to my CRM" (reimagination-studio-pipeline) puts its opportunity and milestones in the CRM. After the
   pilot, Launchpad for Cowork (on the workshop's Downloads tab) helps each person find more work for Cowork in their own job.

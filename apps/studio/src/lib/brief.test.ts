@@ -49,12 +49,12 @@ describe('the goal', () => {
     expect(() => applyBrief(w, { measures: 'not a list' })).toThrow('Invalid goal.');
   });
 
-  it('is confirmed with the outcome, and stays confirmed unless what the customer agreed to changes', () => {
+  it('is confirmed with the outcome, and stays confirmed unless what the organisation agreed to changes', () => {
     const w = blank();
     expect(() => applyBrief(w, { signOff: true })).toThrow('Write the outcome first.');
     applyBrief(w, { outcome: 'Every paper reaches the Board on time.', measures: [{ name: 'Papers late', target: 'none' }], signOff: true }, 'T1');
     expect(w.brief!.signedOffAt).toBe('T1');
-    // Who attends, the length, the ideas, and rows still being written change nothing the customer agreed to.
+    // Who attends, the length, the ideas, and rows still being written change nothing the organisation agreed to.
     applyBrief(w, {
       attendees: 'Company secretary', expect: ['Papers are chased by hand'], minutes: 60,
       measures: [{ name: 'Papers late', target: 'none' }, { name: '', today: 'about 1 in 3' }], agenda: [{ minutes: 0, item: '' }],
@@ -80,13 +80,13 @@ describe('the goal', () => {
       outcome: 'Every paper reaches the Board on time.', measures: [{ name: 'Papers late', today: 'about 1 in 3', target: 'none', by: 'June 2027' }, { name: '' }, { name: 'Papers sent back', target: 'half of today' }],
       objective: 'Agree how papers are made', agenda: [{ minutes: 20, item: 'Walk through today' }, { minutes: 0, item: '' }], minutes: 60, signedOffAt: 'T1', updatedAt: 'T1',
     })).toBe([
-      '# What the customer wants to achieve (agreed with the customer)',
+      '# What the team wants to achieve (agreed with the team)',
       'The outcome (the end state when this works): Every paper reaches the Board on time.',
       'How success is measured:', '- Papers late: today about 1 in 3, target none, by June 2027', '- Papers sent back: target half of today',
       '## The working session', 'Objective: Agree how papers are made', 'Agenda:', '- 20 min: Walk through today', 'Session length: 60 minutes',
     ].join('\n'));
     expect(briefText({ outcome: 'Every paper reaches the Board on time.', objective: '', agenda: [], updatedAt: '' }))
-      .toBe('# What the customer wants to achieve (a draft the customer has not agreed yet)\nThe outcome (the end state when this works): Every paper reaches the Board on time.');
+      .toBe('# What the team wants to achieve (a draft the team has not agreed yet)\nThe outcome (the end state when this works): Every paper reaches the Board on time.');
     expect(briefText({ objective: '', agenda: [{ minutes: 10, item: '' }], measures: [{ name: '' }], expect: ['An idea'], updatedAt: '' })).toBe('');
   });
 

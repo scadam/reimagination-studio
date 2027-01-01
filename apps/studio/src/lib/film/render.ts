@@ -24,8 +24,8 @@ import { filmDocument, filmFonts } from './page';
  * timeline, takes the poster and mixes the sound track (seconds); rendering the MP4 for the deck draws every frame and encodes it with
  * the sound (a few minutes, one film at a time, below the web server's priority). A language version of the film (DemoKit.variants) has
  * media of its own, made the same way under a key of its own. How long each stage took is kept with the media and written to the log.
- * A film is drawn in the customer's brand when they have one (lib/film/brand.ts): its media keep the brand's key, and a film whose
- * customer's brand has changed since is made again, once, when it is next needed.
+ * A film is drawn in the organisation's brand when they have one (lib/film/brand.ts): its media keep the brand's key, and a film whose
+ * organisation's brand has changed since is made again, once, when it is next needed.
  */
 
 /** Whether this Studio can make films, with the reason to give when it cannot. */
@@ -105,7 +105,7 @@ async function customerOf(user: User, w: Workshop): Promise<string> {
   return tree?.customers.find((c) => c.id === w.customerId)?.name ?? w.context.customer;
 }
 
-/** What a workshop's film is drawn with besides its design: the customer's name, and their brand when they have one (lib/film/brand.ts). */
+/** What a workshop's film is drawn with besides its design: the organisation's name, and their brand when they have one (lib/film/brand.ts). */
 type Look = { customer: string; brand: FilmBrand | null };
 async function lookOf(user: User, w: Workshop): Promise<Look> {
   const customer = await customerOf(user, w);
@@ -258,7 +258,7 @@ const timingsText = (t: FilmTimings) => Object.entries(t).map(([stage, s]) => `$
 
 /**
  * Makes a film's media, kept under its key: its timeline (length and when each scene starts, for the narration), the poster and the sound
- * track with the narration's voice, and how long each took, with the key of the customer's brand it was drawn in ('' for none). The
+ * track with the narration's voice, and how long each took, with the key of the organisation's brand it was drawn in ('' for none). The
  * workshop is not changed here.
  */
 async function makeMedia(user: User, w: Workshop, source: Source, say: (note: string) => void, signal?: AbortSignal): Promise<FilmMedia> {
@@ -310,11 +310,11 @@ export async function makeFilmMedia(user: User, workshopId: string, say: (note: 
 }
 
 /**
- * The film's media made from the current design, made again only when the design has changed since, or when the customer's brand has (a
+ * The film's media made from the current design, made again only when the design has changed since, or when the organisation's brand has (a
  * film drawn before the brand was known is drawn again once in it), or when the Studio can now speak the narration of a film made without
  * its voice, or say a name in it as it did not when it was voiced. A film whose voice failed when it was made keeps its music until a person
  * asks to try again (`retryVoice`), so that a Speech outage does not make every deck draw the film again. Media made before films carried a
- * brand, for a customer who has none, look as they would now: they are kept, and recorded as drawn without one.
+ * brand, for an organisation who has none, look as they would now: they are kept, and recorded as drawn without one.
  */
 export async function ensureFilmMedia(user: User, workshopId: string, say: (note: string) => void, signal?: AbortSignal, o: { retryVoice?: boolean } = {}): Promise<FilmMedia> {
   const w = await getWorkshop(user, workshopId);
@@ -354,7 +354,7 @@ export async function ensureFilmMedia(user: User, workshopId: string, say: (note
 }
 
 /**
- * After a change that may change the customer's brand (their Office files or a picture of their logo added to the evidence or taken from
+ * After a change that may change the organisation's brand (their Office files or a picture of their logo added to the evidence or taken from
  * it, `file`; a logo uploaded for the demo servers' views): when the brand is no longer the one the film's MP4 was drawn in, the MP4 is let
  * go (its file stays under the film's key until it is drawn again), so the Demo tab offers to draw it and the next deck draws it in the
  * brand as it is now. Language versions keep theirs until they are next drawn, and a Studio that cannot draw films keeps the MP4 it has.
@@ -371,7 +371,7 @@ export async function checkFilmBrand(user: User, workshopId: string, file?: { na
 }
 
 /**
- * Draws a film frame by frame (with its narration and chapters, as the tab shows it, in the customer's brand when they have one) and encodes
+ * Draws a film frame by frame (with its narration and chapters, as the tab shows it, in the organisation's brand when they have one) and encodes
  * it with its sound track as an MP4, below the web server's priority. Each frame is captured while the one before is encoded (pipeFrames).
  * Says how long capturing the frames and finishing the encoding took.
  */
@@ -439,7 +439,7 @@ async function drawVideo(user: User, w: Workshop, source: Source, look: Look, on
 /**
  * Draws the film frame by frame and encodes it with its sound track as an MP4 for the deck (drawVideo). Kept with the film's media, so a
  * deck made again uses it without drawing it again. A film changed while it waited for another to be drawn is drawn as it is now, and so
- * is a film whose customer's brand changed meanwhile (its media made again first, so that the poster and the MP4 agree).
+ * is a film whose organisation's brand changed meanwhile (its media made again first, so that the poster and the MP4 agree).
  */
 export async function renderFilmVideo(user: User, workshopId: string, onProgress: (fraction: number) => void, say: (note: string) => void, signal?: AbortSignal, o: { retryVoice?: boolean } = {}): Promise<Buffer> {
   for (let attempt = 0; attempt < 3; attempt++) {
@@ -496,7 +496,7 @@ export async function makeVariantMedia(user: User, workshopId: string, locale: s
 }
 
 /**
- * Draws the film's version in a language as an MP4 (its media first, when they have not been made, or were drawn in a brand the customer no
+ * Draws the film's version in a language as an MP4 (its media first, when they have not been made, or were drawn in a brand the organisation no
  * longer has), kept with it, so that it is drawn once. A version written again while it waited for another film is drawn as it is now.
  */
 export async function renderVariantVideo(user: User, workshopId: string, locale: string, onProgress: (fraction: number) => void, say: (note: string) => void, signal?: AbortSignal): Promise<Buffer> {

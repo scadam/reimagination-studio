@@ -22,22 +22,22 @@ export type Facts = {
   name: string;
   sample: boolean;
   createdAt: string;
-  /** The customer and the process, as the person created them. */
+  /** The organisation and the process, as the person created them. */
   customerCreatedAt: string;
   updatedAt: string;
   analysedAt?: string;
   /** Evidence files the studio could read. */
   files: number;
-  /** Of those, reference scenarios from the library (lib/scenarios/views.ts referenceFileName): not the customer's own evidence. */
+  /** Of those, reference scenarios from the library (lib/scenarios/views.ts referenceFileName): not the organisation's own evidence. */
   reference?: number;
-  /** The library scenario the workshop was personalised from, by its ID: work that started from the library, not from the customer. */
+  /** The library scenario the workshop was personalised from, by its ID: work that started from the library, not from the organisation. */
   scenario?: string;
   notes: boolean;
   /** A person changed the case, answered a question or described a skill, as opposed to the analysis alone. */
   refined: boolean;
   /**
    * The skills made for it: name, title, where it runs, version, last change and errors at its last check, the first lines of its
-   * summary, whether it came back from Cowork as the team built it with the customer, the language it was written in, and whether a
+   * summary, whether it came back from Cowork as the team built it with the team, the language it was written in, and whether a
    * person described it on the Skills tab (their own plan, as opposed to one the analysis proposed).
    */
   skills: {
@@ -60,7 +60,7 @@ export type Facts = {
   complexity?: ComplexityLevel;
   constraint?: Constraint;
   goals: { revenue: boolean; cost: boolean; risk: boolean };
-  /** The share of the case figures that come from evidence, research or the customer. */
+  /** The share of the case figures that come from evidence, research or the organisation. */
   grounded?: number;
   /** The case's outcomes by kind, how many are sized from their mechanism (share × effect) and say why the KPI moves, and whether it prices an app. */
   outcomes?: OutcomeCounts;
@@ -101,9 +101,9 @@ export type DiagnosisCounts = {
   problems: number;
   kinds: Partial<Record<ProblemKind, number>>;
   redesign: Partial<Record<Redesign, number>>;
-  /** Problems resting on what was observed, said by the customer or worked out from figures. */
+  /** Problems resting on what was observed, said by the team or worked out from figures. */
   firm: number;
-  /** Problems with a question still to settle with the customer. */
+  /** Problems with a question still to settle with the organisation. */
   open: number;
   controls: number;
   human: number;
@@ -175,7 +175,7 @@ const SUMMARY_CHARS = 300;
 /** A text at most `n` characters long, cut at the end of a word and marked with an ellipsis when it was longer. */
 const clip = (text: string, n: number) => (text.length <= n ? text : `${text.slice(0, n - 1).replace(/\s+\S*$/, '').replace(/[\s,;:]+$/, '')}…`);
 
-/** One workshop's digest from a person's workspace: its customer and process, how far it got, what was built, and its case in numbers. */
+/** One workshop's digest from a person's workspace: its organisation and process, how far it got, what was built, and its case in numbers. */
 export function factsOf(owner: string, w: Workshop, customer: Customer | undefined, process: Process | undefined): Facts {
   const k = caseFacts(w.case);
   const answered = (w.questions ?? []).filter((q) => q.answer).length;

@@ -46,7 +46,7 @@ export type StudioStatus = {
   whats_new?: { id: string; version: string; title: string; points: string[] }[];
 };
 
-/** A customer's process (one team's work) as find_customer_processes lists it, with its account links and its workshops. */
+/** An organisation's process (one team's work) as find_customer_processes lists it, with its account links and its workshops. */
 export type ProcessSummary = {
   process_id: string; customer_name: string; process_name: string; business_unit?: string; created_at: string; web_url: string;
   account?: AccountLinks;
@@ -96,7 +96,7 @@ export type GroundingView = {
   rules: string[];
   real_data: { name: string; kind: string; system?: string; fields: string[] }[];
   sources: { title: string; authority: string; publisher?: string; url?: string; year?: string }[];
-  /** The primer was the library's, made for an earlier workshop of the same kind of process (never naming its customer). */
+  /** The primer was the library's, made for an earlier workshop of the same kind of process (never naming its organisation). */
   reused: boolean;
   /** A service owner has approved the primer. */
   approved: boolean;
@@ -142,11 +142,11 @@ export type PluginExport = {
   plugin_version: string;
 };
 
-/** What find_customer_processes looks for: a customer's name, account number or CRM opportunity number, and optionally a process name. */
+/** What find_customer_processes looks for: an organisation's name, account number or CRM opportunity number, and optionally a process name. */
 export type ProcessQuery = { customer_name?: string; process_name?: string; tpid?: number; msx_opportunity_number?: string };
 /** What find_scenarios looks for in the scenario library: words, an industry, a persona or a segment, with or without usage figures. */
 export type ScenarioQuery = { query?: string; industry?: string; persona_role?: string; segment?: Segment; include_stats?: boolean; limit?: number };
-/** What find_artifacts looks for among the files the connector made: a build tag, a file name, an account number or a customer, of one kind or any. */
+/** What find_artifacts looks for among the files the connector made: a build tag, a file name, an account number or an organisation, of one kind or any. */
 export type ArtifactQuery = { build_tag?: string; file_name?: string; tpid?: number; customer_name?: string; kind?: string; limit?: number };
 
 /** What the MCP tools ask of the Studio, one principal at a time; studio-adapter.ts implements it within the Studio's own isolation. */
@@ -193,7 +193,7 @@ export interface StudioAdapter {
   checkProduction(p: Principal, workshopId: string, scope?: ProductionScope): Promise<void>;
   /** contract 2.17.0: the film in the style `theme` names, and its versions in `languages` beside the main one. */
   produceDemo(p: Principal, workshopId: string, options: { redesign?: boolean; scope?: ProductionScope; pluginAudience?: Audience; theme?: FilmTheme; languages?: Locale[]; requireComplete?: boolean }, ctx: JobContext): Promise<ProductionResult>;
-  /** A person explicitly requested an illustrative build from the customer name alone. */
+  /** A person explicitly requested an illustrative build from the organisation name alone. */
   buildCustomerDemo(p: Principal, customer: string, ctx: JobContext): Promise<{
     workshop_id: string; web_url: string; downloads_url: string; meeting: unknown;
     reference: { skill: string; persona: string; process: string; illustrative: boolean };
@@ -226,14 +226,14 @@ export interface StudioAdapter {
   planPilot(p: Principal, workshopId: string, input: PilotInput): Promise<Record<string, unknown>>;
   // contract 2.9.0: the account position and the journey (no model runs)
   /**
-   * Keeps an account's position (checked: its digest must match) on the workshop named, or with the customer the Studio knows (by the
+   * Keeps an account's position (checked: its digest must match) on the workshop named, or with the organisation the Studio knows (by the
    * name given, the account's number or its name): the workshop that keeps its position, its account workshop or its only workshop, or an
-   * account workshop made under it. A name only like one or more customers' is not guessed (2.9.1): the answer is `status: "needs_input"`
+   * account workshop made under it. A name only like one or more organisations' is not guessed (2.9.1): the answer is `status: "needs_input"`
    * with the candidates, and nothing changes. Returns where it is kept, the summary (headline, plays, who to target and why) and the
-   * customer's journey.
+   * organisation's journey.
    */
   setAccountPosition(p: Principal, input: { position: unknown; workshop_id?: string; customer_name?: string; new_customer?: boolean }): Promise<Record<string, unknown>>;
-  /** Where each of the person's customers is on the journey, newest first, with each workshop's next step. */
+  /** Where each of the person's organisations is on the journey, newest first, with each workshop's next step. */
   journey(p: Principal, q: { customer_name?: string; tpid?: number; workshop_id?: string; limit?: number }): Promise<{ customers: CustomerJourney[] }>;
   // contract 2.13.0: the programme in view (no model runs)
   /**
@@ -241,7 +241,7 @@ export interface StudioAdapter {
    * change), and the last twelve are kept. Returns the review kept and the one before it.
    */
   recordReview(p: Principal, workshopId: string, input: ReviewInput): Promise<{ workshop_id: string; review: WorkshopReview; previous?: WorkshopReview; reviews: number }>;
-  // contract 2.15.0: skills built with the customer in Cowork (no model runs)
+  // contract 2.15.0: skills built with the team in Cowork (no model runs)
   /**
    * Brings skills or a plugin built in Cowork (a .zip, or one SKILL.md) into the workshop: each becomes its skill's current version, kept
    * as it is when the demo is updated, and their SKILL.md files become one evidence document (with `moment` when given).
@@ -289,8 +289,8 @@ export type EngagementInput = EngagementPlan & { objective?: string; persona?: s
  */
 export type FilmResult = { status: 'made' | 'skipped' | 'failed'; reason?: string; seconds?: number; embedded_in_deck: boolean };
 /**
- * contract 2.11.2: what a deck for the customer left out. Email addresses and telephone numbers never reach a customer: a deck for the
- * customer replaces each with what it is ("[email address]"), on the slides given, and `say` is the sentence for the user.
+ * contract 2.11.2: what a deck to share left out. Email addresses and telephone numbers are never shared: a deck for the
+ * organisation replaces each with what it is ("[email address]"), on the slides given, and `say` is the sentence for the user.
  */
 export type ContactsRemovedResult = { email_addresses: number; telephone_numbers: number; slides: number[]; say: string };
 /**

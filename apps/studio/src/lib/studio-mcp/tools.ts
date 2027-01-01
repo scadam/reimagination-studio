@@ -249,7 +249,7 @@ export const HANDLERS: Record<string, Handler> = {
   },
   async find_customer_processes(p, a, d) {
     if (!a.customer_name && !a.tpid && !a.msx_opportunity_number) {
-      throw new ToolError(CODES.VALIDATION_FAILED, `Give a customer name, an ${TERMS.accountNumber} or ${TERMS.anOpportunityNumber}.`);
+      throw new ToolError(CODES.VALIDATION_FAILED, `Give an organisation name, an ${TERMS.accountNumber} or ${TERMS.anOpportunityNumber}.`);
     }
     return { structured: { processes: await d.adapter.findProcesses(p, { customer_name: a.customer_name, process_name: a.process_name, tpid: a.tpid, msx_opportunity_number: a.msx_opportunity_number }) } };
   },
@@ -346,9 +346,9 @@ export const HANDLERS: Record<string, Handler> = {
     const style = a.style ?? 'executive';
     // The pilot plan, the readout and the account plan are drawn from the workshop alone: no model runs, so no GitHub Copilot is needed.
     if (!MODEL_FREE_STYLES.includes(style)) await requireGithub(p, d);
-    // The account briefing needs the customer's account position: said at once rather than when the job fails.
+    // The account briefing needs the organisation's account position: said at once rather than when the job fails.
     if (style === 'account_briefing' && !(await d.adapter.journey(p, { workshop_id: a.workshop_id })).customers[0]?.position) {
-      throw new ToolError(CODES.NOT_READY, 'There is no account position for this customer yet.',
+      throw new ToolError(CODES.NOT_READY, 'There is no account position for this organisation yet.',
         ACCOUNT_POSITION ? 'Plan the account (reimagination-studio-plan-account): it builds the position with the account-position skill (reimagination-studio-account-position), sends it with set_account_position and then makes the account briefing.'
           : 'This Studio keeps no account positions. Make the deck for a team\'s work instead: style executive.');
     }
@@ -512,7 +512,7 @@ export const HANDLERS: Record<string, Handler> = {
     return { structured: { jobs: jobs.map((j) => ({ ...jobView(j), has_result: j.status === 'succeeded' })) } };
   },
   async find_artifacts(p, a, d) {
-    if (!a.build_tag && !a.file_name && !a.tpid && !a.customer_name) throw new ToolError(CODES.VALIDATION_FAILED, `Give a build tag, a file name, an ${TERMS.accountNumber} or a customer name.`);
+    if (!a.build_tag && !a.file_name && !a.tpid && !a.customer_name) throw new ToolError(CODES.VALIDATION_FAILED, `Give a build tag, a file name, an ${TERMS.accountNumber} or an organisation name.`);
     const found = await d.adapter.findArtifacts(p, { build_tag: a.build_tag, file_name: a.file_name, tpid: a.tpid, customer_name: a.customer_name, kind: a.kind, limit: a.limit ?? 10 });
     return { structured: { artifacts: found.map((x) => ({ ...withLinks(p, d, x, x.library), library: undefined })) } };
   },
@@ -550,7 +550,7 @@ export const HANDLERS: Record<string, Handler> = {
   async build_customer_demo(p, a, d) {
     const customer = String(a.customer_name ?? '').trim();
     if (!customer || /[\r\n]/.test(customer)) throw new ToolError(CODES.VALIDATION_FAILED, 'Give one organisation name.');
-    refuseContact(customer, 'The customer name');
+    refuseContact(customer, 'The organisation name');
     const { features } = await requireGithub(p, d);
     if (!features.demo_production?.film) {
       throw new ToolError(CODES.FEATURE_DISABLED, features.demo_production?.film_reason ?? 'The Studio cannot make the required movie.', 'Try again when movie production is available.');
@@ -559,7 +559,7 @@ export const HANDLERS: Record<string, Handler> = {
       const pack = await d.adapter.buildCustomerDemo(p, customer, ctx);
       return {
         ...pack, deck: withLinks(p, d, pack.deck), plugin: withLinks(p, d, pack.plugin), demo_documents: withLinks(p, d, pack.demo_documents),
-        next_step: 'Fetch plugin, deck and demo_documents by ID with get_artifact. Use ZIP parts for the deck and inline true for small ZIPs. Check each size and SHA-256 before publishing to output/. The movie is in the deck. This is an illustration with assumptions, not customer practice or a live run.',
+        next_step: 'Fetch plugin, deck and demo_documents by ID with get_artifact. Use ZIP parts for the deck and inline true for small ZIPs. Check each size and SHA-256 before publishing to output/. The movie is in the deck. This is an illustration with assumptions, not how the organisation works or a live run.',
       };
     }, { customer_name: customer });
     return { structured: started(job, 25, 30) };
@@ -619,7 +619,7 @@ export const HANDLERS: Record<string, Handler> = {
       text: `The Copilot Cowork scenario library is open${open.label ? ` at ${open.label}` : ''}: ${list.meta.skills} ready-made skills across ${list.meta.industries} `
         + `industries and ${list.meta.functions} functions, each with a movie of Cowork at work, made-up sample files and an example of what it produces.`
         + `${hits.length ? ` Skills there: ${hits.map((s) => `${s.title} (${s.persona}; skill ${s.skill})`).join('; ')}.` : ''}`
-        + ' The user browses, watches a movie and chooses Build this demo for my customer; the app then sends their request (the skill, the customer, the persona'
+        + ' The user browses, watches a movie and chooses Build this for my organisation; the app then sends their request (the skill, the organisation, the persona'
         + ' and what they know) as their next message. Wait for it, then call prepare_cowork_demo. Do not describe the app\'s contents unless the user asks.',
     };
   },
@@ -648,14 +648,14 @@ export const HANDLERS: Record<string, Handler> = {
       const answer = ctx.answers?.[DEMO_ASK];
       if (answer && answer.action !== 'accept') {
         return { structured: { status: answer.action === 'decline' ? 'declined' : 'cancelled', changed: false,
-          message: `The form was closed without naming the customer, so nothing was prepared. Ask the user who the demo of "${s.title}" is for.` } };
+          message: `The form was closed without naming the organisation, so nothing was prepared. Ask the user who the demo of "${s.title}" is for.` } };
       }
       if (answer) details = demoDetails({ ...a, ...answer.content });
       else if (ctx.canAsk) return { structured: {}, ask: { key: DEMO_ASK, params: demoForm(s, a, ctx.titled ?? false) } };
     }
     if (!details.customer_name) {
       return { structured: { status: 'needs_input', missing: ['customer_name'], scenario: { skill: s.skill, scenario_id: s.scenario_id, title: s.title, persona: s.persona },
-        message: `Ask the user which customer the demo of "${s.title}" is for, the persona to target (the skill's is ${s.persona}) and what they know, then call prepare_cowork_demo again.` } };
+        message: `Ask the user which organisation the demo of "${s.title}" is for, the persona to target (the skill's is ${s.persona}) and what they know, then call prepare_cowork_demo again.` } };
     }
     refuseContact(`${details.persona_role ?? ''} ${details.business_unit ?? ''} ${details.notes ?? ''}`, 'The demo details', 'Name roles, never people, and remove contact details.');
     const plan = await skillDemoPlan(s, lib, details, d.origin);
@@ -739,7 +739,7 @@ export const HANDLERS: Record<string, Handler> = {
     return { structured: await d.adapter.recordReview(p, a.workshop_id, input) };
   },
 
-  // ---- contract 2.15.0: skills built with the customer in Cowork (no model runs) ----
+  // ---- contract 2.15.0: skills built with the team in Cowork (no model runs) ----
   async import_skills(p, a, d) {
     const file = decodeFile(a.file, 'The file');
     const max = d.config.limits.max_evidence_mb;
@@ -842,17 +842,17 @@ function resultOf(r: Args): OperationResult {
   return { key: String(r.key), ok: false, error: said || (r.state === 'unknown' ? 'The CRM tool gave no clear answer. Read the CRM again before any retry.' : 'The CRM tool said the write failed.') };
 }
 
-/** What to do with a journey: the next step to offer, or how to start when the customer has no work in the Studio. */
+/** What to do with a journey: the next step to offer, or how to start when the organisation has no work in the Studio. */
 function journeyNext(customers: CustomerJourney[], asked?: string): string {
   if (!customers.length) {
-    const who = asked?.trim() || 'the customer';
+    const who = asked?.trim() || 'the organisation';
     if (!ACCOUNT_POSITION) return `Nothing for ${who} is in Reimagination Studio yet. Offer to reimagine one team's process from its own material (reimagination-studio-reimagine), or to suggest work worth changing (reimagination-studio-suggest-demo).`;
     return `Nothing for ${who} is in Reimagination Studio yet. Offer two ways to start: plan the account, once (reimagination-studio-plan-account: `
       + `the account's figures with reimagination-studio-account-position, the play, and the teams' work to target, in the account briefing deck), or build a `
       + 'demo for one team\'s work (reimagination-studio-build-demo).';
   }
-  return 'For each customer, offer its newest workshop\'s next step (next.say, taken by the skill in next.skill), most recent first, and let the user choose; '
-    + 'when a customer has a position, lead with its headline and plays. The account\'s own workshop (process "Account plan") keeps the account plan: '
+  return 'For each organisation, offer its newest workshop\'s next step (next.say, taken by the skill in next.skill), most recent first, and let the user choose; '
+    + 'when an organisation has a position, lead with its headline and plays. The account\'s own workshop (process "Account plan") keeps the account plan: '
     + 'a demo it suggests goes to a workshop of its own for that team\'s work, so hand it over without that workshop\'s ID. Never start a step the user did not choose.';
 }
 

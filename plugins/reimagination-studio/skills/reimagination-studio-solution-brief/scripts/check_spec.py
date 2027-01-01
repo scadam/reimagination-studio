@@ -124,7 +124,7 @@ def main():
     if v.get("risk_adjustment_pct") is not None and number(v.get("risk_adjustment_pct")) is None:
         E.append("value.risk_adjustment_pct must be a number")
     elif ra == 0:
-        W.append("value.risk_adjustment_pct is 0: say why in section 8, because the studio takes 15% off every gain unless the customer gives its own")
+        W.append("value.risk_adjustment_pct is 0: say why in section 8, because the studio takes 15% off every gain unless the organisation gives its own")
     elif not 0 <= ra <= 50:
         E.append("value.risk_adjustment_pct must be between 0 and 50")
     rm = number(v.get("ramp_months"), 3)
@@ -155,7 +155,7 @@ def main():
     if files and (not prompts or not prompts[0].get("text", "").strip()):
         W.append("give the user a short request that starts the job")
     if files and not d.get("routine_items"):
-        W.append("describe the finished result to show the customer in demo.routine_items")
+        W.append("describe the finished result to show in demo.routine_items")
     for p in prompts:
         t = p.get("text", "")
         if re.search(r"\b(send|email|post)\b", t, re.I) and not re.search(r"(do not|don't|without) send", t, re.I):

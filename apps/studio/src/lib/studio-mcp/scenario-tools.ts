@@ -50,23 +50,23 @@ export function demoDetails(a: Args): DemoDetails {
 }
 
 /**
- * The form prepare_cowork_demo asks when the call leaves out the customer: flat, five fields at most, as Cowork shows forms. `titled`
+ * The form prepare_cowork_demo asks when the call leaves out the organisation: flat, five fields at most, as Cowork shows forms. `titled`
  * writes the stage as a titled single-select list (MCP 2025-11-25); earlier clients read enum with enumNames.
  */
 export function demoForm(s: LibrarySkill, a: Args, titled: boolean): ElicitParams {
-  const stages = [{ const: 'pre_workshop', title: 'Before meeting the customer' }, { const: 'post_workshop', title: 'After meeting the customer' }];
+  const stages = [{ const: 'pre_workshop', title: 'Before meeting the team' }, { const: 'post_workshop', title: 'After meeting the team' }];
   return {
     message: `Who is the demo of “${s.title}” for? Reimagination Studio then writes the solution brief and builds the workshop, the skills, the demo servers, the deck and the plugin.`,
     requestedSchema: {
       type: 'object',
       properties: {
-        customer_name: { type: 'string', title: 'Customer', description: 'The customer the demo is for.', ...(text(a.customer_name, 120) ? { default: text(a.customer_name, 120) } : {}) },
+        customer_name: { type: 'string', title: 'Organisation', description: 'The organisation the demo is for.', ...(text(a.customer_name, 120) ? { default: text(a.customer_name, 120) } : {}) },
         persona_role: { type: 'string', title: 'Persona to target', description: 'A role, not a person.', default: text(a.persona_role, 120) || s.persona },
         notes: { type: 'string', title: 'What you know', description: 'Meetings, emails, documents, volumes, KPIs, the buyer. Roles, not names.', ...(text(a.notes, 4000) ? { default: text(a.notes, 4000) } : {}) },
         stage: titled
           ? { type: 'string', title: 'Stage', oneOf: stages, default: a.stage === 'post_workshop' ? 'post_workshop' : 'pre_workshop' }
           : { type: 'string', title: 'Stage', enum: stages.map((x) => x.const), enumNames: stages.map((x) => x.title), default: a.stage === 'post_workshop' ? 'post_workshop' : 'pre_workshop' },
-        look_in_microsoft_365: { type: 'boolean', title: 'Look in my mail, meetings and files for this customer', default: a.look_in_microsoft_365 === true },
+        look_in_microsoft_365: { type: 'boolean', title: 'Look in my mail, meetings and files for this organisation', default: a.look_in_microsoft_365 === true },
       },
       required: ['customer_name'],
     },

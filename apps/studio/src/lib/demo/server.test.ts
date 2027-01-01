@@ -66,7 +66,7 @@ describe('the demo server a scripted build saves', () => {
         for (const rows of others) expect(rows.every((r) => ids.has(r[key]))).toBe(true);
       });
 
-      it('is branded for the customer, with no real people in it', () => {
+      it('is branded for the organisation, with no real people in it', () => {
         expect(server.brand).toMatchObject({ name: 'Contoso Bank (conformance)', logoText: 'CB', currency: 'GBP' });
         expect((server.brand as { primary: string }).primary).toMatch(/^#[0-9A-F]{6}$/i);
         expect(server.name).toBe('Contoso Bank (conformance) ' + need.system + ' (demo)');

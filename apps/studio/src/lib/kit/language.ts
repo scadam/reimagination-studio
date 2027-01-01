@@ -97,9 +97,9 @@ export function applyLanguage(kit: Pick<DemoKit, 'film' | 'narration' | 'flow'>,
   return { variant: { title: fitWords(v.title, 90), film: change.film as unknown as Record<string, unknown>, narration: change.narration }, problems };
 }
 
-const SYSTEM = `You write a concept movie again in another language. The movie opens a live demo of Copilot Cowork for a customer: an
+const SYSTEM = `You write a concept movie again in another language. The movie opens a live demo of Copilot Cowork for an organisation: an
 engine draws it from the spec below, and the narration is spoken over it. Write every word on screen and every narration line in the
-language below, as a native speaker would say them to this customer: the same meaning, facts, figures, names and order, in plain words.
+language below, as a native speaker would say them to this team: the same meaning, facts, figures, names and order, in plain words.
 
 Return the whole movie, not only what changes: in the "film" field, every field of the spec given, each whole (every item of every list; the whole
 kpi, labels, pain and send objects; each output with all its fields); in narration, every line, by beat; in stages, every label of the

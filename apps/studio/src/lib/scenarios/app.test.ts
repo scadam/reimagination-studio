@@ -187,18 +187,18 @@ describe('the Cowork scenarios app with the official host bridge', () => {
     click('.viewer [data-act="close"]');
     expect($('.viewer')).toBeNull();
 
-    // Build this demo for my customer: the form, then the request in the chat, naming the skill.
+    // Build this demo for my organisation: the form, then the request in the chat, naming the skill.
     click('.build-panel [data-act="build"]');
     await until(() => $('#buildgo') !== null);
     click('#buildgo');
-    expect($('#builderr')!.textContent).toBe('Name the customer the demo is for.');
+    expect($('#builderr')!.textContent).toBe('Name the organisation it is for.');
     (document.querySelector('input[name="customer"]') as HTMLInputElement).value = 'Woodgrove Bank';
     (document.querySelector('textarea[name="notes"]') as HTMLTextAreaElement).value = 'Close takes nine days; the CFO sponsors it.';
     click('#buildgo');
     await until(() => messages.length === 1);
     expect(messages[0]).toMatch(/^Build a new Cowork demo from the Copilot Cowork scenario library skill “Help me write my monthly P&L variance commentary” \(skill: prepare-monthly-pnl-variance; scenario_id: monthly-p-and-l-variance-commentary;/);
-    expect(messages[0]).toContain('Customer: Woodgrove Bank');
-    expect(messages[0]).toContain('Look in my mail, meetings and files for this customer: no');
+    expect(messages[0]).toContain('Organisation: Woodgrove Bank');
+    expect(messages[0]).toContain('Look in my mail, meetings and files for this organisation: no');
     expect(messages[0]).toContain('synthetic');
     expect(messages[0]).toContain('prepare_cowork_demo');
     expect(messages[0]).toContain('reimagination-studio-build-demo');

@@ -49,10 +49,10 @@ describe('what’s new', () => {
   });
 });
 
-describe('hiding a customer’s name', () => {
+describe('hiding an organisation’s name', () => {
   it('replaces every mention in any case, and leaves other text alone', () => {
-    expect(hideName('Contoso claims - CONTOSO review', 'Contoso', 'Customer')).toBe('Customer claims - Customer review');
-    expect(hideName('Claims (A+B) review', 'A+B', 'Customer')).toBe('Claims (Customer) review');
-    expect(hideName('Claims review', '', 'Customer')).toBe('Claims review');
+    expect(hideName('Contoso claims - CONTOSO review', 'Contoso', 'Organisation')).toBe('Organisation claims - Organisation review');
+    expect(hideName('Claims (A+B) review', 'A+B', 'Organisation')).toBe('Claims (Organisation) review');
+    expect(hideName('Claims review', '', 'Organisation')).toBe('Claims review');
   });
 });

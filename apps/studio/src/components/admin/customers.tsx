@@ -11,13 +11,13 @@ import { csvCell, labels } from './format';
 import type { CheckState } from './impact';
 import { KindBadge, PlainHead, SearchBox, Segmented, SortHead, StageDots, useFillHeight, useSort } from './parts';
 
-/** Which customers the Customers tab lists: real, demo, still to decide, or all. */
+/** Which organisations the Organisations tab lists: real, demo, still to decide, or all. */
 export type CustomerFilter = 'real' | 'demo' | 'review' | 'all';
 
 const stageIndex = (s: Stage) => STAGES.indexOf(s);
 const KIND_ORDER: Record<Kind, number> = { real: 0, review: 1, demo: 2, sample: 3 };
 
-/** Sorting a customer by its money: the largest single figure, as the currencies cannot be added. */
+/** Sorting an organisation by its money: the largest single figure, as the currencies cannot be added. */
 const COLUMNS = {
   name: (c: CustomerRow) => c.name,
   kind: (c: CustomerRow) => KIND_ORDER[c.kind],
@@ -32,8 +32,8 @@ const COLUMNS = {
 };
 
 /**
- * The admin Customers tab: every customer with its people, stage, workshops, skills, demo servers and value, to search, filter, sort,
- * expand to its workshops and export as CSV. The owners mark a customer real or demo here, or have a model check the undecided ones.
+ * The admin Organisations tab: every organisation with its people, stage, workshops, skills, demo servers and value, to search, filter, sort,
+ * expand to its workshops and export as CSV. The owners mark an organisation real or demo here, or have a model check the undecided ones.
  */
 export function Customers({ data, check, decide, filter, setFilter }: {
   data: Report; check: CheckState; decide: (keys: string[], kind: 'real' | 'demo' | null) => Promise<void>; filter: CustomerFilter; setFilter: (f: CustomerFilter) => void;
@@ -63,7 +63,7 @@ export function Customers({ data, check, decide, filter, setFilter }: {
   const count = (k: CustomerFilter) => (k === 'all' ? data.customerRows.length : data.customers[k]);
   const pending = data.classifier.pending, unsure = data.classifier.unsure;
 
-  /** The customers as shown (filtered and sorted) in a spreadsheet, for a report. */
+  /** The organisations as shown (filtered and sorted) in a spreadsheet, for a report. */
   const exportCsv = () => {
     const cell = csvCell;
     const head = [t('admin.col.customer'), t('admin.col.kind'), t('admin.col.sector'), t('admin.people'), t('admin.col.stage'), t('admin.col.workshops'), t('admin.skills'), t('admin.col.servers'), t('admin.col.value'), t('admin.lastActive')];

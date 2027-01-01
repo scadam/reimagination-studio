@@ -1,6 +1,6 @@
 # The Cowork experience: how a Cowork skill runs
 
-The packaged Cowork skills that customers download from the "Get started with Cowork" pages set the bar. A Cowork skill
+The packaged Cowork skills that people download from the "Get started with Cowork" pages set the bar. A Cowork skill
 does one person's piece of work, work they already do or would like to do, and makes it possible, faster, better or
 easier to trace. The person stays in charge of every judgement and always knows what Cowork is about to do, what it did
 and why. They get what they need next, in their company's colours, and nothing more. Write every Cowork skill to this
@@ -25,7 +25,7 @@ standard, or better. The person may be new to Cowork, so the skill is welcoming 
 | A workbook (Excel) | only when the work is a calculation, a list the person keeps working in, or they already keep this in a workbook |
 | An update to the file they already work in | that file is where the work lives (a numbered copy, never the original) |
 
-  Never make a workbook to hold findings, and never just because data is involved: customers want less Excel, not more.
+  Never make a workbook to hold findings, and never just because data is involved: people want less Excel, not more.
   At most two files besides the "What Cowork did" page: often one, sometimes none (an answer, or a message to copy).
 - **Explain in words what it did and why**: the "What Cowork did" page ends every run as the explanation. For each step,
   what it read (which files), what it found, what it decided and why, and what it left to the person (`page.how`); then
@@ -200,7 +200,7 @@ up to their totals.
   from the outcome case in the brief: `label` (the headline outcome), `movement` (baseline to target), `movement_label`
   ("Target agreed for the pilot"), `benefit` and `benefit_label`, `intro` (one sentence: whose target it is), `fine`
   (where the baseline comes from), `basis` (one or two bullets). Report time saved as time, never as money.
-- **The customer's brand**: set `meta.accent` to the brand colour in the brief and `meta.palette` to its other colours.
+- **The organisation's brand**: set `meta.accent` to the brand colour in the brief and `meta.palette` to its other colours.
   The kit carries them into every file and keeps text readable.
 
 ## The example run on the sample files

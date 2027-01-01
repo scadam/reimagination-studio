@@ -21,7 +21,7 @@ export type User = {
   upn?: string;
   local: boolean;
   /**
-   * Set when a service owner works in this person's workspace: the signed-in service owner. The workspace (customers,
+   * Set when a service owner works in this person's workspace: the signed-in service owner. The workspace (organisations,
    * workshops, evidence, artifacts) is this person's; the GitHub Copilot connection that runs the models, the settings,
    * the roles and the usage log follow the actor. A paired Autopilot is an actor too, but runs on its owner's connection
    * and settings (runsAs).

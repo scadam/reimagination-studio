@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic';
 
 /**
  * Everyone with a workspace in the Studio, for the service owners' workspace switch on the home screen: name, email, when they were
- * last seen, and how many workshops they hold for real customers. Service owners only.
+ * last seen, and how many workshops they hold for real organisations. Service owners only.
  */
 export const GET = api(async (user, request) => {
   if (!isAdmin(user)) throw new AccessError(403, 'not-an-admin');

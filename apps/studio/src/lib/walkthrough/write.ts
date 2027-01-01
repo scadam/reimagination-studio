@@ -21,13 +21,13 @@ import { factsFor, fallbackScenes, LIMIT, MAX_SCENES, slotName, slots, tidyScene
 
 const SYSTEM = `You write the walkthrough somebody presents in a meeting about how a team works: a click-through of a live Copilot
 Cowork demo, shown full screen one scene at a time, with what the presenter says over each scene. It explains the real example run of the
-demo, not a mock-up: what the person asks, what Cowork reads (the demo's files: what each is, what it stands for in the customer's world,
+demo, not a mock-up: what the person asks, what Cowork reads (the demo's files: what each is, what it stands for in the organisation's world,
 what Cowork takes from it, and the issue planted in one of them), what Cowork does step by step and why (the skill's own steps and its
-example run), and what it makes and why that form (who uses it next). It also says how this meets the customer's goal: the person and
-their work today, what success looks like, why it matters to this customer, and what to say next.
+example run), and what it makes and why that form (who uses it next). It also says how this meets the organisation's goal: the person and
+their work today, what success looks like, why it matters to this organisation, and what to say next.
 
 People worldwide read it, many in a second language. Write plain words in short sentences (15 words or fewer), one idea a sentence:
-no jargon, no internal names, no hype, no exclamation marks, sentence case. Name people by their role. Be specific to this customer and
+no jargon, no internal names, no hype, no exclamation marks, sentence case. Name people by their role. Be specific to this organisation and
 this demo: use the files' names, the skills' steps, and the figures and words in the brief. Invent nothing: no figure, file, step,
 output or result the brief does not give. Cowork helps one person with their own work: it makes the work possible, faster, better or
 easier to trace, and the person stays in charge of every judgement; nothing is sent or changed without them. Say so where it matters.
@@ -46,15 +46,15 @@ Write the scenes listed under "The scenes to write", in that order, each with it
   ask: the skill the ask starts (kind skill; tag: the skill's name). The prompt is shown exactly as designed, with its files: never
   rewrite it.
   reads: one item for each file the step uses, with file set to its exact file name (kind file): text says what it is and what Cowork
-  takes from it; tag what it stands for in the customer's world; note, on the file with the planted issue only, the issue as planted.
+  takes from it; tag what it stands for in the organisation's world; note, on the file with the planted issue only, the issue as planted.
   does: the steps Cowork takes, in order (kind step): title the step as the person would say it; text what it does and why; tag what it
   reads; note what it leaves to the person, where it leaves something.
   gets: the outputs the run makes (kinds answer, message, document, deck, workbook, page), each with who uses it next and why that form;
   then the result card (kind card) with the first thing to check in its note. The lead says what the audience sees at that moment.
   matters: the headline measure it moves (kind measure; tag today and the target), the value the case models (kind value; say that it
   is modelled), and what stays with people (kind people).
-  next: one question for the customer (kind question) and the next step (kind next): Workshop 1 or a pilot, with who and what it measures.
-- say: what the presenter says over the scene to the customer, one to three short sentences, at most ${LIMIT.say} characters.
+  next: one question for the team (kind question) and the next step (kind next): Workshop 1 or a pilot, with who and what it measures.
+- say: what the presenter says over the scene, one to three short sentences, at most ${LIMIT.say} characters.
 Respond only by calling save_walkthrough once with every scene; if it answers with problems, fix exactly those and call it again.`;
 
 /** A demo document's content in a few lines, for the model: its email's header, its sheets' columns and first rows, its opening blocks. */
@@ -107,7 +107,7 @@ export function walkthroughBrief(w: Workshop, f: WalkthroughFacts, t: T): string
     s.run ? `Its example run, on the skill's own made-up sample files:\n${runText(s.run)}` : 'No example run is kept for it: take its steps from the plan and the movie.',
   ].filter(Boolean).join('\n')).join('\n\n');
   return `# The meeting
-Customer: ${f.customer}
+Organisation: ${f.customer}
 The work: ${f.process}
 The person whose work it is: ${f.persona}
 Who decides: ${f.decider}
@@ -129,7 +129,7 @@ ${kit.steps.map((s, i) => `${i + 1}.${main.has(i + 1) ? ' [main]' : ''} ${s.titl
    Shows: ${s.shows}
    Proves: ${s.value}`).join('\n')}
 
-# The demo's files (made up, in the shape of the customer's own)
+# The demo's files (made up, in the shape of the organisation's own)
 ${kit.documents.map((d) => `- ${d.file} (${d.kind}): ${d.title}. Why the demo needs it: ${d.purpose}${d.basis ? ` Stands for: ${d.basis.data}.` : ''}
   Content: ${documentText(d)}`).join('\n')}
 ${kit.flaw ? `\nThe planted issue: ${kit.flaw.what} (in ${kit.flaw.document}; caught at step ${kit.flaw.step}). What Cowork says, and what the presenter points out: ${kit.flaw.catch}\n` : ''}
@@ -142,7 +142,7 @@ What it shows Cowork make: ${f.film.outputs.map((o) => `${o.name} (${o.type})${o
 Its narration, beat by beat:
 ${kit.narration.map((n) => `- ${n.beat}: ${n.text}`).join('\n') || '(none)'}
 
-# A question for the customer and the next step (use these, or better ones from the brief)
+# A question for the team and the next step (use these, or better ones from the brief)
 Question: ${f.question}
 Next step: ${f.next.text}
 

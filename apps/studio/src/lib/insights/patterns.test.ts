@@ -32,9 +32,9 @@ const FACTS: Facts[] = [
   // Claims, seen with two insurers but built for one: emerging.
   facts('w3', 'Marlowe', 'Claims triage', { owner: 'p1', currency: 'GBP', benefit: 250_000, skills: [skill], diagnosis: dx({ kinds: { variation: 1 }, redesign: { delegate: 1 }, firm: 0, problems: 1, open: 0, controls: 0 }), outcomes: { cash: 0, value: 0, kpi: 2, sized: 0, explained: 0 } }),
   facts('w4', 'Ashcombe', 'Motor claims first notice', { owner: 'p3', analysedAt: undefined }),
-  // One customer, not sorted into a kind of work yet.
+  // One organisation, not sorted into a kind of work yet.
   facts('w5', 'Oakhurst', 'Something unusual', { owner: 'p2', currency: 'EUR', benefit: 90_000 }),
-  // Not real work: a demo customer, the sample, and one nobody has decided on.
+  // Not real work: a demo organisation, the sample, and one nobody has decided on.
   facts('w6', 'Contoso', 'Supplier onboarding', { skills: [skill] }),
   facts('w7', 'Adventure Works', 'Supplier onboarding', { sample: true }),
   facts('w8', 'Brightwave Logistics', 'Supplier onboarding', { skills: [skill] }),
@@ -51,7 +51,7 @@ const REGISTRY: Registry = {
 };
 const report = (commentary?: StoredCommentary) => buildReport({ events: [], facts: FACTS, registry: REGISTRY, now: NOW, days: 30, commentary });
 
-describe('patterns across customers', () => {
+describe('patterns across organisations', () => {
   it('groups real work by kind of work and says what is ready to package', () => {
     const p = report().patterns;
     expect(p.scope).toEqual({ workshops: 5, analysed: 4, customers: 5, people: 3, kinds: 2, recurring: 2, ready: 1 });

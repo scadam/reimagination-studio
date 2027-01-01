@@ -7,7 +7,7 @@ import type { Charter, DiscoveryKit, FourTests, KpiCard, LibraryView, PathAnswer
 
 /*
  * The discovery kit: what Workshop 1 works from, made from the workshop and the library scenario it rests on. KPI cards say where their
- * figures come from (the customer's evidence, a library estimate, or still to confirm), the draft of today's steps says it is a draft, and
+ * figures come from (the organisation's evidence, a library estimate, or still to confirm), the draft of today's steps says it is a draft, and
  * each step carries the probes a facilitator asks, phrased for the persona. Room-facing words are translated; the facilitator's probes and
  * "listen for" notes are English, as the facilitator guide is.
  */

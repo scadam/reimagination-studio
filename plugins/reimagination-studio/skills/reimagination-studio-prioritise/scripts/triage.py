@@ -4,7 +4,7 @@
   python3 triage.py ITEMS.json [--top 6] [--out FILE.xlsx] [--customer NAME] [--updates FILE.json] [--card] [--ask record|add]
 
 ITEMS.json is {"source": "where the list came from", "items": [...]}, each item:
-  {"id": "i1", "title": "in the customer's words", "department": "business unit", "owner": "a role", "kind": "use_case" or "issue",
+  {"id": "i1", "title": "in the team's words", "department": "business unit", "owner": "a role", "kind": "use_case" or "issue",
    "scores": {"value": {"score": 1-5, "why": "one line of evidence"}, "applicability": {...}, "feasibility": {...}, "cost": {...}},
    "route": "personal_skill", "team_skill", "certified_plugin", "agent", "automation" or "not_ai",
    "merge_into": "the id of the item it repeats" (optional), "why": "the reason in one line" (optional),
@@ -70,7 +70,7 @@ def check(items):
             fix.append(label + ": the id is used twice")
         seen.add(iid)
         if not str(it.get("title", "")).strip():
-            fix.append(label + ": add the title, in the customer's words")
+            fix.append(label + ": add the title, in the team's words")
         if it.get("kind", "use_case") not in ("use_case", "issue"):
             fix.append(label + ": kind is use_case or issue")
         scores = it.get("scores") if isinstance(it.get("scores"), dict) else {}

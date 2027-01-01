@@ -15,7 +15,7 @@ export { PIPELINE_COLUMNS, pipelineWorkbook, STATE_WORDS } from './excel';
  * (Dynamics 365 Sales, or any other that is connected), and get the Excel sheet when the writing failed. Nothing is written to a CRM here.
  */
 
-/** What the proposal needs besides the workshop: the account's links and number, and the newest account position for the customer. */
+/** What the proposal needs besides the workshop: the account's links and number, and the newest account position for the organisation. */
 async function contextOf(user: User, w: Workshop) {
   const tree = await readTree(user);
   const process = tree.processes.find((p) => p.id === w.processId);
@@ -91,7 +91,7 @@ export async function recordPipelineResult(user: User, workshopId: string, resul
 
 /**
  * get_pipeline_excel: the proposal as an Excel workbook with the CRM's columns and each line's state, for the user to enter by hand when
- * Cowork could not; named for the customer and the work.
+ * Cowork could not; named for the organisation and the work.
  */
 export async function pipelineExcel(user: User, workshopId: string, existing?: ExistingRecord[]): Promise<{ name: string; bytes: Buffer; proposal: PipelineProposal }> {
   const proposal = await getPipelineProposal(user, workshopId, existing);

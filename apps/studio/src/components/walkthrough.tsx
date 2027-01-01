@@ -127,7 +127,7 @@ function Matters({ items, around, figures }: { items: WalkthroughItem[]; around:
   );
 }
 
-/** What to say next: the question for the customer and the next step, large. */
+/** What to say next: the question for the organisation and the next step, large. */
 function Next({ items, around }: { items: WalkthroughItem[]; around: 'ltr' | 'rtl' }) {
   return (
     <ul className="grid gap-5 lg:grid-cols-2">

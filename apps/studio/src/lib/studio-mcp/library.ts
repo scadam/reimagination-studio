@@ -29,7 +29,7 @@ import { workshopUrl } from './views';
 
 /*
  * The scenario library: reviewed, de-identified demonstration packs that can be reused across accounts. Each scenario is a workshop in the
- * library's own space (so every service that works on a person's workshop works on it), with a customer pre-read deck and a scenario plugin
+ * library's own space (so every service that works on a person's workshop works on it), with a pre-read deck and a scenario plugin
  * that carry their own build tags, and demo servers that last a year. The starting scenarios come from the Adventure Works fixtures
  * (config/library/seed.yaml); curators add more by publishing a de-identified copy of a colleague's reviewed pack. Statistics (uses,
  * accounts reached, plugin downloads, accounts using Cowork afterwards, outcomes) are kept per scenario in one small record.
@@ -50,7 +50,7 @@ const Seed = z.object({
 export type ScenarioRecord = {
   scenario_id: string; title: string; industry: string; persona_role?: string; segment: Segment; summary: string; tests: Scenario['tests'];
   library_version: number; updated_at: string; workshop_id: string; source: 'seed' | 'published';
-  /** What stands for the customer in the pack's words; personalising swaps it for each account's name. */
+  /** What stands for the organisation in the pack's words; personalising swaps it for each account's name. */
   neutral_name: string;
 };
 /** How a scenario has been used, as stored: accounts reached and those using Cowork are listed (by account number or name), so each counts once. */
@@ -71,7 +71,7 @@ function seedFile(): z.infer<typeof Seed> | null {
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-// Words: a customer's name swapped for another, in every text of a pack
+// Words: an organisation's name swapped for another, in every text of a pack
 
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -91,7 +91,7 @@ function deepSwap<T>(value: T, swap: (s: string) => string): T {
   return walk(value) as T;
 }
 
-/** The ways a customer's name is likely to be written: as given and without a legal ending. */
+/** The ways an organisation's name is likely to be written: as given and without a legal ending. */
 export function nameVariants(name: string): string[] {
   const trimmed = name.replace(/\s+/g, ' ').trim();
   const plain = trimmed.replace(/\s*\([^)]*\)\s*$/, '').replace(/[,\s]+(ltd\.?|limited|plc|inc\.?|incorporated|corp\.?|corporation|llc|gmbh|ag|sa|nv|bv|group|holdings)$/i, '').trim();
@@ -111,7 +111,7 @@ type CopyOptions = {
 /**
  * The reusable part of a workshop: its skills (the current version of each, as text), the plan and tool needs, the two process maps, and fresh
  * copies of its demo servers (own token, own data, own expiry) so that nothing one account does reaches another. Evidence, notes, the case, the
- * summary and the deck story hold a customer's own words and figures, so they are never copied. Logos and templates are left out of skills.
+ * summary and the deck story hold an organisation's own words and figures, so they are never copied. Logos and templates are left out of skills.
  */
 async function copyPack(from: User, fromId: string, to: User, toId: string, o: CopyOptions): Promise<void> {
   const source = await getWorkshop(from, fromId);
@@ -168,7 +168,7 @@ let building: Promise<void> | undefined;
 let failure: { at: number; message: string } | undefined;
 const RETRY_AFTER_MS = 60_000;
 
-/** A library workshop's pack: the customer pre-read and the scenario plugin, built the way a customer would receive them. */
+/** A library workshop's pack: the pre-read and the scenario plugin, built the way an organisation would receive them. */
 async function packLibraryWorkshop(workshopId: string, neutral: string, title: string, scenarioId: string, forbidNames: string[] = [], scanLinks?: AccountLinks): Promise<StoredArtifact[]> {
   const w = await getWorkshop(LIBRARY_USER, workshopId);
   const deck = await makeDeck(LIBRARY_USER, w, { displayCustomer: neutral, style: 'customer_pre_read', variant: 'customer', locale: DEFAULT_LOCALE, scenarioId, forbidNames, scanLinks });
@@ -205,7 +205,7 @@ async function buildSeedWorkshop(fixture: SampleWorkshop, s: z.infer<typeof Seed
   return workshop.id;
 }
 
-/** A sample's stand-in telephone numbers must not reach a customer: a placeholder takes their place in the skills' text. */
+/** A sample's stand-in telephone numbers must not reach an organisation: a placeholder takes their place in the skills' text. */
 function withoutStandInPhones(fixture: SampleWorkshop): SampleWorkshop {
   return {
     ...fixture,
@@ -347,7 +347,7 @@ export type PersonalisedAccount = {
   artifacts: { kind: 'presentation' | 'cowork_plugin'; artifact_id: string; file_name: string; build_tag?: string; validation?: StoredArtifact['validation'] }[];
 };
 
-/** The process for the account under the customer of that name, reused when the same scenario was made for the same account before. */
+/** The process for the account under the organisation of that name, reused when the same scenario was made for the same account before. */
 async function processFor(user: User, acc: PersonaliseAccount, scenario: ScenarioRecord, account: AccountLinks) {
   const tree = await readTree(user);
   const customer = (acc.tpid ? tree.customers.find((c) => !c.sample && c.tpid === acc.tpid) : undefined) ?? tree.customers.find((c) => !c.sample && same(c.name, acc.customer_name));
@@ -388,7 +388,7 @@ async function personaliseOne(user: User, scenario: ScenarioRecord, acc: Persona
     await updateStats(scenario.scenario_id, (s) => { s.times_used += 1; if (!s.accounts.includes(key)) s.accounts.push(key); });
     return { customer_name: acc.customer_name, ...(acc.tpid ? { tpid: acc.tpid } : {}), workshop_id: workshop.id, web_url: workshopUrl(workshop.id), artifacts };
   } catch (error) {
-    // Nothing half-made is left behind: the pack, and the process and customer made for it.
+    // Nothing half-made is left behind: the pack, and the process and organisation made for it.
     if (target.newCustomer) await remove(user, 'customer', target.customerId).catch(() => undefined);
     else if (target.fresh) await remove(user, 'process', target.process.id).catch(() => undefined);
     else if (workshopId) await remove(user, 'workshop', workshopId).catch(() => undefined);
@@ -437,8 +437,8 @@ export type PublishInput = { workshop_id: string; title: string; industry: strin
 
 /**
  * A curator publishes a de-identified copy of a reviewed pack. The curator may reach a colleague's workshop for this purpose only, by its id and
- * only when a customer pack was made for it; the workshop records that, so its owner can see it. The copy replaces the customer's name with the
- * industry, leaves out canvases, summaries, account links, logos and the case, and is checked: a library file that still names the customer
+ * only when an organisation pack was made for it; the workshop records that, so its owner can see it. The copy replaces the organisation's name with the
+ * industry, leaves out canvases, summaries, account links, logos and the case, and is checked: a library file that still names the organisation
  * is refused.
  */
 export async function publishScenario(p: Principal, input: PublishInput): Promise<{ scenario_id: string; library_version: number }> {
@@ -462,7 +462,7 @@ export async function publishScenario(p: Principal, input: PublishInput): Promis
       }).catch((error) => { if (error instanceof NotFound) return undefined; throw error; });
     }
   }
-  if (!workshop) throw new ToolError(CODES.NOT_FOUND, `Workshop ${input.workshop_id} was not found.`, 'Check the workshop ID, and that a customer pre-read and a customer plugin were made for it.');
+  if (!workshop) throw new ToolError(CODES.NOT_FOUND, `Workshop ${input.workshop_id} was not found.`, 'Check the workshop ID, and that a pre-read and a plugin for the organisation\'s tenant were made for it.');
   const tree = await readTree(owner);
   const process = tree.processes.find((x) => x.id === workshop!.processId);
   const customerName = tree.customers.find((c) => c.id === process?.customerId)?.name ?? workshop.context.customer;
@@ -472,16 +472,16 @@ export async function publishScenario(p: Principal, input: PublishInput): Promis
   const deck = artifacts.filter((a) => a.kind === 'presentation' && a.audience === 'customer').pop();
   const plugin = artifacts.filter((a) => a.kind === 'cowork_plugin' && a.audience === 'customer' && a.validation?.passed && a.validation.customer_safe !== false).pop();
   if (!deck || !plugin) {
-    throw new ToolError(CODES.NOT_READY, 'The workshop needs a customer pre-read deck and a customer plugin export that passed validation.',
+    throw new ToolError(CODES.NOT_READY, 'The workshop needs a pre-read deck and a plugin for the organisation\'s tenant, exported and validated.',
       'Run create_presentation with variant customer and export_cowork_plugin with audience customer first.');
   }
   if (namesIn(`${input.title} ${input.summary ?? ''} ${input.persona_role ?? ''} ${input.industry}`, names).length) {
-    throw new ToolError(CODES.VALIDATION_FAILED, 'The scenario text names the customer. Use a title and summary without customer names.');
+    throw new ToolError(CODES.VALIDATION_FAILED, 'The scenario text names the organisation. Use a title and summary without names of organisations.');
   }
   for (const ref of workshop.skills) {
     const files = (await readVersion(owner, workshop.id, ref.id, ref.version)).files;
     if (files.some((f) => isBinary(f.body))) {
-      throw new ToolError(CODES.VALIDATION_FAILED, `The skill ${ref.name} contains a logo or a template, which could identify the customer.`, 'Remove the logos and templates from the skill, export the customer plugin again, then publish.');
+      throw new ToolError(CODES.VALIDATION_FAILED, `The skill ${ref.name} contains a logo or a template, which could identify the organisation.`, 'Remove the logos and templates from the skill, export the plugin for the organisation\'s tenant again, then publish.');
     }
   }
 

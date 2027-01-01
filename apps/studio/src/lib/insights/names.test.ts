@@ -1,4 +1,4 @@
-/** Tests for lib/insights/names: one key however a customer is typed, made-up names, sector and kind of work, a model's usual name. */
+/** Tests for lib/insights/names: one key however an organisation is typed, made-up names, sector and kind of work, a model's usual name. */
 import { describe, expect, it } from 'vitest';
 import { nameKey, nameSignal, sameOrganisation, sectorOf, themeOf } from './names';
 
@@ -14,8 +14,8 @@ describe('the usual name a model gives', () => {
   });
 });
 
-describe('customer names', () => {
-  it('gives one key to every way of writing a customer', () => {
+describe('organisation names', () => {
+  it('gives one key to every way of writing an organisation', () => {
     expect(nameKey('Larkfield Group plc')).toBe('larkfield');
     expect(nameKey('Larkfield')).toBe('larkfield');
     expect(nameKey('The Bank of Larkfield Corporation')).toBe('bank of larkfield');
@@ -40,7 +40,7 @@ describe('customer names', () => {
   });
 
   it('knows a name made only of placeholder words', () => {
-    for (const name of ['Test', 'Test customer', 'Demo company', 'Customer 1', 'Client A', 'My company', 'New customer', 'Sample', 'Example Org', 'Company X', 'asdf', 'Foo Bar', 'TBD']) {
+    for (const name of ['Test', 'Test customer', 'Demo company', 'Customer 1', 'Organisation 1', 'Client A', 'My company', 'New customer', 'New organisation', 'Sample', 'Example Org', 'Company X', 'asdf', 'Foo Bar', 'TBD']) {
       expect(nameSignal(name), name).toEqual({ kind: 'demo', reason: 'placeholder' });
     }
     expect(nameSignal('   ')).toEqual({ kind: 'demo', reason: 'placeholder' });

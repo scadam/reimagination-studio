@@ -30,7 +30,7 @@ Deleted files can be recovered for 7 days. Nothing is deleted by age.
 | To | What | When |
 | --- | --- | --- |
 | **GitHub Copilot** | The evidence, notes and names in the workshop, with the instructions for the task | Whenever someone asks for something a model makes. It runs on that person's own GitHub account, under the terms of their Copilot plan |
-| **Web search and public web pages** | Names of the customer, the process and the industry. Later searches can also carry figures from the case | Only with **Include web research** or **Find the cash** |
+| **Web search and public web pages** | Names of the organisation, the process and the industry. Later searches can also carry figures from the case | Only with **Include web research** or **Find the cash** |
 | **Microsoft Learn** | Search words about Microsoft products | With web research |
 | **Azure AI Speech**, in your subscription | The narration of a movie, or the sound of a recording | When a movie is made or a recording is added |
 | **GitHub**, `scadam/cowork-scenario-library` | Nothing. The Studio reads the public scenario library | When someone opens it |
@@ -59,7 +59,7 @@ There is no telemetry to the author of this sample, to Microsoft or to anyone el
 | **Uploads** | Limits on size, on the number of parts, and on what an archive really unpacks to |
 | **Addresses** | The Studio calls only public `https` addresses, checked at the moment it connects |
 | **Pages** | A content security policy, no framing by other sites, and no requests from other sites |
-| **People stay in charge** | They confirm the goal and today's process, review the skills, and approve anything that would go into another system. The Studio sends nothing to a customer |
+| **People stay in charge** | They confirm the goal and today's process, review the skills, and approve anything that would go into another system. The Studio never writes to other people for you |
 
 ## Known limits
 

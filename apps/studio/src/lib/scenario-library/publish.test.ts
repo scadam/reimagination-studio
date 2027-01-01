@@ -170,7 +170,7 @@ describe('publishing a promotion', () => {
     expect(pull.body).toContain('for 42 terms');
     expect(pull.body).toContain('gate 2, gpt-5.6-sol');
     expect(pull.body).toContain('### Reviewer\'s open points');
-    // The pull request is public: nothing in it names the customer, the workshop or who promoted it.
+    // The pull request is public: nothing in it names the organisation, the workshop or who promoted it.
     for (const secret of ['Kestrelmoor', 'kestrelmoor-invoice-checks', 'Service owner', 'w_sourceworkshop']) expect(JSON.stringify(calls.map((c) => c.body ?? null))).not.toContain(secret);
   });
 

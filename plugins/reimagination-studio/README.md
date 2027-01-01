@@ -1,6 +1,6 @@
 # Reimagination Studio plugin for Copilot Cowork
 
-Version 2.18.0, 31 December 2026.
+Version 2.19.0, 1 January 2027.
 
 **Turn how you work today into a plugin that does the routine part.** Attach a transcript and the documents behind a job, and say
 **"Turn this into a plugin"**. Cowork uses your organisation's Reimagination Studio to map how the work is done today, show what goes
@@ -27,18 +27,18 @@ A new version replaces the one installed. Remove the old one first if Cowork kee
 | "Turn this transcript into a plugin", with the file | Today's process, the new way, and a plugin that works in Cowork |
 | "Reimagine how we handle supplier invoices", with documents, or in your own words | The same, from whatever you have |
 | "Where should we start?" | Work worth changing, from the scenario library. Nothing is built |
-| "Add real examples for [customer]", with finished cases | They refine the skills, and the plugin comes back up to date |
+| "Add real examples for [organisation]", with finished cases | They refine the skills, and the plugin comes back up to date |
 | "The team is six people", "The pilot measured 83%" | The cost and benefit, with your own figures |
-| "Prepare Workshop 1 for [customer]" | The agenda and the questions that matter most |
+| "Prepare Workshop 1 for [organisation]" | The agenda and the questions that matter most |
 | "What should I ask next?" with your notes | The next questions, while you are in the room |
-| "Make the plugin for [customer]" | The plugin for others to test, checked for anything internal |
-| "Plan the pilot for [customer]", "Readout for [customer]" | A dated pilot plan, then the results against the baseline |
-| "Prioritise [customer]'s use cases" with a list | Every item scored, and the few to build first |
-| "Programme update for [customer]" | Where each piece of work is, and what is in the way |
-| "Give me a demo for [customer]" | A made-up example to show: a plugin, a deck with a movie, and sample files |
-| "Get me the plugin for [customer]" | Files the Studio made before |
+| "Make the plugin for [organisation]" | The plugin for others to test, checked for anything internal |
+| "Plan the pilot for [organisation]", "Readout for [organisation]" | A dated pilot plan, then the results against the baseline |
+| "Prioritise [organisation]'s use cases" with a list | Every item scored, and the few to build first |
+| "Programme update for [organisation]" | Where each piece of work is, and what is in the way |
+| "Give me a demo for [organisation]" | A made-up example to show: a plugin, a deck with a movie, and sample files |
+| "Get me the plugin for [organisation]" | Files the Studio made before |
 
-A **customer** is whoever the work belongs to. In your own organisation that is a department or a team.
+An **organisation** is whoever the work belongs to: a company, a department or a business area.
 
 ## The skills
 
@@ -48,7 +48,7 @@ A **customer** is whoever the work belongs to. In your own organisation that is 
 | `reimagine` | From transcripts, documents or a description to a working plugin |
 | `suggest-demo` | Finding work worth changing, and the scenario library |
 | `log-work` | Adding evidence, and skills built in Cowork |
-| `customer-plugin` | A plugin for others to run, Autopilot routines, app packages and the cost and benefit |
+| `package-plugin` | A plugin for others to run, Autopilot routines, app packages and the cost and benefit |
 | `prepare-workshop` | The agenda and the questions for a workshop with the team |
 | `plan-pilot`, `readout` | The pilot's plan and its results |
 | `prioritise`, `review` | A long list scored, and the monthly review of the few chosen |

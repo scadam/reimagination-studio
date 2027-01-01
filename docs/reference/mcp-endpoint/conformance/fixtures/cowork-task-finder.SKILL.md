@@ -8,7 +8,7 @@ description: >-
 
 # Cowork task finder
 
-This is the self-serve form of the questions a Microsoft specialist asks in a Cowork workshop. Ask one question at a
+This is the self-serve form of the questions a facilitator asks in a Cowork workshop. Ask one question at a
 time, keep the answers short, and keep a small table of candidate tasks as you go.
 
 ## The four tests

@@ -2,7 +2,7 @@ import { hideName } from '../hide-name';
 import type { WalkthroughItem, WalkthroughScene } from '../model';
 
 /**
- * The scenes with the customer's name hidden (Hide names, for sharing the screen): every mention of the name in every word the screen or
+ * The scenes with the organisation's name hidden (Hide names, for sharing the screen): every mention of the name in every word the screen or
  * the talk track shows, file names included, becomes the alias.
  */
 export function hideScenes(scenes: WalkthroughScene[], name: string | undefined, alias: string): WalkthroughScene[] {

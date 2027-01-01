@@ -17,7 +17,7 @@ afterAll(() => vi.unstubAllGlobals());
 describe('contract 2.9.0: the journey, in a Studio that keeps no account positions', () => {
   const t = person('journey-seller');
 
-  it('shows where each customer is on the journey, newest first, with the next step to take', async () => {
+  it('shows where each organisation is on the journey, newest first, with the next step to take', async () => {
     for (const [customer, process] of [['Contoso Bank', 'Supplier onboarding'], ['Fabrikam', 'Claims triage']]) {
       const proc = await ok(t, 'create_customer_process', { customer_name: customer, process_name: process });
       await ok(t, 'create_workshop', { process_id: proc.process_id, title: `${process} - December 2026` });

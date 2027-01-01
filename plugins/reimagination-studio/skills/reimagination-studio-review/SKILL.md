@@ -1,13 +1,13 @@
 ---
 name: reimagination-studio-review
 description: >-
-  The programme update for a customer: every piece of work it has in Reimagination Studio (each item chosen from its scored list of use
+  The programme update for an organisation: every piece of work it has in Reimagination Studio (each item chosen from its scored list of use
   cases is a workshop), where each is on the journey, its next step and what its last review said, in one table in the reply. Asks once
   what is in the way, the help needed and what was learned (or reads the meeting's notes), and on the user's word keeps it as the month's
   review, so the home page and next month's update show it. A slide only when asked. Use when the user says
-  "Programme update for [customer]", "Give me a programme update", "What's the status of [customer]'s programme?", "Where are
-  [customer]'s projects?", "Prepare the monthly review for [customer]", "Here are the notes from [customer]'s monthly review" or "Record
-  [customer]'s review: ...". Do NOT use to score a list of use cases (reimagination-studio-prioritise), for one workshop's next step
+  "Programme update for [organisation]", "Give me a programme update", "What's the status of [organisation]'s programme?", "Where are
+  [organisation]'s projects?", "Prepare the monthly review for [organisation]", "Here are the notes from [organisation]'s monthly review" or "Record
+  [organisation]'s review: ...". Do NOT use to score a list of use cases (reimagination-studio-prioritise), for one workshop's next step
   (reimagination-studio-start) or the pilot's readout (reimagination-studio-readout).
 metadata:
   version: "2.13.0"
@@ -17,7 +17,7 @@ metadata:
 
 # Reimagination Studio: the programme update
 
-A customer's programme is the few pieces of work it chose from its long list (reimagination-studio-prioritise scores the list and starts
+An organisation's programme is the few pieces of work it chose from its long list (reimagination-studio-prioritise scores the list and starts
 a workshop for each). Once a month its leaders review them: where each is, what is in the way, the help needed, what was learned and the
 next steps. Each piece of work is a workshop in the Studio, so the Studio already knows where each is and what comes next. This skill puts
 that in one table, asks once for what only people know, and keeps it.
@@ -35,10 +35,10 @@ that in one table, asks once for what only people know, and keeps it.
 
 1. `get_studio_status`: reading needs `journey`; keeping the review needs `monthly_review` (contract 2.13.0). Without it, say in one line
    that the Studio needs updating; the table is still made and nothing is kept.
-2. `get_journey` with the customer (`customer_name`, or `tpid`). Several customers match: one `AskUserQuestion`, "Which customer?". None,
-   or no workshops: say so in one line, and offer "**Prioritise <customer>'s use cases**" (reimagination-studio-prioritise: attach the
+2. `get_journey` with the organisation (`customer_name`, or `tpid`). Several organisations match: one `AskUserQuestion`, "Which organisation?". None,
+   or no workshops: say so in one line, and offer "**Prioritise <organisation>'s use cases**" (reimagination-studio-prioritise: attach the
    worksheet or list; it scores every item, proposes the top few and starts a workshop for each).
-3. The pieces of work are the customer's workshops. None yet: say so in one line, and offer "**Prioritise <customer>'s list**".
+3. The pieces of work are the organisation's workshops. None yet: say so in one line, and offer "**Prioritise <organisation>'s list**".
 
 ## Step 1. The table
 
@@ -78,18 +78,18 @@ Studio: the home page and next month's review show it."
 
 ## Step 4. A slide, only when asked
 
-"Make it a slide" (or "one slide for the leaders"): one 16:9 slide with Cowork's own PowerPoint skill, titled "<customer>: monthly review,
+"Make it a slide" (or "one slide for the leaders"): one 16:9 slide with Cowork's own PowerPoint skill, titled "<organisation>: monthly review,
 <Month YYYY>", the table as it stands, each status as its word with a coloured dot beside it (green on track, amber at risk, red
 blocked, blue done, grey not reviewed), never the colour alone, in plain styling the user can brand. Save it in `working/rs-review/`, publish it with `CopyArtifact(surface="output",
-source="working/rs-review/<file>", destination="<file>")` as "<customer> - monthly review - <Mon YYYY>.pptx", and confirm it with Glob in
+source="working/rs-review/<file>", destination="<file>")` as "<organisation> - monthly review - <Mon YYYY>.pptx", and confirm it with Glob in
 `output/`. One file.
 
 ## Step 5. Reply and one next step
 
 The table and the line of counts, then **one next step**, in bold:
 
-- the first review for this customer: "**Say every month** and I will draft this review on the first Monday of each month." On "every
+- the first review for this organisation: "**Say every month** and I will draft this review on the first Monday of each month." On "every
   month": tool search `SetupScheduledPrompt|GetScheduledPrompts`; `SetupScheduledPrompt` for the first Monday of each month at 08:00, each
-  run in a new conversation, with the prompt "Use reimagination-studio-review to prepare the monthly review for <customer>. Keep nothing
+  run in a new conversation, with the prompt "Use reimagination-studio-review to prepare the monthly review for <organisation>. Keep nothing
   until I say." Choose Activate, not Run now. No scheduling tool: say so in one line;
 - otherwise the next step of the first piece of work that is blocked or at risk (its `next.say`), or of the one furthest behind.

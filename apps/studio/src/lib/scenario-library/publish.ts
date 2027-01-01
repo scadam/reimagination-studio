@@ -36,7 +36,7 @@ export class PublishRefused extends Error {
 const REFUSALS: Record<Blocker, string> = {
   running: 'The promotion is still working. Wait for it to finish.',
   failed: 'The promotion failed, so it cannot be published.',
-  scan: 'The scan for anything that identifies the customer has not passed, so it cannot be published.',
+  scan: 'The scan for anything that identifies the organisation has not passed, so it cannot be published.',
   review: 'Resolve the mandatory review findings and run a fresh review before publishing.',
   movie: 'There is no movie yet: make the movie first.',
   published: 'This promotion is already published.',
@@ -125,7 +125,7 @@ export function openPointLines(p: Promotion, deny: DenyList | undefined): string
 
 /**
  * The pull request's description: what the skill does, for whom, how it was checked, and the reviewer's open points on its quality.
- * Nothing in it comes from the customer.
+ * Nothing in it comes from the organisation.
  */
 export function pullRequestBody(p: Promotion, deny?: DenyList): string {
   const e = p.entry!;
@@ -148,8 +148,8 @@ export function pullRequestBody(p: Promotion, deny?: DenyList): string {
     '',
     '### How it was checked',
     '',
-    `- **Nothing that identifies the customer (gate 1).** A deterministic scan of every text file of the skill, its sample files, its pack model and the files its example run built, for ${gate1.terms} terms that could tell where it came from (names, account identifiers, people, email addresses, domains, host names and brand colours), case-insensitive and by whole word, and for any email address, link or telephone number: nothing found${gate1.rounds ? ` after ${gate1.rounds} ${gate1.rounds === 1 ? 'round' : 'rounds'} of fixes` : ''}.`,
-    `- **A second model's review (gate 2, ${review.model}).** Could anyone tell which customer or project it came from: no. Does it run on its sample files alone: yes. Is it as good as the library's skills: ${review.asGood.answer === 'yes' ? 'yes' : 'not yet (see the open points)'}.`,
+    `- **Nothing that identifies the organisation (gate 1).** A deterministic scan of every text file of the skill, its sample files, its pack model and the files its example run built, for ${gate1.terms} terms that could tell where it came from (names, account identifiers, people, email addresses, domains, host names and brand colours), case-insensitive and by whole word, and for any email address, link or telephone number: nothing found${gate1.rounds ? ` after ${gate1.rounds} ${gate1.rounds === 1 ? 'round' : 'rounds'} of fixes` : ''}.`,
+    `- **A second model's review (gate 2, ${review.model}).** Could anyone tell which organisation or project it came from: no. Does it run on its sample files alone: yes. Is it as good as the library's skills: ${review.asGood.answer === 'yes' ? 'yes' : 'not yet (see the open points)'}.`,
     '- **Built by the kit.** The sample files and the example output were built with the kit\'s own scripts (`scripts/sample_files.py` and `scripts/cwkit.py`), and the skill passes the Studio\'s package checks for Cowork.',
     '- **The movie** was made by the Studio\'s movie generator from the real cards and files of the example run.',
     '',
@@ -189,10 +189,10 @@ function bodyOf(members: Promotion[], deny: (DenyList | undefined)[], branch: st
   const full = [intro, ...members.map((m, i) => pullRequestBody(m, deny[i]))].join('\n---\n\n');
   if (full.length <= MOST_BODY) return full;
   return [intro, ...members.map((m) => `- **${m.entry!.title}** (\`${m.skill}\`): ${m.entry!.summary}`), '',
-    'Each skill passed both gates: nothing that identifies the customer, and a second model\'s review. Their open points are kept with each promotion in Reimagination Studio.', ''].join('\n');
+    'Each skill passed both gates: nothing that identifies the organisation, and a second model\'s review. Their open points are kept with each promotion in Reimagination Studio.', ''].join('\n');
 }
 
-/** The promotion's deny-list, which keeps the customer out of the public description. */
+/** The promotion's deny-list, which keeps the organisation out of the public description. */
 const denyOf = (p: Promotion) => getPromotionFile(p.id, 'deny.json').then((b) => (b ? JSON.parse(b.toString('utf8')) as DenyList : undefined)).catch(() => undefined);
 
 /**

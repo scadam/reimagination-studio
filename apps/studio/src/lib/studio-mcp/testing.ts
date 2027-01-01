@@ -160,11 +160,11 @@ const finished = (what: string, j: { status: string; error?: unknown }) => {
 /** What buildPack made for one account: its process and workshop, the deck, plugin and demo server, and the account's identifiers. */
 export type Pack = {
   processId: string; workshopId: string; deck: any; plugin: any; server: any;
-  /** The identifiers a customer file must never carry. */
+  /** The identifiers a file to share must never carry. */
   tpid: number; opportunity: string; hubId: string;
 };
 
-/** Everything a person does for one account: a process and workshop, evidence, analysis, skills, a demo server, a customer pre-read and a customer plugin. `between` runs after the skills and servers exist and before the pre-read and plugin are made. */
+/** Everything a person does for one account: a process and workshop, evidence, analysis, skills, a demo server, a pre-read and a plugin for the organisation's tenant. `between` runs after the skills and servers exist and before the pre-read and plugin are made. */
 export async function buildPack(token: string, o: { customer: string; tpid: number; opportunity: string; process?: string; skills?: string[]; between?: (workshopId: string) => Promise<void> }): Promise<Pack> {
   const hubId = `hub-${o.tpid}`;
   const proc = await ok(token, 'create_customer_process', {

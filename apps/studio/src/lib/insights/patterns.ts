@@ -3,14 +3,14 @@ import type { Facts } from './portfolio';
 import { STAGES, type Commentary, type CommentaryPattern, type Kind, type PatternRow, type Patterns, type Readiness, type Stage } from './types';
 
 /**
- * Real work grouped by the kind of work, to show leadership what recurs across customers and what is ready to be packaged for
+ * Real work grouped by the kind of work, to show leadership what recurs across organisations and what is ready to be packaged for
  * reuse, with what its value cases claim and what its diagnoses found. A pure function of the report's rows: counts, categories,
- * the customers' and processes' names (which the Usage view already shows), never what a model wrote.
+ * the organisations' and processes' names (which the Usage view already shows), never what a model wrote.
  */
 export type PatternInput = {
   id: string;
   customer: string;
-  /** Groups the spellings of one customer. */
+  /** Groups the spellings of one organisation. */
   customerKey: string;
   process: string;
   owner: string;
@@ -75,7 +75,7 @@ function typicalValue(rows: PatternInput[]): { currency?: string; median?: numbe
   };
 }
 
-/** Whether a set of workshops is built for two or more customers (package), seen with two or more (emerging), or with one. */
+/** Whether a set of workshops is built for two or more organisations (package), seen with two or more (emerging), or with one. */
 function readinessOf(rows: PatternInput[]): Readiness {
   const customers = new Set(rows.map((r) => r.customerKey)).size;
   const built = new Set(rows.filter((r) => has(r, 'built')).map((r) => r.customerKey)).size;
@@ -134,7 +134,7 @@ function kindRow(theme: string, rows: PatternInput[]): PatternRow {
   };
 }
 
-/** Real work so far by kind of work, with its value cases and its diagnoses. Work for demo, sample and undecided customers is left out. */
+/** Real work so far by kind of work, with its value cases and its diagnoses. Work for demo, sample and undecided organisations is left out. */
 export function patternsOf(all: PatternInput[]): Patterns {
   const real = all.filter((r) => r.kind === 'real');
   const analysed = real.filter((r) => has(r, 'analysed'));

@@ -18,11 +18,11 @@ export const dynamic = 'force-dynamic';
 
 /**
  * A deck drawn on the Studio: the one deck (executive: the story, the movie, the demo, both workshops' agendas and questions, the pilot), the
- * customer pre-read, or a workshop-pack deck (its data, from the scenario library, the question bank and the pilot, lives here):
+ * pre-read, or a workshop-pack deck (its data, from the scenario library, the question bank and the pilot, lives here):
  * ?style=executive|customer_pre_read|discovery|build|pilot|readout|account_plan|account_briefing&variant=internal|customer.
- * The pre-read is always the customer's; the account plan and the account briefing (from the workshop's account position) always internal.
- * An internal one deck, discovery or build deck carries the concept movie when the Studio has drawn it for the current design. A deck for
- * the customer is checked for the account's identifiers, as the Cowork connector checks it.
+ * The pre-read is always a copy to share; the account plan and the account briefing (from the workshop's account position) always internal.
+ * An internal one deck, discovery or build deck carries the concept movie when the Studio has drawn it for the current design. A deck to share
+ * is checked for the account's identifiers, as the Cowork connector checks it.
  */
 export const GET = api<Params<{ id: string }>>(async (user, request, { params }) => {
   const { id } = await params;
@@ -58,7 +58,7 @@ export const GET = api<Params<{ id: string }>>(async (user, request, { params })
   });
   if (variant === 'customer') {
     const found = await customerDeckFindings(rendered.bytes, identifiersOf(process?.account));
-    if (found.length) throw new BadRequest(`The customer deck contains ${findingsText(found)}. Find it under the same heading in the facilitator's copy or the executive deck, remove it from the workshop and make the deck again.`);
+    if (found.length) throw new BadRequest(`The deck to share contains ${findingsText(found)}. Find it under the same heading in the facilitator's copy or the executive deck, remove it from the workshop and make the deck again.`);
   }
   track(user, 'export.deck', { w: id, d: `${style} · ${variant}` });
   const name = `${deckBaseName(customer, w.name, style)}${variant === 'customer' && pack ? ` (${tFor(locale)('downloads.forCustomer')})` : ''}.pptx`;
@@ -66,7 +66,7 @@ export const GET = api<Params<{ id: string }>>(async (user, request, { params })
     headers: {
       'content-type': 'application/vnd.openxmlformats-officedocument.presentationml.presentation', 'content-disposition': attachment(name),
       'cache-control': 'no-store', 'x-content-type-options': 'nosniff',
-      // What the customer copy left out, for the Downloads tab to say (counts and slide numbers only).
+      // What the copy to share left out, for the Downloads tab to say (counts and slide numbers only).
       ...(rendered.contactsRemoved ? { [CONTACTS_REMOVED_HEADER]: JSON.stringify(rendered.contactsRemoved) } : {}),
     },
   });

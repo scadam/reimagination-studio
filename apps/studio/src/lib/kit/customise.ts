@@ -152,7 +152,7 @@ export function restyled(kit: DemoKit, theme: FilmTheme, edit: Pick<FilmEdit, 'i
 }
 
 const SYSTEM = `You change a concept movie exactly as the person asks and keep everything else as it is. The movie opens a live demo of
-Copilot Cowork for a customer: an engine draws it from the spec below, and the narration is spoken over it.
+Copilot Cowork for an organisation: an engine draws it from the spec below, and the narration is spoken over it.
 
 Return only what changes, each part whole: in the "film" field, the top-level fields that change (the whole kpi object, the whole labels object,
 every item of a list such as pills or outputs); in narration, the lines that change, by beat; in stages, every label of the strip

@@ -31,7 +31,7 @@ const hue = (c: string) => {
   return (((max === r ? (g - b) / d : max === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60) + 360) % 360;
 };
 
-describe('the customer\'s colours in a film', () => {
+describe('the organisation\'s colours in a film', () => {
   it('keeps a dark brand accent, takes the brand colour nearest it in hue for the gradients, and a light tint of it', () => {
     const [a1, a2, tint] = brandColours({ accent: '#00539F', palette: ['#EE1C2E', '#00A3E0', '#FFD100', '#1F2A44'] });
     expect(a1).toBe('#00539F');
@@ -81,7 +81,7 @@ describe('the customer\'s colours in a film', () => {
   });
 });
 
-describe('the customer\'s brand where the Studio holds it', () => {
+describe('the organisation\'s brand where the Studio holds it', () => {
   const user: User = { ownerKey: 'film-brand', partition: partitionOf('film-brand'), name: 'Film brand', email: 'film-brand@contoso.com', local: false };
   const evidence = (id: string, name: string, type: string): Evidence =>
     ({ id, name, size: 2_000, type, uploadedAt: '2026-12-01T10:00:00Z', note: '', status: 'read', chars: 10, images: 0 });
@@ -89,7 +89,7 @@ describe('the customer\'s brand where the Studio holds it', () => {
 <a:clrScheme name="Brand"><a:dk2><a:srgbClr val="1F2A44"/></a:dk2><a:accent1><a:srgbClr val="6D2077"/></a:accent1><a:accent2><a:srgbClr val="00A0AF"/></a:accent2>
 <a:accent3><a:srgbClr val="E35205"/></a:accent3></a:clrScheme></a:themeElements></a:theme>`;
 
-  it('takes the colours of the customer\'s own deck and the logo uploaded for the demo server\'s views, else a skill\'s', async () => {
+  it('takes the colours of the organisation\'s own deck and the logo uploaded for the demo server\'s views, else a skill\'s', async () => {
     const id = 'w_filmbrand1';
     const zip = new JSZip();
     zip.file('ppt/theme/theme1.xml', theme);
@@ -121,7 +121,7 @@ describe('the customer\'s brand where the Studio holds it', () => {
   });
 });
 
-describe('a film drawn before its customer\'s brand was known', () => {
+describe('a film drawn before its organisation\'s brand was known', () => {
   const user: User = { ownerKey: 'film-brand-media', partition: partitionOf('film-brand-media'), name: 'Film', email: 'film-media@contoso.com', local: false };
   const kit = (): DemoKit => ({
     version: 2, title: 't', premise: 'p', persona: 'r', steps: [], documents: [], film: {}, narration: [], locale: 'en-GB', basis: 'b', createdAt: 'x',
@@ -140,7 +140,7 @@ describe('a film drawn before its customer\'s brand was known', () => {
     return zip.generateAsync({ type: 'nodebuffer' });
   };
 
-  it('keeps it, without drawing it again, for a customer with no brand: it goes in the deck as it is', async () => {
+  it('keeps it, without drawing it again, for an organisation with no brand: it goes in the deck as it is', async () => {
     const id = await workshop('Unbranded');
     expect(filmReady(await getWorkshop(user, id), true)).toBe(false);
     const media = await ensureFilmMedia(user, id, () => undefined);
@@ -148,7 +148,7 @@ describe('a film drawn before its customer\'s brand was known', () => {
     expect(filmReady(await getWorkshop(user, id), true)).toBe(true);
   });
 
-  it('lets its MP4 go when the customer\'s own file brings their brand, so the next deck draws it in their colours', async () => {
+  it('lets its MP4 go when the organisation\'s own file brings their brand, so the next deck draws it in their colours', async () => {
     const id = await workshop('Branded later');
     await ensureFilmMedia(user, id, () => undefined);
     await addEvidence(user, id, 'notes.md', Buffer.from('# Notes'));

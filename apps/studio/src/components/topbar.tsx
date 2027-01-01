@@ -243,7 +243,7 @@ function HelpDialog({ stage, links, onClose }: { stage?: Stage; links?: Me['link
 
 /**
  * The bar across the top of the home, workshop and admin pages: the Studio's name (home), the breadcrumbs, Hide names (to share the screen
- * with a customer), What's new, Help for the page (`stage` on a workshop), a badge until GitHub Copilot is connected, the usage pages
+ * with an organisation), What's new, Help for the page (`stage` on a workshop), a badge until GitHub Copilot is connected, the usage pages
  * for service owners and the settings dialog, which a run that needs GitHub Copilot opens (CONNECT_EVENT). Under it, a banner while a
  * service owner is working in a colleague's workspace (hidden, with the usage link, while names are hidden).
  */

@@ -18,7 +18,7 @@ Reimagination Studio turns how you work today into skills and tools that do the 
 - [If something doesn't work](#if-something-doesnt-work)
 - [Words you will meet](#words-you-will-meet)
 
-**In a hurry?** In Cowork, attach a transcript and say *"Turn this into a plugin"*. In the browser: connect GitHub Copilot, open **Customers**, add a customer, a team and a workshop, put your files on **Evidence**, and press **Do it all now**. Come back in a quarter of an hour. Read what it understood before you build on it.
+**In a hurry?** In Cowork, attach a transcript and say *"Turn this into a plugin"*. In the browser: connect GitHub Copilot, open **Organisations**, add an organisation, a team and a workshop, put your files on **Evidence**, and press **Do it all now**. Come back in a quarter of an hour. Read what it understood before you build on it.
 
 ## Start
 
@@ -37,7 +37,7 @@ You can leave the rest of Settings as it is:
 | **Reviewer** | A second model that checks each skill before you see it. **Automatic** uses one from another family when that helps |
 | **Reasoning** | How long the models think. **Balanced** is right for most work |
 
-**At the top of every page** there are three more buttons. **Hide names** replaces customers' names, for when you share your screen. The megaphone shows what's new in the Studio. **?** explains the page you are on.
+**At the top of every page** there are three more buttons. **Hide names** replaces the organisations' names, for when you share your screen. The megaphone shows what's new in the Studio. **?** explains the page you are on.
 
 ## Do it from Copilot Cowork
 
@@ -83,9 +83,9 @@ Open one to see the work, what goes in, what comes out, and a movie of it. **Use
 
 ## Set up a piece of work
 
-**Customers** has three columns, from left to right: a customer, a team or process there, and a workshop. The workshop holds the evidence, the case and the skills. **In your own organisation, a customer is a department or a business area.**
+**Organisations** has three columns, from left to right: an organisation, a team or process there, and a workshop. The workshop holds the evidence, the case and the skills. **An organisation can be a whole company, a department or a business area.**
 
-![Customers: the customer, its teams and processes, and the workshops for the chosen one](images/home.png)
+![Organisations: the organisation, its teams and processes, and the workshops for the chosen one](images/home.png)
 
 The **⋯** next to each name renames, copies, moves or deletes it. **Duplicate** a workshop to try something without touching the original.
 
@@ -118,7 +118,7 @@ Then there are two ways on:
 | **Analyse** | Draws today's process first, for you to check. After that it designs the new way | A few minutes for each |
 | **Do it all now** | Both at once, without the check | 5 to 15 minutes |
 
-**Include web research** also looks up what matters in this industry, how this kind of process works, and the customer's published figures. It takes longer. The first searches use only the names, never your files.
+**Include web research** also looks up what matters in this industry, how this kind of process works, and the organisation's published figures. It takes longer. The first searches use only the names, never your files.
 
 **Open questions** are worth answering. Each says what the answer would change. **Re-analyse** uses your answers.
 
@@ -130,7 +130,7 @@ Today's process as a map, with what goes wrong in it.
 
 ![Today: the map of the process, and the problems in it with how sure the Studio is of each](images/today.png)
 
-**Diagnosis** lists the problems. Each says which steps it concerns and how sure the Studio is: *seen in the evidence*, *the customer's words*, worked out, or an assumption to check. Point at a problem to see its steps light up.
+**Diagnosis** lists the problems. Each says which steps it concerns and how sure the Studio is: *seen in the evidence*, *the team's words*, worked out, or an assumption to check. Point at a problem to see its steps light up.
 
 **Check it with the people who do the work.** Drag a step to move it, double-click to change its words, and connect steps by drawing from one to the other. **Tidy** lays it out again. **Confirm today and make the new way** starts the next part.
 
@@ -230,8 +230,8 @@ Everything you take away, grouped by where it goes.
 | --- | --- |
 | **To try in Cowork** | The plugin, with the skills you choose and their connections, and the sample files |
 | **For you** | The deck with everything in it, including notes for the presenter. **Share this workshop** makes one file that a colleague can import |
-| **For the customer** | The movie, and a deck to read beforehand. It leaves out notes, prices, email addresses and telephone numbers |
-| **For the customer's tenant** | The plugin to test there, and Launchpad for Cowork, which helps people start using Cowork with their own work |
+| **To share** | The movie, and a deck to read beforehand. It leaves out notes, prices, email addresses and telephone numbers |
+| **For the organisation's tenant** | The plugin to test there, and Launchpad for Cowork, which helps people start using Cowork with their own work |
 
 **To use a plugin:** in Cowork, open **Plugins** (or **Customize**, **Plugins**), upload the ZIP file as it is, and share it with **Only you**. Remove an older version first.
 
@@ -243,7 +243,7 @@ Everything you take away, grouped by where it goes.
 
 - **Your work is yours.** Colleagues don't see it. The people who run the Studio can open it.
 - **To hand a workshop over,** use **Share this workshop** on Downloads. The other person chooses **Import** on the home page. It's a copy, and it contains all the evidence.
-- **To give something to a customer,** use only what is under **For the customer**, and read it first.
+- **To give something to other people,** use only what is under **To share**, and read it first.
 
 ## Good habits
 

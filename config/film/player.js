@@ -7,8 +7,8 @@
  *     so that every frame of the deck's MP4 is exactly what the tab shows.
  * Everything on screen is a pure function of the time, so a frame drawn twice is the same frame.
  * The document provides window.__FILM__ = { mode, spec, narration, strings, sound, poster, fonts, css, title, sub } and the engine's
- * createFilm before this script runs. A film in the customer's brand has spec.brand (lib/film/brand.ts): the engine draws its colours and,
- * on the end card, its logo; the head here carries the logo, or the customer's name in their colours.
+ * createFilm before this script runs. A film in the organisation's brand has spec.brand (lib/film/brand.ts): the engine draws its colours and,
+ * on the end card, its logo; the head here carries the logo, or the organisation's name in their colours.
  */
 (function () {
   'use strict';
@@ -43,7 +43,7 @@
   var head = el('header', 'head');
   head.appendChild(el('div', 'title', D.title || ''));
   if (D.sub) head.appendChild(el('div', 'sub', D.sub));
-  // A film in the customer's brand carries their mark at the head's far end: their logo, else their name in their colours.
+  // A film in the organisation's brand carries their mark at the head's far end: their logo, else their name in their colours.
   var brand = (D.spec && D.spec.brand) || null;
   var brandMark = null;
   if (brand && (brand.logo || brand.colours)) {

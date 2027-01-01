@@ -38,7 +38,7 @@ export type EngagementPlan = {
   dates?: PackDates;
   cohort?: { size?: number; user_type?: string };
   budget_owner_role?: string;
-  /** For the account team only: never on a deck for the customer. macc_headroom and macc_state: what the customer's Azure commitment could still pay for. */
+  /** For the account team only: never on a deck for the organisation. macc_headroom and macc_state: what the organisation's Azure commitment could still pay for. */
   account?: { budget_used_pct?: number; macc_headroom?: number; currency?: string; note?: string; macc_state?: string };
   /** The teams' work the account plan suggests (set_engagement since 2.11.0), kept with the account's position: the briefing shows them first. */
   targets?: EngagementTarget[];

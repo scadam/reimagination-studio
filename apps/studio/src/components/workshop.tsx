@@ -84,7 +84,7 @@ function CuratorNotice({ access }: { access: NonNullable<Workshop['curatorAccess
 
 /**
  * The workshop page (/w/<id>): its stages as tabs, from Goal to Downloads, each ticked when done, with the next step one click away; or
- * the customer's account plan read-only. Back from GitHub it says how connecting went and carries on with the run started before; a
+ * the organisation's account plan read-only. Back from GitHub it says how connecting went and carries on with the run started before; a
  * link's ?tab= opens that tab (earlier tab names too), otherwise the one last open here.
  */
 export function WorkshopView({ id }: { id: string }) {
@@ -144,11 +144,11 @@ export function WorkshopView({ id }: { id: string }) {
 
   const w = state.workshop;
   const { presenting } = usePresenter();
-  // With names hidden the customer is "Customer", and its name is hidden wherever the process or the workshop's name repeats it.
+  // With names hidden the organisation is "Organisation", and its name is hidden wherever the process or the workshop's name repeats it.
   const alias = t('presenter.customer');
   const hide = (text: string) => (presenting && w ? hideName(text, w.context.customer, alias) : text);
   const customerName = w ? (presenting ? alias : w.context.customer) : '';
-  // The account plan Cowork keeps for a customer is not a piece of work: it opens read-only, without the tabs.
+  // The account plan Cowork keeps for an organisation is not a piece of work: it opens read-only, without the tabs.
   const plan = Boolean(w && isAccountProcess(w.context.process));
   const counts: Partial<Record<Stage, number>> = w ? { evidence: w.evidence.length, build: w.skills.length, downloads: state.files.length } : {};
   const done = w ? stagesDone(w) : undefined;

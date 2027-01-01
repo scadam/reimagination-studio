@@ -124,7 +124,7 @@ export const workshopFile = (a: StoredArtifact): WorkshopFile => ({
 /** A file name as it would appear in a tracking email, without the build tag, the extension or punctuation, for matching. */
 export const plainName = (s: string): string => s.toLowerCase().replace(TAG_IN, '').replace(/\.(pptx|zip|pdf|docx|mp4)$/i, '').replace(/[^a-z0-9]+/g, ' ').trim();
 
-/** What find_artifacts searches a person's files by: a build tag, a file name, an account number or a customer, of one kind or any, up to a limit. */
+/** What find_artifacts searches a person's files by: a build tag, a file name, an account number or an organisation, of one kind or any, up to a limit. */
 export type ArtifactSearch = { build_tag?: string; file_name?: string; tpid?: number; customer_name?: string; kind?: string; limit?: number };
 
 /** Artifacts by build tag, by the name shown in a tracking email (with or without its tag), or by account. Latest version of each. */

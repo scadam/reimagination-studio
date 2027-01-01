@@ -1,6 +1,6 @@
 /**
  * The design system of a demo server's designed views: a compact stylesheet for the chat (Cowork shows a view inline in a frame up to
- * 720 by 640 pixels), the customer's colours worked out for light and dark so that text stays readable, and the reference a model reads
+ * 720 by 640 pixels), the organisation's colours worked out for light and dark so that text stays readable, and the reference a model reads
  * before it writes a view. The components are classes the model composes in its HTML (a headline answer, KPI tiles, pills, exception
  * callouts, compact tables, timelines, record cards, buttons); the SDK (view-sdk.ts) draws the charts and the "+N more" rows.
  */

@@ -8,5 +8,5 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
 /** The name of the reference-scenario evidence file a demo built from the scenario carries (so a workshop's scenario can be found again). */
 export const referenceFileName = (s: { work: string }) => `Reference scenario - ${slug(s.work)}.md`;
 
-/** A reference supplied by the library, not the customer's own evidence. */
+/** A reference supplied by the library, not the organisation's own evidence. */
 export const isReferenceEvidence = (name: string) => /^Reference scenario - .+\.md$/i.test(name.trim());

@@ -451,7 +451,7 @@ function PromotionCard({ p, phase, open, toggle, working, busy, act, discard, ca
 /** Mandatory findings must be resolved before submitting a pull request. */
 const stopsPublishing = (x: ReviewFinding) => x.severity === 'must';
 
-/** Where a group's promotion comes from: how many skills, the lead's title, then the others' titles, each with its customer on hover. */
+/** Where a group's promotion comes from: how many skills, the lead's title, then the others' titles, each with its organisation on hover. */
 function GroupLine({ lead, members }: { lead: PromotionSource; members: PromotionSource[] }) {
   const { t, rich, locale } = useT();
   const title = (s: PromotionSource) => <span className="text-ink" title={s.customer}>{s.title}</span>;

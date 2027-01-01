@@ -174,7 +174,7 @@ describe('analysis, forge, build and deck story, end to end in demo mode', () =>
     expect(deck.title.length).toBeLessThanOrEqual(60);
   });
 
-  it('renders the deck, and packages the skills and the server as a customer plugin that passes every check', async () => {
+  it('renders the deck, and packages the skills and the server as a plugin for the organisation\'s tenant that passes every check', async () => {
     const w = await getWorkshop(dana, id);
     const details = await serverDetails(w);
     for (const variant of ['customer', 'internal'] as const) {

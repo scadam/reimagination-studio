@@ -11,7 +11,7 @@ export { workspaceUser };
 /**
  * The service owners' directory: everyone with a workspace in the Studio, from the people records (lib/identity/people.ts), the names
  * the usage log holds for the last 90 days and the workspaces the portfolio reads, with how many workshops each holds for real
- * customers. Service owners open a colleague's workspace from it; nobody else sees it.
+ * organisations. Service owners open a colleague's workspace from it; nobody else sees it.
  */
 export type DirectoryEntry = Person & { workshops: number; customers: number };
 

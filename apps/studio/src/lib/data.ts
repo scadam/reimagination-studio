@@ -11,7 +11,7 @@ export const newId = (prefix = '') => `${prefix}${randomBytes(9).toString('base6
 /** The time now as an ISO 8601 string, as every record keeps it. */
 export const now = () => new Date().toISOString();
 
-/** Something asked for that is not there (a customer, workshop, file, skill…); the API answers it with 404 and its message. */
+/** Something asked for that is not there (an organisation, workshop, file, skill…); the API answers it with 404 and its message. */
 export class NotFound extends Error { constructor(what = 'Not found.') { super(what); } }
 
 const root = (user: User) => `u/${user.partition}`;
@@ -43,7 +43,7 @@ export function serialise<T>(key: string, work: () => Promise<T>): Promise<T> {
 
 const emptyTree = (): Tree => ({ version: 1, customers: [], processes: [], workshops: [] });
 
-/** The workspace's tree: its customers, processes and workshop references (empty when there are none yet). */
+/** The workspace's tree: its organisations, processes and workshop references (empty when there are none yet). */
 export async function readTree(user: User): Promise<Tree> {
   return (await getJson<Tree>(keys.tree(user))) ?? emptyTree();
 }
@@ -67,7 +67,7 @@ export async function parseTpid(value: unknown): Promise<number | undefined> {
   return n;
 }
 
-/** One customer for each account: an account number another customer already has is refused, naming that customer. */
+/** One organisation for each account: an account number another organisation already has is refused, naming that organisation. */
 async function freeTpid(tree: Tree, tpid: number | undefined, self?: string): Promise<void> {
   const other = tpid ? tree.customers.find((c) => c.tpid === tpid && c.id !== self && !c.sample) : undefined;
   if (!other) return;
@@ -75,7 +75,7 @@ async function freeTpid(tree: Tree, tpid: number | undefined, self?: string): Pr
   throw new BadRequest(`${other.name} already has ${TERMS.accountNumber} ${tpid}.`);
 }
 
-/** Adds a customer (or the sample customer) to the workspace; refuses a blank name, and an account number another customer already has. */
+/** Adds an organisation (or the sample organisation) to the workspace; refuses a blank name, and an account number another organisation already has. */
 export async function createCustomer(user: User, name: string, sample = false, details: { tpid?: number } = {}): Promise<Customer> {
   const value = clean(name);
   if (!value) throw new Error('A name is required.');
@@ -88,12 +88,12 @@ export async function createCustomer(user: User, name: string, sample = false, d
   });
 }
 
-/** Adds a team, process or function under one of the workspace's customers; refuses a blank name or an unknown customer. */
+/** Adds a team, process or function under one of the workspace's organisations; refuses a blank name or an unknown organisation. */
 export async function createProcess(user: User, customerId: string, name: string, extra: Partial<Pick<Process, 'account' | 'industry' | 'region' | 'businessUnit' | 'summary'>> = {}): Promise<Process> {
   const value = clean(name);
   if (!value) throw new Error('A name is required.');
   return updateTree(user, (tree) => {
-    if (!tree.customers.some((c) => c.id === customerId)) throw new NotFound('Customer not found.');
+    if (!tree.customers.some((c) => c.id === customerId)) throw new NotFound('Organisation not found.');
     const process: Process = { id: newId('p_'), customerId, name: value, createdAt: now(), ...definedOnly({ ...extra, businessUnit: extra.businessUnit && clean(extra.businessUnit, 80) }) };
     tree.processes.push(process);
     return process;
@@ -104,8 +104,8 @@ const definedOnly = <T extends object>(value: T): Partial<T> => Object.fromEntri
 const sameName = (a: string, b: string) => clean(a, 400).toLowerCase() === clean(b, 400).toLowerCase();
 
 /**
- * A process under the customer for that account, in one save: the customer with the account number given, else the one with that name
- * (unless it has another number: then it is another account), else a new customer. A customer found without a number takes the one given.
+ * A process under the organisation for that account, in one save: the organisation with the account number given, else the one with that name
+ * (unless it has another number: then it is another account), else a new organisation. An organisation found without a number takes the one given.
  */
 export async function createCustomerProcess(user: User, customerName: string, processName: string, extra: Partial<Pick<Process, 'account' | 'industry' | 'region' | 'businessUnit' | 'summary'>> = {}): Promise<{ customer: Customer; process: Process; newCustomer: boolean }> {
   const customerValue = clean(customerName);
@@ -128,18 +128,18 @@ export async function createCustomerProcess(user: User, customerName: string, pr
 }
 
 /**
- * A customer's name and account number, or a team, process or function's name and the part of the business it is in (a subsidiary, a franchise
+ * An organisation's name and account number, or a team, process or function's name and the part of the business it is in (a subsidiary, a franchise
  * or a business unit). A blank account number or part of the business clears it.
  */
 export async function editItem(user: User, kind: 'customer' | 'process', id: string, changes: { name?: string; tpid?: number | null; businessUnit?: string | null }): Promise<void> {
   const tree = await readTree(user);
   const item = kind === 'customer' ? tree.customers.find((c) => c.id === id) : tree.processes.find((p) => p.id === id);
-  if (!item) throw new NotFound(kind === 'customer' ? 'Customer not found.' : 'Process not found.');
+  if (!item) throw new NotFound(kind === 'customer' ? 'Organisation not found.' : 'Process not found.');
   if (kind === 'customer' && changes.tpid) await freeTpid(tree, changes.tpid, id);
   await updateTree(user, async (t) => {
     if (kind === 'customer') {
       const c = t.customers.find((x) => x.id === id);
-      if (!c) throw new NotFound('Customer not found.');
+      if (!c) throw new NotFound('Organisation not found.');
       if (changes.tpid !== undefined) {
         await freeTpid(t, changes.tpid ?? undefined, id);
         if (changes.tpid) c.tpid = changes.tpid; else delete c.tpid;
@@ -183,7 +183,7 @@ export async function createWorkshop(user: User, processId: string, name: string
   return workshop;
 }
 
-/** Renames a customer, process or workshop; a customer's or process's name is copied into each of its workshops too. */
+/** Renames an organisation, process or workshop; an organisation's or process's name is copied into each of its workshops too. */
 export async function rename(user: User, kind: 'customer' | 'process' | 'workshop', id: string, name: string): Promise<void> {
   const value = clean(name);
   if (!value) throw new Error('A name is required.');
@@ -211,7 +211,7 @@ export async function rename(user: User, kind: 'customer' | 'process' | 'worksho
 }
 
 /**
- * Put the customers, the processes of one customer or the workshops of one process (`parentId`) in the person's own order.
+ * Put the organisations, the processes of one organisation or the workshops of one process (`parentId`) in the person's own order.
  * `ids` must name every item of that list once; the items of other lists keep their places. A process whose workshops were
  * put in order shows them in that order from then on, rather than the latest first.
  */
@@ -220,7 +220,7 @@ export async function reorder(user: User, kind: 'customer' | 'process' | 'worksh
   const { BadRequest } = await import('./http');
   if (!['customer', 'process', 'workshop'].includes(kind) || !Array.isArray(ids) || ids.some((id) => typeof id !== 'string')) throw new BadRequest('Invalid request body.');
   await updateTree(user, (tree) => {
-    if (kind === 'process' && !tree.customers.some((c) => c.id === parentId)) throw new NotFound('Customer not found.');
+    if (kind === 'process' && !tree.customers.some((c) => c.id === parentId)) throw new NotFound('Organisation not found.');
     const parent = kind === 'workshop' ? tree.processes.find((p) => p.id === parentId) : undefined;
     if (kind === 'workshop' && !parent) throw new NotFound('Process not found.');
     const list: { id: string }[] = kind === 'customer' ? tree.customers
@@ -240,9 +240,9 @@ export async function reorder(user: User, kind: 'customer' | 'process' | 'worksh
 }
 
 /**
- * Move a workshop, with everything in it, under another process of the same workspace (of the same customer or another), for example to
- * bring together the work of a customer entered twice. Its files stay where they are, keyed by the workshop; the tree and the workshop's
- * own customer and process change.
+ * Move a workshop, with everything in it, under another process of the same workspace (of the same organisation or another), for example to
+ * bring together the work of an organisation entered twice. Its files stay where they are, keyed by the workshop; the tree and the workshop's
+ * own organisation and process change.
  */
 export async function moveWorkshop(user: User, workshopId: string, processId: string): Promise<{ customerId: string; processId: string; customer: string; process: string; moved: boolean }> {
   const target = await updateTree(user, (tree) => {
@@ -251,7 +251,7 @@ export async function moveWorkshop(user: User, workshopId: string, processId: st
     const process = tree.processes.find((p) => p.id === processId);
     if (!process) throw new NotFound('Process not found.');
     const customer = tree.customers.find((c) => c.id === process.customerId);
-    if (!customer) throw new NotFound('Customer not found.');
+    if (!customer) throw new NotFound('Organisation not found.');
     const moved = ref.processId !== processId;
     if (moved) {
       tree.workshops = tree.workshops.filter((w) => w.id !== workshopId);
@@ -272,16 +272,16 @@ export async function moveWorkshop(user: User, workshopId: string, processId: st
 }
 
 /**
- * Move a team, process or function, with all its workshops, to another customer of the same workspace, for example a team entered under
- * the wrong customer. Each workshop's own customer changes too; the sample customer cannot receive work, as resetting it would lose it.
+ * Move a team, process or function, with all its workshops, to another organisation of the same workspace, for example a team entered under
+ * the wrong organisation. Each workshop's own organisation changes too; the sample organisation cannot receive work, as resetting it would lose it.
  */
 export async function moveProcess(user: User, processId: string, customerId: string): Promise<{ customerId: string; customer: string; processId: string; process: string; moved: boolean }> {
   const target = await updateTree(user, (tree) => {
     const process = tree.processes.find((p) => p.id === processId);
     if (!process) throw new NotFound('Process not found.');
     const customer = tree.customers.find((c) => c.id === customerId);
-    if (!customer) throw new NotFound('Customer not found.');
-    if (customer.sample) throw new Error('Work cannot be moved into the sample customer.');
+    if (!customer) throw new NotFound('Organisation not found.');
+    if (customer.sample) throw new Error('Work cannot be moved into the sample organisation.');
     const moved = process.customerId !== customerId;
     if (moved) {
       tree.processes = tree.processes.filter((p) => p.id !== processId);
@@ -300,7 +300,7 @@ export async function moveProcess(user: User, processId: string, customerId: str
 }
 
 /**
- * Deletes a customer, process or workshop with everything under it: each workshop's files, its demo MCP servers (their links stop
+ * Deletes an organisation, process or workshop with everything under it: each workshop's files, its demo MCP servers (their links stop
  * answering) and the connector's index of its files. Returns how many workshops went.
  */
 export async function remove(user: User, kind: 'customer' | 'process' | 'workshop', id: string): Promise<{ workshops: number }> {

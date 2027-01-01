@@ -4,7 +4,7 @@ import type { Workshop } from './model';
 
 /**
  * The stages of a piece of work, in the order a person goes through them; they are the workshop page's tabs. Goal: what success looks
- * like (the outcome the customer wants and how it is measured), signed off. Evidence: the customer's documents and notes. Today: today's
+ * like (the outcome the organisation wants and how it is measured), signed off. Evidence: the organisation's documents and notes. Today: today's
  * process and its problems, confirmed. Design (shown as "With agent"): the new way of working and its case. Build: the skills and what
  * they connect to. Demo, then Downloads.
  */

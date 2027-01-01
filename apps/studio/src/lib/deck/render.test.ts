@@ -92,7 +92,7 @@ describe('what a deck is made of', () => {
     expect(notes).toContain('61% → 85%');
   });
 
-  it('keeps the actual customer colours in app views and uses native shapes for the value ladder', async () => {
+  it('keeps the organisation’s actual colours in app views and uses native shapes for the value ladder', async () => {
     const { bytes } = made['executive/internal'];
     const zip = await JSZip.loadAsync(bytes);
     const slides = await Promise.all(slideNames(zip).map((n) => read(zip, n)));
@@ -103,7 +103,7 @@ describe('what a deck is made of', () => {
     expect(ladder.match(/<a:prstGeom prst="roundRect"/g)?.length).toBeGreaterThanOrEqual(5);
   });
 
-  it('writes speaker notes in the internal variant and none at all in the customer variant', async () => {
+  it('writes speaker notes in the internal variant and none at all in a copy to share', async () => {
     for (const [key, r] of Object.entries(made)) {
       const zip = await JSZip.loadAsync(r.bytes);
       const notes = entries(zip).filter((n) => n.startsWith('ppt/notesSlides/'));
@@ -140,7 +140,7 @@ describe('what a deck is made of', () => {
     }
   });
 
-  it('leaves the movie’s placeholder out of a deck for the customer', async () => {
+  it('leaves the movie’s placeholder out of a deck to share', async () => {
     const hint = tFor('en-GB')('deck.videoHint');
     expect(await deckText(made['workshop/customer'].bytes)).not.toContain(hint);
     expect(await deckText(made['executive/customer'].bytes)).not.toContain(hint);
@@ -149,11 +149,11 @@ describe('what a deck is made of', () => {
   });
 
   it('puts the audience in the speaker notes of the cover, never on a slide', async () => {
-    const internal = await render({ style: 'workshop', variant: 'internal', audience: 'customer business sponsor' });
+    const internal = await render({ style: 'workshop', variant: 'internal', audience: 'the business sponsor' });
     const zip = await JSZip.loadAsync(internal.bytes);
-    expect(await read(zip, 'ppt/notesSlides/notesSlide1.xml')).toContain('Audience: customer business sponsor');
+    expect(await read(zip, 'ppt/notesSlides/notesSlide1.xml')).toContain('Audience: the business sponsor');
     expect(words(await read(zip, 'ppt/slides/slide1.xml'))).not.toContain('business sponsor');
-    const customer = await render({ style: 'workshop', variant: 'customer', audience: 'customer business sponsor' });
+    const customer = await render({ style: 'workshop', variant: 'customer', audience: 'the business sponsor' });
     expect(await deckText(customer.bytes)).not.toContain('business sponsor');
   });
 
@@ -193,9 +193,9 @@ describe('what a deck is made of', () => {
     // What the Downloads tab says, in the person's language.
     const onSlides = shown.length > 1 ? `slides ${shown.slice(0, -1).join(', ')} and ${shown.at(-1)}` : `slide ${shown[0]}`;
     expect(contactsRemovedNote(customer.contactsRemoved!, tFor('en-GB'), 'en-GB'))
-      .toBe(`The customer copy leaves out 2 contact details on ${onSlides}: email addresses and telephone numbers never go to a customer.`);
+      .toBe(`The copy to share leaves out 2 contact details on ${onSlides}: email addresses and telephone numbers are never shared.`);
     expect(contactsRemovedNote({ emails: 1, phones: 0, slides: [2, 5] }, tFor('de-DE'), 'de-DE'))
-      .toBe('Die Fassung für den Kunden lässt eine Kontaktangabe auf den Folien 2 und 5 weg: E-Mail-Adressen und Telefonnummern gehen nie an einen Kunden.');
+      .toBe('Die Fassung zum Weitergeben lässt eine Kontaktangabe auf den Folien 2 und 5 weg: E-Mail-Adressen und Telefonnummern werden nie weitergegeben.');
     const internal = await render({ workshop: { ...workshop, deck: contacts('en-GB') }, style: 'customer_pre_read', variant: 'internal' });
     expect(await deckText(internal.bytes)).toContain('jo.bloggs@contoso.com');
     expect(internal.contactsRemoved).toBeUndefined();
@@ -205,7 +205,7 @@ describe('what a deck is made of', () => {
     expect(made['customer_pre_read/customer'].contactsRemoved).toBeUndefined();
   });
 
-  it('still refuses the account’s identifiers in a deck for the customer, naming the slides they are on and their headings', async () => {
+  it('still refuses the account’s identifiers in a deck to share, naming the slides they are on and their headings', async () => {
     const w = { ...workshop, deck: { ...story, heard: story.heard.map((h, i) => (i === 0 ? { ...h, quote: 'Account 4242421 owns it' } : h)) } };
     const r = await render({ workshop: w, style: 'customer_pre_read', variant: 'customer' });
     const slide = (await slideWords(r.bytes)).findIndex((s) => s.includes('4242421')) + 1;
@@ -268,8 +268,8 @@ describe('placeholders for pictures', () => {
   });
 });
 
-describe('for another customer, in another language', () => {
-  it('shows the name it is given instead of the customer’s, on the cover and in every footer', async () => {
+describe('for another organisation, in another language', () => {
+  it('shows the name it is given instead of the organisation’s, on the cover and in every footer', async () => {
     const r = await render({ style: 'workshop', variant: 'customer', displayCustomer: 'A banking organisation' });
     const zip = await JSZip.loadAsync(r.bytes);
     expect(words(await read(zip, 'ppt/slides/slide1.xml')).toUpperCase()).toContain('A BANKING ORGANISATION');

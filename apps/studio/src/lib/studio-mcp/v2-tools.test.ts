@@ -31,7 +31,7 @@ async function withSkills(token: string, customer: string, account?: Record<stri
   return { processId: proc.process_id as string, workshopId: ws.workshop_id as string };
 }
 
-describe('a customer export is checked for internal content', () => {
+describe('an export to share is checked for internal content', () => {
   it('fails validation for each kind of internal identifier, while an internal export carries them freely', { timeout: 300_000 }, async () => {
     const t = person('exporter');
     const pack = await withSkills(t, 'Gamma Bank (v2 test)', { tpid: 99200001, msx_opportunity_numbers: ['7-V2TOOLS001'], engagement_hub_id: 'hub-gamma-7788' });
@@ -57,7 +57,7 @@ describe('a customer export is checked for internal content', () => {
     for (const [finding, text] of leaks) {
       await inject(text);
       const customer = await exportOf('customer');
-      expect(customer, text).toMatchObject({ passed: false, customer_safe: false, errors: [`The customer package contains ${finding}.`] });
+      expect(customer, text).toMatchObject({ passed: false, customer_safe: false, errors: [`The package to share contains ${finding}.`] });
       const internal = await exportOf('internal');
       expect(internal, text).toMatchObject({ passed: true, errors: [] });
       expect(internal.customer_safe).toBeUndefined();
@@ -191,7 +191,7 @@ describe('what a call may carry', () => {
     expect(view.evidence.map((e: { file_name: string }) => e.file_name).sort()).toEqual(['Labelled.docx', 'Policy.docx', 'empty.txt']);
   });
 
-  it('keeps people and contact details out of what comes from a customer meeting, and out of every description', async () => {
+  it('keeps people and contact details out of what comes from a meeting, and out of every description', async () => {
     const t = person('contacts');
     const proc = await ok(t, 'create_customer_process', { customer_name: 'Juniper Bank (v2 test)', process_name: 'Payments review' });
     const bad = async (name: string, args: Record<string, unknown>) => (await call(t, name, args)).structuredContent.error;

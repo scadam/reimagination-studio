@@ -342,7 +342,7 @@ function frameOutputs(x: Ctx, _frame: Frame): string[] {
       [`<company> - ${upperFirst(x.object)} - <period> - what Cowork did.html`, 'Web page', 'How it was done step by step, what to check, the result in one picture, the items for review, the KPI this work moves and a note for a manager'],
     ]),
     '',
-    'The result card and a short message close the run. Every file carries the customer\'s colours and "Draft for review".',
+    'The result card and a short message close the run. Every file carries the organisation\'s colours and "Draft for review".',
   ];
 }
 

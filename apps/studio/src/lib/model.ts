@@ -4,11 +4,11 @@ import type { EngagementPlan, PilotPlan } from './pack/types';
 import type { AccountPosition, PositionSnapshot } from './position';
 import type { PipelineJournal } from './pipeline/types';
 
-/** A customer is one account: its account number when known (tpid), so that the Studio and Cowork keep one customer for each account. */
+/** An organisation is one account: its account number when known (tpid), so that the Studio and Cowork keep one organisation for each account. */
 export type Customer = { id: string; name: string; createdAt: string; sample?: boolean; tpid?: number };
 
 /**
- * Links from a customer process to the CRM and other systems an organisation tracks its accounts in, so the work can be traced to them.
+ * Links from an organisation process to the CRM and other systems an organisation tracks its accounts in, so the work can be traced to them.
  * Identifiers only, never people. Written as the Cowork connector's contract names them (snake_case).
  */
 export type AccountLinks = {
@@ -18,7 +18,7 @@ export type AccountLinks = {
   engagement_hub_id?: string;
   segment?: 'enterprise' | 'smec';
 };
-/** A team, process or function at a customer, its workshops under it; the Cowork connector may describe it and link it to the account. */
+/** A team, process or function at an organisation, its workshops under it; the Cowork connector may describe it and link it to the account. */
 export type Process = {
   id: string; customerId: string; name: string; createdAt: string;
   account?: AccountLinks;
@@ -37,7 +37,7 @@ export type WorkshopRef = {
   analysed?: boolean;
   stage?: 'pre_workshop' | 'post_workshop' | 'self_serve';
 };
-/** A workspace's index (tree.json): its customers, processes and workshop references, and the version of the built-in sample it holds. */
+/** A workspace's index (tree.json): its organisations, processes and workshop references, and the version of the built-in sample it holds. */
 export type Tree = {
   version: 1;
   customers: Customer[];
@@ -170,7 +170,7 @@ export type LegacyCase = {
   headline?: string;
 };
 
-/** Where a number comes from: the customer's evidence, published research, a labelled assumption, or the person. */
+/** Where a number comes from: the organisation's evidence, published research, a labelled assumption, or the person. */
 export type Basis = 'evidence' | 'research' | 'assumption' | 'input';
 /** A number in the case with its provenance: an exact quote, a named source, or the reasoning behind an assumption. */
 export type Figure = { value: number | null; basis: Basis; source?: string; quote?: string };
@@ -275,7 +275,7 @@ export type Case = {
   currency: string;
   /** One sentence: why the headline outcome matters to the business (never time saved). */
   headline?: string;
-  /** The business challenge: the pain today and what it causes, in the customer's words. */
+  /** The business challenge: the pain today and what it causes, in the team's words. */
   challenge?: string;
   /** What the solution does and how the workflow changes. No KPIs and no architecture. */
   solution?: string;
@@ -322,7 +322,7 @@ export type Case = {
   legacy?: boolean;
 };
 
-/** Outcome research for the role and industry, from the web and the model's knowledge, gathered without the customer's evidence. */
+/** Outcome research for the role and industry, from the web and the model's knowledge, gathered without the organisation's evidence. */
 export type Research = {
   basis: string;
   createdAt: string;
@@ -332,7 +332,7 @@ export type Research = {
   /** Claims a sceptical finance director would not believe, each with its reason. */
   avoid: string[];
   /**
-   * The customer's own published figures that size the case: revenue and margin, the volumes this process handles, customers,
+   * The organisation's own published figures that size the case: revenue and margin, the volumes this process handles, organisations,
    * people in the function, stated targets. Research v3 and later.
    */
   company?: { fact: string; source?: string; url?: string }[];
@@ -356,7 +356,7 @@ export type Research = {
 export type ProblemKind =
   | 'waiting' | 'handoff' | 'searching' | 'rekeying' | 'duplication' | 'overprocessing' | 'unused' | 'backlog'
   | 'rework' | 'bottleneck' | 'timing' | 'variation' | 'late-defect' | 'incomplete' | 'unnecessary';
-/** How firmly a finding stands: seen in the evidence, said by the customer, worked out from figures, a reasoned hypothesis, or an assumption to confirm. */
+/** How firmly a finding stands: seen in the evidence, said by the team, worked out from figures, a reasoned hypothesis, or an assumption to confirm. */
 export type EvidenceClass = 'observed' | 'statement' | 'calculated' | 'hypothesis' | 'assumption';
 /** What should happen to the work: stop doing it, stop it being needed, give it to the agent, let the agent prepare evidence for a person's judgement, keep it with a person, or add a control. */
 export type Redesign = 'remove' | 'prevent' | 'delegate' | 'prepare' | 'keep' | 'control';
@@ -400,7 +400,7 @@ export type PracticeGap = {
   id: string;
   /** The recommended practice, in plain words. */
   practice: string;
-  /** What the customer does today instead. */
+  /** What the organisation does today instead. */
   today: string;
   /** Why the difference matters, in business words. */
   why: string;
@@ -429,14 +429,14 @@ export const PRIMER_DATA_KINDS = ['export', 'report', 'form', 'record', 'message
 export type PrimerData = { name: string; kind: (typeof PRIMER_DATA_KINDS)[number]; system?: string; fields: string[]; format?: string; source?: number };
 /**
  * How this kind of process works, from authoritative public sources (regulators, standards and professional bodies, Microsoft Learn) and
- * written about the process in general, never about one customer: its stages, roles and terms, the rules that govern it, the documents and
+ * written about the process in general, never about one organisation: its stages, roles and terms, the rules that govern it, the documents and
  * data it uses with their real fields, recommended practice and typical measures. The analysis, the demo, its film and the skills use it, so
  * that what the Studio makes reads right to the people who do the work. Each claim names its source by number (1 = the first source).
  */
 export type Primer = {
   /** The process in general words, with its setting: "Cancer multidisciplinary team (MDT) meetings in the NHS". */
   process: string;
-  /** Other names for the same process, to find the primer again for another customer. */
+  /** Other names for the same process, to find the primer again for another organisation. */
   aliases: string[];
   industry: string;
   /** Where it applies: a country or regulator ("England (NHS)"), or "General". */
@@ -456,7 +456,7 @@ export type PrimerRecord = Primer & {
   id: string;
   /** The words of the process it was made for and the language: a later analysis of the same kind of process finds it by these. */
   key: string;
-  /** What it was made for: the process and industry as given, without the name of the customer whose workshop asked for it. */
+  /** What it was made for: the process and industry as given, without the name of the organisation whose workshop asked for it. */
   asked: { process: string; industry?: string; region?: string };
   locale: Locale;
   version: number;
@@ -616,7 +616,7 @@ export type SkillRef = {
   locale?: Locale;
   /** The published Cowork scenario library skill for similar work it was written to meet or beat. */
   benchmark?: { skill: string; title: string; scenario_id: string };
-  /** When it was last imported from Cowork, as the team built it with the customer: updating the demo keeps it; forging it again replaces it. */
+  /** When it was last imported from Cowork, as the team built it with the team: updating the demo keeps it; forging it again replaces it. */
   imported?: string;
 };
 /** Whether a made skill goes in the Cowork plugin: a Cowork skill (older ones may carry no target) or an Autopilot's. */
@@ -625,15 +625,15 @@ export const pluginSkill = (k: Pick<SkillRef, 'target'>): boolean => (k.target ?
 /** Where a piece of work stands at its monthly review, as its leaders judged it. */
 export const REVIEW_STATUSES = ['on_track', 'at_risk', 'blocked', 'done'] as const;
 export type ReviewStatus = (typeof REVIEW_STATUSES)[number];
-/** How the customer will know the work succeeded: a measure, its value today and the target, and by when, in the customer's own words. */
+/** How the organisation will know the work succeeded: a measure, its value today and the target, and by when, in the organisation's own words. */
 export type GoalMeasure = { name: string; today?: string; target?: string; by?: string };
 /**
- * What the customer wants to achieve, which the user agrees with them first (the Goal tab) and everything after builds on: the outcome
+ * What the team wants to achieve, which the user agrees with them first (the Goal tab) and everything after builds on: the outcome
  * (the end state when the work is done the new way), up to three measures of success, and what the user expects to find. Optionally the
  * plan of a working session about it: its objective, agenda with minutes, length and who attends (roles).
  */
 export type WorkshopBrief = {
-  /** The end state the customer wants, in a sentence or two: what is true when this works. */
+  /** The end state the organisation wants, in a sentence or two: what is true when this works. */
   outcome?: string;
   /** How success is measured, at most three; a row still being written may have no name yet, and readers skip it. */
   measures?: GoalMeasure[];
@@ -652,7 +652,7 @@ export type WorkshopBrief = {
 /** What the evidence says about one idea the user expected to find: yes, partly or no, why, the evidence, and what it changes. */
 export type HypothesisVerdict = { idea: string; verdict: 'yes' | 'partly' | 'no'; why: string; evidence?: string; effect?: string };
 
-/** One monthly review of a piece of a customer's work (record_review, contract 2.13.0), as its leaders said it: roles, never names. */
+/** One monthly review of a piece of an organisation's work (record_review, contract 2.13.0), as its leaders said it: roles, never names. */
 export type WorkshopReview = {
   /** The day of the review, yyyy-mm-dd. */
   date: string;
@@ -664,7 +664,7 @@ export type WorkshopReview = {
 };
 
 /**
- * One piece of a customer's work, under its process: the evidence and notes, the analysis (summary, questions, diagrams, case, diagnosis,
+ * One piece of an organisation's work, under its process: the evidence and notes, the analysis (summary, questions, diagrams, case, diagnosis,
  * grounding), the planned skills and tools, the skills and servers made, the demo and deck, and the journey (engagement, pilot, reviews).
  */
 export type Workshop = {
@@ -841,8 +841,8 @@ export type FilmMedia = {
   sound: boolean;
   poster: boolean;
   /**
-   * The customer's brand the poster and the MP4 were drawn in (the key of lib/film/brand.ts's FilmBrand; '' for none). Absent on media
-   * made before films carried a brand: their MP4 is checked once against the customer's brand before it goes in a deck.
+   * The organisation's brand the poster and the MP4 were drawn in (the key of lib/film/brand.ts's FilmBrand; '' for none). Absent on media
+   * made before films carried a brand: their MP4 is checked once against the organisation's brand before it goes in a deck.
    */
   brand?: string;
   /** The MP4 for the deck, once rendered. */
@@ -971,7 +971,7 @@ export type FilmVariant = {
 
 /**
  * The scenes of a walkthrough, in the order it plays: the person and their work today, what success looks like, then for each main step
- * of the demo the ask, what Cowork reads, what it does and what you get, then why it matters to this customer and what to say next.
+ * of the demo the ask, what Cowork reads, what it does and what you get, then why it matters to this organisation and what to say next.
  */
 export const WALKTHROUGH_KINDS = ['person', 'goal', 'ask', 'reads', 'does', 'gets', 'matters', 'next'] as const;
 export type WalkthroughKind = (typeof WALKTHROUGH_KINDS)[number];
@@ -1006,7 +1006,7 @@ export type WalkthroughScene = {
 };
 /**
  * The walkthrough of the demo: at most twelve scenes that explain the real example run (the ask, the files, what Cowork does and why, what it
- * makes) and how it meets the customer's goal, written by a model from the goal, today's diagnosis, the case, the demo design, the skills
+ * makes) and how it meets the organisation's goal, written by a model from the goal, today's diagnosis, the case, the demo design, the skills
  * and their example runs, or put together from the same without a model. `basis` says what it was made from (lib/walkthrough/basis.ts).
  */
 export type Walkthrough = {

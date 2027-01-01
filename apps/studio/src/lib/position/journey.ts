@@ -10,7 +10,7 @@ export { STAGE_NAMES, STAGE_SKILL, STAGES, WORK_STAGES, type Stage };
  * evidence and the moment each piece comes from, and the pilot. The account is planned once (its position, the play and the teams' work
  * suggested, in the account briefing); each of its other workshops is one team's work, in four moments (contract 2.14.0): the first version
  * (demo: the plugin with its skills, or a demo with its deck), then more evidence, which refines the case and the skills: Workshop 1's, Workshop 2's real
- * examples (after which the customer tests the plugin on their own) and the pilot's findings. The first moment not done is the next
+ * examples (after which the organisation tests the plugin on their own) and the pilot's findings. The first moment not done is the next
  * step, with a message the person can send to take it. Nothing is asked of anyone and nothing calls a model.
  */
 
@@ -34,7 +34,7 @@ export type WorkshopJourney = {
 
 const day = (d: Date) => d.toISOString().slice(0, 10);
 
-/** What the customer's journey knows of the account: the first team's work its plan suggests. */
+/** What the organisation's journey knows of the account: the first team's work its plan suggests. */
 export type AccountContext = { lead?: Persona };
 
 /** Where one workshop is on the journey, and the next step. */
@@ -104,16 +104,16 @@ function nextFor(w: Workshop, stage: Stage, findings: boolean): JourneyNext {
     case 'workshop_1': return at(`Add the evidence from Workshop 1 for ${c}`,
       'The notes, the recording and the canvases from Workshop 1 refine the case and the skills; the plugin comes back up to date, with the deck when there is one.');
     case 'workshop_2': return at(`Add the real examples from Workshop 2 for ${c}`,
-      'The customer\'s real examples refine the skills: the plugin comes back ready for the customer to test on their own, with the deck when there is one.');
+      'Real examples refine the skills: the plugin comes back ready for the team to test on their own, with the deck when there is one.');
     case 'pilot': return at(`Add the pilot's findings for ${c}`, findings
-      ? 'More of what the customer measured: each finding updates the case (the cost and benefit) and the plugin again.'
-      : 'What the customer measured in the pilot updates the case (the cost and benefit) and the plugin.');
+      ? 'More of what the team measured: each finding updates the case (the cost and benefit) and the plugin again.'
+      : 'What the team measured in the pilot updates the case (the cost and benefit) and the plugin.');
     default: return at(`Reimagine ${lowerFirst(w.context.process)} for ${c}`,
       'From the team\'s own material: today\'s process, the new way, and a plugin with its skills. With no material yet, a demo shows a made-up example first.');
   }
 }
 
-/** A customer's journey: its name and account number, its newest account position summarised, and each of its workshops' journeys. */
+/** An organisation's journey: its name and account number, its newest account position summarised, and each of its workshops' journeys. */
 export type CustomerJourney = {
   customer_name: string; tpid?: number;
   position?: ReturnType<typeof positionSummary> & { workshop_id: string; play?: string };
@@ -121,7 +121,7 @@ export type CustomerJourney = {
 };
 
 /**
- * A customer's journey: the newest account position among its workshops (summarised, with the teams' work it suggests) and each
+ * An organisation's journey: the newest account position among its workshops (summarised, with the teams' work it suggests) and each
  * workshop's journey, newest first.
  */
 export function customerJourney(name: string, tpid: number | undefined, workshops: { w: Workshop; decks: DeckMade[] }[], now = new Date()): CustomerJourney {

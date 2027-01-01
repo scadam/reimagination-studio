@@ -1,4 +1,4 @@
-/** Tests for lib/mcp/view-design: whatever the customer's colours, brand text and buttons stay readable in light and dark. */
+/** Tests for lib/mcp/view-design: whatever the organisation's colours, brand text and buttons stay readable in light and dark. */
 import { describe, expect, it } from 'vitest';
 import { contrast, DEFAULT_VIEW_COLOURS, DESIGN_CSS, designVars } from './view-design';
 

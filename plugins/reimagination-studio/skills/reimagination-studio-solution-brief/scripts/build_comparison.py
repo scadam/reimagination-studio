@@ -5,7 +5,7 @@ Usage:
   python build_comparison.py --spec brief.json --out "Name.html"
 
 One self-contained HTML file (no external fonts, scripts or images). It is written to be
-shareable with the customer: evidence or sources marked "internal" in brief.json are withheld.
+safe to share: evidence or sources marked "internal" in brief.json are withheld.
 """
 import argparse, html, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -133,7 +133,7 @@ def build(spec):
         sc = {}
         for t in TESTS:
             r, e, internal = score_of(c, t["id"])
-            sc[str(t["id"])] = {"result": r, "evidence": "Internal evidence is held by the account team." if internal else e}
+            sc[str(t["id"])] = {"result": r, "evidence": "Internal evidence is not shown here." if internal else e}
         pub.append({"name": c.get("name", ""), "scores": sc})
     data = {"candidates": pub, "tests": {str(t["id"]): {"id": t["id"], "name": t["name"]} for t in TESTS}, "labels": RESULTS}
 
@@ -167,11 +167,11 @@ def build(spec):
             res = [score_of(c, t["id"])[0] for c in cands]
             diff = "1" if len(set(res)) > 1 else "0"
             cf = "1" if t["id"] in CF_IDS else "0"
-            mark = '<span class="cf-mark" title="One of the eight tests customers ask">\u25cf</span>' if cf == "1" else ""
+            mark = '<span class="cf-mark" title="One of the eight tests buyers ask">\u25cf</span>' if cf == "1" else ""
             cells = []
             for ci, c in enumerate(cands):
                 r, e, internal = score_of(c, t["id"])
-                tip = "Internal evidence is held by the account team." if internal else e
+                tip = "Internal evidence is not shown here." if internal else e
                 cells.append(f'<td class="{"selcol" if c is sel else ""}"><button class="cell r-{E(r or "confirm")}" data-c="{ci}" data-t="{t["id"]}" '
                              f'title="{E(tip)}" aria-label="{E(c.get("name"))}, {E(t["name"])}: {E(RESULTS.get(r, "Not scored"))}">'
                              f'{SYM.get(r, DASH)} {E(RESULTS.get(r, "Not scored"))}</button></td>')
@@ -188,12 +188,12 @@ def build(spec):
                       f'<p>{E(c.get("why_not") or c.get("verdict_line"))}</p>'
                       + (f'<div class="lab">What would change the verdict</div><p>{E(c.get("would_change_if"))}</p>' if c.get("would_change_if") else "") + "</div>")
 
-    confirm_items = "".join(f'<li><b>{t["id"]}. {E(t["name"])}.</b> {E(score_of(sel, t["id"])[1] if not score_of(sel, t["id"])[2] else "Held by the account team.")}</li>'
+    confirm_items = "".join(f'<li><b>{t["id"]}. {E(t["name"])}.</b> {E(score_of(sel, t["id"])[1] if not score_of(sel, t["id"])[2] else "Internal evidence is not shown here.")}</li>'
                             for t in TESTS if score_of(sel, t["id"])[0] == "confirm")
     srcs = "".join(f'<tr><td>{E(s.get("source"))}' + (f'<br><a href="{E(s.get("url"))}">{E(s.get("url"))}</a>' if s.get("url") else "") +
                    f'</td><td>{E(s.get("date"))}</td><td>{E(s.get("supports"))}</td><td>{E(s.get("grade"))}</td></tr>'
                    for s in spec.get("sources", []) if not s.get("internal"))
-    nxt = spec.get("next_step") or "A working session in Reimagination Studio on the customer's own process, then a proof of concept with a decision rule agreed in advance."
+    nxt = spec.get("next_step") or "A working session in Reimagination Studio on your own process, then a proof of concept with a decision rule agreed in advance."
     cust = f'{m.get("customer", "")} {m.get("unit", "")}'.strip()
     title = f'Process selection: {cust}'
     datajson = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
@@ -203,14 +203,14 @@ def build(spec):
 <header class="hero"><div class="kicker">Reimagination Studio \u00b7 Copilot Cowork \u00b7 Process selection</div>
 <h1>{E(sel.get('name'))}</h1>
 <p class="lede">Why this is the first process to reimagine with Copilot Cowork for {E(cust)}, and how it compares with the {len(others)} other candidates.</p>
-<div class="meta">Version {E(m.get('version', '1'))} \u00b7 {E(m.get('date'))} \u00b7 Prepared by Microsoft for discussion \u00b7 Planning view; nothing here is measured yet</div><div class="bar"></div></header>
+<div class="meta">Version {E(m.get('version', '1'))} \u00b7 {E(m.get('date'))} \u00b7 For discussion \u00b7 Planning view; nothing here is measured yet</div><div class="bar"></div></header>
 <main>
 <section class="summary" aria-label="Summary">{sel_card}<div class="others">{mini}</div></section>
 <section id="why"><h2>Why this process best meets the tests</h2><div class="card"><ol class="reasons">{reasons}</ol>
 <p style="margin:8px 0 0;font-size:14px"><b>Next step:</b> {E(nxt)}</p></div></section>
 <section id="compare"><h2>How the candidates compare</h2>
 <div class="controls"><div class="seg" role="group" aria-label="Filter tests"><button data-mode="all" aria-pressed="true">All 19 tests</button><button data-mode="cf" aria-pressed="false">The eight customers ask</button><button data-mode="diff" aria-pressed="false">Differences only</button></div>
-<div class="legend"><span class="chip r-pass">\u2713 Pass</span><span class="chip r-confirm">? To confirm</span><span class="chip r-fail">\u2715 Fail</span><span><span class="cf-mark">\u25cf</span> asked by customers</span></div></div>
+<div class="legend"><span class="chip r-pass">\u2713 Pass</span><span class="chip r-confirm">? To confirm</span><span class="chip r-fail">\u2715 Fail</span><span><span class="cf-mark">\u25cf</span> asked by buyers</span></div></div>
 <div class="matrix-wrap"><table class="matrix"><thead><tr>{head}</tr></thead><tbody>{''.join(body)}</tbody></table></div>
 <div id="evidence" class="evidence card" aria-live="polite"><span class="who">Evidence</span><p style="margin:4px 0 0">Select any result to read the evidence behind it.</p></div></section>
 <section id="whynot"><h2>Why not the others</h2><div class="whynot">{''.join(whynot)}</div></section>
@@ -218,7 +218,7 @@ def build(spec):
 <p style="margin:6px 0 0;font-size:13.5px;color:#5d5a72">Each item becomes a discovery question for the working session. A process with any Fail is not taken forward.</p></div></section>
 <section id="sources"><h2>Sources</h2><table class="src"><thead><tr><th>Source</th><th>Date</th><th>What it supports</th><th>Grade</th></tr></thead><tbody>{srcs}</tbody></table></section>
 </main>
-<footer>Prepared by Microsoft with Reimagination Studio. The tests ask whether the work suits Copilot Cowork, whether a buyer owns and funds it, whether the persona can delegate it, whether value converts, and whether it makes a credible demonstration. Value is measured as cost per outcome rather than hours saved, and remains a hypothesis until a proof of concept measures it.</footer>
+<footer>Made with Reimagination Studio. The tests ask whether the work suits Copilot Cowork, whether a buyer owns and funds it, whether the persona can delegate it, whether value converts, and whether it makes a credible demonstration. Value is measured as cost per outcome rather than hours saved, and remains a hypothesis until a proof of concept measures it.</footer>
 <script type="application/json" id="rs-data">{datajson}</script><script>{JS}</script></body></html>"""
 
 

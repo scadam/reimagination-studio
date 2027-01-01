@@ -21,7 +21,7 @@ const list = (): DenyList => buildDenyList({
 const found = (text: string, l = list()) => scan([{ path: 'SKILL.md', text }], l).map((f) => `${f.kind}:${f.match}`);
 
 describe('the deny-list', () => {
-  it('holds the customer\'s names and distinctive words, never the generic ones', () => {
+  it('holds the organisation\'s names and distinctive words, never the generic ones', () => {
     const terms = list().terms.map((t) => t.term.toLowerCase());
     expect(terms).toEqual(expect.arrayContaining(['kestrelmoor freight ltd', 'kestrelmoor freight', 'kestrelmoor', 'kestrelmoor logistics', 'quillstone', 'priya okonkwo', 'okonkwo', 'project harrowgate', 'harrowgate']));
     expect(terms).toEqual(expect.arrayContaining(['tomasz weller', 'tomasz.weller@kestrelmoor.co.uk', 'kestrelmoor.co.uk', 'erp.kestrelmoor.co.uk', 'tok_9f2kq7zv1x', 'kestrelmoor-logo.png']));
@@ -31,7 +31,7 @@ describe('the deny-list', () => {
     expect(list().colours).toEqual(['#7a1f5c']);
   });
 
-  it('finds every kind of thing that identifies the customer, by whole word and in any case', () => {
+  it('finds every kind of thing that identifies the organisation, by whole word and in any case', () => {
     expect(found('Ask KESTRELMOOR about it.')).toEqual(['customer:KESTRELMOOR']);
     expect(found('The kestrelmoor-freight queue and KestrelmoorFreight files.')).toEqual(['customer:kestrelmoor-freight', 'customer:KestrelmoorFreight']);
     expect(found('Priya and Okonkwo agreed.')).toEqual(['person:Priya', 'person:Okonkwo']);
@@ -92,7 +92,7 @@ describe('the deny-list', () => {
       .toEqual(['page.html:3:colour:#7a1f5c', 'page.html:5:organisation:Apple', 'movie.html:1:colour:#7a1f5c', 'movie.html:2:organisation:Apple']);
   });
 
-  it('merges a group\'s lists into one: every customer first, then every other term, identifier and colour, each once', () => {
+  it('merges a group\'s lists into one: every organisation first, then every other term, identifier and colour, each once', () => {
     const other = buildDenyList({
       customer: 'Quillstone Retail', tpid: 7654321, people: ['Ola Brennan', 'Tomasz Weller'], colours: ['#7A1F5C', '#12A4D9'],
       texts: ['See https://ap.quillstone.co.uk/queue'],
@@ -104,7 +104,7 @@ describe('the deny-list', () => {
     const customers = merged.terms.findIndex((t) => t.kind !== 'customer');
     expect(merged.terms.slice(0, customers).map((t) => t.term.toLowerCase())).toEqual(expect.arrayContaining(['kestrelmoor', 'kestrelmoor logistics', 'quillstone retail']));
     expect(merged.terms.slice(customers).some((t) => t.kind === 'customer')).toBe(false);
-    // "Quillstone" names the first skill's workshop and the second skill's customer: it is denied as a customer.
+    // "Quillstone" names the first skill's workshop and the second skill's organisation: it is denied as an organisation.
     expect(merged.terms.find((t) => t.term.toLowerCase() === 'quillstone')?.kind).toBe('customer');
     expect(merged.digits).toEqual(['1234567', '7654321']);
     expect(merged.colours).toEqual(['#7a1f5c', '#12a4d9']);

@@ -158,7 +158,7 @@ describe.skipIf(!PYTHON)('fetch_artifact.py, putting a deck back together in Cow
     expect(third.code).toBe(2);
     expect(third.text).toContain('This was attempt 3 of 3: stop here.');
     // Asking Cowork again is the way on, never a download from the Studio.
-    expect(third.text).toContain('("get me the deck for <customer>") tries once more');
+    expect(third.text).toContain('("get me the deck for <organisation>") tries once more');
     expect(third.text).not.toContain('it is in Reimagination Studio');
     expect(existsSync(s.out)).toBe(false);
     // The part arrives again: the file comes together and the count is cleared.

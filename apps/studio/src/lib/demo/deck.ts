@@ -125,7 +125,7 @@ export function storyFor(w: Workshop, docs: Doc[], sample?: string) {
   const notes: Record<DeckNote, string> = {
     cover: example ? `This is an illustrative ${lowerFirst(f.process)} demo using synthetic files. Ask whether ${topic} matters to this team.`
       : `Welcome the audience and say that the deck is built from what ${f.customer} told us about ${lowerFirst(f.process)}, not from a product tour. State the outcome the team answers for: ${topic}. Move on to what we heard.`,
-    heard: example ? 'These are hypotheses. Ask which steps, documents and checks the customer would change.'
+    heard: example ? 'These are hypotheses. Ask which steps, documents and checks the team would change.'
       : 'Read the three points in the order shown and, where a quote is given, read it word for word. Point out that each comes from the team\'s own material. The transition is the question of what changes if the effort goes into deciding rather than assembling.',
     outcome: `State why the headline outcome matters to the business${stated && c?.headline ? `: ${c.headline}` : '.'} Make clear that time saved is only the means; the outcome is what the budget owner answers for.`,
     outcomes: `Walk the value map from goal to measure. ${c ? `${c.outcomes.length} outcomes are shown, with ${lowerFirst(lead?.name ?? 'the headline')} as the headline.` : 'The outcomes are shown with their measures.'} Say which figures come from the team and which are labelled assumptions to be replaced in the pilot baseline.`,

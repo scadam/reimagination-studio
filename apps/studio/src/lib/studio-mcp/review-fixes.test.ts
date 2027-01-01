@@ -49,7 +49,7 @@ describe('a hosted demonstration server', () => {
     expect((await hosted()).calls_7d).toBe(1);
   });
 
-  it('is neither taken down nor shortened by asking for a package, which a customer\'s plugin may point to', async () => {
+  it('is neither taken down nor shortened by asking for a package, which an organisation\'s plugin may point to', async () => {
     const before = await hosted();
     expect(before.status).toBe('running');
     const asked = await job(t, 'build_mcp_servers', { workshop_id: pack.workshopId, hosting: 'package', hosting_days: 1 });
@@ -116,7 +116,7 @@ describe('pictures on a deck', () => {
     expect(Object.keys((await artifactZip(t, newest[0].artifact_id)).files).filter((n) => n.startsWith('ppt/media/rs-slot-'))).toHaveLength(2);
   });
 
-  it('refuse a description with an identifier or contact details on a customer deck, and change nothing', { timeout: 300_000 }, async () => {
+  it('refuse a description with an identifier or contact details on a deck to share, and change nothing', { timeout: 300_000 }, async () => {
     const made = await job(t, 'create_presentation', { workshop_id: pack.workshopId, style: 'customer_pre_read', variant: 'customer' });
     const { artifact, image_slots: slots } = made.result;
     for (const alt of ['Opportunity 7-REVIEW0002 sponsors this', 'Ask jo.smith@heron.example about it', 'Account 99400002']) {
@@ -129,12 +129,12 @@ describe('pictures on a deck', () => {
   });
 });
 
-describe('what a customer deck carries', () => {
+describe('what a deck to share carries', () => {
   it('is checked in its file name too, which the workshop title is part of', { timeout: 300_000 }, async () => {
     const t = person('title-fixes');
     const id = await analysed(t, { customer: 'Sage Bank (review test)', title: 'Working session 7-REVIEW0003', account: { tpid: 99400003, msx_opportunity_numbers: ['7-REVIEW0003'] } });
     const refused = await job(t, 'create_presentation', { workshop_id: id, style: 'customer_pre_read', variant: 'customer' });
-    expect(refused).toMatchObject({ status: 'failed', error: { code: 'VALIDATION_FAILED', message: expect.stringContaining(`file name contains ${FOUND.opportunity}`), remediation: expect.stringMatching(/rename the workshop/) } });
+    expect(refused).toMatchObject({ status: 'failed', error: { code: 'VALIDATION_FAILED', message: expect.stringContaining(`file name of the deck to share contains ${FOUND.opportunity}`), remediation: expect.stringMatching(/rename the workshop/) } });
     expect((await ok(t, 'list_artifacts', { workshop_id: id })).artifacts).toEqual([]);
     // Inside the firm the number is allowed to appear.
     const internal = await job(t, 'create_presentation', { workshop_id: id, style: 'workshop', variant: 'internal' });
@@ -153,7 +153,7 @@ describe('what a customer deck carries', () => {
     const made = await job(t, 'create_presentation', { workshop_id: id, style: 'customer_pre_read', variant: 'customer' });
     expect(made.status, JSON.stringify(made.error)).toBe('succeeded');
     expect(made.result.contacts_removed).toMatchObject({
-      email_addresses: 1, telephone_numbers: 1, slides: [expect.any(Number)], say: expect.stringMatching(/^The customer copy leaves out 2 contact details on slide \d+: /),
+      email_addresses: 1, telephone_numbers: 1, slides: [expect.any(Number)], say: expect.stringMatching(/^The copy to share leaves out 2 contact details on slide \d+: /),
     });
     const text = await deckText(await artifactFile(t, made.result.artifact.artifact_id));
     expect(text).toContain('Send the checked file to [email address] and ring [telephone number] if it is late');

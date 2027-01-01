@@ -8,8 +8,8 @@ const theme = (accents: string[], dk2 = '1F2A44') => `<?xml version="1.0"?><a:th
 ${accents.map((c, i) => `<a:accent${i + 1}><a:srgbClr val="${c}"/></a:accent${i + 1}>`).join('')}
 <a:hlink><a:srgbClr val="0563C1"/></a:hlink></a:clrScheme></a:themeElements></a:theme>`;
 
-describe('the customer\'s brand from their own Office files', () => {
-  it('reads a customer\'s theme colours, leaving out greys and near-white', () => {
+describe('the organisation\'s brand from their own Office files', () => {
+  it('reads an organisation\'s theme colours, leaving out greys and near-white', () => {
     expect(themeColours(theme(['00539F', 'EE1C2E', 'F2F2F2', '7F7F7F', '00A3E0', 'FFD100']))).toEqual(['00539F', 'EE1C2E', '00A3E0', 'FFD100', '1F2A44']);
   });
 

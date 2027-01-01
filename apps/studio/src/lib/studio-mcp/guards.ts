@@ -61,7 +61,7 @@ export async function inspectUpload(buf: Buffer, fileName: string, maxBytes: num
   return { ok: true, mime };
 }
 
-/** Task canvases and workshop summaries come from real customer meetings: they name roles, never people. */
+/** Task canvases and workshop summaries come from real organisation meetings: they name roles, never people. */
 export const MEETING_KINDS = ['task_canvas', 'workshop_summary'];
 
 /** What the pipeline reads from a meeting file, scanned for contact details. Undefined when there are none. */

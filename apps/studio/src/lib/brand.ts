@@ -5,8 +5,8 @@ import type { Workshop } from './model';
 import { store } from './store';
 
 /**
- * The customer's brand colours for what the Studio makes them (a forged skill's workbook, deck and page): the theme of the customer's
- * own Office files in the evidence, where one is their own. Office's default themes and Microsoft's brand are not a customer's.
+ * The organisation's brand colours for what the Studio makes them (a forged skill's workbook, deck and page): the theme of the organisation's
+ * own Office files in the evidence, where one is their own. Office's default themes and Microsoft's brand are not an organisation's.
  */
 export type CustomerBrand = { accent: string; palette: string[]; from: string };
 
@@ -39,7 +39,7 @@ export function themeColours(xml: string): string[] | null {
   const slot = (name: string) => new RegExp(`<a:${name}>\\s*<a:(?:srgbClr val|sysClr[^>]*lastClr)="([0-9A-Fa-f]{6})"`).exec(scheme)?.[1];
   const accents = ['accent1', 'accent2', 'accent3', 'accent4', 'accent5', 'accent6'].map(slot).filter((c): c is string => Boolean(c)).map(hex);
   if (accents.length < 3) return null;
-  // A theme that keeps most of Office's or Microsoft's accents is not the customer's own.
+  // A theme that keeps most of Office's or Microsoft's accents is not the organisation's own.
   if (accents.filter((c) => NOT_THEIRS.has(c)).length >= 2) return null;
   const dk2 = slot('dk2');
   const colours = [...accents, ...(dk2 ? [hex(dk2)] : [])].filter((c, i, all) => all.indexOf(c) === i);
@@ -58,7 +58,7 @@ export async function brandOfFile(bytes: Buffer): Promise<string[] | null> {
 }
 
 /**
- * The customer's brand from the workshop's evidence: the newest of their Office files whose theme is their own (at most six are opened).
+ * The organisation's brand from the workshop's evidence: the newest of their Office files whose theme is their own (at most six are opened).
  * Files that are plainly Microsoft's (a Microsoft or Copilot pre-read) are passed over.
  */
 export async function workshopBrand(user: User, workshop: Pick<Workshop, 'id' | 'evidence'>): Promise<CustomerBrand | null> {

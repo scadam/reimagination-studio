@@ -5,9 +5,9 @@ description: >-
   Reimagination Studio. Reads what the CRM already holds for the account with the connected CRM tool (for example Dynamics 365 Sales or Salesforce),
   shows the Studio's proposal next to it, and writes nothing until the user approves. Then it writes one record at a time and keeps
   each result in the Studio. When no CRM tool is connected, or a write fails, the user gets an Excel sheet to enter by hand. Use when
-  the user says "Add the pipeline for [customer] to my CRM", "Create the opportunity and milestones for [customer]", "Put [customer]'s
-  rollout in the CRM", "Draft the pipeline for [customer]", "I approve pipeline proposal [id]" or "Send me pipeline proposal [id] as an
-  Excel sheet". Do NOT use to change the case and its rollout (reimagination-studio-customer-plugin).
+  the user says "Add the pipeline for [organisation] to my CRM", "Create the opportunity and milestones for [organisation]", "Put [organisation]'s
+  rollout in the CRM", "Draft the pipeline for [organisation]", "I approve pipeline proposal [id]" or "Send me pipeline proposal [id] as an
+  Excel sheet". Do NOT use to change the case and its rollout (reimagination-studio-package-plugin).
 metadata:
   version: "2.13.0"
   author: "Reimagination Studio"
@@ -16,7 +16,7 @@ metadata:
 
 # Reimagination Studio: the pipeline in the CRM
 
-When a customer scales a piece of work, the user may need it in a CRM: an opportunity for the work, and a milestone for each wave of the
+When an organisation scales a piece of work, the user may need it in a CRM: an opportunity for the work, and a milestone for each wave of the
 rollout, with its date and its use a month. The Studio proposes them from the workshop's case. Cowork writes them with the user's
 own CRM tool, and only after the user says yes. When a write fails, nothing is lost: the user gets an Excel sheet.
 
@@ -30,7 +30,7 @@ own CRM tool, and only after the user says yes. When a write fails, nothing is l
 4. **Never guess a result.** After a timeout, an unclear answer or an answer with no record ID, read the CRM again before any retry.
 5. **Keep the reference.** Each description ends with "Ref: rs:…". Write it exactly as given: it is how the Studio finds the record
    again.
-6. **Internal.** The pipeline is for the account team. It never goes in anything the customer sees.
+6. **Internal.** The pipeline is for your own team. It never goes in anything you share.
 7. **No duplicates:** give every call that creates something a `client_request_id` (a new UUID) and reuse it on a retry.
 8. **Style:** plain global English (or the user's language): short sentences, common words; a short reply.
 
@@ -39,9 +39,9 @@ own CRM tool, and only after the user says yes. When a write fails, nothing is l
 1. `get_studio_status`. It needs `pipeline` in `capabilities` (contract 2.17.0). Without it, say in one line that the Studio needs
    updating, and stop. No model runs, so GitHub Copilot is not needed.
 2. **The workshop.** A workshop ID in brackets (`[w_…]`: from the app's message, the start card or the skill that handed over) names
-   it: `get_journey` with that `workshop_id`. Otherwise `get_journey` with the customer. With several pieces of work, ask one
+   it: `get_journey` with that `workshop_id`. Otherwise `get_journey` with the organisation. With several pieces of work, ask one
    `AskUserQuestion`, "Which work?", the ones with a case first, the newest recommended.
-3. Say where you are working: "**Working in:** <customer> › <work> › <workshop>", linked to its `web_url`.
+3. Say where you are working: "**Working in:** <organisation> › <work> › <workshop>", linked to its `web_url`.
 
 ## Step 1. Find the CRM tool, and what it can do
 
@@ -87,7 +87,7 @@ Leave out any field you do not have. Keep `existing` exactly as it is: steps 3 a
    - **Lines marked Check:** ask in the same question whether to add each one anyway. Put its key in `include` only when the user
      says yes to it.
    - **Other numbers** ("make wave 2 in March"): the numbers come from the case's rollout. Change them on the Studio's Case (under
-     With agent), or with reimagination-studio-customer-plugin ("Update <customer>'s cost and benefit: ..."). Then show the proposal
+     With agent), or with reimagination-studio-package-plugin ("Update <organisation>'s cost and benefit: ..."). Then show the proposal
      again.
    - **Not now:** stop. Nothing was written.
 
@@ -131,9 +131,9 @@ Cowork cannot reach the Studio's links, so a file comes back in parts: `get_arti
 (note `file_name`, `sha256`, `bytes`, `parts_arg`); `get_artifact` with `part: 1`, `part: 2` and so on, one at a time; then
 reimagination-studio-get-files' `scripts/fetch_artifact.py` (find it with `find / -path
 "*reimagination-studio-get-files/scripts/fetch_artifact.py" 2>/dev/null`) with `--artifact-id`, `--sha256`, `--bytes`, `--parts` and
-`--out "working/rs-pipeline/<customer-slug>/<file_name>"`, plus `--look-in "<path>"` for any place Cowork said it saved a part. Do
+`--out "working/rs-pipeline/<organisation-slug>/<file_name>"`, plus `--look-in "<path>"` for any place Cowork said it saved a part. Do
 what its last lines say (`PARTS MISSING`: those parts again; `DOWNLOAD BLOCKED`: everything again), three attempts in all. Publish
-it with `CopyArtifact(surface="output", source="working/rs-pipeline/<customer-slug>/<file_name>", destination="<file_name>")` and
+it with `CopyArtifact(surface="output", source="working/rs-pipeline/<organisation-slug>/<file_name>", destination="<file_name>")` and
 confirm it with Glob in `output/`. Never send the user to the Studio or a link to download it.
 
 ## An Autopilot
@@ -147,7 +147,7 @@ and stop.
 - **Working in:** the line from step 0.
 - **In the CRM now:** each record written, with its number, and whether it is new or updated; and the lines the CRM already had.
 - **Not in the CRM:** each line not written, with its state and why, and the Excel sheet in `output/` to enter them by hand.
-- **One next step,** in bold: the workshop's `next.say` from `get_journey`, or "Add the pipeline for <customer> to my CRM" again once
+- **One next step,** in bold: the workshop's `next.say` from `get_journey`, or "Add the pipeline for <organisation> to my CRM" again once
   the case's rollout changes.
 
 Reply in the user's language.

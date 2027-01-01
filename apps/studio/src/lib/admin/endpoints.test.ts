@@ -51,7 +51,7 @@ describe('what the tester knows about each tool', () => {
     expect(Object.keys(STUDIO_EFFECTS).sort()).toEqual(CONTRACT.tools.map((t) => t.name).sort());
   });
 
-  // An owner's workspace: the sample (analysed), a real customer's workshop, one named like the tester's in that customer's process,
+  // An owner's workspace: the sample (analysed), a real organisation's workshop, one named like the tester's in that organisation's process,
   // and, once the tester has made them, its own test process and workshop.
   const at = (d: string) => `2026-${d}T09:00:00.000Z`;
   const treeOf = (withTest: boolean): Tree => ({

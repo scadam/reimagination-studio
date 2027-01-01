@@ -5,7 +5,7 @@ import { api, BadRequest, type Params } from '@/lib/http';
 export const dynamic = 'force-dynamic';
 export const maxDuration = 300;
 
-/** Skills or a plugin built with the customer in Cowork (Import from Cowork): each becomes its skill's current version. */
+/** Skills or a plugin built with the team in Cowork (Import from Cowork): each becomes its skill's current version. */
 export const POST = api<Params<{ id: string }>>(async (user, request, { params }) => {
   const { id } = await params;
   const form = await request.formData().catch(() => null);

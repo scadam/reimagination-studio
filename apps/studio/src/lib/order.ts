@@ -2,8 +2,8 @@ import type { Tree, WorkshopRef } from './model';
 
 /**
  * `list` with the items named in `ids` put in that order, in the places those items already hold, so every other item stays
- * where it is. The tree keeps the processes of all customers in one list and the workshops of all processes in another, so
- * putting one customer's processes in order must leave everyone else's exactly where they were. Ids not in `list` are ignored.
+ * where it is. The tree keeps the processes of all organisations in one list and the workshops of all processes in another, so
+ * putting one organisation's processes in order must leave everyone else's exactly where they were. Ids not in `list` are ignored.
  */
 export function inOrder<T extends { id: string }>(list: readonly T[], ids: readonly string[]): T[] {
   const wanted = new Set(ids);

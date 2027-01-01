@@ -21,17 +21,17 @@ export { deckMetaText, deckText, placeDeckImage, tagDeck } from './package';
 export type RenderInput = {
   workshop: Workshop; details: Map<string, ServerDetail>; locale: Locale;
   style: DeckStyle; variant: DeckVariant;
-  /** Who will see it, e.g. "customer business sponsor"; it is written in the speaker notes of the cover. */
+  /** Who will see it, e.g. "organisation business sponsor"; it is written in the speaker notes of the cover. */
   audience?: string;
-  /** Shown instead of the workshop's customer, on the cover and in the footer of every slide. */
+  /** Shown instead of the workshop's organisation, on the cover and in the footer of every slide. */
   displayCustomer?: string;
   /** Whether the cover and the next steps carry a placeholder for a picture. Default true. */
   imageSlots?: boolean;
-  /** The concept film, embedded on the video slide of an internal deck (a deck for the customer has no video slide). */
+  /** The concept film, embedded on the video slide of an internal deck (a deck for the organisation has no video slide). */
   media?: DeckMedia;
   /** The workshop pack's data (lib/pack packData), which the discovery, build, pilot, readout and account_plan styles need. */
   pack?: PackData;
-  /** The customer's journey in the Studio, which the account briefing shows. */
+  /** The organisation's journey in the Studio, which the account briefing shows. */
   journey?: CustomerJourney;
   /** The personas for new cohorts, which the account briefing shows. */
   personas?: Persona[];
@@ -40,7 +40,7 @@ export type RenderInput = {
 const oneLine = (s: string | undefined, max: number) => s?.replace(/\s+/g, ' ').trim().slice(0, max) || undefined;
 
 export type { ContactsRemoved };
-/** The deck as .pptx bytes, its picture placeholders and slide count, and the contact details taken out of a deck for the customer. */
+/** The deck as .pptx bytes, its picture placeholders and slide count, and the contact details taken out of a deck for the organisation. */
 export type RenderedDeck = { bytes: Buffer; slots: ImageSlot[]; slideCount: number; contactsRemoved?: ContactsRemoved };
 
 /** The deck as a .pptx, and the placeholders in it that a picture can replace. */
@@ -58,7 +58,7 @@ export async function renderDeckBuffer(input: RenderInput): Promise<RenderedDeck
   const drawn = Buffer.isBuffer(written) ? written : Buffer.from(written as Uint8Array);
   // A Hebrew or Arabic deck reads from the right: every paragraph is turned in one pass over the package.
   const bytes = isRtl(locale) ? await rightToLeftDeck(drawn, { arabic: locale.startsWith('ar') }) : drawn;
-  // PowerPoint makes a notes part for every slide; a deck for the customer has none (the account team's own styles are never one).
+  // PowerPoint makes a notes part for every slide; a deck for the organisation has none (the account team's own styles are never one).
   const forCustomer = input.variant === 'customer' && !INTERNAL_STYLES.includes(input.style);
   if (!forCustomer) return { bytes, slots: built.slots, slideCount: built.slideCount };
   // Nor any contact details: an email address or telephone number in the words the Studio wrote (a demo prompt, a quote, the story) is

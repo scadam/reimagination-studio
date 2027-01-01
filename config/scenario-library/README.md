@@ -38,12 +38,12 @@ Studio:
 ## Promoting a skill into the library
 
 A service owner chooses what to promote from **What to promote next** on the admin page (Impact and usage, **Scenario library**): every
-Cowork skill people forged, grouped by kind and ranked by what it would add to the library, real customer evidence first, with who forged it
+Cowork skill people forged, grouped by kind and ranked by what it would add to the library, real evidence first, with who forged it
 and the closest library skill named
 ([lib/scenario-library/harvest.ts](../../apps/studio/src/lib/scenario-library/harvest.ts)). Promoting one, or a group as one (the lead
 as its base, the others adding what recurs): a
-model makes it generic (a made-up company, made-up sample files), a deny-list scan of everything that could identify the customer (every
-customer of a group) must
+model makes it generic (a made-up company, made-up sample files), a deny-list scan of everything that could identify the organisation (every
+organisation of a group) must
 find nothing, the kit's own scripts build its sample files and example output, a second model checks it, the movie player above makes its
 movie and poster, and **Publish to the library** opens a pull request only when every mandatory finding (including quality)
 is resolved. Advisory feedback stays with the maintainer. The pull request uses `STUDIO_SCENARIO_LIBRARY_TOKEN` (a

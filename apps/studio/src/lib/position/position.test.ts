@@ -38,7 +38,7 @@ describe('the journey', () => {
     const found = workshopJourney(workshop({ evidence: [said('pilot')] }), [], now);
     expect(found.steps.every((s) => s.done)).toBe(true);
     expect(found).toMatchObject({ current: 'pilot', next: { say: 'Add the pilot\'s findings for Contoso Bank' } });
-    expect(found.next.why).toMatch(/^More of what the customer measured/);
+    expect(found.next.why).toMatch(/^More of what the team measured/);
   });
 
   it('keeps the moments of workshops from before 2.14.0: Workshop 1 analysed after its date, an agreed pilot, measured results', () => {
@@ -53,7 +53,7 @@ describe('the journey', () => {
     expect(workshopJourney(read, [{ style: 'readout', created_at: '' }], now).steps.every((s) => s.done)).toBe(true);
   });
 
-  it('takes the first team straight to its first version for a customer with nothing planned, newest work first', () => {
+  it('takes the first team straight to its first version for an organisation with nothing planned, newest work first', () => {
     const older = workshop({ id: 'w1', updatedAt: '2026-11-20T09:00:00Z' });
     const newer = workshop({ id: 'w2', updatedAt: '2026-11-26T09:00:00Z', context: { customer: 'Contoso Bank', process: 'Treasury reconciliations' } });
     const j = customerJourney('Contoso Bank', 1234567, [{ w: older, decks: [] }, { w: newer, decks: [] }], now);
@@ -65,7 +65,7 @@ describe('the journey', () => {
   });
 });
 
-describe('which customer an account belongs to', () => {
+describe('which organisation an account belongs to', () => {
   const tree = (names: string[], tpids: Record<string, number> = {}) => ({
     customers: names.map((name, i) => ({ id: `c${i}`, name, createdAt: '' })),
     processes: names.map((name, i) => ({ id: `p${i}`, customerId: `c${i}`, name: 'Claims', createdAt: '', ...(tpids[name] ? { account: { tpid: tpids[name] } } : {}) })),
@@ -88,7 +88,7 @@ describe('which customer an account belongs to', () => {
     expect(matchCustomer(t, { accountName: 'Woodgrove', tpid: 7, newCustomer: true })).toEqual({ kind: 'none' });
     expect(matchCustomer(t, { accountName: 'Northwind Traders' })).toEqual({ kind: 'none' });
     expect(matchCustomer(tree([NAME], { [NAME]: 7 }), { accountName: 'Woodgrove', tpid: 7 })).toMatchObject({ kind: 'found', by: 'tpid' });
-    // An account number kept on the customer itself (entered on the home page, or given when Cowork made it) finds it too.
+    // An account number kept on the organisation itself (entered on the home page, or given when Cowork made it) finds it too.
     const own = tree([NAME]);
     own.customers[0] = { ...own.customers[0], tpid: 7 } as (typeof own.customers)[number];
     expect(matchCustomer(own, { accountName: 'Woodgrove', tpid: 7 })).toMatchObject({ kind: 'found', by: 'tpid', customer: { id: 'c0' } });

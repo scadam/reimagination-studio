@@ -145,7 +145,7 @@ describe('downloading the plugin', () => {
   });
 });
 
-describe('downloading Launchpad for Cowork, for the customer\'s people', () => {
+describe('downloading Launchpad for Cowork, for the organisation\'s people', () => {
   beforeAll(async () => { await import('@/app/api/launchpad/route'); }, 120_000);
   beforeEach(() => { signedIn = true; tracked.length = 0; });
 

@@ -54,5 +54,5 @@ export function scenariosResource(origin: string) {
 export const SCENARIOS_RESOURCE = {
   uri: APP_URI, name: 'Copilot Cowork scenario library', mimeType: APP_MIME,
   description: 'Browse the Copilot Cowork scenario library: ready-made Cowork skills, each with a movie of Cowork at work, sample files and an example of what it '
-    + 'produces; download a skill, and start building a demo from one for a customer.',
+    + 'produces; download a skill, and start building a demo from one for an organisation.',
 };

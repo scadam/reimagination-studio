@@ -128,7 +128,7 @@ export async function readPack(bytes: Buffer, limits: PackLimits = PACK_LIMITS):
 const same = (a: string, b: string) => a.replace(/\s+/g, ' ').trim().toLowerCase() === b.replace(/\s+/g, ' ').trim().toLowerCase();
 
 /**
- * Makes the workshop in the importer's own space, under the customer and process of the same names (created when
+ * Makes the workshop in the importer's own space, under the organisation and process of the same names (created when
  * missing, never inside the shipped sample, which is replaced when it updates). Returns the new workshop's id.
  */
 export async function placeWorkshop(user: User, pack: Pack): Promise<string> {

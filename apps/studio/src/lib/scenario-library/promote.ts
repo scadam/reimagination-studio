@@ -40,13 +40,13 @@ import { publishBlocker, publishPromotion, PublishRefused, pullRequestState } fr
 import type { LibrarySkill, Movie, MovieSource } from './types';
 
 /**
- * Promoting a Cowork skill a person forged in a customer workshop into the Copilot Cowork scenario library, for a service owner:
- * read the skill and what the Studio holds about its customer, make the deny-list, have a model write a generic skill in the library's
+ * Promoting a Cowork skill a person forged in an organisation workshop into the Copilot Cowork scenario library, for a service owner:
+ * read the skill and what the Studio holds about its organisation, make the deny-list, have a model write a generic skill in the library's
  * style that runs on made-up sample files, build its sample files and example output with the kit's own scripts, then the two gates
  * (a deterministic deny-list scan of everything, with up to three rounds of fixes, and a second model's review, with one round), the
  * movie and poster, the README and the catalogue entry. A group of skills alike (the harvest's kind of skill) is promoted as one: its
- * lead, the most grounded in real customer evidence, is the base and wins wherever they differ, the others add what recurs, and every
- * skill's customer, people, systems and identifiers go on one merged deny-list. Publishing (./publish.ts) needs gate 1, gate 2's safety
+ * lead, the most grounded in real evidence, is the base and wins wherever they differ, the others add what recurs, and every
+ * skill's organisation, people, systems and identifiers go on one merged deny-list. Publishing (./publish.ts) needs gate 1, gate 2's safety
  * and running answers and the movie; only advisory points are left for the library's maintainer. "Improve and review
  * again" runs one more round of fixes, gate 1 and a fresh review, at most three times, and keeps the new version unless it does worse.
  * Everything is kept in the Studio's store. Each promotion, improvement and publication is recorded in the usage log by who, the
@@ -130,7 +130,7 @@ const shippedWords = () => {
   }
   return shipped;
 };
-/** The vocabulary's words that are only ever names ("Priya", "Fabrikam"): a customer's or a person's name is denied by them all the same. */
+/** The vocabulary's words that are only ever names ("Priya", "Fabrikam"): an organisation's or a person's name is denied by them all the same. */
 const shippedNames = () => new Set(shippedWords().filter((w) => /^\p{Lu}/u.test(w)).map((w) => w.toLowerCase()));
 
 /** The generic vocabulary: the library's own words, the authoring guides' and the shipped list, so that no common word goes on the deny-list. */
@@ -307,7 +307,7 @@ async function writeReadme(p: Promotion): Promise<void> {
   await updatePromotion(p.id, (x) => { for (const f of ['README.md', 'catalog-entry.json']) if (!x.files.includes(f)) x.files.push(f); });
 }
 
-/** What the promotion learns about one of its skills, its workshop and its customer, read once at the start. */
+/** What the promotion learns about one of its skills, its workshop and its organisation, read once at the start. */
 type Read = {
   workshop: Workshop;
   files: Map<string, string>;
@@ -320,7 +320,7 @@ type Read = {
   colours: string[];
 };
 
-/** Reads one of the promotion's skills (every file), its workshop's evidence text, the customer's names and identifiers and its brand, without writing. */
+/** Reads one of the promotion's skills (every file), its workshop's evidence text, the organisation's names and identifiers and its brand, without writing. */
 async function readSource(source: PromotionSource, admin: User): Promise<Read> {
   const owner = workspace(source.owner, admin);
   const workshop = await getWorkshop(owner, source.workshopId);
@@ -353,10 +353,10 @@ async function readSource(source: PromotionSource, admin: User): Promise<Read> {
 const authored = (files: Map<string, string>) => new Map([...files].filter(([path, b]) => !isBinary(b) && !KIT_PATHS.has(path)));
 
 /**
- * The deny-list of one of the promotion's skills, from its own workshop: its customer and the customer's other names, account number and
+ * The deny-list of one of the promotion's skills, from its own workshop: its organisation and the organisation's other names, account number and
  * account, the workshop, process and business unit, the people and names a model found, the addresses in its evidence and package,
  * its demo servers, brand colours and pictures. The words of its own job (its name and title) and of the lead's job stay off it: the
- * generic skill is written from the lead's job, and skills of a group share the words of their work. A customer's own name is always on it.
+ * generic skill is written from the lead's job, and skills of a group share the words of their work. An organisation's own name is always on it.
  */
 function denyListOf(r: Read, source: PromotionSource, named: DenyTerm[], generic: Set<string>, names: ReadonlySet<string>, lead: PromotionSource): DenyList {
   return buildDenyList({
@@ -373,7 +373,7 @@ function denyListOf(r: Read, source: PromotionSource, named: DenyTerm[], generic
 
 /** Where a promotion's skills came from, as only the reviewer reads it. */
 type Origin = Pick<ReviewInput, 'customer' | 'process' | 'workshop' | 'summary' | 'workshops'>;
-/** Where they came from, from each skill's workshop (`key`): every customer, team or process and workshop once, every summary, and how many workshops when more than one. */
+/** Where they came from, from each skill's workshop (`key`): every organisation, team or process and workshop once, every summary, and how many workshops when more than one. */
 function origin(parts: { key: string; customer: string; process: string; workshop: string; summary: string }[]): Origin {
   const each = (values: string[]) => [...new Set(values.filter(Boolean))];
   const workshops = new Set(parts.map((x) => x.key)).size;
@@ -596,10 +596,10 @@ async function runPromotion(id: string, admin: User, say: Progress): Promise<voi
     };
     const g = await gateOne(ctx, written, SCAN_ROUNDS, step, tell);
     await keepScan(g);
-    if (g.findings.length || !g.built) throw new GateFailed(`The scan still finds ${g.findings.length === 1 ? '1 thing' : `${g.findings.length} things`} that could identify the customer after ${SCAN_ROUNDS} rounds of fixes. This promotion can never be published.`);
+    if (g.findings.length || !g.built) throw new GateFailed(`The scan still finds ${g.findings.length === 1 ? '1 thing' : `${g.findings.length} things`} that could identify the organisation after ${SCAN_ROUNDS} rounds of fixes. This promotion can never be published.`);
     let version: Version = { s: g.s, built: g.built, files: g.files, rounds: g.rounds };
 
-    // Gate 2: the second model, which reads every customer, team or process and workshop the skills came from. What it asks for goes
+    // Gate 2: the second model, which reads every organisation, team or process and workshop the skills came from. What it asks for goes
     // back to the author once; the fixed version is kept unless it does worse.
     await step('review', 'running');
     const reviewer = await reviewerModel(me, model);
@@ -673,7 +673,7 @@ async function resolveSource(admin: User, pick: SkillPick): Promise<PromotionSou
  * Starts promoting one Cowork skill of a workshop (in any workspace) as a service owner, or a group of skills alike as one: the lead
  * and up to MOST_MEMBERS others, the best first, each read as the lead is. A sample skill is promoted on its own. The record is kept at
  * once and the work runs as a job of the owner's. The usage log records who, the workshop, how many skills and, once known, the new
- * skill's name; never the customer's content.
+ * skill's name; never the organisation's content.
  */
 export async function startPromotion(admin: User, input: SkillPick & { members?: SkillPick[] }): Promise<{ promotion: Promotion; job: Job }> {
   if (!isLibraryPromoter(admin)) throw new Error('Only the library\'s promoters can promote a skill.');
@@ -851,7 +851,7 @@ async function improvePromotion(id: string, admin: User, round: number, say: Pro
       source: { title: p.source.title, name: p.source.skill, files: new Map() }, say: tell,
     };
     const reviewer = await reviewerModel(me, model);
-    // A workshop may have gone since: the reviewer then reads only its customer's and its process's names.
+    // A workshop may have gone since: the reviewer then reads only its organisation's and its process's names.
     const from = origin(await Promise.all([p.source, ...(p.members ?? [])].map(async (s) => {
       const workshop = await Promise.resolve().then(() => getWorkshop(workspace(s.owner, admin), s.workshopId)).catch(() => null);
       return { key: workshopKey(s), customer: s.customer, process: s.process, workshop: workshop?.name ?? s.process, summary: summaryText(workshop?.summary) };
@@ -882,7 +882,7 @@ async function improvePromotion(id: string, admin: User, round: number, say: Pro
     track(me, 'library.improve', { w: p.source.workshopId, d: p.skill, ok: true });
     return { kept: true };
   } catch (error) {
-    // A README naming the customer fails the promotion for good, as in its first run; any other error leaves it as it was.
+    // A README naming the organisation fails the promotion for good, as in its first run; any other error leaves it as it was.
     if (error instanceof GateFailed) await updatePromotion(id, (x) => { x.status = 'failed'; x.error = error.message; }).catch(() => undefined);
     throw error;
   } finally {

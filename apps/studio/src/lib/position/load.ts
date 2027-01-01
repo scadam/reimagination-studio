@@ -8,7 +8,7 @@ import { nameFits } from './customer';
 import type { AccountPosition } from './index';
 import { customerJourney, type CustomerJourney, type Stage, type WorkshopJourney } from './journey';
 
-/** customer_id: one customer by the Studio's own ID (the home page's progress panel); the connector finds customers by name or account number. */
+/** customer_id: one organisation by the Studio's own ID (the home page's progress panel); the connector finds organisations by name or account number. */
 export type JourneyQuery = { customer_name?: string; tpid?: number; workshop_id?: string; customer_id?: string; limit?: number };
 
 /** The decks made for each workshop, from one read of the artifact index. */
@@ -17,14 +17,14 @@ const decksIn = (index: Awaited<ReturnType<typeof readIndex>>) => (wid: string) 
   .map((a) => ({ style: a.deck!.style, variant: a.deck!.variant, created_at: a.created_at }));
 
 /**
- * Where each of a person's customers is on the journey: newest first, at most `limit` customers (default 10) and twelve
- * workshops each, from their tree, their workshops and the decks made (one read of the artifact index). The sample customer is left out.
+ * Where each of a person's organisations is on the journey: newest first, at most `limit` organisations (default 10) and twelve
+ * workshops each, from their tree, their workshops and the decks made (one read of the artifact index). The sample organisation is left out.
  */
 export async function journeys(user: User, q: JourneyQuery): Promise<{ customers: CustomerJourney[] }> {
   return { customers: (await loadJourneys(user, q)).customers };
 }
 
-/** The journeys, and the workshops each customer's journey was made from (in the same order). */
+/** The journeys, and the workshops each organisation's journey was made from (in the same order). */
 async function loadJourneys(user: User, q: JourneyQuery): Promise<{ customers: CustomerJourney[]; workshops: Workshop[][] }> {
   const [tree, index] = await Promise.all([readTree(user), readIndex(user)]);
   const customers = new Map(tree.customers.filter((c) => !c.sample).map((c) => [c.id, c]));
@@ -34,7 +34,7 @@ async function loadJourneys(user: User, q: JourneyQuery): Promise<{ customers: C
   let refs = tree.workshops.filter((w) => processes.has(w.processId));
   if (q.workshop_id) {
     const one = refs.find((w) => w.id === q.workshop_id);
-    if (!one) throw new ToolError(CODES.NOT_FOUND, `Workshop ${q.workshop_id} was not found.`, 'Find the customer\'s workshops with get_journey and the customer\'s name.');
+    if (!one) throw new ToolError(CODES.NOT_FOUND, `Workshop ${q.workshop_id} was not found.`, 'Find the organisation\'s workshops with get_journey and the organisation\'s name.');
     refs = refs.filter((w) => customerOf(w.processId) === customerOf(one.processId));
   }
   if (q.customer_name?.trim()) {
@@ -73,15 +73,15 @@ export type WorkshopStatus = { workshop_id: string; current: Stage; done: number
  * in Cowork, and the latest monthly review among its workshops.
  */
 export type AreaStatus = WorkshopStatus & { process_id: string; next: { stage: Stage; say: string }; review?: WorkshopReview };
-/** Where a customer's work is, for the home page: the account plan's workshop and position date, each team's status, each workshop's. */
+/** Where an organisation's work is, for the home page: the account plan's workshop and position date, each team's status, each workshop's. */
 export type CustomerAreas = { account?: { workshop_id: string; as_at?: string }; areas: AreaStatus[]; workshops: WorkshopStatus[] };
 
-/** The newest workshops a customer's status reads: plenty for a customer worked in many places. */
+/** The newest workshops an organisation's status reads: plenty for an organisation worked in many places. */
 const AREA_READS = 80;
 
 /**
- * Where a customer's work is, for the home page: each team, process or function with how far it has got, each workshop's moment, and
- * the account plan Cowork keeps for the customer (its date; it is not a piece of work). The sample customer has none. No model runs.
+ * Where an organisation's work is, for the home page: each team, process or function with how far it has got, each workshop's moment, and
+ * the account plan Cowork keeps for the organisation (its date; it is not a piece of work). The sample organisation has none. No model runs.
  */
 export async function customerAreas(user: User, customerId: string): Promise<CustomerAreas> {
   const [tree, index] = await Promise.all([readTree(user), readIndex(user)]);
@@ -117,9 +117,9 @@ export async function customerAreas(user: User, customerId: string): Promise<Cus
 }
 
 /**
- * A workshop's customer's journey, its newest account position (kept on its account workshop, or on this one) and the customer's
+ * A workshop's organisation's journey, its newest account position (kept on its account workshop, or on this one) and the organisation's
  * workshops (up to twelve, the newest), whose engagements say which teams' work was chosen. A workshop with no journey (the sample
- * customer's) has no position and no other workshops: its decks are drawn without them.
+ * organisation's) has no position and no other workshops: its decks are drawn without them.
  */
 export async function customerPosition(user: User, workshopId: string): Promise<{ journey?: CustomerJourney; position?: AccountPosition; workshopId?: string; workshops?: Workshop[] }> {
   const found = await loadJourneys(user, { workshop_id: workshopId }).catch((error: unknown) => {

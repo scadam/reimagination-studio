@@ -6,7 +6,7 @@ import { repoPath } from '../env';
  * Launchpad for Cowork as released (7.1.0 and later): a Cowork plugin with one skill and no connector, made outside this repo. Its zip
  * is committed as released, config/launchpad/plugin/launchpad-for-cowork-<version>.zip, and ships in the image; a new release replaces
  * it there. It holds nothing internal and no organisation's settings, so /launchpad/plugin offers the newest to anyone, and a
- * workshop's Downloads tab to account teams, for the customer's people.
+ * workshop's Downloads tab to account teams, for the organisation's people.
  */
 export const launchpadPluginFolder = () => repoPath('config', 'launchpad', 'plugin');
 const NAME = /^launchpad-for-cowork-(\d{1,4})\.(\d{1,4})\.(\d{1,4})\.zip$/;

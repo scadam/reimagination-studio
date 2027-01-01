@@ -88,7 +88,7 @@ const CanvasSchema = z.object({
 
 const messageOf = (error: unknown): string => (error instanceof Error && error.message ? error.message : 'The Studio could not complete this step.');
 
-/** The customer, the process and the account links behind a workshop. */
+/** The organisation, the process and the account links behind a workshop. */
 async function contextOf(user: User, w: Workshop) {
   const tree = await readTree(user);
   const process = tree.processes.find((x) => x.id === w.processId);
@@ -336,7 +336,7 @@ class StudioMcpAdapter implements StudioAdapter {
         const current = await getWorkshop(user, workshopId);
         const existing = serverByNeed(current.toolNeeds, current.servers).get(need.id);
         // A server already built for the need is kept, and brought back to life when it has expired. A hosted one is never taken down by
-        // asking for a package, and never shortened by asking again: a plugin that points to it, a customer's included, would break.
+        // asking for a package, and never shortened by asking again: a plugin that points to it, an organisation's included, would break.
         const kept = existing?.kind === 'demo' && existing.token ? existing : undefined;
         const ref = kept ?? (made = await buildDemoServer(user, workshopId, { needId: need.id }, ctx.say));
         const expiresAt = hosting === 'demo' ? await setExpiry(user, workshopId, ref.token!, hostingDays, Boolean(kept)) : ref.expiresAt;
@@ -373,7 +373,7 @@ class StudioMcpAdapter implements StudioAdapter {
     const user = p.user;
     const locale = await localeOf(user);
     const deckStyle = style as DeckStyle;
-    // The workshop pack's styles draw from its data; the account plan is the account team's own page, never a customer deck.
+    // The workshop pack's styles draw from its data; the account plan is an internal page, never in a deck to share.
     const packStyle = PACK_STYLES.includes(deckStyle);
     const shown: Audience = INTERNAL_STYLES.includes(deckStyle) ? 'internal' : variant;
     // As the Export menu does: the slide copy and the demo design (the demo slide's prompts come from it) are brought up to date and kept
@@ -382,14 +382,14 @@ class StudioMcpAdapter implements StudioAdapter {
     const showsFilm = filmShownIn(style, shown);
     const prepared = MODEL_FREE_STYLES.includes(deckStyle) ? { designed: false } as Awaited<ReturnType<typeof prepareDeck>> : await prepareDeck(user, workshopId, { film: showsFilm }, ctx);
     let w = await getWorkshop(user, workshopId);
-    // The account briefing is drawn from the customer's newest position, which may be kept on its account workshop rather than this one.
+    // The account briefing is drawn from the organisation's newest position, which may be kept on its account workshop rather than this one.
     // The one deck (executive) and the pack decks start from the account's own figures when its position is known.
     const withPack = packStyle || deckStyle === 'executive';
     const known = deckStyle === 'account_briefing' || withPack ? await customerPosition(user, workshopId) : {};
     const journey = deckStyle === 'account_briefing' ? known.journey : undefined;
     if (deckStyle === 'account_briefing') {
       if (!w.position && known.workshopId) w = await getWorkshop(user, known.workshopId);
-      if (!w.position) throw new ToolError(CODES.NOT_READY, 'There is no account position for this customer yet.', 'Build it with the account-position skill and send it with set_account_position, then ask for the account briefing again.');
+      if (!w.position) throw new ToolError(CODES.NOT_READY, 'There is no account position for this organisation yet.', 'Build it with the account-position skill and send it with set_account_position, then ask for the account briefing again.');
     }
     ctx.report(92, 'Drawing the slides');
     const c = await contextOf(user, w);
@@ -426,7 +426,7 @@ class StudioMcpAdapter implements StudioAdapter {
       }
       const slot = meta.slots?.find((s) => s.slot_id === slotId);
       if (!slot) throw new ToolError(CODES.VALIDATION_FAILED, `Slot ${slotId} is not in this deck.`, `The deck has these slots: ${(meta.slots ?? []).map((s) => s.slot_id).join(', ') || 'none'}.`);
-      // The description of a picture in a customer deck is read by the customer: it carries no internal identifiers or contact details either.
+      // The description of a picture in a deck to share is read by its readers: it carries no internal identifiers or contact details either.
       const found = altText && meta.audience === 'customer' ? scanInternalIdentifiers(altText, identifiersOf(meta.links)) : [];
       if (found.length) {
         throw new ToolError(CODES.VALIDATION_FAILED, `The picture's alternative text contains ${found.join(' and ')}.`, 'Describe the picture without account identifiers, opportunity numbers or contact details.');
@@ -829,14 +829,14 @@ class StudioMcpAdapter implements StudioAdapter {
     const user = p.user;
     const place = await positionPlace(user, pos, input);
     if (place.kind === 'ask') {
-      // Nothing is made on a guess: the person says which customer the account is (2.9.1).
+      // Nothing is made on a guess: the person says which organisation the account is (2.9.1).
       const names = place.candidates.map((c) => `"${c.customer_name}"`).join(', ');
       return {
         status: 'needs_input', missing: ['customer_name'], changed: false,
         account: { name: pos.account.name, ...(pos.account.tpid ? { tpid: pos.account.tpid } : {}) }, candidates: place.candidates,
-        message: `Nothing was kept yet: the figures name the account "${pos.account.name}" and Reimagination Studio has ${place.candidates.length === 1 ? 'a customer' : 'customers'} `
-          + `with a name like it (${names}). Ask the user with one AskUserQuestion which one this position is for, one option per customer listed and `
-          + `"A new customer: ${pos.account.name}". Then call set_account_position again with the same position and workshop_id (the workshop they `
+        message: `Nothing was kept yet: the figures name the account "${pos.account.name}" and Reimagination Studio has ${place.candidates.length === 1 ? 'an organisation' : 'customers'} `
+          + `with a name like it (${names}). Ask the user with one AskUserQuestion which one this position is for, one option per organisation listed and `
+          + `"A new organisation: ${pos.account.name}". Then call set_account_position again with the same position and workshop_id (the workshop they `
           + 'are working in), customer_name exactly as listed, or new_customer true.',
       };
     }
@@ -850,7 +850,7 @@ class StudioMcpAdapter implements StudioAdapter {
     });
     track(user, 'pack.position', { w: workshopId, d: `${pos.account.name} · ${pos.as_at}` });
     const { customers } = await this.journey(p, { workshop_id: workshopId });
-    // The account plan's own process is not a piece of work: the Studio opens it read-only, as "<customer>: account plan".
+    // The account plan's own process is not a piece of work: the Studio opens it read-only, as "<organisation>: account plan".
     const where = isAccountProcess(place.process) ? `${place.customer}'s account plan (read-only in the Studio, not a piece of work)` : `${place.customer} › ${place.process} › ${place.title}`;
     return {
       workshop_id: workshopId, web_url: workshopUrl(workshopId),
@@ -889,7 +889,7 @@ class StudioMcpAdapter implements StudioAdapter {
     return { workshop_id: workshopId, review, ...(previous ? { previous } : {}), reviews: count };
   }
 
-  // ---------------- contract 2.15.0: skills built with the customer in Cowork (no model runs) ----------------
+  // ---------------- contract 2.15.0: skills built with the team in Cowork (no model runs) ----------------
   async importSkills(p: Principal, workshopId: string, file: { name: string; bytes: Buffer }, moment?: EvidenceMoment) {
     try {
       const result = await importStudioSkills(p.user, workshopId, file, moment ? { moment } : {});
@@ -1024,15 +1024,15 @@ type PositionPlace =
   | { kind: 'ask'; candidates: { customer_name: string; workshops: { workshop_id: string; title: string; process: string }[] }[] };
 
 /**
- * Where a customer's position is kept. The workshop named; otherwise the customer the Studio knows (by the name given, the account's number
+ * Where an organisation's position is kept. The workshop named; otherwise the organisation the Studio knows (by the name given, the account's number
  * or its name, never a guess between similar names): the workshop that already keeps its position, its account workshop, or its only
- * workshop; otherwise an account workshop under the process "Account plan", made under that customer (or a new one when
+ * workshop; otherwise an account workshop under the process "Account plan", made under that organisation (or a new one when
  * the Studio has none like it). The number is noted on the process, so the account is found by it next time.
  */
 async function positionPlace(user: User, pos: AccountPosition, input: { workshop_id?: string; customer_name?: string; new_customer?: boolean }): Promise<PositionPlace> {
   const tree = await readTree(user);
   const tpid = pos.account.tpid;
-  // The account's number is noted on the process and, when no other customer has it, on the customer: the account is found by it next time.
+  // The account's number is noted on the process and, when no other organisation has it, on the organisation: the account is found by it next time.
   const noteTpid = async (proc: Process) => {
     if (!tpid) return;
     const owner = tree.customers.find((x) => x.id === proc.customerId);
@@ -1049,7 +1049,7 @@ async function positionPlace(user: User, pos: AccountPosition, input: { workshop
     const ref = tree.workshops.find((w) => w.id === input.workshop_id);
     const proc = ref && procOf(ref.processId);
     const customer = proc && tree.customers.find((c) => c.id === proc.customerId);
-    if (!ref || !proc || !customer) throw new ToolError(CODES.NOT_FOUND, `Workshop ${input.workshop_id} was not found.`, 'Find the customer\'s workshops with get_journey.');
+    if (!ref || !proc || !customer) throw new ToolError(CODES.NOT_FOUND, `Workshop ${input.workshop_id} was not found.`, 'Find the organisation\'s workshops with get_journey.');
     await noteTpid(proc);
     return { kind: 'here', workshopId: ref.id, customer: customer.name, process: proc.name, title: ref.name, by: 'workshop_id', created: [] };
   }
@@ -1099,7 +1099,7 @@ function filmResult(f?: { status: FilmResult['status']; reason?: string; seconds
 
 /**
  * contract 2.17.0: the film's versions in other languages, after the pack, one at a time (the Studio draws one film at a time): each
- * written by a model, voiced and drawn, and kept as a video for the customer. The film's own language, and every language when this Studio
+ * written by a model, voiced and drawn, and kept as a video for the organisation. The film's own language, and every language when this Studio
  * cannot draw films, is skipped with the reason. Progress runs from `from` to 100.
  */
 async function filmVersions(user: User, workshopId: string, languages: Locale[], from: number, ctx: JobContext): Promise<FilmLanguageResult[]> {
@@ -1137,7 +1137,7 @@ async function languageVideo(user: User, workshopId: string, language: Locale, b
   });
 }
 
-/** What a deck for the customer left out, with the sentence for the user (in English: the agent says it in the user's language). */
+/** What a deck for the organisation left out, with the sentence for the user (in English: the agent says it in the user's language). */
 function contactsRemovedResult(r: ContactsRemoved): ContactsRemovedResult {
   const n = r.emails + r.phones;
   const slides = [...new Set(r.slides.filter((s) => s > 0))].sort((a, b) => a - b);
@@ -1145,7 +1145,7 @@ function contactsRemovedResult(r: ContactsRemoved): ContactsRemovedResult {
   const where = slides.length ? ` on ${slides.length > 1 ? 'slides' : 'slide'} ${list(slides)}` : ' in the file\'s properties';
   return {
     email_addresses: r.emails, telephone_numbers: r.phones, slides,
-    say: `The customer copy leaves out ${n === 1 ? 'a contact detail' : `${n} contact details`}${where}: email addresses and telephone numbers never go to a customer.`,
+    say: `The copy to share leaves out ${n === 1 ? 'a contact detail' : `${n} contact details`}${where}: email addresses and telephone numbers are never shared.`,
   };
 }
 

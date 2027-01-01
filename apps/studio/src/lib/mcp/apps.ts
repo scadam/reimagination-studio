@@ -13,7 +13,7 @@ import { SDK_KEYS, VIEW_SDK } from './view-sdk';
  * MCP Apps (SEP-1865, io.modelcontextprotocol/ui): interactive views a host renders in a sandboxed iframe when a tool
  * with `_meta.ui.resourceUri` is called. Each view is designed by the model for one moment in a skill (collect input,
  * review before commit, present results, show a record) as a composition of blocks, validated against the tools' real
- * results, and rendered by one runtime, branded per customer.
+ * results, and rendered by one runtime, branded per organisation.
  */
 export type Format = 'text' | 'number' | 'money' | 'percent' | 'date' | 'datetime' | 'due' | 'progress' | 'status' | 'bool';
 /** A column or field of a view: the record's field, its label, and how its value is shown. */
@@ -126,7 +126,7 @@ export type ViewApp = {
   review?: { model: string; verdict: string; notes: string[] };
 };
 
-/** The customer's look for a demo server's views: name, colours, header and font, logo letters or an uploaded logo, tagline, currency. */
+/** The organisation's look for a demo server's views: name, colours, header and font, logo letters or an uploaded logo, tagline, currency. */
 export type Brand = {
   name: string; primary: string; accent: string; logoText: string; tagline?: string; currency?: string;
   header?: 'gradient' | 'solid' | 'light'; font?: 'sans' | 'serif';
@@ -144,7 +144,7 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
 export const viewUri = (server: Pick<DemoServer, 'name'>, view: Pick<AppView, 'id'>, openai = false) =>
   `ui://${slug(server.name)}/${view.id}${openai ? '.skybridge' : ''}.html`;
 
-/** When no customer look was supplied, use the server's name and initials in the Studio's light header. */
+/** When no organisation look was supplied, use the server's name and initials in the Studio's light header. */
 export function defaultBrand(server: Pick<DemoServer, 'name' | 'system'>): Brand {
   const name = server.name.replace(/\s*\((demo|synthetic)[^)]*\)\s*/gi, '').trim() || server.system;
   const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join('') || 'D';
@@ -158,7 +158,7 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 /** JSON safe to embed inside a <script> element. */
 const embed = (v: unknown) => JSON.stringify(v).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
 
-/** A customer's chosen look follows the view, including a fallback from authored code to standard blocks. */
+/** An organisation's chosen look follows the view, including a fallback from authored code to standard blocks. */
 function viewBrand(server: DemoServer) {
   const brand = { ...defaultBrand(server), ...server.brand };
   const primary = safeColor(brand.primary, DEFAULT_VIEW_COLOURS.primary);
@@ -332,7 +332,7 @@ const placeholders = (s: string | undefined) => [...String(s ?? '').matchAll(/\{
 /**
  * Validate a model-designed view against the server's tools. With the dataset, every block's path and fields are
  * checked against the real result of the view's tool (called with its example), and every commit, action and submit
- * is dry-run on a copy of the data, so a saved view works in front of a customer.
+ * is dry-run on a copy of the data, so a saved view works in front of an audience.
  */
 export function viewProblems(view: AppView, tools: DemoTool[], data?: Dataset): string[] {
   const problems: string[] = [];

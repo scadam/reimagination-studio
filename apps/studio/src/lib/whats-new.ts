@@ -12,6 +12,7 @@ import type { Key } from './i18n/translate';
  */
 export type Release = { id: string; version: string; title: Key; points: Key[] };
 export const RELEASES: Release[] = [
+  { id: '2027-01-01', version: '2.19.0', title: 'whatsNew.r20270101.title', points: ['whatsNew.r20270101.p1', 'whatsNew.r20270101.p2'] },
   { id: '2026-12-31', version: '2.18.0', title: 'whatsNew.r20261231.title', points: ['whatsNew.r20261231.p1', 'whatsNew.r20261231.p2'] },
   { id: '2026-12-30', version: '2.17.0', title: 'whatsNew.r20261230.title', points: ['whatsNew.r20261230.p1', 'whatsNew.r20261230.p2'] },
 ];

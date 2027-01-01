@@ -25,22 +25,22 @@ export function savedResearch(w: Workshop, locale: Locale): Research | undefined
   return w.research && w.research.basis === researchBasis(w, locale) ? w.research : undefined;
 }
 
-const SYSTEM = `You research, before a discovery workshop about one process of a customer, three things: the outcomes its team answers
-for and the money behind each of them; the customer's own published figures that size the case; and how this kind of process
-performs and what redesigning it has achieved elsewhere. You do not have the customer's documents: only the customer's name,
+const SYSTEM = `You research, before a discovery workshop about one process of an organisation, three things: the outcomes its team answers
+for and the money behind each of them; the organisation's own published figures that size the case; and how this kind of process
+performs and what redesigning it has achieved elsewhere. You do not have the organisation's documents: only the organisation's name,
 the process and the workshop's name.
 
 Work out which team most likely owns this work, in which industry, and list the outcomes that kind of team answers for:
 the KPIs its leader is measured on and would invest to improve. Prefer measures the work moves directly and immediately
 (on time, right first time, cycle time to a deadline, backlog, service levels met, work sent back, external spend,
 penalties and fines, write-offs, cancellations, throughput, retention) and think beyond the obvious: the regulator's
-expectations, the customer's published targets, the moments where a delay or an error costs real money.
+expectations, the organisation's published targets, the moments where a delay or an error costs real money.
 
 Behind nearly every KPI there is a revenue, cost or risk reason, and finding it is the point of this research. For each
 outcome say which of the three goals the money lands in (revenue, cost or risk) and what turns the KPI into money: what
 one unit is worth (a penalty or a fee avoided, the margin on an order, the revenue of a customer kept, an external or
 rework cost that stops) and how many a year there are, with a published figure, its source and its year wherever one
-exists, the customer's own published figures first. Where the link is indirect, say so and give the share of the money
+exists, the organisation's own published figures first. Where the link is indirect, say so and give the share of the money
 that this work could credibly claim; do not leave the outcome without money for that reason alone. Time saved is not money
 by itself: say what a team like this would do with the capacity (more of the same work, or work it does not do today), which
 KPI that moves and how that becomes money. Put in "avoid" only the claims a sceptical finance director would not believe,
@@ -56,7 +56,7 @@ its time and errors usually go (waiting, hand-offs, re-keying, rework), and what
 same process achieved, with where. These benchmarks size how far the KPIs can realistically move: give real figures, not
 generic claims.
 
-Use web_search to find the customer's own results and targets, the regulator or industry body, process benchmarks and
+Use web_search to find the organisation's own results and targets, the regulator or industry body, process benchmarks and
 published case studies, then read_web_page on the few pages that carry the figures. Be quick about it: make your searches
 together in one batch, read the most useful pages together in a second, and then save; search at most ${SEARCHES} times and
 read at most ${PAGES} pages. Keep every field to a sentence or two. If you have no web_search tool, use read_web_page on
@@ -67,7 +67,7 @@ Respond by calling save_research once.`;
 
 function prompt(w: Workshop): string {
   const earlier = w.case && 'team' in w.case && w.case.team.role ? `\nAn earlier analysis named the team "${w.case.team.role}" in "${w.case.team.industry}".` : '';
-  return `Customer: ${w.context.customer}\nProcess: ${w.context.process}\nWorkshop: ${w.name}${earlier}`;
+  return `Organisation: ${w.context.customer}\nProcess: ${w.context.process}\nWorkshop: ${w.name}${earlier}`;
 }
 
 /**
@@ -137,7 +137,7 @@ export function researchText(r: Research | undefined): string {
     `Team: ${r.role}; industry: ${r.industry}`,
     ...r.outcomes.map((o) => `- ${o.name} — measured as ${o.kpi}. Why it matters: ${o.why} How the work moves it: ${o.link}${o.goal ? ` Money lands in: ${goal[o.goal]}.` : ''}${o.cash ? ` How it becomes money: ${o.cash}` : ''}${o.benchmark ? ` Benchmark: ${o.benchmark}${cite(o.source, o.url)}` : ''}`),
     r.avoid.length ? `Claims a sceptic would not believe: ${r.avoid.join('; ')}` : '',
-    r.company?.length ? `The customer's own published figures:\n${r.company.map((c) => `- ${c.fact}${cite(c.source, c.url)}`).join('\n')}` : '',
+    r.company?.length ? `The organisation's own published figures:\n${r.company.map((c) => `- ${c.fact}${cite(c.source, c.url)}`).join('\n')}` : '',
     r.benchmarks?.length ? `Process benchmarks:\n${r.benchmarks.map((b) => `- ${b.kpi}:${b.typical ? ` typical ${b.typical};` : ''}${b.best ? ` best ${b.best};` : ''}${b.improvement ? ` comparable redesigns: ${b.improvement}` : ''}${cite(b.source, b.url)}`).join('\n')}` : '',
     r.pages.length ? `Pages read: ${r.pages.map((p) => `${p.title} <${p.url}>`).join('; ')}` : '',
     r.searches?.length ? `Searched the web for: ${r.searches.join('; ')}` : '',

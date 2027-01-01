@@ -90,7 +90,7 @@ export function errorInfo(error: unknown): ToolErrorInfo {
   return { code: CODES.JOB_FAILED, message: `The Studio could not complete this step.${plain}`, remediation: 'Retry once; if it fails again, open the workshop in the Studio to see the detail.' };
 }
 
-/** How a connector job is started: how long the work usually takes, the caller's quota of live jobs, and the customer it is for. */
+/** How a connector job is started: how long the work usually takes, the caller's quota of live jobs, and the organisation it is for. */
 export type JobOptions = {
   /** About how long the work takes, for the progress estimate. */
   estimateSeconds: number;

@@ -26,12 +26,12 @@ Other external spend cases to test: translation and localisation of policy packs
 
 AI assistants (ChatGPT Enterprise and Claude among them), communications platforms with built-in AI, and agencies that use AI all compete for this work, and the assistants connect to Microsoft 365 too. Never disparage them or claim they cannot do something they can. Position Copilot Cowork only on differences you can cite from current documentation, re-checked at run time:
 
-- **Work context in place:** Cowork reasons over the customer's mail, meetings, chats and files through Work IQ, in the tenant, under existing permissions, sensitivity labels and audit, without copying the content elsewhere.
-- **Already approved:** Cowork runs within the customer's Microsoft 365 Copilot service under Microsoft's product terms. An alternative assistant usually needs a new supplier review, tenant-wide consent for a third-party app, and in some cases indexes content in its own service.
-- **Data residency, checked before any claim:** Microsoft-hosted models carry Microsoft's data boundary commitments. Anthropic models, provided through Microsoft as a subprocessor, currently fall outside the EU Data Boundary and are off by default for tenants in the EU, EFTA and the United Kingdom. Confirm which model providers the customer's tenant allows before stating where processing happens.
+- **Work context in place:** Cowork reasons over the organisation's mail, meetings, chats and files through Work IQ, in the tenant, under existing permissions, sensitivity labels and audit, without copying the content elsewhere.
+- **Already approved:** Cowork runs within the organisation's Microsoft 365 Copilot service under Microsoft's product terms. An alternative assistant usually needs a new supplier review, tenant-wide consent for a third-party app, and in some cases indexes content in its own service.
+- **Data residency, checked before any claim:** Microsoft-hosted models carry Microsoft's data boundary commitments. Anthropic models, provided through Microsoft as a subprocessor, currently fall outside the EU Data Boundary and are off by default for tenants in the EU, EFTA and the United Kingdom. Confirm which model providers the organisation's tenant allows before stating where processing happens.
 - **Cost:** credits for a pack against the bought-in cost of the same deliverables, measured in the proof of concept.
 
-Where the customer is comparing tools, propose a like-for-like test rather than claims: a clean state for each tool, the same brief and sources, a comparable model, cost as billed, blind and repeated scoring by the reviewer, and alternating order between tools.
+Where the organisation is comparing tools, propose a like-for-like test rather than claims: a clean state for each tool, the same brief and sources, a comparable model, cost as billed, blind and repeated scoring by the reviewer, and alternating order between tools.
 
 Competitor names, compete notes and the like-for-like plan belong in Appendix B only. Section 7 states "why Copilot Cowork" in verifiable terms without naming competitors.
 

@@ -57,7 +57,7 @@ const COLUMNS = {
 
 /**
  * What to promote next, on the Scenario library tab: every Cowork skill forged in the Studio, grouped with the skills alike and scored by
- * how much it would add to the library, real customer evidence first (lib/scenario-library/harvest.ts). Each row says who made it and
+ * how much it would add to the library, real evidence first (lib/scenario-library/harvest.ts). Each row says who made it and
  * why it scores as it does; the columns sort and the list filters. A group is promoted as one: its lead, the most real of its skills, and
  * the other skills chosen under it, eight at most. Without `promote` (a service owner who is not one of the library's promoters) the
  * list is the same, without the buttons to promote.
@@ -280,7 +280,7 @@ function Score({ item, className }: { item: HarvestItem; className?: string }) {
   );
 }
 
-/** A skill's customer, with the sample's mark, and its team or process. */
+/** A skill's organisation, with the sample's mark, and its team or process. */
 function Who({ item }: { item: HarvestItem }) {
   const { t } = useT();
   return (
@@ -320,14 +320,14 @@ function Status({ item }: { item: HarvestItem }) {
 }
 
 /**
- * Why a skill scores as it does, as chips: how real it is first, then up to three facts of the customer's evidence, then its use with the
- * customer, then how it compares with the library and how many customers have a skill alike, and last what holds it back. A skill listed
- * under its group (`own`) shows only what is its own: the library comparison and the customers are on the group's row.
+ * Why a skill scores as it does, as chips: how real it is first, then up to three facts of the organisation's evidence, then its use with the
+ * organisation, then how it compares with the library and how many organisations have a skill alike, and last what holds it back. A skill listed
+ * under its group (`own`) shows only what is its own: the library comparison and the organisations are on the group's row.
  */
 function Reasons({ item, own = false }: { item: HarvestItem; own?: boolean }) {
   const { t, locale } = useT();
   const chips: { text: string; tone: Tone; title?: string }[] = [];
-  // A demo customer's evidence does not count, and its own chip says so; the sample is marked in the customer's column.
+  // A demo organisation's evidence does not count, and its own chip says so; the sample is marked in the organisation's column.
   if (item.kind === 'demo') chips.push({ text: t('admin.library.why.demoCustomer'), tone: 'gray', title: t('admin.library.why.demoCustomerHint') });
   else if (!item.sample) chips.push({ text: t(`admin.library.real.${item.realness}`), tone: REAL_TONE[item.realness], title: t(`admin.library.realHint.${item.realness}`) });
   if (item.kind === 'real' || item.kind === 'review') {

@@ -26,7 +26,7 @@ export type Job = {
   job_id: string;
   kind: JobKind;
   owner_oid: string;
-  workshop_id: string;    // empty for multi-workshop jobs, or until a customer demo has chosen its task
+  workshop_id: string;    // empty for multi-workshop jobs, or until an organisation demo has chosen its task
   customer_name?: string; // for list_jobs filters and briefs
   tpid?: number;
   status: JobStatus;
@@ -43,15 +43,15 @@ export type Job = {
 
 /** The kinds of file the connector hands out (app_package since 2.17.0: an app's package for Copilot Managed Runtime). */
 export type ArtifactKind = 'presentation' | 'cowork_plugin' | 'mcp_package' | 'studio_package' | 'report' | 'video' | 'demo_documents' | 'cowork_skill' | 'app_package';
-/** Who a file is for: the customer, or the account team (internal); a file for the customer is checked for what must not reach them. */
+/** Who a file is for: the organisation, or the account team (internal); a file for the organisation is checked for what must not reach them. */
 export type Audience = 'customer' | 'internal';
 /**
  * contract 2.17.0: where a file goes, as the Studio's Downloads tab sorts it (lib/destination.ts): to you, to your demo tenant, to the
- * customer, or to the customer's tenant. It is not who may see the file: that is its audience.
+ * organisation, or to the organisation's tenant. It is not who may see the file: that is its audience.
  */
 export type ArtifactDestination = 'you' | 'demo' | 'customer' | 'customer_tenant';
 
-/** A file the connector made, as the tools describe it: kind, name, type, size, SHA-256, version, build tag, audience and customer. */
+/** A file the connector made, as the tools describe it: kind, name, type, size, SHA-256, version, build tag, audience and organisation. */
 export type ArtifactInfo = {
   artifact_id: string;
   workshop_id: string;
@@ -109,7 +109,7 @@ export type JobContext = { report: Report; say: (note: string) => void; setWorks
 
 // ---- contract 2.0.0 ----
 
-/** The customer segment a scenario or an account is in. */
+/** The organisation segment a scenario or an account is in. */
 export type Segment = 'enterprise' | 'smec';
 
 export type { AccountLinks, Storyline, TaskCanvas, TestStatus };
@@ -133,7 +133,7 @@ export type Scenario = {
   stats?: ScenarioStats;
 };
 
-/** An account to personalise a scenario for: the customer, its identifiers and segment, the persona, and a hook (the objective). */
+/** An account to personalise a scenario for: the organisation, its identifiers and segment, the persona, and a hook (the objective). */
 export type PersonaliseAccount = {
   customer_name: string;
   tpid?: number;

@@ -8,7 +8,7 @@ import { launchpadPlugin } from '@/lib/launchpad/plugin';
 export const dynamic = 'force-dynamic';
 
 /**
- * Launchpad for Cowork from a workshop's Downloads tab, for an account team to give the customer's people: the same released zip that
+ * Launchpad for Cowork from a workshop's Downloads tab, to give the people who will use Cowork: the same released zip that
  * /launchpad/plugin offers to anyone (lib/launchpad/plugin.ts), here only to admitted people, and each download is counted.
  */
 export const GET = api(async (user) => {

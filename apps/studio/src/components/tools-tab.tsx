@@ -303,7 +303,7 @@ const openerOf = (tools: ConnectedTool[]) =>
   tools.find((x) => x.readOnly && !x.inputSchema.required?.length) ?? tools.find((x) => x.readOnly) ?? tools[0];
 
 /**
- * A connected server is the customer's live system: its own apps (shown here live, as Cowork shows them), its own tools (reads and
+ * A connected server is the organisation's live system: its own apps (shown here live, as Cowork shows them), its own tools (reads and
  * changes), a read tried here when it needs no sign-in, and the connector entry the Cowork plugin carries for it. Its tools can be listed
  * again as the system changes.
  */
@@ -655,7 +655,7 @@ function SystemCard({ need, server, onOpen }: { need?: ToolNeed; server?: Server
 }
 
 /**
- * One system in the default view, in plain words: whether it is ready, whether it is a demo with sample data or the customer's live
+ * One system in the default view, in plain words: whether it is ready, whether it is a demo with sample data or the organisation's live
  * system, what the skills need to do in it, the skills that use it, and the one thing to do next.
  */
 function SystemRow({ need, server, onConnect }: { need?: ToolNeed; server?: ServerRef; onConnect: () => void }) {

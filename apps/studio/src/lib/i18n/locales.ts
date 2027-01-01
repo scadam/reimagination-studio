@@ -43,6 +43,6 @@ Write everything a person reads in ${l.english}: names, titles, labels, headings
 trigger phrases, data values, view titles and the bodies of every file. Use ${l.style}.
 Keep these exactly as specified, in English and ASCII: tool and argument names (snake_case), field names, JSON keys,
 ids, enum values, skill names and folder names (kebab-case), file paths and file names, front matter keys, and
-product and tool names (Microsoft 365, Cowork, Work IQ, SearchM365, Copilot Studio). Quote the customer's evidence
+product and tool names (Microsoft 365, Cowork, Work IQ, SearchM365, Copilot Studio). Quote the organisation's evidence
 verbatim in its original language.`;
 }

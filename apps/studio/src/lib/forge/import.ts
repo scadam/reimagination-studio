@@ -12,7 +12,7 @@ import { AUTOPILOT_PROFILE, COMPANION_LIMIT, describedAs, frontMatter } from './
 import { readVersion, saveVersion } from './index';
 
 /**
- * Skills, or a whole plugin, built with the customer in Cowork and brought back to the workshop (import_skills, the Skills tab's
+ * Skills, or a whole plugin, built with the team in Cowork and brought back to the workshop (import_skills, the Skills tab's
  * Import from Cowork). Each skill becomes its skill's current version: a new version of the workshop's skill with the same name, else
  * a new skill (linked to the suggestion of that name). Marked `imported`, so that updating the demo keeps it as the team built it.
  */
@@ -148,8 +148,8 @@ function fromMarkdown(fileName: string, bytes: Buffer): Found[] {
 function evidenceDocument(fileName: string, skills: { name: string; title: string; skillMd: string }[]): string {
   const fence = (text: string) => '`'.repeat(Math.max(3, ...[...text.matchAll(/`+/g)].map((m) => m[0].length + 1)));
   return [
-    '# Skills built with the customer in Cowork', '',
-    `Imported from ${fileName}. Each is the skill's current version in the Studio, as the team built it with the customer.`, '',
+    '# Skills built with the team in Cowork', '',
+    `Imported from ${fileName}. Each is the skill's current version in the Studio, as the team built it with the team.`, '',
     ...skills.flatMap((s) => [`## ${s.title} (${s.name})`, '', `${fence(s.skillMd)}markdown`, s.skillMd.trimEnd(), fence(s.skillMd), '']),
   ].join('\n');
 }
@@ -192,7 +192,7 @@ export async function importSkills(user: User, workshopId: string, file: { name:
   const doc = Buffer.from(evidenceDocument(file.name, plans), 'utf8');
   const same = workshop.evidence.find((e) => e.name === cleanFileName(docName) && e.size === doc.length && e.moment === options.moment);
   const again = same && (await store().getBytes(keys.evidence(user, workshopId, same.id, 'original')).catch(() => null))?.equals(doc);
-  const record = () => addEvidence(user, workshopId, docName, doc, `Skills built with the customer in Cowork, imported: ${plans.map((p) => p.name).join(', ')}`,
+  const record = () => addEvidence(user, workshopId, docName, doc, `Skills built with the team in Cowork, imported: ${plans.map((p) => p.name).join(', ')}`,
     { kind: 'document', classification: 'general', ...(options.moment ? { moment: options.moment } : {}) })
     // A workshop at its evidence limit refuses the import as a whole, as it refuses any upload.
     .catch((error: Error) => { throw /evidence limit/.test(error.message) ? new SkillImportError(error.message) : error; });
@@ -203,7 +203,7 @@ export async function importSkills(user: User, workshopId: string, file: { name:
   const imported: ImportedSkill[] = [];
   for (const p of plans) {
     if (p.unchanged && p.existing) {
-      // No new version, but it is what the team built with the customer: updating the demo keeps it.
+      // No new version, but it is what the team built with the team: updating the demo keeps it.
       const k = p.existing;
       await updateWorkshop(user, workshopId, (w) => { const s = w.skills.find((x) => x.id === k.id); if (s) s.imported = at; });
       imported.push({ skill_id: k.id, name: k.name, title: k.title, version: k.version, created: false, unchanged: true, ...(k.suggestionId ? { suggestion_id: k.suggestionId } : {}), files: p.files.size, check: check(k) });

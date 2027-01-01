@@ -44,7 +44,7 @@ export type SampleWorkshop = {
   /** The film's media beside the fixture (`<dir>/sound.m4a`, `poster.jpg`, `film.mp4`), made from `demoKit`. */
   film?: { dir: string; parts: FilmPart[] };
 };
-/** The sample's manifest (sample.json): its version, the customer's name and its processes, each with its workshop's fixture. */
+/** The sample's manifest (sample.json): its version, the organisation's name and its processes, each with its workshop's fixture. */
 export type SampleManifest = {
   version: string;
   customer: string;
@@ -157,7 +157,7 @@ export async function populateWorkshop(user: User, workshopId: string, fixture: 
 }
 
 /**
- * Gives the person the sample afresh: any sample customer they have is deleted with all its work, the customer, its processes and its
+ * Gives the person the sample afresh: any sample organisation they have is deleted with all its work, the organisation, its processes and its
  * workshops (evidence, analysis, skills, demo servers) are made again from the fixtures, and the tree records the sample's version.
  */
 export async function seedSample(user: User): Promise<void> {
@@ -180,7 +180,7 @@ export async function seedSample(user: User): Promise<void> {
   await updateTree(user, (t) => { t.sampleVersion = m.version; });
 }
 
-/** Give every user the current sample once; a new sample version replaces the old sample customer. */
+/** Give every user the current sample once; a new sample version replaces the old sample organisation. */
 export async function ensureSample(user: User): Promise<void> {
   const m = manifest();
   if (!m) return;

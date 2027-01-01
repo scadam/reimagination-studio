@@ -5,7 +5,7 @@ import type { ACCENTS, MUSIC } from './film-spec';
  * The film's style, as the person chooses it on the Demo tab: executive (calm and measured), presales (lively, for a first meeting) or
  * story (dramatic). A style sets what the engine draws and plays without the model (the music, the accent colour, the backdrop and how
  * fast the narrator speaks), so a change of style shows at once; the narration's words take its tone when they are next written (a
- * design, a change to the film, a language version). The motif stays the design's: its labels are written for it. A customer with a
+ * design, a change to the film, a language version). The motif stays the design's: its labels are written for it. An organisation with a
  * brand of their own sees their colours in place of the style's accent (lib/film/brand.ts); the rest of the style stays.
  */
 
@@ -13,7 +13,7 @@ import type { ACCENTS, MUSIC } from './film-spec';
 export const THEME_LOOK: Record<FilmTheme, { music: (typeof MUSIC)[number]; accent: (typeof ACCENTS)[number]; bg: number; rate: number; tone: string }> = {
   // The narrator's pace of every film before there were styles (lib/voice BASE_RATE), so that their recorded lines are used again.
   executive: { music: 'calm', accent: 'blue', bg: 1, rate: 1.04, tone: 'calm and measured, for senior leaders: short, factual sentences that lead with the outcome and its figure' },
-  presales: { music: 'uplifting', accent: 'blue', bg: 0, rate: 1.1, tone: 'lively and energetic, for a first meeting with the customer: short, vivid sentences with momentum, in the words their people use every day' },
+  presales: { music: 'uplifting', accent: 'blue', bg: 0, rate: 1.1, tone: 'lively and energetic, for a first meeting: short, vivid sentences with momentum, in the words their people use every day' },
   story: { music: 'dramatic', accent: 'blue', bg: 2, rate: 1, tone: 'dramatic, told as a story: the strain of today\'s work, the turn when Cowork takes it on, and the relief of the result' },
 };
 

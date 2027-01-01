@@ -17,7 +17,7 @@ const sources = (dir: string): string[] => readdirSync(dir, { withFileTypes: tru
 /**
  * Everything the Studio writes to the usage log, read from its code: the actions named in calls to track(), a run of each kind
  * startJob() is given (the Cowork connector's included), and the names put together at run time: the downloads of the export route
- * and of the browser, and the changes to the tree of customers, processes and workshops.
+ * and of the browser, and the changes to the tree of organisations, processes and workshops.
  */
 function logged(): { actions: string[]; kinds: string[] } {
   const actions = new Set<string>(), kinds = new Set<string>();

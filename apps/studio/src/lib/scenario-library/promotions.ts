@@ -24,7 +24,7 @@ export type PromotionStatus = 'running' | 'ready' | 'failed' | 'published';
 
 /** One answer of the second model's review: yes or no, and why. */
 export type ReviewAnswer = { answer: 'yes' | 'no'; why: string };
-/** What a finding of the second model is about: whether the skill is safe for every customer, whether it runs on its sample files alone, or its quality. */
+/** What a finding of the second model is about: whether the skill is safe for every organisation, whether it runs on its sample files alone, or its quality. */
 export type FindingArea = 'safety' | 'runs' | 'quality';
 /** A problem the second model found: a must about safety or running blocks publication; anything else is an open point. */
 export type ReviewFinding = { severity: 'must' | 'should'; area: FindingArea; file: string; issue: string; fix: string };
@@ -32,7 +32,7 @@ export type ReviewFinding = { severity: 'must' | 'should'; area: FindingArea; fi
 /** Gate 1: the deny-list scan of every text file, the sample files, the pack model and the built outputs. */
 export type ScanGate = { passed: boolean; terms: number; files: number; rounds: number; findings: Finding[]; at: string };
 /**
- * Gate 2: the second model's review. It passes when nobody could tell the customer or the project, the skill runs on its sample files
+ * Gate 2: the second model's review. It passes when nobody could tell the organisation or the project, the skill runs on its sample files
  * alone, and no mandatory finding remains; whether it is as good as the library's skills, and advisory findings, are open points
  * for the library's maintainer.
  */
@@ -80,10 +80,10 @@ export type Promotion = {
   /** The service owner who started it. */
   by: string;
   jobId?: string;
-  /** The skill it starts from, the lead of its group: the most grounded in real customer evidence, whose job and method the generic skill keeps. */
+  /** The skill it starts from, the lead of its group: the most grounded in real evidence, whose job and method the generic skill keeps. */
   source: PromotionSource;
   /**
-   * The other skills of the group, the same kind of work forged with other customers or by other people, folded into the one generic
+   * The other skills of the group, the same kind of work forged with other organisations or by other people, folded into the one generic
    * skill: what any organisation would use from them is kept; where they differ from the lead, the lead wins. Absent for a single skill.
    */
   members?: PromotionSource[];

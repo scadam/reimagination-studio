@@ -202,8 +202,8 @@ export function productionNeeds(w: Pick<Workshop, 'analysedAt' | 'skills' | 'qua
 /**
  * Makes the demo pack for a workshop, as far as its scope asks (see PRODUCTION_SCOPES). The workshop must be analysed; a full pack needs
  * forged skills (the plugin carries them), and its demo servers should be built first, so that the design's prompts and documents can use
- * their records. The plugin is the account team's (internal) unless the pack asks for the customer's (contract 2.14.0): from Workshop 2
- * on, the customer tests the plugin on their own. The film has the style `theme` asks for (FILM_THEMES), else its own.
+ * their records. The plugin is the account team's (internal) unless the pack asks for the organisation's (contract 2.14.0): from Workshop 2
+ * on, the organisation tests the plugin on their own. The film has the style `theme` asks for (FILM_THEMES), else its own.
  */
 export async function produceDemo(user: User, workshopId: string, o: { redesign?: boolean; scope?: ProductionScope; pluginAudience?: 'internal' | 'customer'; theme?: FilmTheme; requireComplete?: boolean }, ctx: ProductionContext): Promise<Production> {
   const scope = o.scope ?? 'full';

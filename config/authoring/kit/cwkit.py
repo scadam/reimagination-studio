@@ -32,10 +32,10 @@ version 1.1.0 when unused:
     "How it was done", and page.check (two to five things to check before using the output) under it. The result
     card names the first thing to check. meta.steps holds the work's own two to six steps.
   - Brand: meta.accent (and an optional meta.palette of #RRGGBB colours) also colour the charts and the light tints
-    of tiles, slides and the web page, so every output carries the customer's colours. An accent too light for white
+    of tiles, slides and the web page, so every output carries the organisation's colours. An accent too light for white
     text on it is darkened until it reads.
   - The first slide of a deck leads with the result: the headline and up to three key figures under the title.
-  - meta.kpi takes movement_label, benefit_label, intro and fine, for a KPI from the customer's own case rather
+  - meta.kpi takes movement_label, benefit_label, intro and fine, for a KPI from the organisation's own case rather
     than from comparable accounts.
   - Status words: the statuses of everyday work (Sent, Answered, Follow-up, Waiting, On hold, Declined, Cancelled,
     Planned, Deferred and more) have a tone of their own, without meta.status_tones.

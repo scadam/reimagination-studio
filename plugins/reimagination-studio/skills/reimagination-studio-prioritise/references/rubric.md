@@ -23,7 +23,7 @@ names below, not new codes. A high weighted score is not permission to build a C
 | `feasibility` | 25% | Rules written down; data in Microsoft 365 or a ready plugin; no new system | A few gaps, or one connector to a system | Judgement nobody can write down, or systems nobody can reach: 1 parks it |
 | `cost` (cost match) | 15% | Cheap to run for what it returns: a skill on files and mail | A connector or a build, in proportion to its value | Costs more to run or build than it returns |
 
-- **Evidence, not impressions.** Each `why` names where it comes from: the item's own words, the customer's material, a relevant
+- **Evidence, not impressions.** Each `why` names where it comes from: the item's own words, the organisation's material, a relevant
   example or the submitter's own ratings. A scenario match does not establish access, rules or ownership. Label gaps plainly.
 - **A register row starts from the submitter's ratings:** Feasibility rating for `feasibility`; Quality rating, Worth pursuing and
   Times per month for `value`. Adjust them with the evidence and say why.

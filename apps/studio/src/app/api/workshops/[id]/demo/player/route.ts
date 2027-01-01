@@ -11,7 +11,7 @@ export const dynamic = 'force-dynamic';
 /**
  * The workshop's concept movie as one HTML document, for the Demo tab to show in a frame (srcdoc): the movie engine, the design's
  * spec and narration, and the player. Its sound, poster and fonts are read from the Studio's own routes, with the page's sign-in.
- * With ?lang=<locale>, the movie's version in that language. The movie uses the customer's brand only when approved (lib/film/brand.ts),
+ * With ?lang=<locale>, the movie's version in that language. The movie uses the organisation's brand only when approved (lib/film/brand.ts),
  * as it is now: a poster drawn in another brand (or before the brand was known) is left out until the movie is drawn again.
  */
 export const GET = api<Params<{ id: string }>>(async (user, request, { params }) => {

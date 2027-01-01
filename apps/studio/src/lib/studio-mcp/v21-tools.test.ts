@@ -125,7 +125,7 @@ describe('contract 2.4.0: the demo pack, made from the design', () => {
     }
   });
 
-  it('builds from just a customer name in one job, retrying only a failed movie, without changing a previous workshop', { timeout: 300_000 }, async () => {
+  it('builds from just an organisation\'s name in one job, retrying only a failed movie, without changing a previous workshop', { timeout: 300_000 }, async () => {
     const t = person('customer-only');
     const customer_name = 'Fabrikam Manufacturing';
     const old = await ok(t, 'create_customer_process', { customer_name, process_name: 'Account plan' });

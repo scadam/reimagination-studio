@@ -544,7 +544,7 @@ function Legend({ kinds, frames, app, form }: { kinds: NodeKind[]; frames?: bool
 }
 
 /**
- * The one thing to do with today's process: check it with the customer and confirm it, which makes the new way from it (or only confirms it,
+ * The one thing to do with today's process: check it with the organisation and confirm it, which makes the new way from it (or only confirms it,
  * when the new way already follows it). Once confirmed it says so, and offers to make the new way if there is none yet.
  */
 function TodayBar() {

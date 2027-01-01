@@ -1,4 +1,4 @@
-/** Tests for lib/destination: where each download goes, and that only a customer's copy ever goes to the customer. */
+/** Tests for lib/destination: where each download goes, and that only an organisation's copy ever goes to the organisation. */
 import { describe, expect, it } from 'vitest';
 import { destination, type Output } from './destination';
 import type { WorkshopFile } from './model';
@@ -14,12 +14,12 @@ describe('destination', () => {
     expect(places(['film', 'launchpad', 'app-package'])).toEqual(['customer', 'customer-tenant', 'customer-tenant']);
   });
 
-  it('sends a customer copy Cowork made to the customer, or to their tenant when it goes into one', () => {
+  it('puts a copy to share that Cowork made under To share, or under the tenant when it goes into one', () => {
     expect(customerCopies(['presentation', 'report', 'video'])).toEqual(['customer', 'customer', 'customer']);
     expect(new Set(customerCopies(['cowork_plugin', 'cowork_skill', 'mcp_package', 'studio_package', 'demo_documents']))).toEqual(new Set(['customer-tenant']));
   });
 
-  it('keeps internal files, and files without an audience, away from the customer', () => {
+  it('keeps internal files, and files without an audience, away from what is to share', () => {
     for (const kind of KINDS) {
       for (const audience of ['internal', undefined] as const) expect(['you', 'demo'], `${kind} (${audience})`).toContain(destination({ kind, audience }));
     }

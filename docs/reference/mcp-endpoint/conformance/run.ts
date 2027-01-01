@@ -21,12 +21,12 @@ const fileOrEnv = (fileArg: string, env: string) => { const f = arg(fileArg); re
 /** The tool contract the run checks the endpoint against (contract/tools.json). */
 export const contract = JSON.parse(readFileSync(new URL('../contract/tools.json', import.meta.url), 'utf8'));
 
-/** The test customer the run works on: as given on the command line, else Contoso Bank (conformance), account number 99000001. */
+/** The test organisation the run works on: as given on the command line, else Contoso Bank (conformance), account number 99000001. */
 export function defaultAccount() {
   return { customer_name: arg('customer-name', 'Contoso Bank (conformance)')!, tpid: Number(arg('tpid', '99000001')), msx_opportunity_number: arg('opportunity', '7-CONFTEST01'),
     engagement_hub_id: arg('hub-id', 'conformance-engagement-001'), industry: arg('industry', 'Banking')!, segment: (arg('segment', 'enterprise') as 'enterprise' | 'smec') };
 }
-/** Three smaller test customers, for the scenario that personalises a library scenario for many accounts (S8). */
+/** Three smaller test organisations, for the scenario that personalises a library scenario for many accounts (S8). */
 export const SMEC = [{ customer_name: 'Northwind Traders (conformance)', tpid: 99000011 }, { customer_name: 'Tailspin Toys (conformance)', tpid: 99000012 },
   { customer_name: 'Wide World Importers (conformance)', tpid: 99000013 }];
 

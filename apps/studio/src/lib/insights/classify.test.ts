@@ -33,7 +33,7 @@ const f = (id: string, customer: string, process: string, updatedAt: string) => 
   id, customerId: `c_${id}`, processId: 'p', name: id, createdAt: '2026-10-01T00:00:00.000Z', updatedAt, context: { customer, process },
 } as never, undefined, undefined);
 
-describe('asking a model about customers', () => {
+describe('asking a model about organisations', () => {
   beforeEach(() => { asked = 0; });
 
   it('records what it says, keeps a rename only when it is the same organisation, and does not ask again', async () => {
@@ -64,7 +64,7 @@ describe('asking a model about customers', () => {
     expect(r.themes['larkfield|board papers']?.theme).toBe('Executive, board & governance');
     expect(Object.keys(r.asked).sort()).toEqual(['larkfield', 'mystery', 'northern lights brewery']);
 
-    // Settled customers stand and the one it could not settle waits for a person.
+    // Settled organisations stand and the one it could not settle waits for a person.
     expect(await checkCustomers(user, facts)).toEqual({ checked: 0, real: 0, demo: 0, unsure: 0, remaining: 0 });
     expect(asked).toBe(1);
   });
@@ -86,13 +86,13 @@ describe('asking a model about customers', () => {
     await first;
   });
 
-  it('reports a run that saved nothing, and does not hold the customers back from the next try', async () => {
+  it('reports a run that saved nothing, and does not hold the organisations back from the next try', async () => {
     const facts = [f('8', 'Tern Logistics', 'Dispatch', '2026-10-19T10:00:00.000Z')];
     const before = asked;
     for (const mode of ['an empty list', 'a model that never calls the tool', 'ids nobody asked about']) {
       silent = mode === 'a model that never calls the tool';
       verdicts = mode === 'ids nobody asked about' ? { customers: [{ id: 'c9', kind: 'real', confidence: 'high', reason: 'x', processes: [] }] } : { customers: [] };
-      await expect(checkCustomers(user, facts), mode).rejects.toThrow(/did not give a verdict on any customer/);
+      await expect(checkCustomers(user, facts), mode).rejects.toThrow(/did not give a verdict on any organisation/);
       expect((await readRegistry(true)).asked['tern logistics'], mode).toBeUndefined();
     }
     silent = false;
@@ -103,7 +103,7 @@ describe('asking a model about customers', () => {
     expect(asked - before).toBe(4);
   });
 
-  it('asks about twelve customers at a time, the most recent first, and says how many are left', async () => {
+  it('asks about twelve organisations at a time, the most recent first, and says how many are left', async () => {
     const facts = Array.from({ length: 15 }, (_, i) => f(`b${i}`, `Harbour Freight ${String(i + 1).padStart(2, '0')}`, 'Dispatch', `2026-10-${String(10 + i).padStart(2, '0')}T10:00:00.000Z`));
     verdicts = { customers: Array.from({ length: 12 }, (_, i) => ({ id: `c${i + 1}`, kind: 'real', confidence: 'high', reason: 'A freight firm', processes: [] })) };
     expect(await checkCustomers(user, facts)).toEqual({ checked: 12, real: 12, demo: 0, unsure: 0, remaining: 3 });

@@ -152,7 +152,7 @@ export async function handleRpc(token: string, message: RpcRequest, external = f
     return notification ? null : rpcError(id, -32001, 'This demo server has expired or was removed.');
   }
   // Only that a request arrived is kept (calls a day, for the person who owns the server), never what it asked or answered. The studio's own
-  // Try panel and view preview are not counted: the count tells the owner that someone else, a customer's Cowork, has started to call the server.
+  // Try panel and view preview are not counted: the count tells the owner that someone else, an organisation's Cowork, has started to call the server.
   if (external && !notification) recordCall(server.partition, token);
   switch (message.method) {
     case 'initialize':
@@ -391,7 +391,7 @@ type CallResult = { isError?: boolean; structuredContent?: unknown; content?: { 
 
 /**
  * Calls one tool of a connected server, as Cowork would without signing in: for trying a read in the Studio, previewing its app and for the
- * records a demo is designed around. Only tools the workshop knows as reads may be called, so nothing in the customer's system changes
+ * records a demo is designed around. Only tools the workshop knows as reads may be called, so nothing in the organisation's system changes
  * from here. `raw` is the tool's whole result, as an app receives it.
  */
 export async function callConnectedTool(server: Pick<ServerRef, 'url' | 'tools'>, name: string, args: Record<string, unknown>): Promise<{ ok: boolean; result: unknown; raw?: CallResult }> {

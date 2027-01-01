@@ -20,7 +20,7 @@ export const INDICATORS: Indicator[] = ['lagging', 'leading'];
 /** How hard the solution is to put in place: low, medium or high. */
 export const LEVELS: ComplexityLevel[] = ['low', 'medium', 'high'];
 
-/** The allowance a new case takes off its money outcomes: a planning convention, replaced with the customer's own figure. */
+/** The allowance a new case takes off its money outcomes: a planning convention, replaced with the organisation's own figure. */
 export const RISK_ADJUSTMENT = 15;
 /** Months for the benefit to build to its full rate while the team adopts the skill. */
 export const RAMP_MONTHS = 3;
@@ -145,9 +145,9 @@ function rolloutOf(raw: unknown): Rollout | undefined {
   return { start: r.start, ramp: whole(r.ramp, 0, ROLLOUT_MONTHS, RAMP_MONTHS), waves };
 }
 
-/** The risk adjustment a new case starts with: a planning convention, to be replaced with the customer's own. */
+/** The risk adjustment a new case starts with: a planning convention, to be replaced with the organisation's own. */
 export function defaultRiskAdjustment(t?: T): Figure {
-  return { value: RISK_ADJUSTMENT, basis: 'assumption', source: t ? t('case.default.riskAdjustment') : 'A planning convention that allows for uncertainty in the assumptions and in how fully the benefit is realised. Replace it with the customer’s own.' };
+  return { value: RISK_ADJUSTMENT, basis: 'assumption', source: t ? t('case.default.riskAdjustment') : 'A planning convention that allows for uncertainty in the assumptions and in how fully the benefit is realised. Replace it with the organisation’s own.' };
 }
 
 /** A case with nothing in it yet, as a new analysis or a blank start would begin: the risk adjustment is on. */

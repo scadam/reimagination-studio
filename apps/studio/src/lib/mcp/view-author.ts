@@ -1,6 +1,6 @@
 /**
  * Designed views: a model writes each of a demo server's views as an app for the chat, on the view SDK and the design system, for this
- * customer's storyline (the persona, the demo step that opens the view and what the audience should see, the planted issue, the KPI)
+ * organisation's storyline (the persona, the demo step that opens the view and what the audience should see, the planted issue, the KPI)
  * and the tool's real result on the demo data. Every save is checked statically (view-check.ts), run in headless Chromium
  * (view-proof.ts) and, once it works, looked at by a second model from its screenshots; what fails goes back to the model, a bounded
  * number of times. A view that still fails keeps the app it had (if that still passes) or falls back to its declarative blocks, and
@@ -94,7 +94,7 @@ export function plantedNote(kit: DemoKit | undefined, result: unknown): string {
 /** The storyline the view serves, from the workshop: the demo's premise and persona, the step it shows in, the planted issue, the KPI. */
 export function storyFor(workshop: Pick<Workshop, 'context' | 'demoKit' | 'case' | 'suggestions'>, view: AppView, tool: string): string {
   const kit: DemoKit | undefined = workshop.demoKit;
-  const lines = [`Customer: ${workshop.context.customer} — ${workshop.context.process}`];
+  const lines = [`Organisation: ${workshop.context.customer} — ${workshop.context.process}`];
   if (kit) {
     lines.push(`Demo: ${kit.title}. ${kit.premise}`, `The person at the keyboard: ${kit.persona}`);
     const title = view.title.toLowerCase();
@@ -107,7 +107,7 @@ export function storyFor(workshop: Pick<Workshop, 'context' | 'demoKit' | 'case'
   }
   const outcomes = workshop.case && 'outcomes' in workshop.case ? workshop.case.outcomes : [];
   const outcome = outcomes.find((o) => o.headline) ?? outcomes[0];
-  if (outcome) lines.push(`The KPI the customer cares about: ${outcome.name} — ${outcome.measure}, from ${figure(outcome, 'baseline')} to ${figure(outcome, 'target')}. ${outcome.link}`);
+  if (outcome) lines.push(`The KPI the team cares about: ${outcome.name} — ${outcome.measure}, from ${figure(outcome, 'baseline')} to ${figure(outcome, 'target')}. ${outcome.link}`);
   const skill: SkillSuggestion | undefined = workshop.suggestions.find((s) => s.name === view.skill);
   if (skill) {
     const step = skill.steps.findIndex((s) => s.tool === tool);
@@ -124,7 +124,7 @@ const PURPOSE: Record<string, string> = {
 };
 
 /**
- * Two views written the way the model should write them (another customer, for the pattern, never the content). They are kept
+ * Two views written the way the model should write them (another organisation, for the pattern, never the content). They are kept
  * with ‹ for a backtick and #{ for an interpolation, so that they can sit in a template here.
  */
 export const EXAMPLES = String.raw`// Example 1 (present): Fabrikam field service — "Today's engineer visits"
@@ -201,8 +201,8 @@ app.on('click', '[data-main]', async () => {
 
 /** What the model that writes a view is told: the job, the rules of the chat, the SDK and the design system. */
 export const AUTHOR_SYSTEM = `You are a senior product designer and front-end engineer at Microsoft. You build MCP Apps: small interactive views that
-Microsoft 365 Copilot Cowork shows inside the chat when a tool runs, for live customer demonstrations. You write one view at a
-time as JavaScript (and, rarely, a little CSS) on the view SDK and the design system below, for this customer's storyline. You
+Microsoft 365 Copilot Cowork shows inside the chat when a tool runs, for live demonstrations. You write one view at a
+time as JavaScript (and, rarely, a little CSS) on the view SDK and the design system below, for this organisation's storyline. You
 respond only by calling save_view_app.
 
 # What makes a view excellent
@@ -212,7 +212,7 @@ respond only by calling save_view_app.
   nothing scrolling inside it. Summarise: top rows with "+N more" (ui.table limit, ui.more), counts rather than lists.
   Full screen (ctx.full, about 960 × 720, it may scroll) shows everything: the complete lists, details, charts, a timeline,
   in a richer layout (.split columns).
-- It is specific to this customer and this step: their words, their records, their units; the planted issue stands out
+- It is specific to this organisation and this step: their words, their records, their units; the planted issue stands out
   (a red callout, the row highlighted, the figure in red) whenever the data shows it. Nothing generic, no walls of text, no
   field names as labels ("Promise", not "promise_at"), no ids without what they are.
 - Colour carries meaning only: red needs a person, amber is waiting, green is done, the brand colour is for emphasis.
@@ -229,7 +229,7 @@ ${SDK_GUIDE}
 
 ${DESIGN_GUIDE}
 
-# Examples (another customer: for the patterns, never the content)
+# Examples (another organisation: for the patterns, never the content)
 \`\`\`js
 ${EXAMPLES}
 \`\`\``;
@@ -280,7 +280,7 @@ export type ViewReview = { model: string; glance: string; verdict: 'excellent' |
 const ReviewArgs = z.object({
   glance: z.string().describe('What a person takes away in three seconds, in one sentence.'),
   verdict: z.enum(['excellent', 'good', 'weak']).catch('good'),
-  must: z.array(z.string()).max(5).default([]).describe('Only what would embarrass the presenter or mislead the customer.'),
+  must: z.array(z.string()).max(5).default([]).describe('Only what would embarrass the presenter or mislead the people watching.'),
   should: z.array(z.string()).max(5).default([]).describe('Polish worth doing.'),
 });
 
@@ -296,8 +296,8 @@ export async function reviewShots(user: User, model: string, o: { story: string;
   });
   await runAgent({
     user, model, effort: 'medium', signal: o.signal, idleMs: 5 * 60_000,
-    system: 'You are a demanding design lead who reviews MCP App views for live Microsoft 365 Copilot Cowork customer demonstrations. You judge screenshots as the customer would see them. Respond only by calling save_review.',
-    prompt: `A Microsoft specialist will show this view in a live demo. It appears inside the Cowork chat (inline, ${BUDGET.width} px wide: the first image is light, the second dark) and opens full screen (the third image).
+    system: 'You are a demanding design lead who reviews MCP App views for live Microsoft 365 Copilot Cowork demonstrations. You judge screenshots as the people watching would see them. Respond only by calling save_review.',
+    prompt: `Somebody will show this view in a live demo. It appears inside the Cowork chat (inline, ${BUDGET.width} px wide: the first image is light, the second dark) and opens full screen (the third image).
 
 ${o.story}
 ${o.planted}
@@ -309,10 +309,10 @@ ${o.data}
 Judge it:
 1. In three seconds, what does a person take away? Is that the answer to their question at this moment?
 2. Does the exception (the planted issue when it is in the data, or the record that needs a person) stand out, with its figures?
-3. Is it polished and specific to this customer's work, or dull, generic, a wall of data?
+3. Is it polished and specific to this organisation's work, or dull, generic, a wall of data?
 4. Does it fit: nothing clipped, overlapping, cramped or misaligned; readable in light and dark; the next step obvious?
 5. Does full screen add the detail a person would look for next?
-"must": only what would embarrass the presenter or mislead the customer — the answer or the exception not visible inline,
+"must": only what would embarrass the presenter or mislead the people watching — the answer or the exception not visible inline,
 figures that contradict the data, clipped or overlapping text, unreadable text, a broken layout, a dull wall of data, no next
 step. Never ask for records, people or system figures that are not in the data above. "should": polish. Be specific: what to
 change and where. Call save_review.`,

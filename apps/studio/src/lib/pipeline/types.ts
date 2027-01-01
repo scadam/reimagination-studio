@@ -28,7 +28,7 @@ export type PipelineLine = {
   /** The people the wave adds (a milestone), or all of them (the opportunity). */
   users: number;
   workload: string;
-  /** Uncommitted: the customer has not committed to it yet. */
+  /** Uncommitted: the organisation has not committed to it yet. */
   commitment: 'Uncommitted';
   /** The text for the record's description, ending with "Ref: <key>". */
   description: string;

@@ -43,7 +43,7 @@ export function rehearsalBasis(w: Workshop, now = Date.now()): string | undefine
 /**
  * The key the film's media are kept under: they follow the design's version and language, and the last change a person asked of the
  * film. Each change has an id of its own, so media are never made twice under one key (the player may keep them a while), and Undo
- * finds the media of the film before the change where they were left. The customer's brand is not part of it (a brand changes no words, so
+ * finds the media of the film before the change where they were left. The organisation's brand is not part of it (a brand changes no words, so
  * language versions stay current): the media keep the brand they were drawn in (FilmMedia.brand) and are made again under the same key,
  * with a new time in their address, when it changes.
  */
@@ -54,8 +54,8 @@ export function filmKey(kit: Pick<NonNullable<Workshop['demoKit']>, 'version' | 
 
 /**
  * Whether the film's media were made from this design (the sound, the poster and the scene times; the MP4 when `video`). An MP4 drawn before
- * films carried the customer's brand (FilmMedia.brand) is not ready for the deck until the Studio has checked it once against the brand:
- * kept as it is for a customer with none, drawn again in their colours for one who has a brand.
+ * films carried the organisation's brand (FilmMedia.brand) is not ready for the deck until the Studio has checked it once against the brand:
+ * kept as it is for an organisation with none, drawn again in their colours for one who has a brand.
  */
 export function filmReady(w: Workshop, video = false): boolean {
   const k = w.demoKit;

@@ -190,7 +190,7 @@ const ASK_GUIDE = `Forms (MCP elicitation): Cowork pauses the call and shows a s
 Flat values only; never ask for passwords, keys or tokens. A write that a review view commits has no "ask" (the review is
 the confirmation). Choosing many records, or linked choices, belongs in a collect view rather than a form.`;
 
-const BRAND_GUIDE = `Brand the server for the customer (from the instruction or the evidence): brand.name; brand.primary and
+const BRAND_GUIDE = `Brand the server for the organisation (from the instruction or the evidence): brand.name; brand.primary and
 brand.accent as #RRGGBB — the organisation's recognisable colours when it is real and well known (keep them faithful),
 otherwise a tasteful palette that suits it; brand.header: gradient (modern), solid (corporate) or light (conservative:
 banks, law, public sector); brand.font: sans, or serif for editorial, legal or financial brands; brand.logoText (2-3
@@ -218,9 +218,9 @@ The main skill (the one most of these tools serve) always gets a designed start 
 - finish: a present view the skill opens as its last step, after writing its documents: the results dashboard of the
   run. Lead with a hero (the outcome in one line, with 2-4 stats) or KPIs, then the blocks that show what changed
   (checklist of checks, timeline of what happened, board by stage, table of records). Its tool returns the records the
-  run touched (a bundle filtered by the chosen item, or a search). Design it to look outstanding in front of a customer.
+  run touched (a bundle filtered by the chosen item, or a search). Design it to look outstanding in front of an audience.
 Then choose any other moments that matter (1-5 views in all) and skip the rest. Views differ because their jobs differ: never
-repeat a layout. Title each by what the person does, in the customer's words ("Approve today's recovery batch"), and
+repeat a layout. Title each by what the person does, in the team's words ("Approve today's recovery batch"), and
 set skill (its name) and moment (e.g. "Step 4 — before reserving units"). tools lists the tool that opens the view
 (the one the skill calls at that moment; add another only if its result has the same shape). Tools the view calls
 itself — commit, actions, submit — are not listed there, and a tool opens one view at most.
@@ -270,7 +270,7 @@ ${need}
 ${skills ? `\n# The skills that will use it (design the tools and views for these moments)\n${skills}\n` : ''}${current ? `\n# Current demo server (tune it as instructed; keep tool names and argument names stable unless asked)\n${JSON.stringify({ name: current.name, system: current.system, description: current.description, brand: current.brand && { ...current.brand, logo: undefined }, tools: current.tools, views: current.views ?? [], collections: Object.fromEntries(Object.entries(current.seed).map(([k, rows]) => [k, rows.slice(0, 60)])) }).slice(0, 220_000)}\n\n# Instruction\n${instruction}\nApply it throughout: data values, names, places, products, statuses, branding and view titles. In save_demo_server send only what changes: collections you leave out are kept exactly as they are (send a changed collection in full), and leaving out tools keeps the current tools. Then save the views.\n` : ''}
 # How to build it
 1. Call save_demo_server with a convincing, internally consistent synthetic dataset and the MCP tools the skills call.
-   Use the customer's vocabulary, field names, statuses, products and realistic values from the evidence, but never copy
+   Use the organisation's vocabulary, field names, statuses, products and realistic values from the evidence, but never copy
    real people's personal data: invent names. 3-6 collections, 15-50 records each, with ids that link collections (e.g.
    account_id on cases). Include the awkward cases the skills must handle (overdue, missing data, conflicts,
    exceptions). Dates around ${new Date().toISOString().slice(0, 10)}. Mark nothing as real.
@@ -332,7 +332,7 @@ export async function buildDemoServer(user: User, workshopId: string, input: { n
     : `${current!.system}`;
   // A new server implements the planned tool names exactly, so skills forged before it exists already call it.
   const contract = !current && need ? need.tools.map((t) => t.name) : [];
-  const context = `# Workshop\nCustomer: ${workshop.context.customer} (brand the views for this customer unless the instruction names another)\nProcess: ${workshop.context.process}\n${workshop.summary?.headline ?? ''}`;
+  const context = `# Workshop\nOrganisation: ${workshop.context.customer} (brand the views for this organisation unless the instruction names another)\nProcess: ${workshop.context.process}\n${workshop.summary?.headline ?? ''}`;
   const { bundle } = fitEvidence(await evidenceBundle(user, workshop, 0), evidenceBudget(models.find((m) => m.id === model)?.promptTokens));
 
   let built: Built | undefined;

@@ -96,7 +96,7 @@ exist only for backward compatibility.
    file search, not a system call.
 2. **Prefer a ready-made plugin**: Fabric IQ for Power BI and Fabric data, the Dynamics 365 plugins for Sales,
    Customer Service and ERP, Work IQ Business Applications for other Dataverse apps, and a partner plugin where one
-   covers the product. Turning a plugin on is not a build. For a demo without the customer's environment a demo MCP
+   covers the product. Turning a plugin on is not a build. For a demo without the organisation's environment a demo MCP
    server with sample data may stand in for the plugin; say that it is a stand-in.
 3. **A custom MCP server is justified** only for live reads or writes against a system of record that Cowork cannot
    reach through Microsoft 365 or a plugin: for example Salesforce, ServiceNow, Workday, Jira, Coupa, a policy

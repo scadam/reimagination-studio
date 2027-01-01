@@ -87,7 +87,7 @@ export function caseFor(f: Facts, plans: Plan[], systems: SystemPlan[]): Record<
   const lateName = `${upperFirst(f.items)} finished on time`;
   const lateWorth = {
     value: 300, label: `cost of each late ${f.item}`, basis: 'assumption' as const,
-    source: `Assumption, not from the evidence: a placeholder for what one late ${f.item} costs (escalation effort outside the team, expedite fees, a missed commitment). Replace it with the customer's own figure.`,
+    source: `Assumption, not from the evidence: a placeholder for what one late ${f.item} costs (escalation effort outside the team, expedite fees, a missed commitment). Replace it with the organisation's own figure.`,
   };
   const scale = { value: perYear, label: `${f.items} a year`, basis: 'assumption' as const, source: `${vol.perMonth.toLocaleString('en-GB')} a month × 12. ${vol.source}` };
   const outcomes = [
@@ -195,7 +195,7 @@ export function caseFor(f: Facts, plans: Plan[], systems: SystemPlan[]): Record<
     },
     notes: [
       'All figures are planning estimates to be measured in the pilot. None is a claimed saving.',
-      'Figures marked as assumptions were not in the evidence. Replace them with the customer\'s own figures in the pilot baseline.',
+      'Figures marked as assumptions were not in the evidence. Replace them with the organisation\'s own figures in the pilot baseline.',
       `The time freed (about ${freed.toLocaleString('en-GB')} hours a month) is capacity for review and decisions. It is not priced, and no hours are counted as saved.`,
       ...(canvas ? [`The headline measure comes from the task canvas "${canvas.title}"; its figures are to be confirmed with the team.`] : []),
     ],
